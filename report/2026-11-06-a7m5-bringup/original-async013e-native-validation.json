@@ -1,0 +1,22 @@
+{
+  "run": "runtime/runs/ap-batch-v79-20261110-131601",
+  "native013e_scoped80946114_failed_result_consumed": true,
+  "actual_marker": "[   79.052087] M5_DISPLAY_CONTROL seq=44 generation=1794287719957413983 qid=0x92840747 source=0x80946114 ptr=ffffff807e5f9300 size=8 raw=0d203e0108000180 tgid=440 tid=548 transport_sync=0 rc=0 committed=1 published=1 reply=ffffff807e5f9280 req_owner=4 reply_owner=3 alloc=0 send=0 reqfree=0 replyfree=1 rollback=0 value_slot=31 value_scalar=0xffffffff value_readback_rc=0 physical_LCD=0 HDMI=0 frames=0",
+  "YUV_read_started": false,
+  "ready": false,
+  "original_AP_continued_after_send": true,
+  "next_original_refusal": {
+    "command": "0x0111",
+    "bytes": 36,
+    "raw36": "0d2011012400018000000f02000000000000000000000000000000000000000000000000"
+  },
+  "shutdown": {
+    "pid": 2675787,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_home_verified": false,
+  "original_MENU_verified": false
+}

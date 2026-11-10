@@ -1,0 +1,35 @@
+{
+  "run": "runtime/runs/ap-batch-v79-20261110-122020",
+  "original_negative_controls_consumed": [
+    "0x302c",
+    "0x4073",
+    "0x4173",
+    "0x402d",
+    "0x4014",
+    "0x4057"
+  ],
+  "original_policy416f_consumed": true,
+  "policy416f_actual_marker": "[   62.185246] M5_CP_POLICY416F seq=122 first=0 first_known=1 second=0 second_known=0 revision=1 dirty_pending=1 request_free=0 downstream_applied=0 virtual=1 not_Sony_data=1",
+  "second_byte_remains_unknown": true,
+  "original_typed_downstream_applied": false,
+  "original40c8_executed": false,
+  "first_native_refusal": {
+    "command": "0x409d",
+    "raw12": "05009d402e00008000000000",
+    "thread": 550,
+    "global_CP_quarantine_follows": true
+  },
+  "later_display_refusal": {
+    "command": "0x014e",
+    "raw16": "0d204e01100001800300010000eb8080"
+  },
+  "shutdown": {
+    "pid": 2620432,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_home_verified": false,
+  "original_MENU_verified": false
+}

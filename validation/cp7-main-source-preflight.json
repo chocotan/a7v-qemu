@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "source_files_current": 39,
+  "review_files": 19,
+  "main_reviewed_post_snapshot_changes": [
+    {
+      "path": "source/services/cp-capid/Makefile",
+      "review_sha256": "1b6e933237906a15b28dde0f26d707d589f1769af638075a3574b2b1d04f440e",
+      "current_sha256": "e58f81e7cd4081818813e61275572142809eca32f39e007d0d1068d44b0681d1"
+    }
+  ],
+  "main_makefile_review": "same object list; explicit 2048B frame warning and Werror; actual source read",
+  "prior_main_freeze_refusal_preserved": true,
+  "receipt_sha256": "df01547aa70b99a1924bcbb24f896e0f8ec3b5f4e487e7a553fbe51e96345229",
+  "artifact": {
+    "path": "runtime/research/mp-cp7-impl/cp-capid-build/module/a7m5_cp_capid.ko",
+    "sha256": "9ac5bf45a471cc8445b907cb57a87f7b01f2363270744cbe6cfd62717d74badc",
+    "bytes": 256120
+  },
+  "mp_models": [
+    7,
+    10,
+    11,
+    12
+  ],
+  "mp_reply_bytes": 55,
+  "original_OSAL_AP_verified": false,
+  "vm_started": false
+}

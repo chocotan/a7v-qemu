@@ -1,0 +1,15 @@
+{
+  "run":"ap-batch-v52-20261108-004457",
+  "goal":"original shooting home -> MENU -> return",
+  "unified":{"pytest_passed":410,"subtests_passed":30,"commands":16,"payload_newc_readbacks":28},
+  "modules":{"CP_version":8,"CP_sha256":"814f6d3d8306eec76d76125f652a53bfe347428432926c017d61f34c1fe73ac4","display_version":4,"display_sha256":"02e043760fcab9aa696e66ab78733a3e0595bacd538c96e8eba6e43a9c283ffa"},
+  "original_imaging_consumption":{"profile":"virtual-ui-imaging-config-v1","generation":1,"instance_generation":1,"owned_same_state_pointer_verified":true,"accepted":3,"handler_effects":3,"independent_readbacks":6,"40b8":{"known":true,"u32":0,"revision":1},"402a":{"known":true,"u32":0,"revision":1},"40af":{"known":true,"u32":0,"revision":1},"common_dirty":1,"functional_apply_pending":1,"dirty_revision":2,"original40b8_log_rc":0,"original40b8_requestfree_rc":0,"native_request_handoff_consumed":true,"business_reply_published":false,"downstream_applied":false,"original_physical_CP_history_verified":false},
+  "original_OSD_consumption":{"command":"0154","slot":15,"known":true,"raw_payload":"0700","full_u32":7,"revision":4,"native_owned_data_consumed":true,"business_reply_published":false,"physical_OSD_apply_verified":false},
+  "display_counters":{"requests":6,"commits":4,"replies":1,"request_frees":4,"rejected":2},
+  "remaining_requests":{"first_display_failure":{"seq":4,"cmd":"013a","source":"81cf614b","raw10":"0d203a010a0001800001","core_error":-1024,"request_owner":"caller","EM_first_request":"013a from SeqQueueDispSwi/TID540, not the separate0148 body"},"last_display_failure":{"seq":6,"cmd":"0148","source":"81cf614c","tid":524,"bytes":40,"old_ledger_prefix_cap":28,"full40_caller_retained_readback":"0d2048012800018007010100000000008002e0010000000000000000000000000300000000000000","full40_SHA256":"bc2e3c31d363ac7a44cdf20bec828ccfb5cf4e239262716b5f0264ae1ba0d4f5","actual_body_pointer":"ffffff807e5febc0","metadata_source_size_verified":true,"core_error":-1024,"request_owner":"caller"}},
+  "main_saved_RAM_state":"runtime/research/imaging-config-impl/main-v52-states.json",
+  "main_full40_readback":"runtime/research/display-layout-0148/main-full-request.json",
+  "negative_diagnostics_retained":["first modulebase lookup searched early resourceadmission before CP loaded andStopIteration; corrected to originalCPinitialstate procmodules snapshot","inline fullrequest extraction duplicated JSON source key; corrected data record after originalmetadata/source assertion passed"],
+  "preservation":{"RAM_bytes":4294967296,"RAM_sha256":"7ae825c1c7e78987ba5f060c1b712e9341a5979b7c592bd7c8996b0b87ef7bc9","main_full_readback":"runtime/research/ui-media-native-proof/ap-batch-v52-20261108-004457-ram-review.json","QMP_quit_rc":0,"owner_pid":1752020,"owner_gone_main_verified":true,"vm_signals_sent":[]},
+  "LCD_completed":0,"original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false,"WBI":false,"fullboot":false
+}

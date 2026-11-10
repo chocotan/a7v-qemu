@@ -1,0 +1,187 @@
+{
+  "original_gui_verified": false,
+  "runs": [
+    {
+      "run": "ap-v11-20261107-015333",
+      "error": "TimeoutError: serial command timeout",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3877276,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "2771d4782a1cdfeb5b20b4d76a1842cc1062a9c99d29e3a979e3de394373044d"
+    },
+    {
+      "run": "ap-v12-20261107-021216",
+      "error": null,
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3946683,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "83687a214e84d9dada56e8b667e648b88916a909519faa0ec49597f6272adceb"
+    },
+    {
+      "run": "ap-v13-20261107-022017",
+      "error": "RuntimeError: native UI install refused",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3950635,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "80885b556a24a7d065dc357749f8e35ab062eb63d785097c2504e1a4ae72782c"
+    },
+    {
+      "run": "ap-v14-20261107-022354",
+      "error": "RuntimeError: native UI install refused",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3952400,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "788f01439855d1c061e770018e67f279e70012c48641b4b4516017b3ca9444a2"
+    },
+    {
+      "run": "ap-v15-20261107-022835",
+      "error": "RuntimeError: native UI install refused",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3954924,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "3f462a14d2bfd181c035ef2e90102481adc01c72e5a38ea2fff566ab74b619ec"
+    },
+    {
+      "run": "ap-v16-20261107-023238",
+      "error": "RuntimeError: native UI install refused",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3956924,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "aa87c2c93217d9f20fffacb46eba826ec9e57cfad55792b1c211b80dd21ed169"
+    },
+    {
+      "run": "ap-v17-20261107-023813",
+      "error": "RuntimeError: native UI install refused",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3959894,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "18f22897e040638acaa476c326dcc13ac9e7623f1cc4de709fe34eb717495ba8"
+    },
+    {
+      "run": "ap-v18-20261107-024203",
+      "error": "RuntimeError: native UI install refused",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3962137,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "637791a3f503fdb65abf6209e0fb7cecff7405c10b106203e5149b31e916e53f"
+    },
+    {
+      "run": "ap-v19-20261107-024637",
+      "error": "RuntimeError: native UI install refused",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3964524,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "e038d4cf695163db2a4adb83ddc550397d58c583c425b1674c14c3c806f9b4b5"
+    },
+    {
+      "run": "ap-v20-20261107-025212",
+      "error": "RuntimeError: original guest exception monitor",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3968540,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "dfb2c6ab78968b79f422648421524076ffaab31ddfe3ff82a6b3948bc6868b6b"
+    },
+    {
+      "run": "ap-v21-20261107-025737",
+      "error": "RuntimeError: original guest exception monitor",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3972538,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "89ba32ac59e026f0392944dd4d720f98799e2112edffe2151984929ab5e36979"
+    },
+    {
+      "run": "ap-v22-20261107-030402",
+      "error": "RuntimeError: original guest exception monitor",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 3979172,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "71f66aecc714fa88c9ce30d3a4d50be547ca3d8e6b1ee1f49c971c95ff89affa"
+    },
+    {
+      "run": "ap-v23-20261107-033914",
+      "error": "RuntimeError: original guest exception monitor",
+      "original_ap_verified": false,
+      "original_lcd_verified": false,
+      "shutdown": {
+        "pid": 4002432,
+        "vm_signals_sent": [],
+        "qmp_quit": true,
+        "returncode": 0,
+        "exited": true
+      },
+      "console_sha256": "f571722c997f9e98b369062afc1902cf5b1cc607314a506da222d297986ba59c"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "status": "no_abort_but_no_frame_backup_provider_missing",
+  "run": "ap-batch-v77-20261108-191812",
+  "change": "harness polls /dev/a7m5-display-control-state 16s after the original app starts",
+  "observed": {
+    "error": "OriginalFrameTimeout",
+    "display_state_poll_rc": 0,
+    "display_state": {
+      "main_source": "0x81cf6119",
+      "first_failure": "absent (no display failures through 16s)",
+      "display_requests": "none in the whole run"
+    },
+    "backup": "1004 M5_BACKUP_API lines, all rc=-1 errno=1020 from /usr/bin/bootin.elf (no Backup provider)",
+    "ui_setup": "locale/media IO present (38/49 lines)"
+  },
+  "meaning": "the panel-out assert did not reproduce with the polling harness; instead the original AP spends its time on Backup reads that have no provider, so it never reaches the shooting UI. A7M4 solved exactly this by running the original backup.ko and seeding the setup-complete records.",
+  "next": "v78 loads the original /usr/kmod/backup.ko (keep-list + insmod) and then decides whether setup-record seeding is required",
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "lcd_completed": 0
+}

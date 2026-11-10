@@ -1,0 +1,964 @@
+--- a/hw/arm/Kconfig
++++ b/hw/arm/Kconfig
+@@ -11,6 +11,7 @@
+     imply IOMMUFD
+     select ARM_GIC
+     select ARM_GICV5 if TCG
++    select SERIAL_MM # A7M5 UART0
+     select ACPI
+     select ARM_SMMUV3
+     select GPIO_KEY
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -31,6 +31,7 @@
+ #include "qemu/osdep.h"
+ #include "qemu/datadir.h"
+ #include "qemu/units.h"
++#include "qemu/log.h"
+ #include "qemu/option.h"
+ #include "qemu/target-info.h"
+ #include "monitor/qdev.h"
+@@ -44,6 +45,7 @@
+ #include "system/device_tree.h"
+ #include "system/numa.h"
+ #include "system/runstate.h"
++#include "system/reset.h"
+ #include "system/tpm.h"
+ #include "system/tcg.h"
+ #include "system/kvm.h"
+@@ -91,6 +93,7 @@
+ #include "hw/virtio/virtio-md-pci.h"
+ #include "hw/virtio/virtio-iommu.h"
+ #include "hw/char/pl011.h"
++#include "hw/char/serial-mm.h"
+ #include "hw/core/cpu.h"
+ #include "hw/cxl/cxl.h"
+ #include "hw/cxl/cxl_host.h"
+@@ -1457,6 +1460,13 @@
+     sysbus_realize_and_unref(gicbusdev, &error_fatal);
+     sysbus_mmio_map(gicbusdev, 0, vms->memmap[VIRT_GIC_DIST].base);
+     sysbus_mmio_map(gicbusdev, 1, vms->memmap[VIRT_GIC_REDIST].base);
++    if (vms->a7m5) {
++        memory_region_init_alias(&vms->a7m5_gic_alias, OBJECT(ms),
++                                 "a7m5.gicd-original",
++                                 sysbus_mmio_get_region(gicbusdev, 0),
++                                 0, 0x10000);
++        memory_region_add_subregion(mem, 0xf4400000, &vms->a7m5_gic_alias);
++    }
+     if (nb_redist_regions == 2) {
+         sysbus_mmio_map(gicbusdev, 2, vms->memmap[VIRT_HIGH_GIC_REDIST2].base);
+     }
+@@ -1500,7 +1510,125 @@
+     }
+ }
+ 
+-static void create_uart(const VirtMachineState *vms, int uart,
++#define TYPE_A7M5_UART "a7m5-uart"
++
++static void a7m5_uart_cold_reset(DeviceState *dev)
++{
++    serial_reset(&SERIAL_MM(dev)->serial);
++}
++
++static void a7m5_uart_class_init(ObjectClass *klass, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(klass);
++
++    dc->user_creatable = false;
++    device_class_set_legacy_reset(dc, a7m5_uart_cold_reset);
++}
++
++static const TypeInfo a7m5_uart_info = {
++    .name = TYPE_A7M5_UART,
++    .parent = TYPE_SERIAL_MM,
++    .class_init = a7m5_uart_class_init,
++};
++
++static void create_a7m5_timers(VirtMachineState *vms)
++{
++    DeviceState *dev = qdev_new("cxd90201-timers");
++    SysBusDevice *bus = SYS_BUS_DEVICE(dev);
++    unsigned i;
++
++    object_property_add_child(OBJECT(vms), "a7m5-timers", OBJECT(dev));
++    object_property_set_link(OBJECT(dev), "uart", OBJECT(vms->a7m5_uart),
++                             &error_fatal);
++    sysbus_realize(bus, &error_fatal);
++    sysbus_mmio_map(bus, 0, 0xf1a20000);
++    sysbus_mmio_map(bus, 1, 0xf4100000);
++    sysbus_mmio_map(bus, 2, 0xfc5e10a0);
++    sysbus_mmio_map(bus, 3, 0xfc5e1400);
++    for (i = 0; i < 4; i++) {
++        sysbus_connect_irq(bus, i, qdev_get_gpio_in(vms->gic, 104 - 32 + i));
++    }
++    object_unref(OBJECT(dev));
++}
++
++static uint64_t a7m5_uart_features_read(void *opaque, hwaddr addr,
++                                       unsigned size)
++{
++    /* Only the two explicitly mapped probe windows declare no features. */
++    return 0;
++}
++
++static MemTxResult a7m5_uart_features_write(void *opaque, hwaddr addr,
++                                           uint64_t value, unsigned size,
++                                           MemTxAttrs attrs)
++{
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "a7m5.uart-features: rejected read-only write\n");
++    return MEMTX_ERROR;
++}
++
++static const MemoryRegionOps a7m5_uart_features_ops = {
++    .read = a7m5_uart_features_read,
++    .write_with_attrs = a7m5_uart_features_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 1, .max_access_size = 4 },
++    .impl = { .min_access_size = 1, .max_access_size = 4 },
++};
++
++static void create_a7m5_uart(VirtMachineState *vms, MemoryRegion *mem,
++                             Chardev *chr)
++{
++    MachineState *ms = MACHINE(vms);
++    hwaddr base = vms->memmap[VIRT_UART0].base;
++    int irq = vms->irqmap[VIRT_UART0];
++    const uint32_t clock = 24000000;
++    g_autofree char *nodename = g_strdup_printf("/serial@%" PRIx64, base);
++    DeviceState *dev = qdev_new(TYPE_A7M5_UART);
++    SysBusDevice *s = SYS_BUS_DEVICE(dev);
++    MemoryRegion *uart_regs;
++
++    /* Keep the wrapper board-owned while mapping its child serial region. */
++    object_property_add_child(OBJECT(ms), "a7m5-uart0", OBJECT(dev));
++    qdev_prop_set_uint8(dev, "regshift", 2);
++    qdev_prop_set_uint32(dev, "baudbase", clock / 16);
++    qdev_prop_set_chr(dev, "chardev", chr);
++    qdev_set_legacy_instance_id(dev, base, 2);
++    qdev_prop_set_uint8(dev, "endianness", DEVICE_LITTLE_ENDIAN);
++    sysbus_realize(s, &error_fatal);
++    uart_regs = sysbus_mmio_get_region(s, 0);
++    memory_region_add_subregion(mem, base, uart_regs);
++    sysbus_connect_irq(s, 0, qdev_get_gpio_in(vms->gic, irq));
++    /* Original early debug shares UART0 state and its single chardev. */
++    memory_region_init_alias(&vms->a7m5_uart_alias, OBJECT(ms),
++                             "a7m5.early-debug-uart", uart_regs, 0,
++                             memory_region_size(uart_regs));
++    memory_region_add_subregion(mem, 0xfc592000, &vms->a7m5_uart_alias);
++    vms->a7m5_uart = dev;
++    create_a7m5_timers(vms);
++    memory_region_init_io(&vms->a7m5_uart_features, OBJECT(ms),
++                          &a7m5_uart_features_ops, vms,
++                          "a7m5.dw-features-absent", 8);
++    memory_region_add_subregion(mem, base + 0xf4, &vms->a7m5_uart_features);
++    memory_region_init_io(&vms->a7m5_uart_shifted_cpr, OBJECT(ms),
++                          &a7m5_uart_features_ops, vms,
++                          "a7m5.dw-shifted-cpr-absent", 4);
++    memory_region_add_subregion(mem, base + 0x3d0,
++                                &vms->a7m5_uart_shifted_cpr);
++    object_unref(OBJECT(dev));
++    qemu_fdt_add_subnode(ms->fdt, nodename);
++    qemu_fdt_setprop_string(ms->fdt, nodename, "compatible", "ns16550a");
++    qemu_fdt_setprop_sized_cells(ms->fdt, nodename, "reg", 2, base, 2, 0x20);
++    qemu_fdt_setprop_cells(ms->fdt, nodename, "interrupts",
++                          gic_fdt_irq_type_spi(vms), irq,
++                          GIC_FDT_IRQ_FLAGS_LEVEL_HI);
++    qemu_fdt_setprop_cell(ms->fdt, nodename, "reg-shift", 2);
++    qemu_fdt_setprop_cell(ms->fdt, nodename, "reg-io-width", 4);
++    qemu_fdt_setprop_cell(ms->fdt, nodename, "clock-frequency", clock);
++    qemu_fdt_setprop_string(ms->fdt, "/chosen", "stdout-path", nodename);
++    qemu_fdt_setprop_string(ms->fdt, "/aliases", "serial0", nodename);
++}
++
++static void create_uart(VirtMachineState *vms, int uart,
+                         MemoryRegion *mem, Chardev *chr, bool secure)
+ {
+     char *nodename;
+@@ -1509,10 +1637,17 @@
+     int irq = vms->irqmap[uart];
+     const char compat[] = "arm,pl011\0arm,primecell";
+     const char clocknames[] = "uartclk\0apb_pclk";
+-    DeviceState *dev = qdev_new(TYPE_PL011);
+-    SysBusDevice *s = SYS_BUS_DEVICE(dev);
++    DeviceState *dev;
++    SysBusDevice *s;
+     MachineState *ms = MACHINE(vms);
+ 
++    if (vms->a7m5 && uart == VIRT_UART0) {
++        create_a7m5_uart(vms, mem, chr);
++        return;
++    }
++
++    dev = qdev_new(TYPE_PL011);
++    s = SYS_BUS_DEVICE(dev);
+     qdev_prop_set_chr(dev, "chardev", chr);
+     sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
+     memory_region_add_subregion(mem, base,
+@@ -2537,6 +2672,9 @@
+     for (i = 0; i < ARRAY_SIZE(base_memmap); i++) {
+         vms->memmap[i] = base_memmap[i];
+     }
++    if (vms->a7m5) {
++        vms->memmap[VIRT_MEM].base = 0x200000000ULL;
++    }
+ 
+     if (ms->ram_slots > ACPI_MAX_RAM_SLOTS) {
+         error_report("unsupported number of memory slots: %"PRIu64,
+@@ -3041,6 +3179,9 @@
+         cpuobj = object_new(possible_cpus->cpus[n].type);
+         object_property_set_int(cpuobj, "mp-affinity",
+                                 possible_cpus->cpus[n].arch_id, NULL);
++        if (vms->a7m5) {
++            qdev_prop_set_uint64(DEVICE(cpuobj), "cntfrq", 16000000);
++        }
+ 
+         cs = CPU(cpuobj);
+         cs->cpu_index = n;
+@@ -3260,8 +3401,40 @@
+     vms->bootinfo.psci_conduit = vms->psci_conduit;
+     arm_load_kernel(ARM_CPU(first_cpu), machine, &vms->bootinfo);
+ 
++    if (vms->a7m5_gpe_ram) {
++        if (!vms->a7m5 || machine->ram_size > 0x1fe000000ULL) {
++            error_report("A7M5 virtual GPE RAM requires a7m5 and disjoint DDR");
++            exit(EXIT_FAILURE);
++        }
++        /* Explicit software-device backing, not a Sony physical SRAM claim. */
++        memory_region_init_ram(&vms->a7m5_gpe_memory, NULL,
++                               "a7m5.virtual-gpe-ram", 0x1000000, &error_fatal);
++        memory_region_add_subregion(sysmem, 0x3fe000000ULL,
++                                    &vms->a7m5_gpe_memory);
++    }
++
+     vms->machine_done.notify = virt_machine_done;
+     qemu_add_machine_init_done_notifier(&vms->machine_done);
++}
++
++static bool virt_get_a7m5(Object *obj, Error **errp)
++{
++    return VIRT_MACHINE(obj)->a7m5;
++}
++
++static void virt_set_a7m5(Object *obj, bool value, Error **errp)
++{
++    VIRT_MACHINE(obj)->a7m5 = value;
++}
++
++static bool virt_get_a7m5_gpe_ram(Object *obj, Error **errp)
++{
++    return VIRT_MACHINE(obj)->a7m5_gpe_ram;
++}
++
++static void virt_set_a7m5_gpe_ram(Object *obj, bool value, Error **errp)
++{
++    VIRT_MACHINE(obj)->a7m5_gpe_ram = value;
+ }
+ 
+ static bool virt_get_secure(Object *obj, Error **errp)
+@@ -4208,6 +4381,16 @@
+     mc->default_ram_id = "mach-virt.ram";
+     mc->default_nic = "virtio-net-pci";
+ 
++    object_class_property_add_bool(oc, "a7m5", virt_get_a7m5, virt_set_a7m5);
++    object_class_property_set_description(oc, "a7m5",
++        "Use A7M5 RAM base 0x200000000, UART0 alias 0xfc592000 and "
++        "CXD90201 four-channel hwtimer, 16MHz counter 0xf4100000; "
++        "narrow timer/UART SCU reset and same-GIC alias (default: off)");
++    object_class_property_add_bool(oc, "a7m5-gpe-ram",
++                                  virt_get_a7m5_gpe_ram, virt_set_a7m5_gpe_ram);
++    object_class_property_set_description(oc, "a7m5-gpe-ram",
++        "Explicit virtual 16MiB GPE RAM at 0x3fe000000; not Sony SRAM (default: off)");
++
+     object_class_property_add(oc, "acpi", "OnOffAuto",
+         virt_get_acpi, virt_set_acpi,
+         NULL, NULL);
+@@ -4437,6 +4620,7 @@
+ 
+ static void machvirt_machine_init(void)
+ {
++    type_register_static(&a7m5_uart_info);
+     type_register_static(&virt_machine_info);
+ }
+ type_init(machvirt_machine_init);
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -165,6 +165,14 @@
+     DeviceState *platform_bus_dev;
+     FWCfgState *fw_cfg;
+     PFlashCFI01 *flash[2];
++    bool a7m5;
++    bool a7m5_gpe_ram;
++    MemoryRegion a7m5_gpe_memory;
++    MemoryRegion a7m5_gic_alias;
++    MemoryRegion a7m5_uart_alias;
++    MemoryRegion a7m5_uart_features;
++    MemoryRegion a7m5_uart_shifted_cpr;
++    DeviceState *a7m5_uart;
+     bool secure;
+     bool highmem;
+     bool highmem_compact;
+--- /dev/null
++++ b/configs/devices/aarch64-softmmu/a7m5.mak
+@@ -0,0 +1,5 @@
++# Minimal A7M5 bring-up uses upstream virt devices plus its explicit profile.
++CONFIG_ARM_VIRT=y
++CONFIG_GENERIC_LOADER=y
++CONFIG_PCI_DEVICES=n
++CONFIG_TEST_DEVICES=n
+--- a/hw/char/serial.c
++++ b/hw/char/serial.c
+@@ -853,7 +853,7 @@
+     }
+ };
+ 
+-static void serial_reset(void *opaque)
++void serial_reset(void *opaque)
+ {
+     SerialState *s = opaque;
+     g_clear_handle_id(&s->watch_tag, g_source_remove);
+--- a/include/hw/char/serial.h
++++ b/include/hw/char/serial.h
+@@ -82,6 +82,8 @@
+ extern const VMStateDescription vmstate_serial;
+ extern const MemoryRegionOps serial_io_ops;
+ 
++void serial_reset(void *opaque);
++
+ #define TYPE_SERIAL "serial"
+ OBJECT_DECLARE_SIMPLE_TYPE(SerialState, SERIAL)
+ 
+--- a/hw/timer/meson.build
++++ b/hw/timer/meson.build
+@@ -1,3 +1,4 @@
++system_ss.add(when: 'CONFIG_ARM_VIRT', if_true: files('cxd90201.c'))
+ system_ss.add(when: 'CONFIG_A9_GTIMER', if_true: files('a9gtimer.c'))
+ system_ss.add(when: 'CONFIG_ALLWINNER_A10_PIT', if_true: files('allwinner-a10-pit.c'))
+ system_ss.add(when: 'CONFIG_ARM_MPTIMER', if_true: files('arm_mptimer.c'))
+--- /dev/null
++++ b/hw/timer/cxd90201.c
+@@ -0,0 +1,482 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/* CXD90201 Linux 5.15.179 hwtimer subset; see source/CXD90201-TIMER.md. */
++#include "qemu/osdep.h"
++#include "qemu/log.h"
++#include "qemu/module.h"
++#include "qemu/timer.h"
++#include "qapi/error.h"
++#include "hw/core/irq.h"
++#include "hw/core/sysbus.h"
++#include "hw/core/qdev-properties.h"
++#include "migration/vmstate.h"
++
++#define TYPE_CXD90201_TIMERS "cxd90201-timers"
++OBJECT_DECLARE_SIMPLE_TYPE(CXD90201Timers, CXD90201_TIMERS)
++
++#define NR_TIMERS 4
++#define TMST 0x1000
++#define TMINT 0x0100
++#define FREERUN_1MHZ 0x32
++#define UART_RESET_MASK 0x300
++#define TIMER_RESET_MASK 0x55
++#define TIMER_CLOCK_MASK 0xff
++
++struct CXD90201Timers;
++typedef struct CXD90201Channel {
++    struct CXD90201Timers *owner;
++    QEMUTimer *event;
++    qemu_irq irq;
++    unsigned index;
++    uint32_t control;
++    uint32_t compare;
++    uint32_t count;
++    unsigned phase_ns;
++    int64_t last_ns;
++    bool pending;
++} CXD90201Channel;
++
++struct CXD90201Timers {
++    SysBusDevice parent_obj;
++    MemoryRegion timer_regs;
++    MemoryRegion counter_regs;
++    MemoryRegion clock_regs;
++    MemoryRegion reset_regs;
++    DeviceState *uart;
++    CXD90201Channel ch[NR_TIMERS];
++    uint32_t clocks;
++    uint32_t resets;
++    uint32_t uart_reset;
++    uint32_t counter_enable;
++    uint32_t counter_frequency;
++    uint64_t counter_ticks;
++    unsigned counter_phase;
++    int64_t counter_last_ns;
++};
++
++static bool channel_running(CXD90201Channel *ch)
++{
++    CXD90201Timers *s = ch->owner;
++    unsigned clocks = 3U << (2 * ch->index);
++
++    return (ch->control & TMST) &&
++           (s->clocks & clocks) == clocks &&
++           (s->resets & (1U << (2 * ch->index)));
++}
++
++static void channel_sync(CXD90201Channel *ch, int64_t now)
++{
++    if (channel_running(ch)) {
++        uint64_t elapsed = now - ch->last_ns + ch->phase_ns;
++        ch->count += elapsed / 1000;
++        ch->phase_ns = elapsed % 1000;
++    }
++    ch->last_ns = now;
++}
++
++static void channel_schedule(CXD90201Channel *ch)
++{
++    uint64_t ticks;
++
++    timer_del(ch->event);
++    qemu_set_irq(ch->irq, ch->pending && (ch->control & TMINT) &&
++                 (ch->owner->resets & (1U << (2 * ch->index))));
++    if (!channel_running(ch) || !(ch->control & TMINT) || ch->pending) {
++        return;
++    }
++    ticks = (uint32_t)(ch->compare - ch->count);
++    /* The original driver explicitly sets GIC pending for missed equality. */
++    if (!ticks) {
++        ticks = 1ULL << 32;
++    }
++    timer_mod_ns(ch->event, ch->last_ns + ticks * 1000 - ch->phase_ns);
++}
++
++static void channel_expire(void *opaque)
++{
++    CXD90201Channel *ch = opaque;
++
++    channel_sync(ch, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL));
++    ch->pending = true;
++    channel_schedule(ch);
++}
++
++static void channel_reset(CXD90201Channel *ch)
++{
++    ch->control = 0;
++    ch->compare = 0;
++    ch->count = 0;
++    ch->phase_ns = 0;
++    ch->last_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
++    ch->pending = false;
++    channel_schedule(ch);
++}
++
++static MemTxResult timer_read(void *opaque, hwaddr addr, uint64_t *data,
++                              unsigned size, MemTxAttrs attrs)
++{
++    CXD90201Timers *s = opaque;
++    CXD90201Channel *ch = &s->ch[addr >> 12];
++    unsigned reg = addr & 0xfff;
++
++    *data = 0;
++    channel_sync(ch, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL));
++    switch (reg) {
++    case 0:
++        *data = ch->control;
++        return MEMTX_OK;
++    case 8:
++        *data = ch->compare;
++        return MEMTX_OK;
++    case 12:
++        *data = ch->count;
++        return MEMTX_OK;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "cxd90201.timer: rejected read offset 0x%" HWADDR_PRIx
++                      "\n", addr);
++        return MEMTX_ERROR;
++    }
++}
++
++static MemTxResult timer_write(void *opaque, hwaddr addr, uint64_t value,
++                               unsigned size, MemTxAttrs attrs)
++{
++    CXD90201Timers *s = opaque;
++    CXD90201Channel *ch = &s->ch[addr >> 12];
++    unsigned reg = addr & 0xfff;
++
++    if ((reg == 0 && value != FREERUN_1MHZ &&
++         value != (FREERUN_1MHZ | TMST) &&
++         value != (FREERUN_1MHZ | TMST | TMINT)) ||
++        (reg == 4 && (value & ~0x11ULL)) ||
++        (reg != 0 && reg != 4 && reg != 8)) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "cxd90201.timer: rejected write offset 0x%" HWADDR_PRIx
++                      " value 0x%" PRIx64 "\n", addr, value);
++        return MEMTX_ERROR;
++    }
++    channel_sync(ch, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL));
++    switch (reg) {
++    case 0:
++        ch->control = value;
++        break;
++    case 4:
++        if (value & 0x10) {
++            ch->count = 0;
++            ch->phase_ns = 0;
++        }
++        if (value & 1) {
++            ch->pending = false;
++        }
++        break;
++    case 8:
++        ch->compare = value;
++        break;
++    }
++    channel_schedule(ch);
++    return MEMTX_OK;
++}
++
++static const MemoryRegionOps timer_ops = {
++    .read_with_attrs = timer_read,
++    .write_with_attrs = timer_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
++static void counter_sync(CXD90201Timers *s)
++{
++    int64_t now = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
++
++    if (s->counter_enable) {
++        uint64_t elapsed = now - s->counter_last_ns;
++        uint64_t whole = elapsed / 125;
++        unsigned fraction = (elapsed % 125) * 2 + s->counter_phase;
++
++        s->counter_ticks += whole * 2 + fraction / 125;
++        s->counter_phase = fraction % 125;
++    }
++    s->counter_last_ns = now;
++}
++
++static MemTxResult counter_read(void *opaque, hwaddr addr, uint64_t *data,
++                                unsigned size, MemTxAttrs attrs)
++{
++    CXD90201Timers *s = opaque;
++
++    *data = 0;
++    counter_sync(s);
++    switch (addr) {
++    case 0:
++        *data = s->counter_enable;
++        return MEMTX_OK;
++    case 8:
++        *data = (uint32_t)s->counter_ticks;
++        return MEMTX_OK;
++    case 12:
++        *data = s->counter_ticks >> 32;
++        return MEMTX_OK;
++    case 32:
++        *data = s->counter_frequency;
++        return MEMTX_OK;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "cxd90201.counter: rejected read offset 0x%" HWADDR_PRIx
++                      "\n", addr);
++        return MEMTX_ERROR;
++    }
++}
++
++static MemTxResult counter_write(void *opaque, hwaddr addr, uint64_t value,
++                                 unsigned size, MemTxAttrs attrs)
++{
++    CXD90201Timers *s = opaque;
++
++    if ((addr != 0 && addr != 32) || (addr == 0 && value > 1) ||
++        (addr == 32 && value != 16000000) ||
++        (addr == 0 && value && s->counter_frequency != 16000000)) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "cxd90201.counter: rejected write offset 0x%" HWADDR_PRIx
++                      " value 0x%" PRIx64 "\n", addr, value);
++        return MEMTX_ERROR;
++    }
++    counter_sync(s);
++    if (addr == 32) {
++        s->counter_frequency = value;
++    } else {
++        s->counter_enable = value;
++    }
++    return MEMTX_OK;
++}
++
++static const MemoryRegionOps counter_ops = {
++    .read_with_attrs = counter_read,
++    .write_with_attrs = counter_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
++static MemTxResult clock_read(void *opaque, hwaddr addr, uint64_t *data,
++                              unsigned size, MemTxAttrs attrs)
++{
++    CXD90201Timers *s = opaque;
++
++    *data = 0;
++    if (addr != 0 && addr != 4 && addr != 8) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "cxd90201.clock: rejected read offset 0x%" HWADDR_PRIx
++                      "\n", addr);
++        return MEMTX_ERROR;
++    }
++    *data = s->clocks;
++    return MEMTX_OK;
++}
++
++static MemTxResult clock_write(void *opaque, hwaddr addr, uint64_t value,
++                               unsigned size, MemTxAttrs attrs)
++{
++    CXD90201Timers *s = opaque;
++    int64_t now = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
++    unsigned i;
++
++    if ((addr != 4 && addr != 8) || (value & ~TIMER_CLOCK_MASK)) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "cxd90201.clock: rejected write offset 0x%" HWADDR_PRIx
++                      " value 0x%" PRIx64 "\n", addr, value);
++        return MEMTX_ERROR;
++    }
++    for (i = 0; i < NR_TIMERS; i++) {
++        channel_sync(&s->ch[i], now);
++    }
++    if (addr == 4) {
++        s->clocks |= value;
++    } else {
++        s->clocks &= ~value;
++    }
++    for (i = 0; i < NR_TIMERS; i++) {
++        channel_schedule(&s->ch[i]);
++    }
++    return MEMTX_OK;
++}
++
++static const MemoryRegionOps clock_ops = {
++    .read_with_attrs = clock_read,
++    .write_with_attrs = clock_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
++static MemTxResult reset_read(void *opaque, hwaddr addr, uint64_t *data,
++                              unsigned size, MemTxAttrs attrs)
++{
++    CXD90201Timers *s = opaque;
++
++    *data = 0;
++    switch (addr) {
++    case 0x40:
++    case 0x44:
++    case 0x48:
++        *data = s->uart_reset;
++        return MEMTX_OK;
++    case 0xa0:
++    case 0xa4:
++    case 0xa8:
++        *data = s->resets;
++        return MEMTX_OK;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "a7m5.uart-reset: rejected read offset 0x%" HWADDR_PRIx
++                      "\n", addr);
++        return MEMTX_ERROR;
++    }
++}
++
++static MemTxResult reset_write(void *opaque, hwaddr addr, uint64_t value,
++                               unsigned size, MemTxAttrs attrs)
++{
++    CXD90201Timers *s = opaque;
++    unsigned i;
++
++    if ((addr == 0x44 || addr == 0x48) && !(value & ~UART_RESET_MASK)) {
++        if (addr == 0x44) {
++            s->uart_reset |= value;
++        } else {
++            s->uart_reset &= ~value;
++            if (value) {
++                device_cold_reset(s->uart);
++            }
++        }
++        return MEMTX_OK;
++    }
++    if ((addr == 0xa4 || addr == 0xa8) && !(value & ~TIMER_RESET_MASK)) {
++        for (i = 0; i < NR_TIMERS; i++) {
++            CXD90201Channel *ch = &s->ch[i];
++            unsigned mask = 1U << (2 * i);
++
++            if (!(value & mask)) {
++                continue;
++            }
++            channel_sync(ch, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL));
++            if (addr == 0xa4) {
++                s->resets |= mask;
++                channel_schedule(ch);
++            } else {
++                s->resets &= ~mask;
++                channel_reset(ch);
++            }
++        }
++        return MEMTX_OK;
++    }
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "a7m5.uart-reset: rejected write offset 0x%" HWADDR_PRIx
++                  " value 0x%" PRIx64 "\n", addr, value);
++    return MEMTX_ERROR;
++}
++
++static const MemoryRegionOps reset_ops = {
++    .read_with_attrs = reset_read,
++    .write_with_attrs = reset_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
++static void cxd90201_reset(DeviceState *dev)
++{
++    CXD90201Timers *s = CXD90201_TIMERS(dev);
++    unsigned i;
++
++    s->clocks = 0;
++    s->resets = 0;
++    s->uart_reset = UART_RESET_MASK;
++    s->counter_enable = 0;
++    s->counter_frequency = 0;
++    s->counter_ticks = 0;
++    s->counter_phase = 0;
++    s->counter_last_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
++    for (i = 0; i < NR_TIMERS; i++) {
++        channel_reset(&s->ch[i]);
++    }
++}
++
++static void cxd90201_init(Object *obj)
++{
++    CXD90201Timers *s = CXD90201_TIMERS(obj);
++    SysBusDevice *bus = SYS_BUS_DEVICE(obj);
++    unsigned i;
++
++    for (i = 0; i < NR_TIMERS; i++) {
++        s->ch[i].owner = s;
++        s->ch[i].index = i;
++        s->ch[i].event = timer_new_ns(QEMU_CLOCK_VIRTUAL, channel_expire,
++                                     &s->ch[i]);
++        sysbus_init_irq(bus, &s->ch[i].irq);
++    }
++    memory_region_init_io(&s->timer_regs, obj, &timer_ops, s,
++                          "cxd90201.hwtimer", 0x4000);
++    sysbus_init_mmio(bus, &s->timer_regs);
++    memory_region_init_io(&s->counter_regs, obj, &counter_ops, s,
++                          "cxd90201.counter", 0x1000);
++    sysbus_init_mmio(bus, &s->counter_regs);
++    memory_region_init_io(&s->clock_regs, obj, &clock_ops, s,
++                          "cxd90201.timer-clock", 0x10);
++    sysbus_init_mmio(bus, &s->clock_regs);
++    memory_region_init_io(&s->reset_regs, obj, &reset_ops, s,
++                          "a7m5.uart-reset", 0x300);
++    sysbus_init_mmio(bus, &s->reset_regs);
++}
++
++static void cxd90201_finalize(Object *obj)
++{
++    CXD90201Timers *s = CXD90201_TIMERS(obj);
++    unsigned i;
++
++    for (i = 0; i < NR_TIMERS; i++) {
++        timer_free(s->ch[i].event);
++    }
++}
++
++static void cxd90201_realize(DeviceState *dev, Error **errp)
++{
++    if (!CXD90201_TIMERS(dev)->uart) {
++        error_setg(errp, "CXD90201 timer/SCU owner requires the original UART");
++    }
++}
++
++static const Property cxd90201_properties[] = {
++    DEFINE_PROP_LINK("uart", CXD90201Timers, uart, TYPE_DEVICE, DeviceState *),
++};
++
++static const VMStateDescription cxd90201_vmstate = {
++    .name = TYPE_CXD90201_TIMERS,
++    .unmigratable = true,
++};
++
++static void cxd90201_class_init(ObjectClass *klass, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(klass);
++
++    dc->user_creatable = false;
++    dc->realize = cxd90201_realize;
++    dc->vmsd = &cxd90201_vmstate;
++    device_class_set_props(dc, cxd90201_properties);
++    device_class_set_legacy_reset(dc, cxd90201_reset);
++}
++
++static const TypeInfo cxd90201_info = {
++    .name = TYPE_CXD90201_TIMERS,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(CXD90201Timers),
++    .instance_init = cxd90201_init,
++    .instance_finalize = cxd90201_finalize,
++    .class_init = cxd90201_class_init,
++};
++
++static void cxd90201_register_types(void)
++{
++    type_register_static(&cxd90201_info);
++}
++type_init(cxd90201_register_types);
+--- a/target/arm/helper.c
++++ b/target/arm/helper.c
+@@ -1351,11 +1351,32 @@
+     }
+ }
+ 
++static uint64_t gt_ns_to_ticks(ARMCPU *cpu, uint64_t ns)
++{
++    /* CXD90201 uses 62.5ns ticks; integer QEMUTimer scale would run fast. */
++    if (cpu->gt_cntfrq_hz == 16000000) {
++        return muldiv64(ns, 2, 125);
++    }
++    return ns / gt_cntfrq_period_ns(cpu);
++}
++
++int64_t gt_ticks_to_ns(ARMCPU *cpu, uint64_t ticks)
++{
++    unsigned period = gt_cntfrq_period_ns(cpu);
++
++    if (cpu->gt_cntfrq_hz == 16000000) {
++        if (ticks > muldiv64(INT64_MAX, 2, 125)) {
++            return INT64_MAX;
++        }
++        return muldiv64(ticks, 125, 2) + (ticks & 1);
++    }
++    return ticks > INT64_MAX / period ? INT64_MAX : ticks * period;
++}
++
+ uint64_t gt_get_countervalue(CPUARMState *env)
+ {
+-    ARMCPU *cpu = env_archcpu(env);
+-
+-    return qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) / gt_cntfrq_period_ns(cpu);
++    return gt_ns_to_ticks(env_archcpu(env),
++                          qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL));
+ }
+ 
+ static void gt_update_gicv5_ppi(CPUARMState *env, int timeridx, bool level)
+@@ -1545,11 +1566,7 @@
+          * set the timer for as far in the future as possible. When the
+          * timer expires we will reset the timer for any remaining period.
+          */
+-        if (nexttick > INT64_MAX / gt_cntfrq_period_ns(cpu)) {
+-            timer_mod_ns(cpu->gt_timer[timeridx], INT64_MAX);
+-        } else {
+-            timer_mod(cpu->gt_timer[timeridx], nexttick);
+-        }
++        timer_mod_ns(cpu->gt_timer[timeridx], gt_ticks_to_ns(cpu, nexttick));
+         trace_arm_gt_recalc(timeridx, nexttick);
+     } else {
+         /* Timer disabled: ISTATUS and timer output always clear */
+@@ -2334,7 +2351,7 @@
+      * can't call gt_get_countervalue(env), instead we directly
+      * call the lower level functions.
+      */
+-    return cpu_get_clock() / gt_cntfrq_period_ns(cpu);
++    return gt_ns_to_ticks(cpu, cpu_get_clock());
+ }
+ 
+ static const ARMCPRegInfo generic_timer_cp_reginfo[] = {
+--- a/target/arm/internals.h
++++ b/target/arm/internals.h
+@@ -1982,6 +1982,7 @@
+ 
+ /* Return the current value of the system counter in ticks */
+ uint64_t gt_get_countervalue(CPUARMState *env);
++int64_t gt_ticks_to_ns(ARMCPU *cpu, uint64_t ticks);
+ /*
+  * Return the currently applicable offset between the system counter
+  * and the counter for the specified timer, as used for direct register
+--- a/target/arm/tcg/op_helper.c
++++ b/target/arm/tcg/op_helper.c
+@@ -456,15 +456,7 @@
+     if (uadd64_overflow(timeout, offset, &nexttick)) {
+         nexttick = UINT64_MAX;
+     }
+-    if (nexttick > INT64_MAX / gt_cntfrq_period_ns(cpu)) {
+-        /*
+-         * If the timeout is too long for the signed 64-bit range
+-         * of a QEMUTimer, let it expire early.
+-         */
+-        timer_mod_ns(cpu->wfxt_timer, INT64_MAX);
+-    } else {
+-        timer_mod(cpu->wfxt_timer, nexttick);
+-    }
++    timer_mod_ns(cpu->wfxt_timer, gt_ticks_to_ns(cpu, nexttick));
+     env->halt_reason = HALT_WFI;
+     cs->exception_index = EXCP_HLT;
+     cs->halted = 1;
+@@ -528,18 +520,14 @@
+         if (uadd64_overflow(next_tick, offset, &abstick)) {
+             abstick = UINT64_MAX;
+         }
+-        if (abstick > INT64_MAX / gt_cntfrq_period_ns(cpu)) {
+-            return INT64_MAX;
+-        } else {
+-            return abstick;
+-        }
++        return gt_ticks_to_ns(cpu, abstick);
+     }
+ 
+     return -1;
+ }
+ 
+ /*
+- * Calculate the next event stream time and return it. Returns -1 if
++ * Calculate the next event stream time in nanoseconds. Returns -1 if
+  * no event streams are enabled. It is up to the WFE helpers to decide
+  * on the next time.
+  */
+@@ -630,7 +618,7 @@
+     if (cpu->wfxt_timer) {
+         int64_t next_event = gt_calc_next_event_stream(env);
+         if (next_event > 0) {
+-            timer_mod(cpu->wfxt_timer, next_event);
++            timer_mod_ns(cpu->wfxt_timer, next_event);
+         }
+     }
+ 
+@@ -713,19 +701,12 @@
+     if (uadd64_overflow(timeout, offset, &nexttick)) {
+         nexttick = UINT64_MAX;
+     }
+-    if (nexttick > INT64_MAX / gt_cntfrq_period_ns(cpu)) {
+-        nexttick = INT64_MAX;
+-    }
+-
++    nexttick = gt_ticks_to_ns(cpu, nexttick);
+     next_event = gt_calc_next_event_stream(env);
+     if (next_event > 0 && next_event < nexttick) {
+-        timer_mod(cpu->wfxt_timer, next_event);
++        timer_mod_ns(cpu->wfxt_timer, next_event);
+     } else {
+-        if (nexttick == INT64_MAX) {
+-            timer_mod_ns(cpu->wfxt_timer, INT64_MAX);
+-        } else {
+-            timer_mod(cpu->wfxt_timer, nexttick);
+-        }
++        timer_mod_ns(cpu->wfxt_timer, nexttick);
+     }
+ 
+     env->halt_reason = HALT_WFE;

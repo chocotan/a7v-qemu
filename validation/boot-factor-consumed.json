@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "run": "ap-v35-20261107-073414",
+  "console_sha256": "8c4f4ea87cbdc850f17808e65fa739dc908dc4fc937208a18c31d8fdaa9db856",
+  "queue_status": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "queue_status_line": "[  123.143404] M5_BOOT_FACTOR_QUEUE_STATUS qid=0x80924127 rc=0 valid=1 raw=00000000000000000100000000000000 queued=0 async=0 broadcast=1 sync=0",
+  "native_registration_succeeded": true,
+  "original_appfw_sync_return": 0,
+  "original_appfw_reply_line": "M5_BOOT SYNC_RETURN pid=407 tid=483 tx=1 id=80924127 ptr=0x7ff76018c0 bytes=40 flags=00000001 rc=0 errno=1020 caller=/usr/lib/appFw.so+3b1cfc8 pc=0x7fcd2f9fc8 observed=40 header=000000000000000002410100a5a5a5a52800000055555555 source=a5a5a5a5 command=00920111 raw=11019200020000000100000002000000000000000100000000000000000000000000000000000000 reply=transport_success",
+  "model_line": "M5_BOOT_MODEL status=matched verified=1 pid=407 tid=553 owner_tid=483 tx=1 base=7fc97dd000 model=0x7fd2b373c8 start_ns=125225742250 end_ns=125235564937 reads=4 before=1b00000004000000000000000000000000000000000000000000000000000000 expected=0200000000000000010000000000000000000000000000000000000000000000 observed=0200000000000000010000000000000000000000000000000000000000000000 second=0200000000000000010000000000000000000000000000000000000000000000",
+  "model_before_hex": "1b00000004000000000000000000000000000000000000000000000000000000",
+  "actual_model_hex": "0200000000000000010000000000000000000000000000000000000000000000",
+  "second_actual_model_hex": "0200000000000000010000000000000000000000000000000000000000000000",
+  "original_model_commit_verified": true,
+  "native_free_return_observed": false,
+  "cold_profile": {
+    "run_generation": "ap-v35-20261107-073414",
+    "schema": 1,
+    "profile": "a7m5-ui-cold-power-button-v1",
+    "service_tag": "boot-factor-ui-memory-v1",
+    "scope": "Explicit local functional boot record; not a Sony physical loader/Backup record",
+    "instance_facts": {
+      "launch": "fresh isolated QEMU cold launch with modeled PowerButton event",
+      "wbi_restore": false,
+      "apo_resume": false,
+      "usb_boot_transaction": false,
+      "media_update_transaction": false
+    },
+    "fields": [
+      {
+        "name": "boot_key",
+        "body_offset": 4,
+        "raw": 2,
+        "provenance": "Original BF_KEY_POWER enum; modeled virtual launch event"
+      },
+      {
+        "name": "boot_type",
+        "body_offset": 8,
+        "raw": 1,
+        "provenance": "Explicit functional cold-to-raw1 convention; physical enum name unverified"
+      },
+      {
+        "name": "eecap",
+        "body_offset": 12,
+        "raw": 2,
+        "provenance": "Select original model1 classification path; preserve actual cache/20a3 dependency; not readiness"
+      },
+      {
+        "name": "key_level",
+        "body_offset": 16,
+        "raw": 0,
+        "provenance": "Virtual input model has no key held after its modeled launch event; physical bit encoding unverified"
+      },
+      {
+        "name": "bis",
+        "body_offset": 20,
+        "raw": 1,
+        "provenance": "Explicit non-BIS functional convention; original projection to model0"
+      },
+      {
+        "name": "attr",
+        "body_offset": 24,
+        "raw": 0,
+        "provenance": "Preserve original classification checks; do not select attr1 bypass"
+      },
+      {
+        "name": "video_standard_selector",
+        "body_offset": 28,
+        "raw": 0,
+        "provenance": "Explicit selector-raw0; PAL/NTSC numeric name not claimed"
+      },
+      {
+        "name": "boot_after_apo",
+        "body_offset": 32,
+        "raw": 0,
+        "provenance": "This instance starts cold with no prior APO/resume"
+      },
+      {
+        "name": "ext_mode",
+        "body_offset": 36,
+        "raw": 0,
+        "provenance": "Select neither recovered BT-special nor PowerButton/ext2 extra request"
+      }
+    ],
+    "source_evidence": [
+      "runtime/research/boot-record-contract/recovered.md",
+      "runtime/research/boot-record-contract/next/recovered.md",
+      "runtime/research/boot-record-contract/cold-enums/functional-profile-advice.json",
+      "validation/boot-query-observed.json"
+    ],
+    "physical_record_verified": false,
+    "original_ap_consumed": false,
+    "original_model_commit_verified": false,
+    "original_lcd_verified": false
+  },
+  "shutdown": {
+    "pid": 28937,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_lcd_verified": false,
+  "input_verified": false,
+  "physical_record_verified": false
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "sequence_boot_1216_mss_handle_reply_shape",
+  "run": "ap-batch-v74-20261108-182721",
+  "upm_module_sha256": "fa0512011604347dad845fcb94fd9ca145a8caf298b29c59cd7c5d3069e00776",
+  "abort_trace": {
+    "reason": "assert:void lib::assert::notify_model_system_error():59:lib_assert.cpp:false",
+    "frames": [
+      "libm5-abort-trace.so+0x10b78",
+      "libm5-abort-trace.so+0x10d18",
+      "appFw.so+0x3b26924",
+      "appFw.so+0x35d7208",
+      "appFw.so+0x35d9900",
+      "appFw.so+0x37f75c4",
+      "appFw.so+0x3c78db4"
+    ]
+  },
+  "guest_ram_text": [
+    "[SEQ]...sequence_boot::run_i()(1216) assert at sequence/sequence_boot.cpp:1216(error:00000002)",
+    "convert_osal_err_to_model_err(252) osal_err [0x2]",
+    "send_sync_msg(84) ret = 0xFFFFFC04",
+    "get_wifi_device_name(2187) osal_err = 0xFFFFFC04"
+  ],
+  "step": {
+    "line": 1216,
+    "appFw_chain": "3b1defc -> 3b1a2dc -> send16(0x80924220, 0x920118, arg0, 2, timeout, &reply, arg3)",
+    "reply_contract": "reply[0]=status(0 ok), reply[4..12)=opaque 64-bit handle; nonzero status becomes model error 2",
+    "model_fix": "v75 replies status 0 and handle 0 (no timer resource invented)"
+  },
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "shutdown": {
+    "qmp_quit": true,
+    "vm_signals_sent": [],
+    "exited": true
+  },
+  "ram_sha256": null,
+  "ram_note": "failure-ram.bin preserved under the run directory; SHA recomputed on prune"
+}

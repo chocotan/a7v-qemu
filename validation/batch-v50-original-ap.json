@@ -1,0 +1,12 @@
+{
+  "run":"ap-batch-v50-20261108-001609",
+  "goal":"original shooting home -> MENU -> return",
+  "unified_build":{"commands":16,"pytest_passed":409,"subtests_passed":30,"payload_newc_readbacks":28},
+  "display_module":{"version":3,"commands":15,"sha256":"55377a0137cfb9f655957c41377383a81ecaa7620a0dc0541e3c2b6863e5ae07","bytes":107872},
+  "CP_module":{"sha256":"dd0656600cfb8885e83c4c87dc7500e7df9a4c662ae56fe3a5b88eb8b3a44df7","bytes":257136},
+  "source":{"profile":"virtual-vdf-info-v1","generation":1794068048526376259,"explicit_virtual_configuration_not_factory_values":true,"panel_geometry_aspect":[640,480,1],"EVF_geometry_aspect":[0,0,0],"actual_guest_readback_raw10":"8002e001000000000100","actual_slot14_known":true,"actual_requests_commits_replies":[0,0,0],"actual_original_AP_consumption":false},
+  "failure":{"kind":"host preflight representation mismatch","original_error":"owned virtual VDF info geometry/aspect/source readback mismatch","cause":"checker required scalar=0 but original module scnprintf %#x writes scalar=0x0; actual full10B data and parameters match","app_command_attempted":false,"original_AP_executed":false,"not_a_device_info_native_query_failure":true},
+  "fix":{"expected_scalar_hex_format_matches_actual_module":true,"real_v50_diagnostic_passes_corrected_checker":true,"generation_geometry_aspect_known_revision_raw10_and_zero_counters_remain_strict":true,"targeted_host_tests":16,"test_overlap_not_added_to409":true,"unchanged_native_modules_reused_for_v51":true},
+  "preservation":{"full_failure_RAM_saved":false,"reason":"AP was never attempted; no AP state exists for this preflight rejection","owner_pid":1685990,"QMP_quit":true,"returncode":0,"vm_signals_sent":[],"exited":true},
+  "original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false
+}

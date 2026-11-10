@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "sequence_boot_1216_passed_new_blocker_display_200d_0162",
+  "run": "ap-batch-v75-20261108-183254",
+  "upm_module_sha256": "9709474c1b4319f55c143bda92e0e309c6b6a7f4b17554230e24ac1ad71b776a",
+  "change": "0x80924220/0x920118 replies status=0 and handle=0 instead of echoing the command word",
+  "abort_trace": {
+    "frames": [
+      "libm5-abort-trace.so+0x10b78",
+      "libm5-abort-trace.so+0x10d18",
+      "appFw.so+0x3b26924",
+      "appFw.so+0x3a72318",
+      "appFw.so+0x3a7787c",
+      "appFw.so+0x3a52360",
+      "appFw.so+0x35d8a94"
+    ]
+  },
+  "guest_ram_text": [
+    "assert at infra_wrapper_bb.cpp:1033",
+    "function:void infra_wrapper_bb::detail::send_and_wait_cmp_i(...)"
+  ],
+  "step": {
+    "sequence_line": 1375,
+    "run_i_callsite": "appFw+0x35d8a90 -> 3a52334 -> 3a777e4",
+    "request": "display 200d:0162, 10 bytes, header 0d 20 62 01 0a 00 01 80",
+    "destination_qid": "0x92840747 (virtual display-control model)",
+    "assert_condition": "osal_snd_msg(0x92840747, body) returned non-zero; the display model rejects the unknown command 0x0162"
+  },
+  "meaning": "the UPM interval step (1216) now passes; the boot sequence advanced to line 1375 and hit an unmodelled display command",
+  "next": "model 200d:0162 in source/services/display-control (explicit virtual value) and read 3a77858.. to learn the reply predicate the AP compares",
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "shutdown": {
+    "qmp_quit": true,
+    "vm_signals_sent": [],
+    "exited": true
+  }
+}

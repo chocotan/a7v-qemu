@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "run": "ap-v37-20261107-101654",
+  "shutdown": {
+    "pid": 191932,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_main_menu_verified": false,
+  "capture_verified": false,
+  "original_tid": 544,
+  "actual_native_transport_verified": true,
+  "empty_reply_for_queried_attributes_verified": true,
+  "records": [
+    {
+      "selector": 8,
+      "transport_rc": 0,
+      "payload_error": 0,
+      "count": 0,
+      "raw_hex": "0410000003004800000000000000000000000000000000000800000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "original_line": "M5_MEDIA SYNC_RETURN pid=444 tid=544 tx=1 id=80cf016d ptr=0x7ff7601900 bytes=96 flags=00000001 rc=0 errno=0 caller=/usr/lib/appFw.so+3b18514 pc=0x7fccff5514 observed=96 header=4d013e000000000003410100a5a5a5a56000000055555555 source=a5a5a5a5 command=00001004 raw=0410000003004800000000000000000000000000000000000800000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff reply=transport_success"
+    },
+    {
+      "selector": 9,
+      "transport_rc": 0,
+      "payload_error": 0,
+      "count": 0,
+      "raw_hex": "0410000003004800000000000000000000000000000000000900000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "original_line": "M5_MEDIA SYNC_RETURN pid=444 tid=544 tx=2 id=80cf016d ptr=0x7ff7601900 bytes=96 flags=00000001 rc=0 errno=0 caller=/usr/lib/appFw.so+3b18514 pc=0x7fccff5514 observed=96 header=4d013e000000000003410100a5a5a5a56000000055555555 source=a5a5a5a5 command=00001004 raw=0410000003004800000000000000000000000000000000000900000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff reply=transport_success"
+    },
+    {
+      "selector": 39,
+      "transport_rc": 0,
+      "payload_error": 0,
+      "count": 0,
+      "raw_hex": "0410000003004800000000000000000000000000000000002700000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "original_line": "M5_MEDIA SYNC_RETURN pid=444 tid=544 tx=3 id=80cf016d ptr=0x7ff7601900 bytes=96 flags=00000001 rc=0 errno=0 caller=/usr/lib/appFw.so+3b18514 pc=0x7fccff5514 observed=96 header=4d013e000000000003410100a5a5a5a56000000055555555 source=a5a5a5a5 command=00001004 raw=0410000003004800000000000000000000000000000000002700000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff reply=transport_success"
+    }
+  ],
+  "zero_ids_passed_to_sidb_are_not_proven_usable_media": true,
+  "full_media_inventory_and_virtual_sd_verified": false
+}

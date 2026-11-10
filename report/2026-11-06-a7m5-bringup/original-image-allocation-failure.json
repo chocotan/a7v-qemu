@@ -1,0 +1,157 @@
+{
+  "status": "native_common_image_buffer_allocation_failure_proven",
+  "run": "runtime/runs/ap-batch-v79-20261110-080917",
+  "requests": [
+    {
+      "request_RTTI": "N5libra18DecodeImageRequestE",
+      "width": 600,
+      "height": 280,
+      "format": 7,
+      "size_query_succeeded": true,
+      "original_buffer_allocator_return": 0,
+      "original_ImageData_return": 0
+    },
+    {
+      "request_RTTI": "N5libra21RenderTextLineRequestE",
+      "width": 558,
+      "height": 34,
+      "format": 8,
+      "size_query_succeeded": true,
+      "original_buffer_allocator_return": 0,
+      "original_ImageData_return": 0
+    },
+    {
+      "request_RTTI": "N5libra18DecodeImageRequestE",
+      "width": 640,
+      "height": 60,
+      "format": 7,
+      "size_query_succeeded": true,
+      "original_buffer_allocator_return": 0,
+      "original_ImageData_return": 0
+    },
+    {
+      "request_RTTI": "N5libra21RenderTextLineRequestE",
+      "width": 68,
+      "height": 36,
+      "format": 7,
+      "size_query_succeeded": true,
+      "original_buffer_allocator_return": 0,
+      "original_ImageData_return": 0
+    },
+    {
+      "request_RTTI": "N5libra18DecodeImageRequestE",
+      "width": 45,
+      "height": 44,
+      "format": 7,
+      "size_query_succeeded": true,
+      "original_buffer_allocator_return": 0,
+      "original_ImageData_return": 0
+    },
+    {
+      "request_RTTI": "N5libra18DecodeImageRequestE",
+      "width": 600,
+      "height": 280,
+      "format": 7,
+      "size_query_succeeded": true,
+      "original_buffer_allocator_return": 0,
+      "original_ImageData_return": 0
+    },
+    {
+      "request_RTTI": "N5libra21RenderTextLineRequestE",
+      "width": 558,
+      "height": 34,
+      "format": 8,
+      "size_query_succeeded": true,
+      "original_buffer_allocator_return": 0,
+      "original_ImageData_return": 0
+    },
+    {
+      "request_RTTI": "N5libra18DecodeImageRequestE",
+      "width": 640,
+      "height": 60,
+      "format": 7,
+      "size_query_succeeded": true,
+      "original_buffer_allocator_return": 0,
+      "original_ImageData_return": 0
+    }
+  ],
+  "request_count": 8,
+  "original_AP_arena_registration": "0x19531e4..0x195344c",
+  "original_addArena_call": "0x19533cc",
+  "original_Backup_read_8Byte_ids": [
+    "0xfa0191",
+    "0xfa0192"
+  ],
+  "original_arena_table": "0x6c1b890",
+  "original_arena_sizes": [
+    "0x5c2040",
+    "0x340000",
+    "0x200000"
+  ],
+  "original_total": "0xb02040",
+  "actual_saved_resource_base": "0x0",
+  "actual_arena_count": 3,
+  "image_allocator_registered_tree_empty": true,
+  "fix_native_verified": false,
+  "home_verified": false,
+  "menu_verified": false,
+  "original_ELFs": {
+    "appFw.so": "23ab675f1551f19d17cbe54dff0cbf28ffeaef7e765585f4093d36cdada33472",
+    "libObj.so": "80fd8491ade7d51ee1baa83cfc78f608c53b94c39d22ae316b7c6a1c1c412768"
+  },
+  "guest_memory_patched": false,
+  "trace": "runtime/runs/ap-batch-v79-20261110-080917/key-lifecycle-trace.jsonl",
+  "shutdown": {
+    "pid": 1653611,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "observer": {
+    "hardware_breakpoints_only": true,
+    "guest_memory_patched": false,
+    "render_profile": "original-image-create-v1",
+    "debugger_detached": true,
+    "remaining_breakpoints": [],
+    "trace_error": null,
+    "points": [
+      "native_image_request",
+      "native_image_dimensions_result",
+      "native_image_allocator_result",
+      "native_ImageData_return",
+      "native_image_request",
+      "native_image_dimensions_result",
+      "native_image_allocator_result",
+      "native_ImageData_return",
+      "native_image_request",
+      "native_image_dimensions_result",
+      "native_image_allocator_result",
+      "native_ImageData_return",
+      "native_image_request",
+      "native_image_dimensions_result",
+      "native_image_allocator_result",
+      "native_ImageData_return",
+      "native_image_request",
+      "native_image_dimensions_result",
+      "native_image_allocator_result",
+      "native_ImageData_return",
+      "native_image_request",
+      "native_image_dimensions_result",
+      "native_image_allocator_result",
+      "native_ImageData_return",
+      "native_image_request",
+      "native_image_dimensions_result",
+      "native_image_allocator_result",
+      "native_ImageData_return",
+      "native_image_request",
+      "native_image_dimensions_result",
+      "native_image_allocator_result",
+      "native_ImageData_return"
+    ],
+    "display_verified": false,
+    "home_verified": false,
+    "menu_verified": false,
+    "keys_sent": []
+  }
+}

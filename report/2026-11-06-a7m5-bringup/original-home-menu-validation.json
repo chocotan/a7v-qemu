@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "status": "original_home_MENU_DOWN_UP_return_verified",
+  "review_time_ns": 1794291175946517783,
+  "review_source_sha256": "75625ff95fd90ee62b8f99aa5d76b3d3297abce754661b2301e30ff2ad9f3fcf",
+  "review_threads": 2,
+  "check_groups": 2,
+  "actual_original_AP_pixels": true,
+  "original_shooting_home_verified": true,
+  "original_MENU_verified": true,
+  "normal_DOWN_UP_visible_focus_verified": true,
+  "normal_MENU_return_full_pixel_identity_verified": true,
+  "pixel_review": {
+    "status": "passed",
+    "saved_LCD_cases": 7,
+    "reviewed_normal_cycle": {
+      "home": {
+        "sequence": 12,
+        "epoch": 6,
+        "bitmap": 549485016232,
+        "source_physical": 9695408544,
+        "width": 640,
+        "height": 480,
+        "row_pixels": 640,
+        "format": 1,
+        "bytes": 614400,
+        "slot": 1,
+        "sha256": "62ce1bbdd8fc9013797c0e30591a9f8875183c02027b02ffcf8fe8417b47afa3",
+        "stage": "first-use-002-capture-001",
+        "raw_sha256": "934fd3dbb3c64445058c3abf5783e9c01e7b2ac77e47d033eedf160846ac738d",
+        "png_sha256": "5f500a35eef0fe1f34a17ec12147de86bf11297642f1868ca8ebda1137576751",
+        "nonzero_bytes": 25176,
+        "original_proxy_pixels": false,
+        "pixel_route": "original-MP-final-framebuffer",
+        "original_AP_rendered_pixels": true,
+        "physical_lcd_verified": false,
+        "run": "runtime/runs/ap-batch-v79-20261110-135919",
+        "full_raw_LCD_redecoded": true,
+        "PNG_exact_from_actual_pixels": true
+      },
+      "menu": {
+        "sequence": 198,
+        "epoch": 99,
+        "bitmap": 549485016232,
+        "source_physical": 9695408544,
+        "width": 640,
+        "height": 480,
+        "row_pixels": 640,
+        "format": 1,
+        "bytes": 614400,
+        "slot": 0,
+        "sha256": "c4c7d8f7f65c4f65a4e60b185bf7849d1df4ad0a68a8eea4e17c0c27ba6d2b06",
+        "stage": "first-use-005-capture-001",
+        "raw_sha256": "748b14858639877cf7897c2ad1f7bf4ee3785aed922022396cb504a1304bc622",
+        "png_sha256": "f7ee136921a175bb8e1309fe4feb1c294ff980620a4cd252168f46d1bc19afcf",
+        "nonzero_bytes": 556668,
+        "original_proxy_pixels": false,
+        "pixel_route": "original-MP-final-framebuffer",
+        "original_AP_rendered_pixels": true,
+        "physical_lcd_verified": false,
+        "run": "runtime/runs/ap-batch-v79-20261110-135919",
+        "full_raw_LCD_redecoded": true,
+        "PNG_exact_from_actual_pixels": true
+      },
+      "down": {
+        "sequence": 388,
+        "epoch": 194,
+        "bitmap": 549485016280,
+        "source_physical": 9696637344,
+        "width": 640,
+        "height": 480,
+        "row_pixels": 640,
+        "format": 1,
+        "bytes": 614400,
+        "slot": 1,
+        "sha256": "d638e813078c35b2eea3e05cf2317cede35e563bc4fc0b44f71e54a463d25397",
+        "stage": "first-use-007-capture-001",
+        "raw_sha256": "6c0f546c7ccf54da93b4cfae0912c4e5f76235d7aac34ae6d576b66bf30bd673",
+        "png_sha256": "24958438a93ec449e254a53d3603c7fd186d79b13f38604296644b2a36be868b",
+        "nonzero_bytes": 556057,
+        "original_proxy_pixels": false,
+        "pixel_route": "original-MP-final-framebuffer",
+        "original_AP_rendered_pixels": true,
+        "physical_lcd_verified": false,
+        "run": "runtime/runs/ap-batch-v79-20261110-135919",
+        "full_raw_LCD_redecoded": true,
+        "PNG_exact_from_actual_pixels": true
+      },
+      "up": {
+        "sequence": 392,
+        "epoch": 196,
+        "bitmap": 549485016232,
+        "source_physical": 9695408544,
+        "width": 640,
+        "height": 480,
+        "row_pixels": 640,
+        "format": 1,
+        "bytes": 614400,
+        "slot": 1,
+        "sha256": "b6b518679a696bc1e1bbce43a890e7a2fb43ef5b042adf414a48fdedaf3c933d",
+        "stage": "first-use-009-capture-001",
+        "raw_sha256": "35a5164921d6873cb9d4e1dfe0738c73630267e046beff4fb699966d32d19d45",
+        "png_sha256": "8538c4a830574c2dad85fc9ca96ace7f076f5b6c1a4ee332e70faee9937c684f",
+        "nonzero_bytes": 557102,
+        "original_proxy_pixels": false,
+        "pixel_route": "original-MP-final-framebuffer",
+        "original_AP_rendered_pixels": true,
+        "physical_lcd_verified": false,
+        "run": "runtime/runs/ap-batch-v79-20261110-135919",
+        "full_raw_LCD_redecoded": true,
+        "PNG_exact_from_actual_pixels": true
+      },
+      "returned": {
+        "sequence": 398,
+        "epoch": 199,
+        "bitmap": 549485016232,
+        "source_physical": 9695408544,
+        "width": 640,
+        "height": 480,
+        "row_pixels": 640,
+        "format": 1,
+        "bytes": 614400,
+        "slot": 0,
+        "sha256": "62ce1bbdd8fc9013797c0e30591a9f8875183c02027b02ffcf8fe8417b47afa3",
+        "stage": "first-use-011-capture-001",
+        "raw_sha256": "d1bc20f7f6187f9bc9be8dfbb618203666ef0c4902685866dc76a454302eecd4",
+        "png_sha256": "5f500a35eef0fe1f34a17ec12147de86bf11297642f1868ca8ebda1137576751",
+        "nonzero_bytes": 25176,
+        "original_proxy_pixels": false,
+        "pixel_route": "original-MP-final-framebuffer",
+        "original_AP_rendered_pixels": true,
+        "physical_lcd_verified": false,
+        "run": "runtime/runs/ap-batch-v79-20261110-135919",
+        "full_raw_LCD_redecoded": true,
+        "PNG_exact_from_actual_pixels": true
+      }
+    },
+    "formal_exact_return_run": "runtime/runs/ap-batch-v79-20261110-140858",
+    "formal_return_pixels_identical": true,
+    "formal_fast_menu_pixels_differ": false,
+    "formal_fast_stage_frames_coherent": false,
+    "formal_menu_flag_not_overridden": true,
+    "v41_original_probe_return_pixels_identical": false,
+    "content_review": {
+      "home": "NO CARD, J-FINE14M, AF-S and shootingHUD",
+      "menu": "Main>Main>Shutter Speed; original category/sidebar/grid",
+      "down": "Format/orange focus moves to second row",
+      "up": "Shutter Speed/orange focus returns to first row",
+      "returned": "full original home pixels identical"
+    }
+  },
+  "identity_review": {
+    "status": "passed",
+    "generation": 1794290911040248239,
+    "source_files_rechecked": 59,
+    "receipt_files_rechecked": 34,
+    "native_payloads_identical_across_runs": 36,
+    "host_workers": 2,
+    "host_test_results": {
+      "host-worker-0": "..................................................  [100%]\n50 passed, 21 subtests passed in 0.50s",
+      "host-worker-1": ".........                                                                [100%]\n9 passed in 3.35s"
+    },
+    "runs": [
+      {
+        "run": "runtime/runs/ap-batch-v79-20261110-135919",
+        "shutdown": {
+          "pid": 2713934,
+          "vm_signals_sent": [],
+          "qmp_quit": true,
+          "returncode": 0,
+          "exited": true
+        },
+        "owner_gone": true,
+        "display_completion_count": 326,
+        "input_closed_held0": true,
+        "renderer_stopped_or_original_abort": false,
+        "console_sha256": "9f728f6c9eb729779587dacfe6c70725bb4769c45ce0921455c8d735e7d1fae1"
+      },
+      {
+        "run": "runtime/runs/ap-batch-v79-20261110-140858",
+        "shutdown": {
+          "pid": 2718983,
+          "vm_signals_sent": [],
+          "qmp_quit": true,
+          "returncode": 0,
+          "exited": true
+        },
+        "owner_gone": true,
+        "display_completion_count": 18,
+        "input_closed_held0": true,
+        "renderer_stopped_or_original_abort": false,
+        "console_sha256": "ca1cda0e8f9c522c0c8ce350004e9620b713834372e4b0798103734d9919cf13"
+      }
+    ]
+  },
+  "public_original_PNGs": {
+    "home": {
+      "path": "original-home-menu-home.png",
+      "sha256": "5f500a35eef0fe1f34a17ec12147de86bf11297642f1868ca8ebda1137576751",
+      "bytes": 12467
+    },
+    "menu": {
+      "path": "original-home-menu-menu.png",
+      "sha256": "f7ee136921a175bb8e1309fe4feb1c294ff980620a4cd252168f46d1bc19afcf",
+      "bytes": 24920
+    },
+    "down": {
+      "path": "original-home-menu-down.png",
+      "sha256": "24958438a93ec449e254a53d3603c7fd186d79b13f38604296644b2a36be868b",
+      "bytes": 24724
+    },
+    "up": {
+      "path": "original-home-menu-up.png",
+      "sha256": "8538c4a830574c2dad85fc9ca96ace7f076f5b6c1a4ee332e70faee9937c684f",
+      "bytes": 23981
+    },
+    "returned": {
+      "path": "original-home-menu-returned.png",
+      "sha256": "5f500a35eef0fe1f34a17ec12147de86bf11297642f1868ca8ebda1137576751",
+      "bytes": 12467
+    }
+  },
+  "physical_ASIC_verified": false,
+  "YUV_read_started": false,
+  "capture_verified": false,
+  "video_verified": false,
+  "virtual_SD_writing_verified": false,
+  "full_boot_verified": false,
+  "automatic_fast_stage_coherence_verified": false,
+  "historical_failure_receipts_rewritten": false
+}

@@ -1,0 +1,39 @@
+{
+  "run": "runtime/runs/ap-batch-v79-20261110-100243",
+  "status": "original_MP_receiver_gap_fix_consumed_touch_guide_readable_later0145_abort",
+  "generation": 1794276066545773974,
+  "completed_LCD_epochs": [
+    1,
+    2,
+    3
+  ],
+  "verified_image_epoch": 3,
+  "pixel_sha256": "7c06ba3274ca2d1fee26f66ee45010aafe267259d974f730c526c9670776c45a",
+  "PNG_sha256": "3da922e729723689d83c6b5616a356192f0cf0c4ff2242e7d38320745991e254",
+  "independent_all_pixels_equal": true,
+  "published_original_image": "original-readable-touch-guide.png",
+  "original_touch_guide_displayed": true,
+  "normal_ENTER_received_both_edges": true,
+  "page_advanced_after_ENTER": true,
+  "later_native_failure": {
+    "source": "original infra_wrapper_bb.cpp:1033 send_and_wait_cmp_i",
+    "raw_request": "0d2045010a0001800100",
+    "old_backend_rc": -1024,
+    "committed": false,
+    "failure_RAM_preserved": true
+  },
+  "shutdown": {
+    "pid": 1776582,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "cleanup_receipt": "runtime/research/MP-quiescence-native-cleanup-20261110/summary.json",
+  "cleanup_status": "verified",
+  "RAM_sparse_reclaimed_allocated_bytes": 3110961152,
+  "original_home_verified": false,
+  "original_MENU_verified": false,
+  "physical_ASIC_verified": false,
+  "capture_verified": false
+}

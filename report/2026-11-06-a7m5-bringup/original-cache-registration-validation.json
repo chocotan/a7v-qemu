@@ -1,0 +1,32 @@
+{
+  "status": "original_AP_three_cache_arenas_registered_next_GPE_operation_refused",
+  "run": "runtime/runs/ap-batch-v79-20261110-082707",
+  "console_sha256": "f3043e9b6a6d27940371d2d31524fdce9a04eb905657f9b50d16fa76014a35e2",
+  "original_registration_lines": [
+    "M5_UI_CACHE_RESOURCE id=0xfa0191 value=0x2e0000000 reserved=1 profile=virtual-ui-cache16-v1 not_Sony_data=1 original_arena_table_modified=0",
+    "M5_UI_CACHE_RESOURCE id=0xfa0192 value=0x1000000 reserved=1 profile=virtual-ui-cache16-v1 not_Sony_data=1 original_arena_table_modified=0",
+    "    mpMemoryHeap on 0x00000002E0000000-0x00000002E05C2040 (6037568) for 50-4194303 kbyte res.",
+    "   mpMemoryHeap2 on 0x00000002E05C2040-0x00000002E0902040 (3407872) for 0-50 kbyte res.",
+    "      mpTextHeap on 0x00000002E0902040-0x00000002E0B02040 (2097152) for 0-4194303 kbyte res."
+  ],
+  "virtual_resources": {
+    "profile": "virtual-ui-cache16-v1",
+    "not_Sony_data": true,
+    "base": "0x2e0000000",
+    "bytes": "0x1000000"
+  },
+  "original_arena_table_modified": false,
+  "original_image_allocation_failure_bypassed": false,
+  "original_SetWorkImage_wire48": "0600000000000000c00300e002000000000000000000000080020000e0010000800200007f0000000060090000000000",
+  "original_SetWorkImage_consumed": false,
+  "LCD_verified": false,
+  "home_verified": false,
+  "menu_verified": false,
+  "shutdown": {
+    "pid": 1665541,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "run": "ap-batch-v44-20261107-174042",
+  "goal": "original shooting home -> MENU -> return",
+  "full_boot_or_WBI_goal": false,
+  "new_code": ["MP single-waiter guard", "passive public Backup API parameter/return observation"],
+  "unified_build": {"commands":16,"embedded_payload_copies":28,"pytest_passed":179,"subtests_passed":30},
+  "MP": {
+    "module_sha256":"833380ac132f1c120adf71f015d00b34a8faa9fc3b708ab859e625e54324db30",
+    "pid":414,"request_sequence":1,"request_qid":"0x929009cf","request_source":"0x831f09d1",
+    "raw_request_8B":"0000000008000000","snapshot_bytes":55,"snapshot_models":[7,10,11,12],
+    "raw_original_receive_55B":"01000000370000000700000008000000ffffffff000000000a0000000200000000000b00000004000000000000000c0000000100000000",
+    "queue_words":[0,1,0,0],"queue_native_rc":0,"queue_guard_rc":0,
+    "native_returncode":0,"send_returncode":0,"published":true,
+    "internal_alloc_returncode":0,"reply_alloc_returncode":0,
+    "internal_free_returncode":0,"request_free_returncode":0,"reply_free_not_called_after_transfer":true,
+    "internal_enqueued":false,"direct_control_consumer":true,
+    "control_returncode":0,"control_readback_returncode":0,"control_state_before":1,"control_state_after":4,
+    "control_revision_before":1,"control_revision_after":2,
+    "original_receive":true,"AP_own_local4_after_receive":true,
+    "local4_source":"0x831f09d0","local4_queue":"0x831f09d1","local4_raw":"04000000",
+    "main_source_review_and_81_checker_tests_passed":true,
+    "structured_checker":"validation/batch-v44-mp-consumption.json",
+    "CP_Normal2_verified":false,"final_screen_verified":false,"timer_lifecycle_verified":false
+  },
+  "public_Backup_API": {
+    "observer_sha256":"3bc8b46de9703240643e4ed1a3882aa232038c4577205f6470bddf6df6651907",
+    "data_buffer_bytes_observed":0,"requests_retained_native_behavior":true,"values_provided":false,
+    "complete_lines":716,"malformed_or_interleaved_lines":81,"distinct_request_shapes":460,
+    "first_assertion_preceding_request":{"id":"010d008f","bytes":1,"returncode":-1,"errno":1020},
+    "summary":"validation/batch-v44-public-backup-requests.json",
+    "initial_main_summary_KeyError_retained_in_tool_log":true,
+    "private_callchain_investigation_retried":false
+  },
+  "first_original_failure":{"file":"lib_backup.cpp","line":68,"function":"model::language_dst_t lib::backup_get_language_dst(int32_t)"},
+  "LCD_completed":0,"failure_LCD_nonzero_bytes":0,
+  "original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false,
+  "failure_RAM":{"bytes":4294967296,"sha256":"596788552e7d929d3d387631c8ae6ebb1f3df9fa0ce22d3d44538b1058893442","main_full_readback_verified":true,"public_asset":false},
+  "shutdown":{"owner_pid":1072137,"QMP_quit":true,"returncode":0,"exited":true,"main_proc_absent_verified":true,"vm_signals_sent":[]},
+  "remaining_UI_blocker":"Usable scoped language-setting data contract; no whole-bank fabrication or assertion skip",
+  "scope_steering":"User explicitly stopped WBI/full-boot work; no new WBI execution or decoder work performed"
+}

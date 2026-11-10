@@ -1,0 +1,133 @@
+"""No-kernel qtest contract checks for the finite CXD90201 timer device."""
+
+
+def run(qmp, qtest, expect, result):
+    def check(name, address, value):
+        expect(name, address, value, group='timer_readbacks')
+
+    cpus = qmp('query-cpus-fast')
+    assert len(cpus) == 2, cpus
+    result['cpu_counter_frequency'] = [qmp('qom-get', {'path': cpu['qom-path'],
+                                                     'property': 'cntfrq'}) for cpu in cpus]
+    assert result['cpu_counter_frequency'] == [16000000, 16000000]
+    nodes = qmp('qom-list', {'path': '/machine/unattached'})
+    gic = [node['name'] for node in nodes if node['type'] == 'child<arm-gicv3>']
+    assert len(gic) == 1, nodes
+    result['gic_irq_observer_path'] = '/machine/unattached/' + gic[0]
+    qtest('irq_intercept_in ' + result['gic_irq_observer_path'])
+    # The qtest accelerator has dummy CPUs; cont enables timer callbacks only.
+    qmp('cont')
+    result['qtest_clock_enabled_during_timer_checks'] = True
+    check('counter-initial', 0xf4100008, 0)
+    qtest('clock_step 1000000')
+    check('counter-16mhz', 0xf4100008, 16000)
+    qtest('writel 0xf4100000 0')
+    qtest('clock_step 2000000')
+    check('counter-disable-freezes', 0xf4100008, 16000)
+    qtest('writel 0xf4100000 1')
+    qtest('clock_step 125')
+    check('counter-half-nanosecond-rate', 0xf4100008, 16002)
+    qtest('writel 0xfc5e10a4 0xff')
+    qtest('writel 0xfc5e14a4 0x55')
+    check('timer-clock-w1s', 0xfc5e10a0, 0xff)
+    check('timer-reset-release', 0xfc5e14a0, 0x55)
+    for ch in range(4):
+        base = 0xf1a20000 + ch * 0x1000
+        qtest('writel %#x 0x32' % base)
+        qtest('writel %#x 0x11' % (base + 4))
+    for ch in range(4):
+        qtest('writel %#x 0x1032' % (0xf1a20000 + ch * 0x1000))
+    qtest('clock_step 10000')
+    for ch in range(4):
+        check('free-run-ch%d' % ch, 0xf1a2000c + ch * 0x1000, 10)
+    for ch in range(4):
+        base = 0xf1a20000 + ch * 0x1000
+        bit = 1 << (8 + ch)
+        current = qtest('readl %#x' % (base + 12))
+        qtest('writel %#x %#x' % (base + 8, current + 25))
+        qtest('writel %#x 0x1132' % base)
+        qtest('clock_step 24000')
+        check('before-expiry-ch%d' % ch, 0xf440020c, 0)
+        qtest('clock_step 1000')
+        check('real-gic-pending-ch%d' % ch, 0x0800020c, bit)
+        check('alias-gic-pending-ch%d' % ch, 0xf440020c, bit)
+        qtest('writel %#x 1' % (base + 4))
+        check('ack-clears-pending-ch%d' % ch, 0xf440020c, 0)
+        check('ack-keeps-counter-ch%d' % ch, base + 12, current + 25)
+        qtest('writel %#x 0x1032' % base)
+        qtest('clock_step 25000')
+        check('irq-disable-ch%d' % ch, 0xf440020c, 0)
+    for ch in range(4):
+        assert 'IRQ raise %d' % (72 + ch) in result['timer_irq_events']
+        assert 'IRQ lower %d' % (72 + ch) in result['timer_irq_events']
+    qtest('writel 0xf440020c 0x100')
+    check('alias-set-affects-upstream-gic', 0x0800020c, 0x100)
+    qtest('writel 0x0800028c 0x100')
+    check('upstream-clear-affects-alias', 0xf440020c, 0)
+    qtest('writel 0x0800020c 0x800')
+    check('upstream-set-affects-alias', 0xf440020c, 0x800)
+    qtest('writel 0xf440028c 0x800')
+    check('alias-clear-affects-upstream', 0x0800020c, 0)
+    current = qtest('readl 0xf1a2000c')
+    qtest('writel 0xf1a20008 %#x' % (current + 100))
+    qtest('writel 0xf1a20000 0x1132')
+    qtest('clock_step 50000')
+    qtest('writel 0xf1a20000 0x32')
+    frozen = qtest('readl 0xf1a2000c')
+    qtest('clock_step 200000')
+    check('stop-freezes-counter', 0xf1a2000c, frozen)
+    check('stop-cancels-expiry', 0xf440020c, 0)
+    qtest('writel 0xf1a20000 0x1032')
+    qtest('writel 0xfc5e10a8 2')
+    frozen = qtest('readl 0xf1a2000c')
+    qtest('clock_step 10000')
+    check('clock-gate-freezes-counter', 0xf1a2000c, frozen)
+    check('clock-w1c-preserves-other-channels', 0xfc5e10a0, 0xfd)
+    qtest('writel 0xfc5e10a4 2')
+    qtest('clock_step 10000')
+    check('clock-resume', 0xf1a2000c, frozen + 10)
+    check('clock-does-not-reset-uart', 0x0900001c, 0xa5)
+    qtest('writel 0xfc5e14a8 1')
+    check('channel-reset-counter', 0xf1a2000c, 0)
+    check('channel-reset-control', 0xf1a20000, 0)
+    check('channel-reset-preserves-others', 0xf1a21000, 0x1032)
+    check('timer-reset-preserves-uart', 0xfc5e1440, 0x300)
+    check('timer-reset-preserves-uart-scratch', 0x0900001c, 0xa5)
+    qtest('clock_step 10000')
+    check('reset-held-does-not-count', 0xf1a2000c, 0)
+    qtest('writel 0xfc5e14a4 1')
+    qtest('writel 0xf1a20000 0x1032')
+    qtest('clock_step 10000')
+    check('reset-release-counter', 0xf1a2000c, 10)
+    qtest('writel 0xfc5e1448 0x100')
+    check('uart-reset-preserves-timer-control', 0xf1a20000, 0x1032)
+    check('uart-reset-preserves-timer-bank', 0xfc5e14a0, 0x55)
+    qtest('writel 0xfc5e1444 0x100')
+    current = qtest('readl 0xf1a2000c')
+    qtest('clock_step %d' % (((0xfffffffa - current) & 0xffffffff) * 1000))
+    check('counter-before-wrap', 0xf1a2000c, 0xfffffffa)
+    qtest('writel 0xf1a20008 4')
+    qtest('writel 0xf1a20000 0x1132')
+    qtest('clock_step 9000')
+    check('wrapped-counter', 0xf1a2000c, 3)
+    check('wrap-before-deadline', 0xf440020c, 0)
+    qtest('clock_step 1000')
+    check('wrap-deadline-pending', 0xf440020c, 0x100)
+    qtest('writel 0xf1a20004 1')
+    qtest('writel 0xf1a20000 0x1032')
+    qtest('writel 0xfc5e10a4 0x101')
+    qtest('writel 0xfc5e14a8 0x101')
+    qtest('writel 0xf1a20000 0x1112')
+    qtest('writel 0xf1a20010 0x1234')
+    qtest('readl 0xf1a20014')
+    qtest('writel 0xf4100020 31000000')
+    qtest('writel 0xf4100000 2')
+    check('unknown-clock-write-atomic', 0xfc5e10a0, 0xff)
+    check('unknown-reset-write-atomic', 0xfc5e14a0, 0x55)
+    check('unknown-timer-mode-atomic', 0xf1a20000, 0x1032)
+    check('unknown-load-write-atomic', 0xf1a2000c, 4)
+    check('unknown-counter-frequency-atomic', 0xf4100020, 16000000)
+    check('unknown-counter-enable-atomic', 0xf4100000, 1)
+    check('unknown-counter-writes-no-pending', 0xf440020c, 0)
+    result['timer_sequence_passed'] = True
+    qmp('stop')

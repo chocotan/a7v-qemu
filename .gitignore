@@ -1,0 +1,8 @@
+/dev.tar
+/*.BOOT*
+/runtime/
+/sources/sony-ilce7m5-ver200/
+/vendor/**/__pycache__/
+__pycache__/
+*.pyc
+.pytest_cache/

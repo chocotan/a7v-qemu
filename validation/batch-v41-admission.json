@@ -1,0 +1,29 @@
+{
+  "run": "ap-batch-v41-20261107-152516",
+  "app_started": false,
+  "native_module_load_passed": [
+    "display-control",
+    "virtual-input",
+    "ui-setup"
+  ],
+  "audio_allocation_returned_nonnull": true,
+  "audio_page_guard_completed": false,
+  "audio_rejected": "old initrd interval treated as still owned",
+  "kernel_initrd_free_log_observed": true,
+  "actual_allocated_bases": [
+    "0x2cf800000",
+    "0x2cf000000"
+  ],
+  "free_api_issued": true,
+  "source_fix": "current allocator ownership + full nonreserved/contiguous/zero page validation; former initrd range diagnostic only",
+  "console_sha256": "2de4c5736c81d51b06f87edb0888dbbd7aecc2c1d274ce9500eca3c0a8a3f422",
+  "shutdown": {
+    "pid": 779341,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_lcd_verified": false,
+  "original_menu_verified": false
+}

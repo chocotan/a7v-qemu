@@ -1,0 +1,26 @@
+{
+  "run": "runtime/runs/ap-batch-v79-20261110-121038",
+  "module_SHA256": "2f12bffbbbf6eb93d57bc36ca377cf65508a122ce9f2fd4d2f86567d895a9998",
+  "native_full_aggregate_queued": true,
+  "bytes": 2700,
+  "independent_saved_RAM_buffers_equal": true,
+  "complete_wire_SHA256": "6afcce0e35251b8f4d39019198617b4445de3d4c412e678bd93c103ebbc197cd",
+  "matches_previous_original_AP_packet_all_bytes": true,
+  "original_request_free_rc": 0,
+  "queued": true,
+  "uncertain": false,
+  "submitted": 1,
+  "typed_parameters_applied": false,
+  "actual_marker": "[   60.050452] M5_CP_AGGREGATE_QUEUED seq=114 bytes=2700 readback_bytes=5400 submitted=1 queued=1 uncertain=0 wire=ffffffc000a03ca4 verified=ffffffc000a04730 request_free=0 typed_parameters_applied=0 physical_CP=0 virtual=1 not_Sony_data=1",
+  "native40f9_consumed": true,
+  "next_original_failure": "4173 12B original send/wait control refused",
+  "original_home_verified": false,
+  "original_MENU_verified": false,
+  "shutdown": {
+    "pid": 2433652,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  }
+}

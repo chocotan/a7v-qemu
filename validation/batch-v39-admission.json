@@ -1,0 +1,28 @@
+{
+  "run": "ap-batch-v39-20261107-143208",
+  "app_started": false,
+  "original_core_modules_rc0": 5,
+  "old_resource_modules_rc0": 7,
+  "native_admission_failure": {
+    "path": "/usr/kmod/a7m5_dmm_audio.ko isolated_only=1 model_tag=functional-audio-unit063a-v1",
+    "returncode": 16
+  },
+  "errno": 16,
+  "first_failure_stage_not_instrumented": true,
+  "system_ram_parent_conflict_candidate": true,
+  "console_sha256": "3273d0a2eb6c50521b452a090a921fa3d8736e2fe3913eeaa19e66d375a533b5",
+  "shutdown": {
+    "pid": 610057,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_lcd_verified": false,
+  "original_menu_verified": false,
+  "fixes_in_progress": [
+    "typed_resource_claim",
+    "collect_all_independent_admissions",
+    "static_payload_initramfs"
+  ]
+}

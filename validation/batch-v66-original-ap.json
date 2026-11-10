@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "hdmi_0127_reached_reply_queue_busy",
+  "run": "ap-batch-v66-20261108-150907",
+  "module_version": 20,
+  "module_sha256": "c6d89c2dab8b1e8f21c0f8d17fb2c7b255196a90c1396f0b34f5efc40902753e",
+  "imaging_params": {
+    "revision": 6,
+    "writes": 6,
+    "last_command": 16635
+  },
+  "imaging_counters": {
+    "accepted": 19,
+    "handler_effects": 19,
+    "readbacks": 38,
+    "dirty_revision": 17
+  },
+  "next_failure": {
+    "sequence": 46,
+    "qid": 2426011994,
+    "source": 2177851674,
+    "command": 295,
+    "size": 12,
+    "error": -1018,
+    "request_free_rc": 1,
+    "published": 0,
+    "raw": "002527010c00010016012a80"
+  },
+  "kernel_packet_body": "002527010c00010016012a80",
+  "display_completed_count": 0,
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "original_menu_verified": false,
+  "screenshot_available": false,
+  "ram": {
+    "sha256": "bf24c5b17ffc05aeab736d32cac5456d2e30663620a1c97cb99a38941d73e660",
+    "owner_pid": 3012198,
+    "qmp_quit": true,
+    "vm_signals_sent": [],
+    "owner_gone": true
+  }
+}

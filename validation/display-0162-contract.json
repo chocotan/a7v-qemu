@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "original-request-contract",
+  "command": "0x0162",
+  "family": "0x200d",
+  "evidence": {
+    "builder": "appFw+0x3a777e4",
+    "payload": [
+      "0d 20 62 01",
+      "0a 00 01 80",
+      "bool0",
+      "bool1"
+    ],
+    "bytes": 10,
+    "flags": "input[0]->payload[8], input[4]->payload[9], each 0/1; both invalid => no send, result 0",
+    "destination_qid": "0x92840747",
+    "transport": "infra_wrapper_bb::detail::send_and_wait_cmp_i (appFw+0x3a72188)",
+    "assert_on_send_failure": "infra_wrapper_bb.cpp:1033",
+    "reply_bytes": 12,
+    "reply_header": "0d 20 <cmd|0x1000> 0c 00 01 80",
+    "result_read": "AP reads reply+8 via appFw+0x3a707d8"
+  },
+  "local_model": {
+    "slot": "DC_OSD_0162 (DC_SLOTS 21)",
+    "bytes": 10,
+    "flags": "payload[8],payload[9] each 0/1",
+    "admission": "shares the 013A/0148/0144 device-info precheck (unknown source -> DC_BUSY; non-640x480 -> DC_BUSY) and the generic 12B reply",
+    "scalar": 0,
+    "reply_header": "0d20<cmd|0x1000>0c000180"
+  },
+  "selfcheck_places_to_extend": [
+    "DC_SLOTS",
+    "make() commands[]/sizes[]",
+    "new_success() request length",
+    "check_new_success() expected reply command + async-gate branch"
+  ],
+  "run": "ap-batch-v75-20261108-183254",
+  "sequence_line": 1375,
+  "status": "implemented_host_verified_pending_original_ap",
+  "original_ap_verified": false,
+  "module_build": {
+    "host_assertions": 952128,
+    "transactions": 8842,
+    "commands": 20
+  },
+  "blocking_fixture": {
+    "file": "tests/cp-capid/display_cases.h",
+    "places": [
+      "display_commands[] append 0x162",
+      "display_sizes[] append 10",
+      "display_reply() include DC_OSD_0162",
+      "display_request() set p[8]=1,p[9]=0 for 0162",
+      "display_state.replies 9 -> 10 (one more reply slot)",
+      "state.receiver_frees 18 -> 19 (one more receiver free)",
+      "slot-specific busy case at line 299 still expects DC_BUSY and needs its own slot mapping",
+      "tests/cp-capid/display_cases.h:282 display_resource_guards() loops slots 16..DC_SLOTS-1 and expects DC_BUSY for every mode; a new reply slot must match that gate (still fails: line 299 dispatch(...)==DC_BUSY)"
+    ],
+    "observed": [
+      "FAIL line 142: !dispatch(f,0,DC_QID,p) before the tables were updated",
+      "after tables: FAIL line 236 f.state.replies/frees (measured replies=9 frees=19)",
+      "after that: FAIL line 299 dispatch(...)==DC_BUSY for the extra slot",
+      "after the info-precheck change: FAIL line 299 again (dispatch for the extra slot does not return DC_BUSY)"
+    ],
+    "verified": "every attempt was reverted; display and CP builds are back to e44f7aa1... and 87b9306d..., 416 pytest green"
+  },
+  "verified": "all attempts reverted: display e44f7aa1..., CP 87b9306d..., 416 pytest + 30 subtests green",
+  "gate_analysis": {
+    "test": "tests/cp-capid/display_cases.h:279 display_resource_guards()",
+    "shape": "for slot 16..DC_SLOTS-1 (skip 18) and mode 0..3: expect DC_BUSY except (013A, mode2)",
+    "why": "the assertion also checks last.value_readback_rc==DC_BUSY, so DC_BUSY comes from the device-info readback block in dc_dispatch",
+    "requirement": "a new reply slot must enter the same precheck block (013A/0148/0144) so that an unknown 0165 source yields DC_BUSY before any commit",
+    "attempted": "added slot==DC_OSD_0162 to that block via a two-line condition; the guard still failed at line 299, so mode 0 (no dc_device_info_configure) must be producing a readback result other than DC_BUSY for the new slot; needs reading dc_readback()'s unknown-value path plus init()'s default 0165 state before the next edit",
+    "next_check": "dc_not_called=1 and dc_busy=-1018 are distinct, so the line-299 assertion really needs the device-info readback path. A parse rejection (DC_BAD) would leave last.value_readback_rc=DC_NOT_CALLED and fail exactly there, so the first thing to verify is whether parse() accepted the fixture request for slot 20 at all (print rc+value_readback_rc for slot 20 once, or check p[8]/p[9] in display_request() ordering). dc_readback() returns DC_BUSY for any unknown value, so once parse passes the guard should be satisfied by the existing block.",
+    "resolution": "DBG slot=20 showed rc=0/vrb=0/commits=1 in mode 0 and mode 2 before admission was complete; after adding the slot to the precheck (unknown -> DC_BUSY) and to the 640x480 geometry admission, all four modes return -1018 and both hosts pass"
+  },
+  "host": {
+    "display_assertions": "build passed (host-O2)",
+    "cp_checks": 52334773,
+    "pytest": 416,
+    "subtests": 30,
+    "failed_before": "line 299 because 0162 was not in the device-info precheck/geometry admission"
+  }
+}

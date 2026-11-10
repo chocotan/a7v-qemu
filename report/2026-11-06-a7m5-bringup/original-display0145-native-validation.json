@@ -1,0 +1,33 @@
+{
+  "run": "runtime/runs/ap-batch-v79-20261110-103337",
+  "generation": 1794277964364262464,
+  "original0145_request_consumed": true,
+  "owned_value": 1,
+  "state_readback_rc": 0,
+  "reply1145_published": true,
+  "original_request_freed": true,
+  "original_metadata0_and1_frames_consumed": true,
+  "frame_log": [
+    "A7M5_DISPLAY_COMPLETED epoch=1 owner=0x7fefdbf4d8 route=original-MP unit=0x407 sequence=1 layout=2 source_physical=0x241f6f1a0 pixel_bytes=614400 metadata_byte=0 virtual_scanout=1 physical_ASIC=0",
+    "A7M5_DISPLAY_COMPLETED epoch=2 owner=0x7fefdbf4a8 route=original-MP unit=0x406 sequence=1 layout=3 source_physical=0x241e431a0 pixel_bytes=614400 metadata_byte=1 virtual_scanout=1 physical_ASIC=0",
+    "A7M5_DISPLAY_COMPLETED epoch=3 owner=0x7fefdbf4d8 route=original-MP unit=0x407 sequence=2 layout=4 source_physical=0x241f6f1a0 pixel_bytes=614400 metadata_byte=1 virtual_scanout=1 physical_ASIC=0"
+  ],
+  "0145_record": "[   52.308627] M5_DISPLAY_CONTROL seq=33 generation=1794277964364262464 qid=0x92840747 source=0x81cf6148 ptr=ffffff807e5fa1c0 size=10 raw=0d2045010a0001800100 tgid=440 tid=551 transport_sync=0 rc=0 committed=1 published=1 reply=ffffff807e5fa140 req_owner=4 reply_owner=3 alloc=0 send=0 reqfree=0 replyfree=1 rollback=0 value_slot=25 value_scalar=0x1 value_readback_rc=0 physical_LCD=0 HDMI=0 frames=0",
+  "later_original_assert": {
+    "unsupported_request": "0d2001030c00018000000000",
+    "command": "0x0301",
+    "check": "infra_wrapper_bb.cpp:1033",
+    "assert_bypassed": false
+  },
+  "shutdown": {
+    "pid": 1804009,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_home_verified": false,
+  "original_MENU_verified": false,
+  "physical_apply_verified": false,
+  "capture_verified": false
+}

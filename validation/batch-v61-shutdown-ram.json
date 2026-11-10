@@ -1,0 +1,12 @@
+{
+  "run": "ap-batch-v61-20261108-132755",
+  "ram_bytes": 4294967296,
+  "ram_sha256": "0858b6139ad2c8b8022d9a29af35a9ef824504e3bc4f42e65a536c1ace658ea9",
+  "owner_pid": 2634358,
+  "owner_gone": true,
+  "qmp_quit": true,
+  "vm_signals_sent": [],
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "original_menu_verified": false
+}

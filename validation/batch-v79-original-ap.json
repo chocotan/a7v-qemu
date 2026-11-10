@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "status": "backup_ko_accepts_file_params_but_rejects_zero_image",
+  "run": "ap-batch-v79-20261108-192601",
+  "change": "original /usr/kmod/backup.ko taken off the isolation list and loaded with Backup_pri_file/sec_file=/tmp/bk/{pri,sec}.bin (256x4KiB zero images in guest RAM), Backup_load=1, Backup_save=1",
+  "observed": {
+    "error": "RuntimeError: required original module failed: /usr/kmod/backup.ko",
+    "kernel_log": "backup_init() error (file_load)"
+  },
+  "progression": [
+    "v78: backup_init() error (selct_path) -> no file path given",
+    "v79: backup_init() error (file_load) -> path accepted, the 1 MiB zero image is not a valid Backup database"
+  ],
+  "next": "retry with Backup_load=0 (let the module initialise its own empty database) and/or size the image to the module's Backup_bin_size expectation",
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "lcd_completed": 0
+}

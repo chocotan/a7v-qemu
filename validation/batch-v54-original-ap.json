@@ -1,0 +1,16 @@
+{
+  "run":"ap-batch-v54-20261108-013507",
+  "goal":"original shooting home -> MENU -> return",
+  "unified":{"commands":16,"pytest_passed":411,"subtests_passed":30,"payload_newc_readbacks":28,"native_core_frame_bytes":1424,"frame_limit_bytes":2048},
+  "modules":{"display_version":6,"display_commands":20,"display_sha256":"e44f7aa1699ab91db7409523e90c824195e58cf689975e1c86480c05aab4ed19","CP_version":8,"CP_sha256":"863bd5e6143393f5ed244c54c41442cf8719aa4051122ad41f6e3631b1a9d1a4"},
+  "actual_display_state":{"requests":12,"commits":12,"replies":8,"request_frees":12,"rejected":0,"first_failure_sequence":0,"generation":1794072790945787671,"stateVA":"ffffffc0009c9080"},
+  "actual0500":{"known":true,"owned_gate_u32":1,"saved_main_source":"81cf6119","generation":1794072790945787671,"revision":7,"native1500_event_published":true,"original_AP_event_free_edge_independently_observed":false,"physical_ready_claim":false},
+  "actual0144":{"original_request_bytes":776,"records":24,"converted_bytes":768,"active_bank":0,"known":true,"generation":1794072790945787671,"revision":12,"dirty_pending":1,"native_rc":0,"independent_readback_rc":0,"reply1144_bytes":12,"reply_published":true,"original_request_free_rc":0,"all768B_active_bank_main_readback":true,"full_active_sha256":"0e8f03d39740900ce55c8b8a266502ba64ad2cb44e1a7d06e7f98ecbf81600af","cross_content_match_to_original_v53_converted_request":true,"physical_apply_or_frame_verified":false},
+  "main_state_proof":"runtime/research/display-bank-impl/main-v54-state.json",
+  "main_state_reader":"runtime/research/display-bank-impl/main_v54_state.py",
+  "next_original_failure":{"original_thread":"SeqQueueCommon","APpid":416,"tid":524,"app_bias":"7fc64d1000","APP_LRs":["3b26924","3a72318","3a7bb34","3a54b20","366aacc","37f75c4","3c78db4"],"producer":"app+3a7bab4..3a7bb88","destination":"909c015b","request_bytes":12,"reply_expected_bytes":16,"request_template_header":"000001010c000100","reply_template_header":"0000018110000100","source_and_actual_request_control":"under bounded source/consumer investigation; no guessed echo backend","not_display0500_or0144":true},
+  "optional_DF0116":{"typed_hooks_original_noop":true,"AP_has_no_reply_wait_or_send_rc_check":true,"kept_unsupported":true,"fake_state_or_reply_implemented":false,"source_verified":"runtime/research/display-df-0116/verification.json"},
+  "independent_review":{"report":"runtime/research/display-bank-review/REPORT.md","zero_mustfix_in_reviewed_subset":true,"not_full_scope_review_pass":true,"pending_source_files_and_no_native_claim_retained":true,"selector_observation":"original upper conversion zeroes selectors22/23, so current mode0 uses640x480; preserving same source semantics, not moving validation to unconverted source"},
+  "preservation":{"RAM_bytes":4294967296,"RAM_sha256":"5a24005e4021434800b3cf593880bab0b948cd39602e5ae911d95ad97d0bfd76","main_full_readback":"runtime/research/ui-media-native-proof/ap-batch-v54-20261108-013507-ram-review.json","owner_pid":1930775,"QMP_quit_rc":0,"vm_signals_sent":[],"owner_gone_main_verified":true},
+  "LCD_completed":0,"original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false,"WBI":false,"fullboot":false
+}

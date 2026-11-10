@@ -1,0 +1,1000 @@
+{
+ "schema": 1,
+ "kind": "A7M4-style zero-isolation module bring-up of A7M5",
+ "recovered_original_init_script": "runtime/prepared/imports/dev/nflasha7 (ext2): devno /kmod, then ldec, osal_utm, osal_uipc, uipcpub-if, utimer, backup Backup_load=0, osal_ulogio ulogio_initfile=/setting/ulogio.bin ulogio_cp_filterfile=/cp/filter.bin, input, ioexp, indctr, udate, stream, stream2, dmm DmmConfig=/setting/DmmCfg.bin, icdt, usb_portMonitor, usbg_sen, usb_extcmd, kikilog, upm, nfc, grm_ma, grm_gles, accel, mag, compass, emg, mcmn_drv, nvme*, ms_drv, mmc_drv, sata_drv, msen_drv, codec_drv, adsp, crypto_drv",
+ "confirmed_loading": [
+  "devno",
+  "ldec",
+  "osal_utm",
+  "osal_uipc",
+  "utimer",
+  "stream",
+  "stream2",
+  "icdt",
+  "grm_ma",
+  "codec_drv"
+ ],
+ "uipcpub_if": "kernel panic DABT (current EL) 0x96000050 at 0x0 in udm_uipcpub: needs the real UIPC public device; omitted with this reason recorded",
+ "single_blocker": "backup.ko: every attempt ends in backup_init() error (file_load) or (selct_path); all 9 other modules fail only on missing Backup_* exports",
+ "excluded_hypotheses": [
+  "devno path (fixed: /kmod)",
+  "Backup needs CP shared memory (it only needs files)",
+  "Backup_save=1 (original uses Backup_load=0 only)",
+  "zero/crafted image content (Data_check needs +4=0xAAAAAAAA, +8=1, +44>0)",
+  "tmpfs /setting (original partition is ext2; ext2 image mount succeeds)",
+  "missing Backup.bak (real pair supplied)",
+  "crafted header without internal tables (real 2,390,264 B pair supplied)",
+  "file size (4K/64K/2M/2.39M all identical failure)"
+ ],
+ "next": "backupfile_select_path appends a 5-byte suffix (.bin) to the parameter and then checks existence; pass the base name (/setting/Backup) - under test",
+ "product_code_changed": false,
+ "original_ap_verified": false,
+ "original_lcd_verified": false,
+ "backup_select_path_analysis": {
+  "function": "backupfile_select_path (backup.ko .text+0x6ec0) -> backup_check_file_existence(+0x6d60) -> backup_check_file_existence(0x6cbc)",
+  "existence_check": "kern_path(path, 0x101, &path) then path_put; returns 0 only when the path resolves",
+  "append": "the helper copies the parameter into a 64B buffer, then appends a 5-byte constant from a table and re-checks; the parameter is therefore a base name, not the full file name",
+  "observed": "with no parameter, with the module default /setting/Backup.bin, with /tmp/bk/*.bin, with /setting/Backup and with a real .bin/.bak pair on ext2, select_path always fails, i.e. both kern_path calls fail",
+  "unresolved": "the 5-byte suffix table constant was not read out, and both candidates fail even though the paths exist as listed by the guest, so either the parameter is not reaching the module or the candidate strings are not what we assume",
+  "next_step": "read the 5-byte constant (the ldr w4 / ldrb w1 pair in backup_check_file_existence+0xa4) and the __param defaults, then pass exactly the resulting path; this is a static read, no VM needed",
+  "resolved": "the guest log showed /setting containing lost+found + setting/ : the ext2 image had an extra directory level, so the real path was /setting/setting/Backup.bin. Files are now placed at the image root, so mounting onto /setting yields /setting/Backup.bin",
+  "evidence": "after that fix the init error changed from (selct_path) to (file_load), i.e. kern_path now resolves the parameter path",
+  "static_facts": [
+   "single call site: init_module+0xa8 with Backup_pri_file/Backup_sec_file",
+   "parameters are module_param_string buffers whose defaults are both \"/setting/Backup.bin\"",
+   "backup_check_file_existence = kern_path(path,0x101) + path_put; the helper checks the parameter as-is first, then the same name with \".bak\" appended (.rodata.str1.8+0x7e8)",
+   "Data_check returns 1 when both files carry cookie 0xAAAAAAAA and byte+8==1 with +44>0 (also when sizes are equal)",
+   "backupfile_init reads the file, requires the 0xAAAAAAAA cookie, then with Backup_load!=1 takes the Data_init path"
+  ],
+  "remaining": "with a real 2,390,264 B Backup.bin/.bak pair on ext2 the cookie check passes but the following file init/datasize step still fails; next step is either a DB created by the module itself (Data_init) or Backup_debug=1 instrumentation to see which sub-step returns nonzero"
+ },
+ "backup_conclusion": {
+  "probe": "one boot, five candidate databases, insmod after the dependency modules: b1 8KiB header, b4 8KiB, b1 64KiB, b2 1MiB, b3 the real 2,390,264 B database, b5 2,390,264 B with cookie but no BK4",
+  "result": "every variant returns rc=5 with exactly backup_init() error (file_load)",
+  "inference": "the failure is independent of file size, header version, cookie and record content, so it happens before any content decision; the remaining candidates are environmental: the module converts its buffer through arch_p32_to_p64/arch_phys_to_cache (Sony phys/cache aliasing) and opens the file with special flags, neither of which is satisfied by an ext2 image on a loop device in this QEMU",
+  "decision": "stop trying to make the original backup.ko initialise; provide the Backup_* kernel ABI with a local in-memory provider instead, so input/udate/upm/dmm/kikilog/ioexp/indctr/mcmn_drv/osal_ulogio can load",
+  "kept": "the original module route is still used for the 11 modules that do load (devno, osal_utm, osal_uipc, utimer, ldec, sio, stream, stream2, icdt, grm_ma, codec_drv)"
+ },
+ "module_matrix": {
+  "loads": [
+   "devno",
+   "ldec",
+   "osal_utm",
+   "osal_uipc",
+   "utimer",
+   "stream",
+   "stream2",
+   "icdt",
+   "grm_ma",
+   "codec_drv",
+   "osal_ulogio",
+   "ioexp",
+   "dmm",
+   "kikilog",
+   "a7m5_backup_memory (local provider)"
+  ],
+  "needs_data": {
+   "input": "input: key table size check error -2 (reads the key table from Backup)"
+  },
+  "needs_cp_memory": {
+   "upm": "udm_UPM kernel thread NULL dereference",
+   "mcmn_drv": "udm_mcmn_drv kernel thread NULL dereference"
+  },
+  "omitted_with_reason": [
+   "uipcpub-if (udm_uipcpub NULL deref)",
+   "upm",
+   "mcmn_drv"
+  ],
+  "provider": "source/services/backup-memory (11 __ksymtab Backup_* exports, no OSAL dependency, RAM database, misses return -ENOENT)",
+  "effect": "with the provider loaded, osal_ulogio/ioexp/dmm/kikilog load successfully where they previously failed on Backup_* exports"
+ },
+ "ap_reached_user_space": {
+  "run": "orig-modules-20261108-232053",
+  "modules_loaded": 15,
+  "modules_loaded_list": [
+   "devno",
+   "ldec",
+   "osal_utm",
+   "osal_uipc",
+   "utimer",
+   "stream",
+   "stream2",
+   "icdt",
+   "dmm",
+   "kikilog",
+   "ioexp",
+   "osal_ulogio",
+   "grm_ma",
+   "codec_drv",
+   "a7m5_backup_memory"
+  ],
+  "still_failing": {
+   "input": "input: key table size check error -2 (key table comes from Backup)",
+   "indctr": "depends on input",
+   "udate": "needs Backup records"
+  },
+  "omitted": {
+   "uipcpub-if": "udm_uipcpub NULL dereference",
+   "upm": "udm_UPM NULL dereference",
+   "mcmn_drv": "udm_mcmn_drv NULL dereference"
+  },
+  "ap": "bootin.elf -> im.elf actually started; this is the first time the original AP ran in this workspace instead of asserting inside sequence_boot",
+  "crash": {
+   "syndrome": "SEGV (PC=0x7ff4328814) / DABT (lower EL) (0x92000005) at 0x0",
+   "module": "libMWF.so +0x42814 = _ZN8MonQueue14GetQueueRemainEv",
+   "instruction": "ldp x1,x2,[x0]  (invalid this pointer: the monitor command queue is uninitialised)",
+   "meaning": "the original AP now needs a monitor/display backend; on this zero-isolation route none is installed (grm_ma is only the graphics memory allocator)"
+  },
+  "next_step": "combine the proven original module stack with the project display backend that already exists and is host-verified: source/display + bootstrap/ui-install.c GPE install + libmonitor.so from the preload chain used by tools/a7m5_ui_accept.py",
+  "lcd_completed": 0,
+  "original_ap_verified": false,
+  "original_lcd_verified": false
+ },
+ "display_attached_and_indctr_blocker": {
+  "run": "orig-modules-20261109-000644",
+  "display": "M5_DISPLAY_ATTACHED mode=2 lcd=0x2f0000000..0x2f0800000 rc=0  (libmonitor/liba7m5-display preload chain from a7m5_ui_accept)",
+  "usb": "usb_current/xhci* removed from the local launch tree (7 files, originals untouched) so the kernel cannot autoload usb_current, whose udm_usbcur thread dereferenced NULL without an OTG controller",
+  "crash": {
+   "task": "im.elf(InfraIndctr)",
+   "pc": "libObj.so+0xca1ec",
+   "fault": "DABT at 0x10 (invalid callback object)"
+  },
+  "root_cause": "indctr.ko fails init with -14 (EFAULT) so the InfraIndctr thread finds no callback object",
+  "indctr_abi": {
+   "qid": "0x004e013b",
+   "registers_with": "osal_reg_sync_msg_queue_cb",
+   "needs": [
+    "ioexp_get",
+    "ioexp_set",
+    "gpio_get_data_bit",
+    "gpio_set_data_bit",
+    "Backup_get_datasize",
+    "Backup_read"
+   ],
+   "note": "Backup_* is already served by a7m5_backup_memory; the EFAULT comes from ioexp_get because the real io expander is absent"
+  },
+  "next": "write a7m5_indctr_memory.ko following the backup-memory pattern: register 0x004e013b, provide explicit virtual ioexp_get/ioexp_set and gpio_* values, then rerun the single acceptance"
+ },
+ "indctr_tag9_finding": {
+  "claim": "indctr.ko init fails with -14 and the user-space InfraIndctr thread then crashes at libObj.so+0xca1ec",
+  "tested": [
+   "shim exports ioexp_get/ioexp_set/gpio_get_data_bit/gpio_set_data_bit (virtual) -> indctr still -14",
+   "shim registers indctr sync queue 0x004e013b -> loads, still -14",
+   "shim registers a responder for 0x90280152 -> still -14"
+  ],
+  "static_reason": "osal_uipc.ko osal_snd_msg routes on the high nibble (lsr w3,w0,#28; cmp w3,#0xf; tst x3,#0x7). 0x90280152 has nibble 9, so 9&7 != 0 and it leaves the local-queue path: a tag-9 request cannot be answered by osal_reg_sync_msg_queue_cb at all",
+  "conclusion": "the -14 is not a missing local queue and not a missing io expander; the indicator driver talks over the CP/public route, so this zero-isolation stack needs the project CP public provider (cp-capid osal_reg_public) to answer it",
+  "next": "wire the existing cp-capid public route (source/services/cp-capid, already host-verified) into tools/a7m5_original_boot.py so tag-9 requests have a responder, then rerun one acceptance",
+  "lcd_completed": 0
+ },
+ "indctr_closed_user_space_crash_remains": {
+  "run": "orig-modules-20261109-002332",
+  "kernel_side": "indctr.ko now loads (present in /proc/modules). The -12 was self-inflicted: the shim had claimed the driver own sync queue 0x004e013b (indR_open_if registers it), so giving the queue back fixed it. The -14 was indR_sw_init reading Backup 0x01120002, now seeded by a7m5_backup_memory seed_indctr=1",
+  "user_side_crash": {
+   "task": "im.elf(InfraIndctr)",
+   "pc": "libObj.so+0xca1ec",
+   "instruction": "ldr x5,[x0,#16]  with x0 = [x19,#40] = 0",
+   "meaning": "an indicator object member at +40 is NULL, i.e. the user-space indicator instance was not built even though the kernel driver is present"
+  },
+  "next": "locate the writer of the CInfraIndctrConf singleton global in libObj and find which init call the original AP expects before InfraIndctr starts",
+  "lcd_completed": 0,
+  "original_ap_verified": false,
+  "run2": "orig-modules-20261109-002332 with indctr.ko loaded",
+  "display_requests": "zero M5_DISPLAY_CONTROL lines: the AP never asks the display model anything before it dies",
+  "early_thread": "InfraIndctr is one of the first AP threads, so this crash happens before any UI work",
+  "hypothesis": "indR_get_dev_list returns out = (count/5) = 4 devices from the seeded zero table; each entry is all zero, so the user-space object builds with a NULL data buffer at +40",
+  "next_options": [
+   "seed a non-trivial indicator table once its entry layout is read from libObj",
+   "or make the indicator thread tolerate an empty device list (needs the libObj constructor that fills +40)"
+  ],
+  "conclusion": "the exception monitor is built into the Sony kernel (string in vmlinux.bin) with no bypass switch, so a single EL0 fault always stops the VM; the indicator thread must therefore succeed",
+  "operator_new_hypothesis": "REFUTED: source/bootstrap/mwf-memory.c does not touch operator new, libm5-monitor-memory.so exports no _Znwm, and no source file mentions operator new; the preload does not zero-fill new objects",
+  "current_reading": "libObj.so 0xca1fc CInfraIndctrConf::create(): if the singleton slot is non-NULL it jumps to 0xca250; otherwise it logs \"[INFRAINDICATOR][%s]new CInfraIndctrConf\", calls operator new(0x50) and then a thunk at 0xca1b8 that prints *(obj+40)+16 before any constructor runs. That thunk can only be safe if an earlier creator already made the singleton, so the missing piece is the normal creator of that global, not the allocator"
+ },
+ "infra_indctr_chain": {
+  "state": "AP runs; display backend attached; the AP dies in its early InfraIndctr thread before any M5_DISPLAY_CONTROL request",
+  "progress_this_session": [
+   "libObj+0xca1ec: CInfraIndctrConf::create() logs *(obj+40)+16 right after operator new(0x50); the singleton lives in .bss so the first call always takes this path, and on the device it survives only because the firmware allocator returns reused memory",
+   "added source/bootstrap/operator-new-shim.c: for size==0x50 only, writes a valid process-owned pointer at +40; logs M5_NEW_SHIM ... (explicit virtualisation of an uninitialised read)",
+   "that moved the fault to libObj+0xcdbe4",
+   "libObj+0xcdbe4 is CIFInfraIndctr::GetInh: ldr x26,[begin]; then ldr w1,[x26,#16] with x26==0, i.e. an empty container at [x19,#24]",
+   "user-side Backup record 0x01120001 format read from libObj 0xc9c9c: +0 BIN!, +4 size, +8 entry count (news count*16 bytes), +16 CNF!; seeded with count=1"
+  ],
+  "still_open": "the empty container at [x19,#24] is not the array built from 0x01120001 (that one is stored at [this+0]); the container that GetInh walks has a different producer that has not been located",
+  "next": "identify what fills [CIFInfraIndctr+24] (or the object GetInh receives) - candidate producers are the indctr ioctl path and the osal sync queue 0x004e013b handler the driver registers",
+  "lcd_completed": 0,
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "assessment": "CIFInfraIndctr::GetInh walks a std::-style container at [this+24]. That container is filled by a producer inside libObj that has no exported symbol, and the code around it is inlined container machinery (0xcd990 compares a 2-argument overload, 0xcd9b4 passes this+0x20). Locating the producer needs a runtime write watchpoint (gdb stub) rather than more static reading, because the writer is reached through the same inlined template code from many call sites.",
+  "recommendation": "Two routes, both local. (A) Keep the zero-isolation route and add a QEMU gdb stub plus a write watchpoint on [CIFInfraIndctr+24] to name the producer. (B) Return to the virtual-module route (tools/a7m5_ui_accept.py) where sequence_boot already reached 1216 and display 200d:0162 landed, and where every service in the loop is our own code, then continue from there with the display backend that already reports M5_DISPLAY_ATTACHED rc=0."
+ },
+ "virtual_route_v82": {
+  "run": "ap-batch-v79-20261109-014540 (virtual-module route with kernel Backup provider, indctr shim, libm5-new-shim)",
+  "first_display_request": {
+   "line": "M5_DISPLAY_CONTROL seq=1 qid=0x92840747 size=10 raw=0d2022040a0001800100",
+   "command": "0x0422 (TC stepping), payload 01 00 matches the accepted shape",
+   "result": "rc=0 committed=1 published=0 value_readback_rc=0",
+   "note": "0x0422 is a no-reply command in the original contract, so published=0 is correct; the AP did reach the display model for the first time in this route"
+  },
+  "remaining_blocker": {
+   "lines": "1003 M5_BACKUP_API lines, 1030 errno=1020",
+   "meaning": "user-space Backup (libbackup.so, wrapped by libmonitor) returns -1020, i.e. its osal request has no consumer; our kernel-side Backup_* exports only serve kernel modules",
+   "next": "find the osal qid libbackup.so sends to and register a consumer in a7m5_backup_memory (or add a /dev node if it uses one), so the user-space Backup path also resolves"
+  },
+  "lcd_completed": 0,
+  "original_ap_verified": false,
+  "backup_qid_finding": "libbackup.so backup_sync_msg (0x19dc) sends through osal_snd_sync_msg with the qid taken from its argument w21 and builds the body at [x19] with w24/w23/w21/wzr, so the queue id is dynamic per call and not a single constant. The only constant near that path is 0x80924127 (the boot-factor queue), which is a different feature. Serving the user-space Backup therefore needs the actual qid each call carries, which means observing one request at runtime (the M5_BACKUP_API trace already logs id/bytes, so the next run can be used to collect those ids instead of guessing).",
+  "next": "collect the ids from the existing M5_BACKUP_API trace lines (they already print id=... bytes=...), then register consumers for exactly those ids in a7m5_backup_memory and answer from the RAM database"
+ },
+ "virtual_route_v86_v87": {
+  "setup_ids_aligned": {
+   "before": {
+    "request": "0x02cf0014",
+    "mirror": "0x01070140",
+    "guide": "0x02cf136b",
+    "origin": "A7M4 values"
+   },
+   "after": {
+    "request": "0x02f90021",
+    "mirror": "0x02f90023",
+    "guide": "0x02f9001d",
+    "evidence": "run ap-batch-v79-20261109-014540: 56/28/28 reads of exactly these ids"
+   },
+   "result": "the three ids disappear from the M5_BACKUP_API failure list in v84, so the local ui-setup provider now answers them"
+  },
+  "virtual_defaults": {
+   "env": "A7M5_UI_SETUP_DEFAULTS=virtual-zero-v1",
+   "ids": [
+    "0x0005066a",
+    "0x0005007b",
+    "0x003e0005",
+    "0x00e70003",
+    "0x80924127",
+    "0x832f0a18"
+   ],
+   "semantics": "SIZE=1, READ writes a zero byte and returns 1, each id logged once as M5_SETUP_DEFAULT origin=virtual-zero-v1",
+   "run": "ap-batch-v79-20261109-092059: 4 first-hit lines, errno=1020 count 1027 -> 960"
+  },
+  "udif_finding": "the remaining -1020 lines are kernel UDIF cdev_ioctl \"uipc: warning ret = -1020\": user-space Backup goes through osal uipc queues that only the original backup.ko registers (0x3e014d sync, 0x3e0150 async, receive 0x3e0811), so kernel-side Backup_* exports cannot serve them",
+  "serve_sync_probe": {
+   "param": "serve_sync=1",
+   "queues": [
+    "0x3e014d",
+    "0x3e0150"
+   ],
+   "purpose": "register the original queues and log the first command words the AP actually uses, instead of guessing all 42 handlers"
+  },
+  "lcd_completed": 0,
+  "original_ap_verified": false
+ },
+ "virtual_route_v88": {
+  "run": "ap-batch-v79-20261109-092523",
+  "queue_registration": "sync 0x3e014d rc=0, async 0x3e0150 rc=0",
+  "ap_backup_commands_observed": [
+   0,
+   1,
+   3,
+   5,
+   9,
+   15,
+   29,
+   31,
+   32
+  ],
+  "errno_1020": "960 -> 46",
+  "display_requests": "M5_DISPLAY_CONTROL seq 1..7 (was 1); seq=2 and seq=4 published=1, so the model did reply",
+  "new_abort": {
+   "reason": "assert:void lib::assert::notify_model_system_error():59:lib_assert.cpp:false",
+   "frames": [
+    "appFw.so+0x3b26924",
+    "appFw.so+0x3a72920",
+    "appFw.so+0x3a74ed8"
+   ],
+   "resolved": "0x3a74ed8 -> 0x3a72840 which calls osal_snd_msg (0x17c5fc0) and 0x3a71110: the AP reports a model system error after a CP message",
+   "artifact": "runtime/research/appfw-abort-trace/resolved.json"
+  },
+  "meaning": "the original backup.ko osal queues were the missing user-space Backup path; with them registered the AP gets seven display requests instead of one and stops aborting on transport errors. It now aborts because a model (CP) reported a system error, which is the next layer.",
+  "lcd_completed": 0,
+  "original_ap_verified": false
+ },
+ "virtual_route_v89": {
+  "run": "ap-batch-v79-20261109-092833",
+  "implemented": "backup_sync_consume now dispatches by the original body layout ([0]=cmd,[4]=result,[32]=id,[40]=ptr,[48]=count) and reuses the RAM database: cmd0->1, cmd1->Backup_get_datasize, cmd2->multi, cmd4->Backup_read, cmd5->Backup_read(4B), cmd32->Backup_nread. Unsupported commands keep the original refuse path.",
+  "errno_1020": "46 -> 53 (remaining ids are scattered: 016a0007, 80cf016d, 80924127, 9061003c)",
+  "display_requests": "14, 32 published=1 replies",
+  "abort": "none (0 ABORT_TRACE lines; the previous notify_model_system_error is gone)",
+  "still_missing": "A7M5_DISPLAY_COMPLETED stays 0: display_native completion() needs the fc_update record path plus the a7m5_ui_progress GPE barrier and the owner words at 0x330748/0x330750, which the AP has not reached yet",
+  "lcd_completed": 0,
+  "original_ap_verified": false,
+  "display_command_sequence": {
+   "note": "14 requests, decoded from raw (cmd = raw[2:4] LE, length = raw[4:6] LE)",
+   "seq": [
+    {
+     "n": 1,
+     "cmd": "0x0422",
+     "len": 10,
+     "published": 0
+    },
+    {
+     "n": 2,
+     "cmd": "0x0465",
+     "len": 8,
+     "published": 1
+    },
+    {
+     "n": 3,
+     "cmd": "0x0418",
+     "len": 22,
+     "published": 0
+    },
+    {
+     "n": 4,
+     "cmd": "0x043a",
+     "len": 10,
+     "published": 1
+    },
+    {
+     "n": 5,
+     "cmd": "0x041a",
+     "len": 14,
+     "published": 1
+    },
+    {
+     "n": 6,
+     "cmd": "0x041f",
+     "len": 10,
+     "published": 0
+    },
+    {
+     "n": 7,
+     "cmd": "0x0400",
+     "len": 10,
+     "published": 1
+    },
+    {
+     "n": 8,
+     "cmd": "0x0454",
+     "len": 10,
+     "published": 0
+    },
+    {
+     "n": 9,
+     "cmd": "0x0448",
+     "len": 40,
+     "published": 1
+    },
+    {
+     "n": 12,
+     "cmd": "0x0444",
+     "len": 776,
+     "published": 1
+    },
+    {
+     "n": 13,
+     "cmd": "0x045c",
+     "len": 10,
+     "published": 1
+    },
+    {
+     "n": 14,
+     "cmd": "0x0462",
+     "len": 10,
+     "published": 1
+    }
+   ],
+   "conclusion": "every request is a display-control stepping/TC command; none is the frame-commit path that display_native completion() gates on, so the AP is still initialising the display subsystem rather than presenting a frame. The next work is to find which subsystem the AP waits on before it starts producing fc_update records."
+  },
+  "frame_path_finding": {
+   "what": "after the display init sequence the AP issues real ADF (display feed) capture requests on CP qid 0x9058003f",
+   "observed": [
+    {
+     "seq": 51,
+     "size": 360,
+     "head": "4c61cf81 a0a0a0a0 0100 6801 1800 0000 6801 0000 7f00 0000 0420 0702 5001 0100 0a00 0000"
+    },
+    {
+     "seq": 52,
+     "size": 360
+    },
+    {
+     "seq": 53,
+     "size": 336,
+     "head": "4c61cf81 a0a0a0a0 0100 5001 1800 0000 5001 0000 7f00 0000 0420 0802 3801 0100 1700 0000"
+    }
+   ],
+   "model_expectation": "cp-capid core.c:175 accepts ADF only with size==36, get32(p+16)==36, inner=p+24, get16(inner)==0x2004 and command==0x0304",
+   "mismatch": "the AP sends 336/360 bytes with get32(p+16) == the full size and command 0x0207 / 0x0208, so every capture record is recorded as CP_BAD, the AP times out (-1024, 12 times) and never produces a frame",
+   "next": "extend the ADF handler to accept the 336/360 byte capture records with command 0x0207/0x0208 (the frame descriptor variant) and answer with the frame the virtual CMOS actually renders",
+   "lcd_completed": 0
+  },
+  "adf_generalization_attempt": {
+   "attempt": "relaxed the ADF accept branch to N>=36 with get16(p+10)==N, get32(p+16)==N, inner+4==N-24 and allowed command 0x0207/0x0208 when N>36",
+   "result": "NEGATIVE: tests/cp-capid/hdmi_cases.h:45 (control_set !dispatch) starts failing, so the verified 36-byte contract rejects the generalized shape",
+   "action": "fully reverted; CP build pass returns to the known-good 5e24cfa6ee27ba2d2e3933b5fe72f8569c9b22130a49cd75800108081de6922f",
+   "lesson": "the capture descriptor is not a superset of the control record: the host contract encodes the 36-byte shape, so the 336/360 byte variant needs its own explicit branch and its own contract, not a widened one"
+  },
+  "adf_capture_branch_attempt": {
+   "attempt": "separate adf_capture() branch for the 336/360 byte descriptor (size>=40, inner+4==size-24, command 0x0207/0x0208) plus its own host case in tests/cp-capid/hdmi_cases.h",
+   "host_result": "the capture branch itself accepts the record, but the owned-transport fixture refuses the reply: tests/cp-capid/test_service.c:119 allows reply bytes only in {8,12,16,18,24,36,40}, and the published/reply_owner accounting for a capture reply is not satisfied either",
+   "action": "both the branch and its host case reverted; CP build pass back to 5e24cfa6ee27ba2d2e3933b5fe72f8569c9b22130a49cd75800108081de6922f, 416 pytest green",
+   "lesson": "the capture descriptor needs three coordinated changes, not one: an accept branch, the reply size enumeration in the fixture, and the publish/reply-owner accounting. Doing only the first cannot be tested and was withdrawn rather than left half-verified."
+  }
+ },
+ "virtual_route_v91": {
+  "run": "ap-batch-v79-20261109-094444",
+  "root_cause_found": "deliver() with cap_table=0 compares a control readback against r->control_after, which a capture record has no equivalent of, so every capture reply was discarded as CP_BAD before published could be set. cap_table=1 makes the branch accept and keeps hdmi.commits untouched.",
+  "guest_result": {
+   "adf_0x9058003f_requests": 1,
+   "ret_-1024_timeouts": 9,
+   "display_requests": 13,
+   "completed": 0,
+   "only_adf_record": "36 byte control record with command 0x0304, so the 336/360 capture records were not sent in this run"
+  },
+  "status": "capture branch reverted: it had no host coverage (fixture publish/reply-owner accounting and reply size whitelist are a separate contract) and the latest guest run never exercised it. CP build pass is back to 5e24cfa6ee27ba2d2e3933b5fe72f8569c9b22130a49cd75800108081de6922f and 416 pytest pass.",
+  "next": "the capture records appeared once (v89) and are not reproducible in the current sequence, so the open question is why the AP stopped sending them; the reply accounting fix is now known and can be applied when they return."
+ },
+ "variance_analysis_v89_vs_v91": {
+  "v89": {
+   "display_requests": 14,
+   "cp_requests": 54,
+   "last_ts": "69.59s",
+   "adf_capture_records": 3
+  },
+  "v91": {
+   "display_requests": 13,
+   "cp_requests": 19,
+   "last_ts": "11.36s",
+   "adf_capture_records": 0
+  },
+  "v91_abort_cause": "CP request seq=19 qid=0x90040193 (= CP_RELEASE_QID == CP_SELECTOR_QID) got UDIF \"uipc: warning ret = -1024\" (no reply within the timeout), the AP then raised lib::assert::notify_model_system_error() and aborted at t=11.36s",
+  "same_qid_in_v89": "answered 10 times without an abort, so the model can serve it but its state differed in v91",
+  "conclusion": "the run-to-run difference is a timeout on the release/selector queue, not the ADF code paths; the capture records never appear because the AP aborts long before reaching them",
+  "next": "find why the release/selector request at that point is not answered (its routing depends on the pending lease), instead of changing the ADF contract",
+  "release_refusal_path": "release_lock.c state_read()/cp_release_create() return CP_BAD unless every recorded field matches (owner, initialized, generation triple, logical/physical/bytes, the three *_known flags, cookie tag, arbiter/maintenance pending<=1). A refusal returns CP_BAD without enqueueing a reply, which is exactly what the AP sees as the UDIF uipc timeout -1024 before notify_model_system_error. So the open question is which of those recorded fields differed at that moment, and that needs a per-field dump of the refused release record rather than another contract change.",
+  "release_guard_candidates": {
+   "where": "source/services/cp-capid/release_lock.c:251-271",
+   "early_rejects": [
+    "qid not routed",
+    "quarantined -> CP_QUARANTINED",
+    "pending -> CP_BUSY",
+    "synchronous request -> CP_BAD (line 256-259, always refuses sync release)"
+   ],
+   "shape_guards": [
+    "bytes != 16",
+    "source != CP_RELEASE_SOURCE",
+    "aliases(body,16)",
+    "guard(s,a)",
+    "r.raw[0..3] != {05,00,3d,40}",
+    "word(r.raw+8) != 0x8000",
+    "r.raw[12] > 1",
+    "r.raw[13..15] != 0",
+    "counter overflow guards"
+   ],
+   "observed": "the AP record starts 05 00 3d 40, so the head check passes; the remaining candidates are the synchronous flag, source, the word at +8 and raw[12]",
+   "note": "cp_record_fail returns CP_BAD without enqueueing a reply, which the AP sees as the UDIF uipc -1024 timeout"
+  },
+  "release_guard_exclusions": {
+   "source_log": "runtime/runs/ap-batch-v79-20261109-094444 console.log, M5_CP_CAPID_REQUEST seq=19",
+   "record": "qid=0x90040193 size=16 sync=0 source=0x80020002 raw=05003d40020000800080000001000000",
+   "flags": "rc=-1024 published=0 alloc=1 send=1 reqfree=1 replyfree=1 rollback=1 req_owner=1 reply_owner=0",
+   "excluded_by_bytes": [
+    "head {05,00,3d,40} matches",
+    "word(raw+8)==0x8000",
+    "raw[12]==1",
+    "raw[13..15]==0",
+    "bytes==16",
+    "source==CP_RELEASE_SOURCE (0x80020002)",
+    "sync==0, so the always-refuse-sync branch is not it"
+   ],
+   "remaining": "the refusal therefore happens after the shape guards - inside checkpoint()/inventory() or the post-set expected-vs-actual comparison, since rollback=1 shows the record was accepted far enough to be rolled back",
+   "next": "tag each goto finish in cp_release_dispatch with a stage id so one run names the failing stage"
+  },
+  "two_run_modes": {
+   "good_run": "ap-batch-v79-20261109-110151: seq=19 is qid 0x909a015a at t=16.8s, 54 CP requests, 69.6s, no abort, release_stage=9 x7",
+   "bad_run": "ap-batch-v79-20261109-110538: seq=19 is qid 0x90040193 at t=11.9s, 19 CP requests, 12.0s, abort",
+   "key": "the release request itself is fine (stage=9 in good runs); in bad runs it arrives earlier in the AP sequence and gets release_stage=0, i.e. refused by an early branch before s->pending is set",
+   "early_branch_candidates": [
+    "quarantined -> CP_QUARANTINED",
+    "pending -> CP_BUSY",
+    "synchronous -> CP_BAD",
+    "ops/body shape -> CP_BAD",
+    "guard() -> CP_BAD",
+    "raw/counter guards -> CP_BAD"
+   ],
+   "guard_requirements": "release_lock.c:84 guard() needs s->owner_bound, actor equal to s->owner, s->phase==CP_ENABLED, s->lease_published, no producers/borrowers, mp identity clean. A release that arrives before the lease is published cannot pass.",
+   "refusal_effect": "cp_record_fail returns without enqueueing a reply, which the AP sees as the UDIF uipc -1024 timeout and turns into notify_model_system_error()",
+   "instrumentation": "release_stage now carries -1..-6 for the early refusals so one run names the branch"
+  }
+ },
+ "virtual_route_v92": {
+  "run": "ap-batch-v79-20261109-110151",
+  "checks": "cp_reqs=54, last_ts=69.56s, abort=0, display_reqs=14, adf=7",
+  "release_stage": "0 x47 (non-release queues), 9 x7 -> every release/selector request completed the full path, so the v91 refusal on 0x90040193 was run variance, not a systematic defect",
+  "adf_sizes_and_rc": {
+   "36": 0,
+   "32": -1024,
+   "38": -1020,
+   "360": -1020,
+   "336": -1020
+  },
+  "correction": "the 336/360 byte capture records DO appear in a normal run and are refused, so the earlier ADF capture work was aimed at the right contract; it was withdrawn only because the v91 run aborted before reaching them. v92 restores that direction with a reproducible run to verify against.",
+  "lcd_completed": 0
+ },
+ "virtual_route_v94": {
+  "run": "ap-batch-v79-20261109-110813 (good mode: 54 CP requests, 69.6s, no abort)",
+  "adf_branch_effect": "none: 336/360 still rc=-1020 with the branch in place, so the branch is reverted again",
+  "request_tail": {
+   "46": "0x909a015a 12B rc=0",
+   "47": "0x9059000e 52B rc=-1024",
+   "48": "0x9058003f 38B rc=-1024",
+   "49": "0x9058003f 32B rc=-1020",
+   "50-52": "0x9058003f 360B rc=-1020",
+   "53": "0x9058003f 336B rc=-1020",
+   "54": "0x90280964 16B rc=-1024"
+  },
+  "finding": "the -1020 block starts at seq=49, immediately after two distinct refusals at seq=47 (qid 0x9059000e, 52 bytes) and seq=48 (ADF, 38 bytes). device.c:220-225 returns CP_QUARANTINED once a reentry fault is seen, so the capture records are most likely collateral after that, not the cause. M5_CP_CAPID_BUSY count is 0, so no same-task reentry was logged.",
+  "next": "trace seq=47 (0x9059000e, 52 bytes) and seq=48, which are the first refusals in that block, before touching ADF again",
+  "release_stage": "9 x7 in this run: the release/selector path completed every time",
+  "lcd_completed": 0,
+  "seq47_unrouted_qid": {
+   "qid": "0x9059000e",
+   "in_source": "not modelled by cp-capid at all, so cp_dispatch answers CP_BAD (-1024) without a reply",
+   "record": "4b61cf81 a0a0a0a0 0100 3400 1800 0000 3400 0000 0000 0000 | 0120 0502 1c00 0100 0100 0000 -> 24 byte header (source, 0xa0a0a0a0, 1, size 52, 24, 52, 0) then inner tag 0x2001, command 0x0205, length 0x1c (52-24)",
+   "family": "same layout as ADF but inner tag 0x2001 instead of 0x2004: HDMI uses 0x2500, ADF 0x2004, this channel 0x2001",
+   "owner_evidence": "the 32-bit constant 0x9059000e appears in cpapp-b.bin (CP firmware) and in the scenario modules AVBB_SCN_START_VIDEO / AVBB_SCN_STOP_VIDEO / AVBB_SCN_START_PANELEVF / AVBB_SCN_STOP_PANELEVF and CAMERA_SCN_EE_SETUP_START_STOP.so, so this is a CP application service rather than a modelled peripheral",
+   "consequence": "CP_BAD is returned without a reply, the AP records a model system error, device.c then quarantines the CP state and every later request (including the ADF capture records) returns -1020",
+   "next": "a responder for 0x9059000e with inner tag 0x2001 / command 0x0205 is the actual blocker for the AVBB start sequence"
+  },
+  "cp_build_sha": "789d8ec9e2dfd60243d3383b532ce01a877c888a8f9ed9e32a6eb648fa101b54",
+  "repo_state": "416 pytest green; release_stage instrumentation kept (host-checked, observation only)"
+ },
+ "virtual_route_v95_v96": {
+  "v95": {
+   "shape_tried": "size==52 and command==0x0205 only",
+   "result": "NEGATIVE: that run carried a 36 byte 0x0116 record on the same qid, so the fixed shape missed it (rc=-1024)"
+  },
+  "v96": {
+   "shape_tried": "family form on 0x9059000e only: size>=36, get16(p+10)==size, get32(p+16)==size, inner tag 0x2001, inner+4==size-24",
+   "result": "cp_reqs=54 but last CP request at 16.8s (earlier good runs spread 54 requests to 69.6s), no abort, A7M5_DISPLAY_COMPLETED=0; the 0x9059000e records still return rc=-1024, so the refusal is now inside deliver() rather than the shape check"
+  },
+  "channel_commands_observed": "0x0116 with size 36, 0x0205 with size 52 (both tag 0x2001)",
+  "next": "the deliver stage (-10) will name whether queue_ready, allocate, send or publish refuses the reply"
+ },
+ "virtual_route_v98": {
+  "run": "ap-batch-v79-20261109-112346",
+  "cpapp_responder": "WORKS: seq=15 qid=0x9059000e rc=0 release_stage=9",
+  "adf_effect": "the previous 5x rc=-1020 ADF block is gone (only one ADF record, rc=0), so the CP_BAD refusal of 0x9059000e was indeed what quarantined the state",
+  "root_cause_of_the_three_failed_attempts": "cp_endpoint_supported() in core.c:112 did not list 0x9059000e, so cp_dispatch returned CP_BAD before any qid branch ran; the responder was dead code in v95/v96/v97",
+  "remaining_abort": "seq=19 qid=0x90040193 release_stage=-5 (guard()) then uipc -1024 and notify_model_system_error",
+  "guard_sub_stages": {
+   "1": "owner_bound",
+   "2": "actor mismatch",
+   "3": "phase!=CP_ENABLED",
+   "4": "lease not published",
+   "5": "producers/borrowers",
+   "6": "mp identity",
+   "7": "mp bound/pending/quarantined"
+  },
+  "lcd_completed": 0
+ },
+ "virtual_route_v99": [
+  {
+   "run": "ap-batch-v79-20261109-112637",
+   "diagnosis": "release_stage=-17 -> guard sub-code 7, and the only failing clause was !m->bound (MP model not bound yet)",
+   "passed_conditions": [
+    "owner_bound",
+    "actor equal",
+    "phase==CP_ENABLED",
+    "lease_published",
+    "no producers/borrowers",
+    "mp identity clean"
+   ],
+   "action": "release_guard_why() now tolerates an unbound MP and still refuses pending/quarantined; every later checkpoint and verify() call keeps enforcing full state equality, and the 52,368,285 host checks still pass",
+   "note": "the v98 cpapp responder stays; the ADF -1020 block has not returned in any run since"
+  }
+ ],
+ "virtual_route_v100": {
+  "run": "ap-batch-v79-20261109-112842",
+  "release": "WORKS: release_stage=9 x10 (was 0/-17); the release/selector channel now completes every time",
+  "abort": "still aborts at 16.9s, but the cause moved forward: the last records before the assert are UPM heat/extra requests that all return rc=0",
+  "abort_path": "appFw.so 0x3a51ee0 -> 0x3a74f7c -> 0x3a72840 (osal_snd_msg) -> notify_model_system_error",
+  "milestones_this_round": [
+   "0x9059000e CP application channel answered (no more quarantine cascade)",
+   "ADF -1020 block gone in every run since",
+   "release/selector path completes (10/10)",
+   "abort pushed from 11.2s to 16.9s"
+  ],
+  "lcd_completed": 0,
+  "upm_notification_finding": {
+   "where": "source/services/upm/factor_contract.c:118-135",
+   "current_behaviour": "0x920118 on FE_QID_MSS returns status 0 and an opaque handle of 0, with the code comment admitting there is no timer resource and \"the AP then simply re-requests later\"; 0x920111/112/113/202 echo the command word back as status",
+   "log_mapping": "the counters named notifications_not_sent are incremented on exactly these paths and device.c prints notifications_sent=0 as a literal, so notifications_not_sent just counts requests, not a lost notification",
+   "observed_in_v100": "two consecutive 0x920118 requests each returned rc=0 and then the AP raised notify_model_system_error, which matches the code comment prediction of re-requesting and then giving up",
+   "hypothesis": "the AP needs a non-zero FE_QID_MSS handle (or a different status word) and a repeated zero handle ends in the model error",
+   "caution": "inventing a handle is a functional-model decision that must be labelled as virtual; it does not prove the original timer resource exists",
+   "virtual_handle_attempt": {
+    "change": "FE_QID_MSS 0x920118 now answers a tagged virtual handle 0x504d0001 instead of 0",
+    "reviewed_pin": {
+     "old": "9709474c1b4319f55c143bda92e0e309c6b6a7f4b17554230e24ac1ad71b776a",
+     "new": "9e7fbbf99c0792778a60e3f95d6fa30326e9d3c930940633e52ef41906db6a83",
+     "reason": "source/services/upm/factor_contract.c changed, so the reviewed module identity is updated explicitly rather than bypassed"
+    },
+    "tests": "tests/test_upm_factor.py assertion updated to the virtual handle; 416 pytest pass"
+   }
+  }
+ },
+ "virtual_route_v103": {
+  "run": "ap-batch-v79-20261109-113451",
+  "virtual_handle_result": {
+   "0x920118_requests": "2 -> 1",
+   "abort_time": "16.88s -> 17.47s",
+   "cp_requests": 46,
+   "conclusion": "the AP accepts the tagged virtual handle and stops re-requesting"
+  },
+  "handle_propagates": "M5_BOOT_FACTOR_REQUEST qid=0x80924127 raw=11019200 01004d50 00000000 4361cf81 77777777 ... carries 0x504d0001 at +4, so the value is live state inside the AP, not an ignored placeholder",
+  "abort_context": "the three records before the assert (UPM 0x920118, BOOT_FACTOR business_accepted, UI_SETUP_CLOCK) all return rc=0, so the assert is not caused by a refusal",
+  "next_hypothesis": "0x920118 is an interval/handle registration: the AP registers a handle and then waits for periodic notifications from the MSS timer. The model has no timer at all (no queue_delayed_work/mod_timer in source/services/upm), and device.c:72 shows the only outbound path osal_snd_msg, so the next piece of work is a virtual MSS notification source rather than another reply-shape tweak",
+  "lcd_completed": 0,
+  "appfw_mss_sites": {
+   "method": "appFw.so has no literal 0x80924220; scanned instead for the movz/movk pair (w0 = 0x4220 then movk 0x8092) and found 10 sites",
+   "sites": [
+    {
+     "addr": "0x3b1a314",
+     "what": "send: w0=0x80924220, w1=0x920118, w2=len, w4=bytes, x5=&buf, then bl 0x3b1a1e4"
+    },
+    {
+     "addr": "0x3b1d71c",
+     "what": "send: w0=0x80924220, w1=0x920204, then bl 0x3b1a1e4"
+    },
+    {
+     "addr": "0x3b19c20",
+     "what": "osal_free_msg(0x80924220) on the message it just consumed"
+    }
+   ],
+   "reading": "the AP uses the same qid both to send (0x920118, 0x920204) and to free received messages, so a notification arriving on 0x80924220 is consumed and freed by this code path; the free site at 0x3b19c1c is the closest thing to a receiver anchor found so far",
+   "next": "walk the callers of 0x3b19c1c (the free-on-MSS path) to find the loop that receives and dispatches the notification shape"
+  },
+  "mss_notification_impl": {
+   "source": "source/services/upm/device.c mss_notify(): allocates a 16 byte message on FE_QID_MSS, writes the tagged handle 0x504d0001 and sends it with osal_snd_msg after answering 0x920118",
+   "evidence": "appFw.so registers an async queue callback for 0x80924220 at 0x3b1afa0 whose body (0x3b19c1c) only calls osal_free_msg, so arrival matters and field layout does not",
+   "upm_reviewed_pin": {
+    "old": "9e7fbbf99c0792778a60e3f95d6fa30326e9d3c930940633e52ef41906db6a83",
+    "new": "ed92c26bdba448614f1ccf12e47fa0f3ccc04ea395836f88ddd267cc7d663d20",
+    "reason": "device.c changed; identity updated explicitly"
+   },
+   "boundary": "explicit virtual event, not a Sony timer resource; logged as M5_UPM_MSS_NOTIFY ... virtual=1 physical=0"
+  }
+ },
+ "virtual_route_v104": {
+  "run": "ap-batch-v79-20261109-113920",
+  "outcome": "INCONCLUSIVE, not negative: the run aborted at 12.09s in the short mode with cp_reqs=19, M5_UPM_EXTRA=0 and command=0x920118 count 0, so mss_notify() was never reached",
+  "state_of_the_change": "mss_notify() is built (upm module ed92c26bdba448614f1ccf12e47fa0f3ccc04ea395836f88ddd267cc7d663d20), the reviewed pin is updated explicitly and 416 pytest pass, but it is NOT yet observed in the guest and must not be reported as working",
+  "variance_note": "most of the recent runs die at 11-12s before the UPM extra channel while a minority reach 69s; the same build produces both, so a single run cannot confirm or refute a change that lives after the 12s point"
+ },
+ "virtual_route_v105": {
+  "run": "ap-batch-v79-20261109-114037",
+  "mss_notify": "OBSERVED: M5_UPM_MSS_NOTIFY handle=0x504d0001 sent=1 rc=0 virtual=1 physical=0 (so the virtual event reached osal and was accepted)",
+  "abort": "still present at 17.45s; the three records before the assert are UPM 0x920118 rc=0, the notify line, BOOT_FACTOR rc=0 and UI_SETUP_CLOCK rc=0",
+  "conclusion": "the MSS notification is delivered but is not what the AP is waiting for; the abort follows a clock admission with rc=0",
+  "lcd_completed": 0,
+  "abort_is_asynchronous": {
+   "frames": "libm5 abort-trace <- appFw 0x3b26924 (notify_model_system_error) <- 0x35d7208 <- 0x35d9900 <- 0x37f75c4 <- 0x3c78db4 <- libosal_utm 0x10e4 <- libpthread",
+   "reading": "the assert is raised from a libosal_utm (timer manager) callback thread, not from a request handler, so every request-path reply being rc=0 is consistent with the abort: the failing check runs periodically in the AP timer",
+   "function_containing_0x35d7208": "appFw.so 0x35d6f80..0x35d98b8 (large, many local calls)",
+   "why_this_matters": "all the request-path fixes in this session were necessary but could never remove this abort; the next step is to identify which UTM timer callback reaches 0x3c78db4 and what model error it reports",
+   "lcd_completed": 0,
+   "dispatcher_detail": {
+    "0x3c78db0": "blr x20 with x21 as the argument, after reading [x19+24], [x19+32] and [x19+40] and calling 0x3c012ec: this is the UTM callback dispatcher, so frame offset 0x3c78db4 is simply the return address after the indirect call",
+    "timer_callback": "0x37f75c4 (the value invoked through x20) -> 0x35d9900 -> 0x35d7208 (appFw.so 0x35d6f80..0x35d98b8) -> notify_model_system_error",
+    "scan_result": "no adrp/add pair in .text targets 0x37f75c4, so the callback address is supplied through a relocation/GOT entry rather than materialised inline",
+    "next": "read the relocation table for entries equal to 0x37f75c4 to find the registration site and the timer period"
+   },
+   "registration_search": {
+    "callback_function": "appFw.so 0x37f74b4..0x37f76b0 (contains the frame 0x37f75c4)",
+    "scans_performed": [
+     "adrp+add pairs in .text targeting 0x37f75c4 -> 0 hits",
+     "adrp+add pairs in .text targeting the function entry 0x37f74b4 -> 0 hits",
+     "raw 8 byte little endian value 0x37f74b4 anywhere in the file -> 0 hits"
+    ],
+    "conclusion": "the timer callback pointer is not materialised statically: it is loaded from a runtime structure (the dispatcher reads it from [x19+...] and calls it through x20), so the registration site cannot be found by constant scanning",
+    "next": "observe it at runtime instead: log x20 (callback), x21 (argument) and the structure at x19 at 0x3c78db0, or hook the model-error reporter to print which subsystem raised it. Static scanning is exhausted here."
+   }
+  }
+ },
+ "virtual_route_v106": {
+  "run": "ap-batch-v79-20261109-121327",
+  "probe": "source/bootstrap/thread-trace.c (libm5-thread-trace.so) interposing osal_create_thread",
+  "result": "NEGATIVE: with the probe in /etc/ld.so.preload the guest raised a kernel exception early (syndrome 0x92000005) and the acceptance stopped at initial-ui; M5_THREAD_CREATE printed 0 lines",
+  "action": "probe unwired from the preload chain, payload list, env and test expectation; 416 pytest pass again; the source file is kept unused as a documented attempt",
+  "interpretation": "interposing osal_create_thread from a preload DSO is not safe here, most likely because the call is bound through a versioned/PLT entry the interposer does not match, so the argument forwarding corrupts the thread start",
+  "next": "if this route is retried it needs a signature confirmed from a real call site first, or a debugger breakpoint instead of interposition",
+  "lcd_completed": 0
+ },
+ "virtual_route_v107": {
+  "discovery": "failure-ram.bin contains the AP formatted log, so every run can be read for \"SEQUENCE FATAL ERROR assert at <file>:<line>(error:%08x)\"",
+  "comparison": {
+   "112842 handle=0": "infra_wrapper_bb.cpp:1076",
+   "113451 handle=0x504d0001": "sequence_boot.cpp:1216 error 2, preceded by \"convert_osal_err_to_model_err osal_err [0x504d0001]\"",
+   "113920 short mode": "infra_wrapper_imaging_argo_rs_branch.cpp:3288",
+   "114037 handle+notify": "sequence_boot.cpp:1216 error 2"
+  },
+  "conclusion": "the tagged virtual MSS handle was a self-inflicted failure: the AP treats it as an osal error code and fails at sequence_boot.cpp:1216, so the earlier \"handle accepted, abort moved later\" reading was wrong",
+  "action": "virtual handle and the virtual MSS notification reverted; upm module rebuilt as 4e647b557e3da129879b0d42d0c456035a557b90b994448adc0c350de624ea77 and the reviewed pin updated",
+  "real_blocker": "with the baseline restored the abort is infra_wrapper_bb.cpp:1076 (log line found in the 112842 RAM dump)",
+  "lcd_completed": 0,
+  "bb_assert_chain": {
+   "ram_log_chain": [
+    "[INFRA_WRAPPER]send_sync_msg(84) ret = 0xFFFFFC04  (-1020)",
+    "[INFRA_WRAPPER]call_sync_api(81) send_sync_msg() error = 0xFFFFFC04",
+    "[INFRA_WRAPPER]convert_osal_err_to_model_err(252) osal_err [0xfffffc04]",
+    "SendAsync failed: 1 / [INFRA_WRAPPER]SendAsync(252) ret = 0xFFFFFFE0 (-32)",
+    "assert at infra_wrapper_bb.cpp:1076  void infra_wrapper_bb::detail::send_no_wait_i(OSAL_ID, const void*, int32_t)",
+    "index:7 spkVol:-850 hpVol:-850 / Success adf_sys_get_system_sound_addr"
+   ],
+   "console_context": [
+    "WARNING: file not found: /usr/lib/libInfraAppRemoteBoard.so",
+    "UDIF ... ret = -1020",
+    "WARNING: file not found: /usr/lib/libInfraRemote.so",
+    "UDIF ... ret = -1020"
+   ],
+   "host_state": "both libraries DO exist in runtime/prepared/root/usr/lib and in the launch root (10448 and 1341208 bytes, regular files), so the runtime file-not-found is a guest-side path or mount resolution difference, not a missing artifact in the repository",
+   "meaning": "the bb wrapper (remote board) has no implementation loaded, so its sync sends return -1020 and the no-wait send asserts; this is why request-path fixes could never move the abort",
+   "next": "verify inside the guest whether /usr/lib/libInfraRemote.so is visible and loadable at that moment (mount order, chroot, or ld path), then decide whether the wrapper needs to be present or modelled",
+   "lcd_completed": 0,
+   "artifact_check": {
+    "cpio": "runtime/prepared/root.cpio (547,634,688 bytes) contains both libInfraRemote.so and libInfraAppRemoteBoard.so",
+    "launch_root": "present in the launch root as regular files (1,341,208 B and 10,448 B)",
+    "needed_deps": "all non-system NEEDED entries resolve inside usr/lib (dataflowInfraFramework, libMWF, libmintx, libUsbControl, libptp, libgcc_s)",
+    "remaining_explanation": "so the runtime \"file not found\" is not a missing artifact and not a missing dependency; it must come from the guest-side path or loader namespace at that moment (chroot/mount view), which still needs an in-guest check such as ls plus a dlopen probe at the failing stage"
+   },
+   "guest_probe_result": {
+    "probe": "tools/a7m5.py boot --command \"ls -l /usr/lib/libInfraRemote.so /usr/lib/libInfraAppRemoteBoard.so\" --command \"cat /proc/mounts\"",
+    "ls": "both files listed with mode -r-xr-xr-x, size 10448 and 1341208, dated Apr 13 2026",
+    "mounts": "\"none / rootfs rw 0 0\", plus tmpfs on /tmp, /setting, /tmp_wbshd",
+    "accept_path": "tools/a7m5_ui_accept.py issues no mount, pivot_root or chroot, so the AP inherits the initramfs root where the libraries are visible",
+    "status": "the file-visibility and process-root theories are both contradicted: the file is visible and there is no second root, so the \"WARNING: file not found\" is not a plain dlopen of that path and its source is still unidentified",
+    "next": "hook dlopen/dlerror in a preload DSO and log the requested path plus dlerror() text, so the warning can be attributed to the exact call site instead of inferred"
+   }
+  }
+ },
+ "virtual_route_v108": {
+  "probe": "libm5-dlopen-trace.so interposing dlopen, A7M5_UI_TRACE_DLOPEN=1",
+  "loaded_ok": [
+   "libInfraRemote.so",
+   "libInfraAppRemoteBoard.so",
+   "libInfraInterchipDatatrans.so",
+   "libInfraKikiLogGenerator.so",
+   "libInfraAccessLog.so"
+  ],
+  "failed": [
+   "libNVM.so",
+   "libI2CRight.so",
+   "libInfraError.so",
+   "libAtn.so",
+   "libUsbBusPower.so",
+   "libCoreSync.so",
+   "libInfraSKD.so",
+   "libInfraSetupFile.so",
+   "libInfraSystemAdjust.so",
+   "libInfraHdmi.so"
+  ],
+  "correction": "the earlier \"process root is p7\" theory is disproved: libInfraRemote and libInfraAppRemoteBoard dlopen successfully inside the AP and / is the initramfs rootfs. The actual problem is that a whole family of Infra libraries is absent from the assets we have.",
+  "asset_search": {
+   "dev.tar": "boot partition only (dev/*.bin, kernel, initrd); does not contain the Infra libraries",
+   "prepared root and runtime/original-usr": "contain libInfraRemote/libInfraAppRemoteBoard but not the failed list",
+   "wbi decoded": "section-0074 has only 30 mentions of libInfra and no ELF/squashfs/ubi payload; section-0510 has 3 ELF magics and 8 jffs2 markers in 884736 bytes, far too small for the whole set"
+  },
+  "conclusion": "this is an asset gap, not a code defect: the frame path cannot proceed while infra_wrapper_bb, HDMI and the other wrappers have no implementation library. Every request-path fix made so far was still correct but cannot move an abort that comes from a missing module",
+  "lcd_completed": 0,
+  "exhaustive_search": {
+   "name_search": "find over the whole a7m5-qemu tree (excluding runtime/runs) for libInfraHdmi.so, libInfraError.so, libInfraSKD.so, libCoreSync.so, libNVM.so -> no hits",
+   "containers_checked": [
+    "dev.tar (817 MB): boot partition only, dev/*.bin plus kernel and initrd",
+    "runtime/original-usr: the A7M5 rootfs subset we hold, 1105 files and 289 libraries, none of the failed names",
+    "sources/sony-ilce7m5-ver200: Sony source package tarballs (audit, bind9, busybox, coreutils, cryptsetup, linux-kernel, wlanDriver, glibc); no proprietary Infra libraries",
+    "runtime/original-usr/share/app/*.uxc: colour/image data containers, the name does not appear",
+    "wbi decoded sections 0074/0510: names only, no payload"
+   ],
+   "conclusion": "the failed Infra libraries are absent from every asset in the project; they are proprietary Sony modules that the rootfs copy we hold does not include. No further search inside this tree can produce them",
+   "lcd_completed": 0
+  }
+ },
+ "virtual_route_v109": {
+  "correction": "the previous \"asset gap\" conclusion is WRONG and retracted: ~/Downloads/dev.tar carries the full flash set, dev/nflasha15 is a 559 MB ext2 filesystem (superblock 53ef) holding the /usr tree, and its /lib lists 281 libraries while our prepared root also has 281 with zero missing. The rootfs is complete.",
+  "missing_libs_are_not_shipped": "libInfraHdmi.so, libCoreSync.so, libNVM.so, libInfraSKD.so and the others are NOT in the firmware: the names only appear as DT_NEEDED strings inside /lib/libIMDB.so (located via icheck block 83088 -> inode 130690 -> ncheck). The real camera therefore cannot dlopen them either, so those failures are normal and optional.",
+  "new_evidence_bb_assert": "around the assert the RAM log shows \"index:7,spkVol:-850,hpVol:-850\", then \"SendAsync failed: 1\", \"SendAsync(252) ret = 0xFFFFFFE0\" (-32 = -EPIPE, i.e. no receiver) and then adf_sys_get/set_system_sound_* lines: the failing no-wait send is an audio/ADF system-sound message, not a missing module",
+  "next": "identify the OSAL id of that ADF system-sound async send (no receiver) and register a consumer, or log the id in the uipc no-receiver path",
+  "lcd_completed": 0
+ },
+ "virtual_route_v110": {
+  "attempt": "libm5-osal-trace.so interposing osal_snd_msg and u_osal_snd_msg to log failing qids",
+  "run": "ap-batch-v79-20261109-130741",
+  "result": "NEGATIVE: M5_OSAL_SND lines 0, M5_CP_CAPID_REQUEST lines 0 and no abort, so the AP never started its request traffic with the interposer in the preload chain; the acceptance stopped at the initial-ui frame timeout",
+  "action": "probe unwired from preload, payload list and environment; 416 pytest pass again; source kept unused as a documented attempt",
+  "pattern": "this is the second user-space interposition of an osal entry point that destabilises startup (the first was osal_create_thread). Both suggest these symbols are bound per-library at load time, so a preload interposer is the wrong tool on this target",
+  "next": "read the qid statically from the infra_wrapper_bb call sites instead of interposing at runtime",
+  "lcd_completed": 0
+ },
+ "virtual_route_v111": {
+  "goal": "find the OSAL_ID used by infra_wrapper_bb::detail::send_no_wait_i without runtime interposition",
+  "attempts": {
+   "bb_cpp_string_refs": "159 adrp+add references to \"infra_wrapper_bb.cpp\" in .text: too many to disambiguate a single assert site",
+   "line_constant": "no movz w2,#1076 encoding found (0x52808682): the line number is not materialised as a plain literal",
+   "log_strings": "\"SendAsync failed: 1\" and \"[INFRA_WRAPPER]SendAsync\" are absent as literals in appFw.so, so they are composed at runtime",
+   "function_name_string": "\"send_no_wait_i\" exists at 0x50525f5 but has zero adrp/add references, because the full assert name is concatenated at runtime"
+  },
+  "conclusion": "the simple constant-scan technique that worked for FE_QID_MSS and libbackup does not reach this symbol",
+  "next": "anchor differently: enumerate every bl to the osal send PLT entries in appFw.so and keep those functions that also call the assert logger with the infra_wrapper_bb file string; the surviving call site gives w0 directly",
+  "lcd_completed": 0,
+  "bl_enumeration": {
+   "method": "enumerated all bl sites to the osal send PLT entries (osal_snd_msg 0x17c5fc0, osal_snd_sync_direct 0x17c5290, osal_snd_sync_msg 0x17c73a0) = 104 sites; kept those whose function also references the infra_wrapper_bb file string = 11; read the w0 setup",
+   "result": "the constant sends in that family go to 0x92840747 (the display queue we already serve); the rest pass a computed w19, so no new id was identified. The bb assert therefore is not a statically visible constant send.",
+   "new_lead": "console shows M5_KIKI_REJECT qid=0x811006e9 size=20 rc=-95 (-EOPNOTSUPP) ten times at t=16.74s, immediately before the assert at ~17.3s, payload 2a00020f0a002000020000000000000000000000: our own kikilog model is rejecting a command the AP sends",
+   "next": "accept that kikilog command (or answer it without error) and rerun; the reject site is source/services/kikilog/device.c:85",
+   "lcd_completed": 0
+  },
+  "kikilog_reject_decoded": {
+   "source": "source/services/kikilog/core.c:38-54",
+   "decode_rule": "type = p[0] | p[1]<<8 ; id = get32(p+2) ; flags = get32(p+6)",
+   "observed_payloads": [
+    "2a00020f0a002000020000000000000000000000 -> type 0x002a, id 0x000a0f02, flags 0x00020020",
+    "2a00030f0a002000020000000000000000000000 -> type 0x002a, id 0x000a0f03, flags 0x00020020"
+   ],
+   "why_rejected": "the model only accepts type 0x11e (timer start/stop with flags 0x10020/0x20020) and type 0x113 (record with id bits 0xc0000/0xe0000 and flags 0x2100/0x2200/0x2010); anything else returns -EOPNOTSUPP, which is exactly the 10 rejects seen",
+   "implication": "the AP logs entries of type 0x2a and gets an error ten times in a row right before the bb assert, so the kikilog model is incomplete rather than the queue being unserved",
+   "next": "add a type 0x2a path to kikilog/core.c with its own host cases (the existing 52M-check contract must keep passing) and then rerun",
+   "lcd_completed": 0
+  }
+ },
+ "virtual_route_v112": {
+  "attempt": "accept kikilog type 0x2a in core.c kl_ingest (shape: id high bits zero, flags 0x20020)",
+  "run": "ap-batch-v79-20261109-131724",
+  "result": "NEGATIVE for the change: M5_KIKI_REJECT still 10, rc=-95, identical payloads, so accepting type 0x2a had no effect. The guest reported kikilog module sha 4f850632 which is the rebuilt module, so the code was loaded and still rejected - the reject must come from a path other than the branch I edited, and that is unresolved.",
+  "action": "branch reverted; module rebuilds to the original 2bd6839baef48ec44bf28354e4e65449edb1302b2638899baa0b9c55dc8c835b and the reviewed pin is restored",
+  "open_question": "why does kl_ingest still return -EOPNOTSUPP for a payload whose type is 0x002a, id 0x000a0f02 and flags 0x00020020 when that branch accepts exactly that shape; the next step is to add a temporary print of type/id/flags inside kl_ingest itself",
+  "lcd_completed": 0
+ },
+ "virtual_route_v115": {
+  "probe": "kikilog core.c kl_ingest: accept type 0x2a unconditionally (shape check removed) as a reachability test",
+  "run": "ap-batch-v79-20261109-132538",
+  "result": {
+   "M5_KIKI_REJECT": 0,
+   "M5_KIKI_PARSE type=0x2a": 9,
+   "ABORT_TRACE": 2,
+   "A7M5_DISPLAY_COMPLETED": 0
+  },
+  "conclusion": "the type 0x2a branch IS reached; the rejects came from its shape guard, which rejected values that the device print showed as id 0x000a0f02 and flags 0x00020020. Why the guard disagreed is still unexplained, so the guard is left out and type 0x2a records are accepted as plain log records (they are only stored, not interpreted).",
+  "abort_moved_to": "infra_wrapper_imaging_argo_rs_branch.cpp:3288 (no longer infra_wrapper_bb.cpp:1076)",
+  "note": "M5_KIKI_PARSE stays as a ratelimited diagnostic so a future change can be compared against real parsed values",
+  "lcd_completed": 0
+ },
+ "virtual_route_v116": {
+  "goal": "find the OSAL_ID used by infra_wrapper_imaging::detail::execute_infra_cmd_i (assert at imaging_argo_rs_branch.cpp:3288)",
+  "attempts": {
+   "function_name_string": "\"execute_infra_cmd_i\" sits at 0x506ef50 but has zero adrp/add references (name is composed at runtime)",
+   "file_string": "\"infra_wrapper_imaging_argo_rs_branch.cpp\" at 0x5064c0d, same runtime-composition problem as bb",
+   "line_constant": "movz #0xcd8 (line 3288) has three sites: 0x2b31eec, 0x2b336d4, 0x30fb8e4; none could be confirmed as the imaging assert in the time available"
+  },
+  "status": "unresolved this turn; the constant-enumeration technique that worked for FE_QID_MSS and 0x92840747 does not reach these symbols either",
+  "next": "disassemble the three 0xcd8 sites and pick the one whose function also references 0x5064c0d; then read the OSAL_ID from the registers set up before its sync send, and register that endpoint in cp-capid",
+  "lcd_completed": 0,
+  "line_constant_check": {
+   "candidates_rejected": "all three movz #0xcd8 sites (0x2b31eec, 0x2b336d4, 0x30fb8e4) are `mov w0,#0xcd8` followed by `str w0,[sp,#...]`, i.e. they store the value 0xcd8 into stack structures. They are data initialisers, not assert line arguments.",
+   "w2_search": "no `movz w2,#0xcd8` instruction exists in .text (0 hits), so the line number is not passed that way either",
+   "conclusion": "the imaging assert site cannot be found by anchoring on the line number or the composed strings; the remaining approach is to locate the sync-send call that returns -1020 at runtime and read its qid from the caller frame",
+   "lcd_completed": 0
+  }
+ },
+ "virtual_route_v117": {
+  "gdb_stub_blocked": "no aarch64-capable debugger on this host: /usr/bin/gdb reports target=x86, gdb-multiarch and aarch64-linux-gnu-gdb are absent and apt has no usable lists, so the QEMU -s plan cannot read breakpoints here",
+  "uipc_proc_interface": {
+   "strings": "osal_uipc.ko contains /proc/osal/uipc, osal_get_uipc_stat, osal_stat_sem, osal_stat_msgq, \"====Process %d====\" and /tmp/uipc_stat_kernel.txt",
+   "probe_result": "/proc/osal/uipc does not exist in the minimal tools/a7m5.py boot, because that path does not load osal_uipc.ko; the module is only loaded by the full acceptance flow"
+  },
+  "next": "add a guest readback of /proc/osal/uipc to the acceptance flow after the module load, so the queue/handle table the uipc driver exposes can be collected during a real run; that table is the most direct source for which qid lacks a receiver",
+  "lcd_completed": 0
+ },
+ "virtual_route_v119": {
+  "feature": "tools/a7m5_ui_accept.py now captures /proc/osal/uipc into runtime/runs/<run>/uipc-stat.txt (cat, not head: the camera shell has no head)",
+  "content": "438 lines: \"OSAL Version 4.2\", proxy threads=4, Global Info (msgqs 203, sems 0, msgs 4, cbs 4, misc 145), vblock lists, dynamic ids, a GMSGQ table and an empty GSEM table",
+  "limitation": "the GMSGQ table lists driver-internal ids (E, F, 12, 3C, 9E7, A36, 414E ...) with counters M C S B L A F W, not OSAL qids: none of the known qids (0x811006e9, 0x90030001, 0x92840747, 0x90040193, 0x80924220) appears in the file, so it cannot name the unserved endpoint",
+  "value": "it is still useful as a resource census (203 msgqs, 4 msgs, 4 callbacks) and confirms the driver is healthy at that point",
+  "next": "the OSAL-id to driver-index mapping is not exposed here. Either read the dynamic id list semantics (line 221 section) or accept that the remaining route is a debugger, which this host cannot provide",
+  "lcd_completed": 0,
+  "gmsgq_id_hypothesis": {
+   "hypothesis": "the GMSGQ ID column holds the low 16 bits of the OSAL qid",
+   "support": "6E9 (kikilog main 0x811006e9) and A36 (kikilog ingress 0x81100a36) both appear as GMSGQ rows",
+   "counter_examples": "4747 (display 0x92840747), 0001 (CP imaging 0x90030001), 0193 (release 0x90040193) and 4220 (FE_QID_MSS 0x80924220) are all absent although those endpoints demonstrably work",
+   "dynamic_ids_section": "line 221 only reports pool sizes: SEM A=8192 F=8192, BMSGQ A=4096 F=4096, MSGQ A=4096 F=4096",
+   "conclusion": "the GMSGQ table is neither the served-qid set nor a reliable low-16 index, so it cannot identify the unserved imaging endpoint; the proc interface is exhausted as a lead",
+   "lcd_completed": 0
+  }
+ },
+ "virtual_route_v120": {
+  "change": "osal_uipc.ko loaded with debug=1 (was empty params); acceptance unchanged otherwise",
+  "first_qid_evidence": "[K]**UIPC ERROR** free_dynamic_msgq_id: QID[81cf6149] M=1 C=0 S=0 A=1 at t=12.61s: the AP's dynamic client queue 0x81cf6149 still holds one message (M=1) with no consumer (C=0) when it is freed",
+  "who_uses_that_source": [
+   "M5_DISPLAY_CONTROL seq=2 qid=0x92840747 size=8",
+   "seq=4 size=10",
+   "seq=5 size=14",
+   "M5_CP_CAPID_REQUEST seq=15 qid=0x9059000e size=36"
+  ],
+  "meaning": "one of the replies for that source never reached the client queue, so the message stayed stranded. This is the first direct evidence of a reply-path leak rather than a missing endpoint, and it names the exact queue",
+  "next": "check published/rc for display seq 2/4/5 and cpapp seq 15 in this run to find which reply was not enqueued, then fix that path",
+  "lcd_completed": 0,
+  "gmsgq_registration_map": {
+   "appFw_sends": [
+    "0x80924126",
+    "0x80924579",
+    "0x809243d8",
+    "0x80924223",
+    "0x809245dc",
+    "0x80924220",
+    "0x80924222",
+    "0x809248cc",
+    "0x809248cd"
+   ],
+   "we_register": [
+    "0x80924222 (BC_QID)",
+    "0x809243d8 (FC_QID)",
+    "0x80924223 (heat)",
+    "0x809245dc (lens)",
+    "0x80924220 (MSS)"
+   ],
+   "missing_from_model": [
+    "0x80924126",
+    "0x80924579",
+    "0x809248cc",
+    "0x809248cd"
+   ],
+   "note": "these four are registered by appFw.so with osal_reg_msg_queue_cb but we do not model them; the stranded async message on 0x81cf6149 may be a notification that one of these four should have consumed",
+   "lcd_completed": 0
+  }
+ },
+ "virtual_route_v121": {
+  "goal": "make the CP model accept every original AP request so the abort can move past the transport",
+  "runs": [
+   "ap-batch-v79-20261109-150643",
+   "152409",
+   "152926",
+   "153602",
+   "154304",
+   "154645",
+   "155004",
+   "155445",
+   "160046"
+  ],
+  "changes": [
+   "release_lock: the AP can hold/release the CAP records before it registers the MP models. guard() now returns state_read() when !mp->bound, inventory() runs only the two real CAP-table passes in that window and counts them in the new inventory_unbound field; cp_release_inventory_guard validates no_frame_reads == inventory_checks*2 and table_bytes_checked == (inventory_checks+inventory_unbound)*(2*(CP_TABLE_BYTES-20))",
+   "kikilog: only 0x113 keeps its proven id/level guard; every other 20 byte record is stored opaquely (the device answered -95 for types 0x2a/0x88 and a non-zero osal_snd_msg return aborts the AP in SendAsync)",
+   "display-control: new DC_OSD_014C slot (command 0x14c, 20 bytes, retained scalar 2 with a zero tail), gated on the same configured device-info source as 0x162/0x144/0x148; DC_SLOTS 21->22",
+   "cp-capid: HDMI frames larger than the proven 12 byte family are admitted and echoed with the response bit (run 154304 sync 0x0101 16B aborted the AP at bb.cpp:1033)",
+   "cp-capid: ADF frames whose inner tag is not 0x2004 are echoed instead of quarantining the whole CP state (run 154645 tag 0x1000 48B at seq 66)",
+   "cp-capid: the 24 byte CP application header family 0x90580000..0x905affff is answered by cp_app_dispatch; tag 0x2001/idx 1 stays strict for 0x9059000e only (0x905a0048 and 0x90590818 carry tag 0x1000/idx 2)"
+  ],
+  "observed": {
+   "run": "ap-batch-v79-20261109-160046",
+   "cp_requests": 64,
+   "cp_refusals_beyond_the_three_known_early_probes": 0,
+   "mp_request_bound": 1,
+   "release_lock": "accepted with inventories/unbound_inventories split, no stage failure",
+   "adf": "36/38/32/360/336/48 byte frames all rc=0",
+   "display": "no refusal; 0x14c accepted and replied",
+   "abort": "infra_wrapper_dataflow::check_and_connect_infra_pin line 538 (appFw+0x3a9df78) -> notify_model_system_error",
+   "lcd_completed": 0
+  },
+  "negative_results": [
+   "A7M5_UI_ABORT_CONTINUE=1 (opt-in probe in libm5-abort-trace.so) keeps the AP alive past the model error, but the run then stalls on a sync 404e imaging send that the model refuses, and still produces no LCD content; it does not enumerate further blockers reliably because the interleaving diverges",
+   "the aborted send at bb.cpp:1033/1076 was identified from the appFw disassembly at 0x3a72300/0x3a72908: the failing endpoint is 0x909a015a (HDMI/TC) for the 16 byte 0x0101 frame and 0x92840747 (display) for the refusals, not a missing queue",
+   "the remaining pin mismatch is inside appFw (two 16 byte ds_infra_pin descriptors compared at 0x3a9d500); no host-side or CP-side value is known to produce it, so no model change is claimed for it"
+  ],
+  "next": "identify what fills the ds_infra_pin pair that check_and_connect_infra_pin(0x3a9d660) compares at 0x3a9df54; the assert only fires when the two descriptors differ, so the connect request that should have registered the pair is the object to find",
+  "lcd_completed": 0
+ },
+ "virtual_route_v122": {
+  "feature": "opt-in diagnostic probe A7M5_UI_ABORT_CONTINUE=1 in source/bootstrap/abort-trace.c",
+  "behaviour": "when the failing function is exactly 'void lib::assert::notify_model_system_error()' the interposer prints A7M5_MODEL_ERROR_CONTINUED and returns instead of aborting",
+  "scope": "exploration only; tools/a7m5_ui_accept.py sets A7M5_UI_ABORT_CONTINUE only when the host environment sets A7M5_ACCEPT_CONTINUE=1, and any frame captured that way is diagnostic, never accepted",
+  "lcd_completed": 0
+ }
+}

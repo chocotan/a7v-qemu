@@ -1,0 +1,22 @@
+{
+  "run": "runtime/runs/ap-batch-v79-20261110-124125",
+  "original015d_mode0_owned_control_consumed": true,
+  "original4000_failed_result_consumed": true,
+  "next_original_request": {
+    "command": "0x3003",
+    "request_bytes": 24,
+    "expected_reply_bytes_from_original_AP": 16,
+    "raw24": "000003302e00008000000000000000000000000000000000"
+  },
+  "original_assert_kept": true,
+  "shutdown": {
+    "pid": 2643615,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_home_verified": false,
+  "original_MENU_verified": false,
+  "physical_mode_transition_completed": false
+}

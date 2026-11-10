@@ -1,0 +1,15 @@
+{
+  "run":"ap-batch-v46-20261107-194823",
+  "goal":"original shooting home -> MENU -> return",
+  "WBI_or_fullboot":false,
+  "unified_build":{"pytest_passed":347,"subtests_passed":30,"warnings":1,"commands":16,"embedded_copies":28},
+  "compiled_modules":{"display":"262171ffcd636ad1cb5660a572a9dc0bca2bb34845296e8a400cd86751e50444","CP":"80c36711a5362656a7c85a3530d1ffe7cbe1e3f574525a46052d8156101acbd2"},
+  "TC_control":{"command":"0422","source":"81cf614a","raw10":"0d2022040a0001800100","native_rc":0,"committed":true,"published_reply":false,"request_owner":"freed","request_free_rc":0,"reply_alloc_or_send_called":false,"value_slot":10,"owned_full_u32":1,"independent_readback_rc":0,"constructor_progressed":true,"dynamic_source_release_direct_runtime_observation":false,"other_three_added_TC_controls_native_consumed":false,"physical_timecode_stepping_verified":false},
+  "MP":{"own_completion_observed":true,"evidence":"validation/batch-v46-mp-consumption.json"},
+  "next_original_failure":{"source_file":"sequence/sequence_media_start_inout.cpp","source_line":24,"function":"virtual void model::sequence_media_start_inout::run()","run_function":"appFw+390c878","terminal_notify_call":"appFw+390c944","actual_input_u32":0,"actual_status_u32":"0x19","status_cause":"lookup3aceafc returnedNULL before any media start message","lookup":"40B record array appFw+9dea3d0, count appFw+9dea650; matchrecord+0, controller qid record+c","registry_producer":"under investigation","NoCard_device_inventory_hypothesis_not_yet_proven":true},
+  "stack_inspection":{"record":"runtime/research/appfw-v46-fault/stack-inspection.json","correct_run_frame":"7fbbad77f0","input_address":"7fbbad7828","status_address":"7fbbad7830","first_wrong_callee_frame_pointer_read_preserved":true},
+  "launcher":{"app_command_attempted":true,"serial_acknowledged":false,"original_AP_execution_independently_proven":true,"old_skip_fullRAM_bug_fixed_and_native_preservation_observed":true},
+  "failure_RAM":{"bytes":4294967296,"sha256":"3e2b7024cb10ac9a2a0ebd98a5b6f1f811b2a55f3aa6e3f16f892dcea64f951c","main_full_readback_verified":true,"public_asset":false},
+  "shutdown":{"owner_pid":1298024,"QMP_quit":true,"returncode":0,"exited":true,"main_proc_absent_verified":true,"vm_signals_sent":[]},
+  "LCD_completed":0,"failure_LCD_nonzero_bytes":0,"original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false
+}

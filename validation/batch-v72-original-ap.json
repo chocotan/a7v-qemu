@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "sequence_boot_1158_passed_transport_abort_moved_to_1177",
+  "run": "ap-batch-v72-20261108-181538",
+  "change": "msg observer removed from the preload; app stderr redirected to the console (2>&1)",
+  "abort_trace": {
+    "reason": "assert:void lib::assert::notify_model_system_error():59:lib_assert.cpp:false",
+    "frames": [
+      "libm5-abort-trace.so+0x10b78",
+      "libm5-abort-trace.so+0x10d18",
+      "appFw.so+0x3b26924",
+      "appFw.so+0x35d7208",
+      "appFw.so+0x35d9900",
+      "appFw.so+0x37f75c4",
+      "appFw.so+0x3c78db4"
+    ]
+  },
+  "guest_ram_text": "[SEQ]...sequence_boot::run_i()(1177) assert at sequence/sequence_boot.cpp:1177(error:00000013); convert_osal_err_to_model_err(252) osal_err [0xfffffc04]",
+  "meaning": "the v69 step (1158 -> qid 0x809243d8, command 0x00920112, 72B) no longer blocks: with the queue registered the transport returns 0 and the sequence advances to step 1177 (qid 0x80924223)",
+  "app_stderr_note": "redirecting stderr to the console produced nothing: the [SEQ]/[INFRA_WRAPPER] lines are not written to fd 2",
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "shutdown": {
+    "qmp_quit": true,
+    "vm_signals_sent": [],
+    "exited": true
+  },
+  "ram_sha256": "a5f30cd0ec17f5b37a3f877420f1fc53436fc46b7381345ff6dbb3e89c39ca90"
+}

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "ap_assert_identified_sequence_boot_1158_missing_upm_sync_queue",
+  "run": "ap-batch-v69-20261108-174200",
+  "module_version": 21,
+  "module_sha256": "87b9306d933d779363e1d03295d29b8ef40c30bee2b73c0a92304b1c92a6f237",
+  "unified_host": {
+    "commands": 16,
+    "pytest_passed": 412,
+    "subtests_passed": 30,
+    "newc_payload_readbacks": 29,
+    "payloads_added": [
+      "libm5-abort-trace.so"
+    ],
+    "pytest_added": [
+      "tests/test_abort_trace.py"
+    ]
+  },
+  "abort_trace": {
+    "reason": "assert:void lib::assert::notify_model_system_error():59:lib_assert.cpp:false",
+    "console_lines_file": "abort-trace.txt",
+    "frame_lines": 10,
+    "module_offsets": [
+      "libm5-abort-trace.so+0x10b78",
+      "libm5-abort-trace.so+0x10d18",
+      "appFw.so+0x3b26924",
+      "appFw.so+0x35d7208",
+      "appFw.so+0x35d9900",
+      "appFw.so+0x37f75c4",
+      "appFw.so+0x3c78db4",
+      "libosal_utm.so+0x10e4",
+      "libpthread.so.0+0x7624",
+      "libc.so.6+0xd166c"
+    ],
+    "x29_chain_matches_unwind": true
+  },
+  "sequence_assert": {
+    "original_message": "[SEQ]void model::sequence_boot::run_i()(1158) assert at sequence/sequence_boot.cpp:1158(error:00000013)",
+    "fatal_message": "SEQUENCE FATAL ERROR assert at sequence/sequence_boot.cpp:1158(error:00000013)",
+    "model_error": 19,
+    "request": {
+      "qid": "0x809243d8",
+      "command": "0x00920112",
+      "bytes": 72,
+      "osal_return": -1020,
+      "osal_return_hex": "0xfffffc04",
+      "call_site": "appFw+0x35d85d0 -> 3a671a4 -> appFw+0x3b1dcb8",
+      "step_line": 1158
+    },
+    "error_table": {
+      "source": "appFw+0x3b18b48 (convert_osal_err_to_model_err), jump table at 0x5088df4 = {18,4,6,8,10,12}",
+      "mapping": {
+        "-1023": 16,
+        "-1022": 17,
+        "-1021": 18,
+        "-1020": 19,
+        "-1019": 20,
+        "-1018": 21
+      }
+    },
+    "ram_text_evidence": "message copies of the same lines found in failure-ram.bin; not host inference"
+  },
+  "missing_subsystem": {
+    "original_provider": "runtime/prepared/root/usr/kmod/upm.ko (never loaded in this environment)",
+    "registration": "k_upm_init_battery osal_reg_sync_msg_queue_cb 0x809243d8 (relocs 0x24738/0x24740 -> .text+0x22250)",
+    "handler_commands": [
+      "0x92000111",
+      "0x00920112",
+      "0x92000113",
+      "0x9200011c"
+    ],
+    "slot_rule": "body[28]: raw 1..3 -> slot 0..2, otherwise kernel default slot",
+    "reply_shape": "body[0] echoes the command, body+4 holds the 68-byte factor record",
+    "conclusion": "missing virtual powerManager/UPM sync service, not a CP, display or imaging rejection"
+  },
+  "cp_first_failure_empty": true,
+  "cp_rejections_present": false,
+  "display_completed_count": 0,
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "original_menu_verified": false,
+  "screenshot_available": false,
+  "ram": {
+    "sha256": "194e83c228ada00c8f3e55dcbde7f20d4a8e87e8e052d0fc827544aa04d52f2f",
+    "owner_pid": 3838018,
+    "qmp_quit": true,
+    "vm_signals_sent": [],
+    "exited": true
+  },
+  "not_proven": [
+    "the business meaning or any Sony value of the 72-byte factor record",
+    "0x9200011c stored-snapshot reply (rejected by the new model)",
+    "upm.ko sync queue 0x809241c2 (not implemented)",
+    "that -1020 also means 'queue exists without consumer'"
+  ]
+}

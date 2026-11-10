@@ -1,0 +1,55 @@
+{
+  "status": "original_shooting_HUD_displayed_MENU_blocked_by_actual_darker_blit",
+  "run": "runtime/runs/ap-batch-v79-20261110-134814",
+  "frame": {
+    "sequence": 200,
+    "epoch": 100,
+    "bitmap": 549485016280,
+    "source_physical": 9696637344,
+    "width": 640,
+    "height": 480,
+    "row_pixels": 640,
+    "format": 1,
+    "bytes": 614400,
+    "slot": 1,
+    "sha256": "62ce1bbdd8fc9013797c0e30591a9f8875183c02027b02ffcf8fe8417b47afa3",
+    "stage": "first-use-002-capture-001",
+    "raw_sha256": "5c4aa8a9dcae24dfd33a63cb79dc776fbbb3149cd188b1c710d7803845f3e63f",
+    "png_sha256": "5f500a35eef0fe1f34a17ec12147de86bf11297642f1868ca8ebda1137576751",
+    "nonzero_bytes": 25176,
+    "original_proxy_pixels": false,
+    "pixel_route": "original-MP-final-framebuffer",
+    "original_AP_rendered_pixels": true,
+    "physical_lcd_verified": false
+  },
+  "public_PNG": "original-shooting-home.png",
+  "original_AP_rendered_pixels": true,
+  "content_review": [
+    "NO CARD",
+    "J-FINE 14M",
+    "AF-S",
+    "shooting icons"
+  ],
+  "normal_first_use_ENTER": true,
+  "first_MENU_received": true,
+  "original_MENU_verified": false,
+  "new_first_failure": {
+    "operation": "original BitBlit mode2",
+    "sequence": 355,
+    "source_packet_SHA256": "3fb59be9817d47fdb72164f6f1eb4ddbeb2e423831e6d430a20dabb6e26983d7",
+    "received": 858,
+    "freed": 858,
+    "applied": 857,
+    "retained": 0,
+    "native_receiver_stopped": true
+  },
+  "original_asserts_unchanged": true,
+  "physical_ASIC_or_capture_verified": false,
+  "shutdown": {
+    "pid": 2707781,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  }
+}

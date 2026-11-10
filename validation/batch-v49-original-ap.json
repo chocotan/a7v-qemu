@@ -1,0 +1,14 @@
+{
+  "run":"ap-batch-v49-20261107-223153",
+  "goal":"original shooting home -> MENU -> return",
+  "unified_host":{"commands":16,"pytest_passed":409,"subtests_passed":30,"payload_readbacks":28,"pure_C_provider_undefined_symbols":[]},
+  "new_module":{"version":4,"ioctlABI":1,"bytes":142856,"sha256":"fb236ae07691c4a4cda9f95d1ae756cecbfc91436453b214cc795010d3575068"},
+  "startup":{"short_ASCII_lines":true,"shell_rc":0,"original_AP_executed":true},
+  "original_media_config":{"profile":"ui-media-simulated-v1","source_revision":2,"configured_records":2,"logical_ids":["7f4d0001","7f4d0002"],"attribute_indices_by_slot":[[8,39],[9,39]],"descriptor_class":"e100:/nondev/simulate:type9","independent_virtual_software_roles_not_physical_cards":true,"actual_read_multi_calls":16,"actual_copied_bytes":1024,"all16_slots_main_byte_compare":true,"active128B_sha256":"e433e7c08698c2ef7f04d67c56e26bf9e062348c3e93bb3dfc0002341800a64d","AP_selector0":["7f4d0001","7f4d0002"],"AP_selector8":["7f4d0001"],"AP_selector9":["7f4d0002"],"AP_selector39":["7f4d0001","7f4d0002"],"native_rebuilt_config_and_role_queries_verified":true,"sequence_object_three_IDs_direct_RAM_readback":false,"original_Default_notify_AP_consumption_and_senderfree_directly_verified":false,"NoCard_verified":false,"physical_media_or_filesystem_ready_verified":false},
+  "progress":{"old_media_lookup_error_callsite_no_longer_in_first_stack":true,"old_MP55B_and_TC0422_consumption_still_observed":true,"not_independent_new_feature_counts":true},
+  "remaining_first_fault":{"assertion":"lib_assert.cpp59 notify_model_system_error false (two original printed assertions)","app_bias":"7fc67d1000","original_APP_LRs":["3b26924","3a72318","3a75cd0","3a529a0","365e158","37f75c4","3c78db4"],"source_file_status_and_request_contract":"being boundedly investigated; do not assume old media19 or TC0422"},
+  "preservation":{"RAM_bytes":4294967296,"RAM_sha256":"5aa23a05a0ca6cc59e7fe5fd3321450c889789af0e9ff9cbdad0f35829d59906","main_full_readback_record":"runtime/research/ui-media-native-proof/ap-batch-v49-20261107-223153-ram-review.json","owner_pid":1548883,"QMP_quit_rc":0,"vm_signals_sent":[],"owner_gone_main_verified":true},
+  "console_sha256":"60f5e1e5ee6984c493e50b85e2e5171907090450fd778dd2a665e478ecbf72f4",
+  "LCD_completed":0,"failure_LCD_nonzero_bytes":0,
+  "original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false,"WBI":false,"fullboot":false
+}

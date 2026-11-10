@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "display_0162_accepted_sequence_boot_1375_passed_new_blocker_panel_out",
+  "run": "ap-batch-v76-20261108-190557",
+  "batch": {
+    "status": "passed",
+    "dtb_sha256": "57607ebf4bc09466821811b4b8cc00d2ea405d19f09b1280e261d75abbe80d68",
+    "pytest": 416,
+    "subtests": 30
+  },
+  "modules": {
+    "display_control": "e7e60fbc851ecfdc3a599ff4d91acf3fe2d125714ac323ea2f9b89e3f83bcba3",
+    "cp_capid": "5e24cfa6ee27ba2d2e3933b5fe72f8569c9b22130a49cd75800108081de6922f"
+  },
+  "display_0162": {
+    "implemented": true,
+    "admission": "device-info precheck + 640x480 geometry, same as 013A/0148/0144",
+    "host": "display host PASS, CP host 52,334,773 checks"
+  },
+  "progress": "sequence_boot:1375 passed; the boot sequence advanced",
+  "new_blocker": {
+    "assert": "infra_wrapper_bb.cpp:1105",
+    "frames": [
+      "appFw.so+0x3a71af8",
+      "appFw.so+0x3a7da14",
+      "appFw.so+0x3a51f20"
+    ],
+    "guest_text": "set panel out:monitor off[0]",
+    "meaning": "a panel-output display command is still unmodelled",
+    "builder": "appFw 0x3a7d8d8..0x3a7d8ec builds header 0d 20 18 01 | 16 00 01 80 (200d:0118, 22B) and calls the bb wrapper 3a71a28 at 0x3a7da10; the guest text is 'set panel out:monitor off[0]'",
+    "likely_cause": "display-control parse() admits 0x118 only as n==22 && p[8]==3 && p[9]<=1 && p[10]<=1 && zeros(p+11,6) && p[17]<=2 && !p[18] && tail bytes <=1; the monitor-off variant likely violates one of these field constraints, so the request is rejected with DC_BAD and the wrapper asserts at infra_wrapper_bb.cpp:1105"
+  },
+  "next": [
+    "capture the exact 22B 200d:0118 payload for the monitor-off variant (provider log or RAM raw) before widening parse(), so the admission is evidence-based rather than guessed",
+    "model the panel-output command (200d:0144/015a family) in display-control with its selfcheck/fixture updates",
+    "A7M4 route attempt: allow backup.ko in the keep list and load the original upm.ko in the gated environment (the minimal boot already proved osal_uipc/backup/utimer do not load there, only osal_utm does)"
+  ],
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "lcd_completed": 0
+}

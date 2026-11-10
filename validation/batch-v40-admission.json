@@ -1,0 +1,18 @@
+{
+  "run": "ap-batch-v40-20261107-152107",
+  "app_started": false,
+  "original_core_modules_rc0": 5,
+  "failure": "prebuilt libmonitor.so absent at /tmp/a7m5-ui",
+  "cause_source": "guest /init mounts tmpfs over /tmp; newc payload had been stored below that mountpoint",
+  "fix": "stage at /a7m5-payloads; guest copies to /tmp after init; verify every digest",
+  "console_sha256": "8ae49bfcabcc15f01bf1cc32a9e4ed7861da06b998c857749485108422c303e7",
+  "shutdown": {
+    "pid": 756302,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_lcd_verified": false,
+  "original_menu_verified": false
+}

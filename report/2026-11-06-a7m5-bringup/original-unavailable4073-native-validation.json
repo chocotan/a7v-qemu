@@ -1,0 +1,21 @@
+{
+  "run": "runtime/runs/ap-batch-v79-20261110-113809",
+  "original302c_and4073_failed_results_consumed": true,
+  "actual_markers": [
+    "[   53.135517] M5_CP_IMAGING_UNAVAILABLE seq=116 command=0x302c cookie=0x8000002e status=0xf001 prepares=1 controls=0 virtual=1 not_Sony_data=1 prepared=0 downstream_applied=0 frames=0 rc=0",
+    "[   53.136048] M5_CP_IMAGING_UNAVAILABLE seq=117 command=0x4073 cookie=0x8000002e status=0xf001 prepares=1 controls=1 virtual=1 not_Sony_data=1 prepared=0 downstream_applied=0 frames=0 rc=0"
+  ],
+  "prepared": false,
+  "downstream_applied": false,
+  "original_AP_continued_to": "4063 2700-byte one-way aggregate",
+  "next_original_assert_retained": true,
+  "shutdown": {
+    "pid": 2231959,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_home_verified": false,
+  "original_MENU_verified": false
+}

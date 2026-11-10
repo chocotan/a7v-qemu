@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "original_ap_consumed_imaging_param_family_then_hdmi_0127_refused",
+  "run": "ap-batch-v65-20261108-145518",
+  "module_version": 19,
+  "module_sha256": "a32e5ea13957a1910fafa3ca154381d2c392acd1d7146fbe05db7efc8d5232d6",
+  "imaging_params": {
+    "revision": 6,
+    "writes": 6,
+    "last_command": 16635,
+    "nonzero_count": 0
+  },
+  "imaging_counters": {
+    "accepted": 19,
+    "handler_effects": 19,
+    "readbacks": 38,
+    "dirty_revision": 17
+  },
+  "selector4037": {
+    "lease_generation": 1,
+    "instance_generation": 1,
+    "resource": 18446743798842081024,
+    "initial_writes": 26,
+    "initial_readbacks": 26,
+    "readbacks": 6,
+    "accepted": 3,
+    "origin": 1431524151,
+    "enabled": 1,
+    "initialized": 1,
+    "last_index": 13,
+    "tail_pending": 1,
+    "event_sent": 0,
+    "resource_completed": 0,
+    "used": [
+      {
+        "index": 4,
+        "flag_known": 1,
+        "token_known": 1,
+        "flag": 0,
+        "token": 2147483663,
+        "revision": 1
+      },
+      {
+        "index": 13,
+        "flag_known": 1,
+        "token_known": 1,
+        "flag": 0,
+        "token": 2147483667,
+        "revision": 1
+      },
+      {
+        "index": 18,
+        "flag_known": 1,
+        "token_known": 1,
+        "flag": 0,
+        "token": 2147483658,
+        "revision": 1
+      }
+    ]
+  },
+  "release": {
+    "accepted": 7,
+    "reply_enqueued": 7,
+    "request_retired": 7,
+    "inventory_checks": 20,
+    "no_frame_reads": 40,
+    "table_bytes_checked": 655360,
+    "requested": 32768,
+    "suppressed": 0,
+    "effective": 32768,
+    "resource_completed": 0
+  },
+  "next_failure": {
+    "sequence": 46,
+    "qid": 2426011994,
+    "source": 2177851674,
+    "command": 295,
+    "size": 12,
+    "error": -1024,
+    "request_free_rc": 1,
+    "published": 0,
+    "raw": "002527010c00010016012a80"
+  },
+  "kernel_packet_body": "002527010c00010016012a80",
+  "original_param_prestate_verified": false,
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "original_menu_verified": false,
+  "display_completed_count": 0,
+  "screenshot_available": false,
+  "ram": {
+    "bytes": 4294967296,
+    "sha256": "1de619fcacc6c5e99d3dfa0ea36ff9f5047511a5762fd24f0f9483b41eafe336",
+    "owner_pid": 2928379,
+    "qmp_quit": true,
+    "vm_signals_sent": [],
+    "owner_gone": true
+  },
+  "unified_commands": 16,
+  "module_copies": 28,
+  "pytest": 411,
+  "subtests": 30,
+  "host_checks": 52098627
+}

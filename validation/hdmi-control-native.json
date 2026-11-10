@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "run": "ap-v38-20261107-110958",
+  "console_sha256": "ad92ec106a3bda4afc5e4ff813d7f82b8552dc6a9e32a13570f8e53dc6777a02",
+  "explicit_profile": "disconnected-control-v1",
+  "owned_objects_created": 7,
+  "owned_bindings_verified": 4,
+  "native_adf_reply_and_request_free_zero": true,
+  "native_premium_reply_and_request_free_zero": true,
+  "premium_before": [
+    0,
+    0
+  ],
+  "premium_after": [
+    1,
+    1
+  ],
+  "adf_format_written_and_read_back": 0,
+  "request_lines": [
+    "0x0000007fc8f4bc00: [  155.441364] M5_CP_CAPID_REQUEST seq=8 qid=0x9058003f source=0x81cf6147 ptr=ffffff80d001f000 reply=ffffff80d01ff8c0 size=36 raw=4761cf81a0a0a0a00100240018000000240000007f000000042004030c00010000000000 tgid=443 sync=0 rc=0 published=1 req_owner=4 reply_owner=3 alloc=0 send=0 reqfree=0 replyfree=1 rollback=1 table_uncertain=0 setter=0 readback=0 control_before=0/0/0 control_after=0/0/0 control_uncertain=0",
+    "0x0000007ff781b6b8[  155.442066] M5_CP_CAPID_REQUEST seq=9 qid=0x909a015a source=0x81cf6147 ptr=ffffff80d01ff8c0 reply=ffffff80d01ff840 size=12 raw=002502010c00010001000000 tgid=443 sync=0 rc=0 published=1 req_owner=4 reply_owner=3 alloc=0 send=0 reqfree=0 replyfree=1 rollback=1 table_uncertain=0 setter=0 readback=0 control_before=0/0/0 control_after=1/1/0 control_uncertain=0"
+  ],
+  "original_AP_reply_free_return_directly_observed": false,
+  "native_CP_constructor_executed": false,
+  "physical_HDMI_verified": false,
+  "connected_event_generated": false,
+  "external_frames_generated": 0,
+  "original_lcd_verified": false,
+  "original_main_menu_verified": false,
+  "first_exception_context": "AppFw/libObj d0d38 InputEvent list traversal of -1; DMM causal link not assumed from interleaved printing",
+  "shutdown": {
+    "pid": 230999,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  }
+}

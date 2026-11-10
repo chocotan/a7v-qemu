@@ -1,0 +1,33 @@
+{
+  "run": "ap-batch-v43-20261107-165914",
+  "scope": "local isolated original AP home/MENU batch; no physical camera or SD",
+  "unified_host_regression": {"passed": 179, "subtests_passed": 30, "build_and_gate_commands": 16, "embedded_payload_copies_verified": 28},
+  "native_module_admission": {"modules": 17, "all_returncode_zero": true, "CP7_runtime_assets_hashed": 9, "MP_profile_enabled": true},
+  "virtual_version": {
+    "compatibility_version": "2.00", "original_installed_product_version_verified": false,
+    "original_reader_consumed": true, "native_qid": "0x832f0a18",
+    "app_caller": "appFw.so+0x3b18514", "source": "0x80870257", "transport_returncode": 0,
+    "raw_reply_12B": "010000000000020000000000", "old_current_version_assertion_observed": false
+  },
+  "MP_snapshot_transaction": {
+    "CP7_sha256": "9ac5bf45a471cc8445b907cb57a87f7b01f2363270744cbe6cfd62717d74badc",
+    "profile": "virtual-ui-sparse-models-v1", "registered_models": [7,10,11,12], "bytes": 55,
+    "model_mask": "0x1c80", "registry_revision": 2, "native_request_8B": "0000000008000000",
+    "source": "0x831f09d1", "qid": "0x929009cf", "request_sequence": 1,
+    "internal_allocate_rc": 0, "reply_allocate_rc": 0, "preflight_control_rc": 0,
+    "result": -1018, "published": false, "send_called": false, "internal_free_rc": 0, "reply_free_rc": 0,
+    "external_request_free_called": false, "external_request_owner": "caller",
+    "flag_before": 0, "flag_after": 0, "flag_rollback_rc": 0,
+    "control_state_before": 1, "control_state_after": 1,
+    "internal_enqueued": false, "direct_control_consumer_executed": false,
+    "original_AP_snapshot_consumed": false, "original_AP_local_event4_observed": false,
+    "queue_raw_words": null, "queue_rejection_under_investigation": true
+  },
+  "first_original_failure": {"file": "lib_backup.cpp", "line": 68, "function": "model::language_dst_t lib::backup_get_language_dst(int32_t)", "exact_Backup_ID_and_enum_under_investigation": true},
+  "original_LCD_completed": 0, "failure_LCD_nonzero_bytes": 0,
+  "original_ap_verified": false, "original_lcd_verified": false, "original_menu_verified": false, "capture_verified": false,
+  "failure_preservation": {"bytes": 4294967296, "sha256": "6b961ce8e6b6e510f4875c0a19242c65a68a5b89e080c5f450431ad390ea67be", "main_full_readback_verified": true, "public_asset": false},
+  "shutdown": {"owner_pid": 989867, "QMP_quit": true, "returncode": 0, "exited": true, "main_proc_absent_verified": true, "vm_signals_sent": []},
+  "dev_tar_sha256_main_full_readback": "9c9a946b5197344febab3f729cf4576e01f4b2a8aeaedaa31ea6a8a2acd857f9",
+  "v42_module_identity_correction": {"basis": "original v42 per-file guest readback, not an inferred equivalence", "v42_audio_sha256": "1e08f4556202851b3d01a61cd2910419f10d5f406ff9484b8d3babd277502c1c", "v42_CP6_sha256": "12c9d1855e2fc733ea8349275ab1f85da2c8e68570e2c8a81e4c972c8c1736e5", "fad04_audio_belongs_to_v41": true}
+}

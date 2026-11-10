@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Build probe only; not linked into the module. */
+#include <linux/module.h>
+#include <linux/sched.h>
+#include <linux/stddef.h>
+#include "core.h"
+#include "native_abi.h"
+#include "table_lease.h"
+#define FIELD(name,value) const unsigned long name=(value)
+FIELD(cp_module_size,sizeof(struct module));
+FIELD(cp_module_init,offsetof(struct module,init));
+FIELD(cp_module_exit,offsetof(struct module,exit));
+FIELD(cp_task_tgid,offsetof(struct task_struct,tgid));
+FIELD(cp_task_mm,offsetof(struct task_struct,mm));
+FIELD(cp_task_group_leader,offsetof(struct task_struct,group_leader));
+FIELD(cp_task_start_time,offsetof(struct task_struct,start_time));
+FIELD(cp_task_start_boottime,offsetof(struct task_struct,start_boottime));
+FIELD(cp_task_self_exec_id,offsetof(struct task_struct,self_exec_id));
+FIELD(cp_task_canary,offsetof(struct task_struct,stack_canary));
+FIELD(cp_public_size,sizeof(struct cp_public_ops));
+FIELD(cp_public_sync,offsetof(struct cp_public_ops,sync_send));
+FIELD(cp_lease_size,sizeof(struct s2_cap_lease));
+FIELD(cp_lease_generation,offsetof(struct s2_cap_lease,generation));
+FIELD(cp_lease_logical,offsetof(struct s2_cap_lease,logical));
+FIELD(cp_lease_physical,offsetof(struct s2_cap_lease,physical));
+FIELD(cp_lease_bytes,offsetof(struct s2_cap_lease,bytes));
+FIELD(cp_queue_size,sizeof(struct cp_queue));
+FIELD(cp_control_object_size,sizeof(struct cp_object));
+FIELD(cp_control_owner,offsetof(struct cp_object,owner));
+FIELD(cp_control_generation,offsetof(struct cp_object,generation));
+FIELD(cp_control_bytes,offsetof(struct cp_object,bytes));
+FIELD(cp_control_manager_size,sizeof(struct cp_hdmi_manager));
+FIELD(cp_control_current,offsetof(struct cp_hdmi_manager,current_state));
+FIELD(cp_control_shared,offsetof(struct cp_hdmi_manager,shared));
+FIELD(cp_control_wrapper_parameter,offsetof(struct cp_hdmi_wrapper,parameter));
+FIELD(cp_control_parameter_selector,offsetof(struct cp_hdmi_parameter,premium_selector));
+FIELD(cp_control_shared_raw,offsetof(struct cp_hdmi_shared,raw_premium));
+FIELD(cp_control_adf_format,offsetof(struct cp_adf_format,format));
+FIELD(cp_control_route_count,offsetof(struct cp_route_inventory,count));
+FIELD(cp_audio_identity_size,sizeof(struct da_identity));
+FIELD(cp_audio_record_size,sizeof(struct da_record));
+FIELD(cp_audio_actor_size,sizeof(struct da_actor));
+FIELD(cp_audio_lease_size,sizeof(struct da_lease));

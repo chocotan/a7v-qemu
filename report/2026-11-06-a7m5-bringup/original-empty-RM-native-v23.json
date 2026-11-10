@@ -1,0 +1,29 @@
+{
+  "status": "original_RM_absence_consumed_MP_output_rejected",
+  "run": "runtime/runs/ap-batch-v79-20261110-092550",
+  "native_evidence_lines": [
+    "[   12.318008] M5_UI_RM_EMPTY cmd=9 size=124 reply_qid=0x80d5610a notify_qid=0x0 status=0x0 rc=0 requests=1 configs=1 notifications=0 frees=1 replies=1 rejected=0 fatal=0 generation=1794273801998475561 virtual=1 not_Sony_data=1 physical_media=0 filesystem_ready=0",
+    "[   12.436078] M5_UI_RM_EMPTY cmd=9 size=124 reply_qid=0x80af610e notify_qid=0x0 status=0x0 rc=0 requests=2 configs=2 notifications=0 frees=2 replies=2 rejected=0 fatal=0 generation=1794273801998475561 virtual=1 not_Sony_data=1 physical_media=0 filesystem_ready=0",
+    "[   12.438266] M5_UI_RM_EMPTY cmd=3 size=28 reply_qid=0x80af610e notify_qid=0x80af6111 status=0x0 rc=0 requests=3 configs=2 notifications=1 frees=3 replies=3 rejected=0 fatal=0 generation=1794273801998475561 virtual=1 not_Sony_data=1 physical_media=0 filesystem_ready=0",
+    "M5_KEY_RECV n=0 pid=440 id=005503e0 rc=0 source=005503e0 size=32 code=0c000003 status=0 prev=2147483647 ex=1 repeat=0 from=1 inh=0 raw=0300000c0000000000000000ffffff7f01000000000000000100000000000000",
+    "M5_KEY_RECV n=1 pid=440 id=005503e0 rc=0 source=005503e0 size=32 code=0c000004 status=0 prev=2147483647 ex=1 repeat=0 from=1 inh=0 raw=0400000c0000000000000000ffffff7f01000000000000000100000000000000",
+    "A7M5_MP_SCANOUT_STOP receive_rc=0 frames=0 retained=0x7ff755fec0"
+  ],
+  "request_frees": 3,
+  "replies": 3,
+  "notifications": 1,
+  "native_media_absence_events": 2,
+  "original_MP_frames": 0,
+  "error": "OriginalFrameTimeout: no newly completed original LCD content: initial-firstuse",
+  "RAM_preservation_error": "insufficient local space for full virtual RAM preservation and64GiB reserve",
+  "full_RAM_preserved": false,
+  "home_verified": false,
+  "menu_verified": false,
+  "shutdown": {
+    "pid": 1719741,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  }
+}

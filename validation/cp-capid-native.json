@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "run": "ap-v36-20261107-093249",
+  "console_sha256": "3c7d438ee3a8400d37e06cfdf8b519130175d7695dc824ac8ab3cc79d21d8fe3",
+  "shutdown": {
+    "pid": 159814,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_main_menu_verified": false,
+  "capture_verified": false,
+  "physical_asic_verified": false,
+  "kernel_public_registered": true,
+  "guest_assets_content_hashed": 8,
+  "native_request_protocol_slice_verified": true,
+  "native_request_free_zero_count": 4,
+  "native_replies_enqueued": 4,
+  "original_last_reply_free_return_observed": false,
+  "original_cap_checkstate_directly_observed": false,
+  "initial_physical_header": [
+    1024,
+    0,
+    0,
+    0,
+    0
+  ],
+  "final_independent_physical_header": [
+    1024,
+    1023,
+    1023,
+    1023,
+    0
+  ],
+  "capture_records_nonzero_bytes": 0,
+  "physical_table_dump_sha256": "4c80bfdbb63c6182f5ed1c453dc481ae1ebe60b66cdefac770b2b946a851ad00",
+  "modeled_request_lines": [
+    "[  167.440552] M5_CP_CAPID_REQUEST seq=4 qid=0x9004015e source=0x80306147 ptr=ffffff80cf9ff940 reply=ffffff80cf9ff8c0 size=24 raw=000000000010000000000000000000000000000000000000 tgid=438 sync=0 rc=0 published=1 req_owner=4 reply_owner=3 alloc=0 send=0 reqfree=0 replyfree=1 rollback=1 table_uncertain=0",
+    "[  167.491374] M5_CP_CAPID_REQUEST seq=5 qid=0x9004015e source=0x80306147 ptr=ffffff80cf9ff940 reply=ffffff80cf9ff8c0 size=24 raw=000000000110000000000000000000000000000000000000 tgid=438 sync=0 rc=0 published=1 req_owner=4 reply_owner=3 alloc=0 send=0 reqfree=0 replyfree=1 rollback=1 table_uncertain=0",
+    "[  167.491729] M5_CP_CAPID_REQUEST seq=6 qid=0x92850750 source=0x8285074f ptr=ffffff80cf9fe940 reply=ffffff80cf9fe8c0 size=4096 raw=0000004006000000010000000000000000040000ff030000ff030000ff03000000000000 tgid=438 sync=0 rc=0 published=1 req_owner=4 reply_owner=3 alloc=0 send=0 reqfree=0 replyfree=1 rollback=1 table_uncertain=0",
+    "[  167.491911] M5_CP_CAPID_REQUEST seq=7 qid=0x9004015e source=0x80306147 ptr=ffffff80cf9ff940 reply=ffffff80cf9ff8c0 size=24 raw=000000000210000000000000000000000000000000000000 tgid=438 sync=0 rc=0 published=1 req_owner=4 reply_owner=3 alloc=0 send=0 reqfree=0 replyfree=1 rollback=1 table_uncertain=0"
+  ],
+  "outside_request_lines": [
+    "[  165.810131] M5_CP_CAPID_REQUEST seq=1 qid=0x90280964 source=0xa5a5a5a5 ptr=ffffff80cf9ffb40 reply=0000000000000000 size=16 raw=000100006f0977820000000000000000 tgid=438 sync=0 rc=-1024 published=0 req_owner=1 reply_owner=0 alloc=1 send=1 reqfree=1 replyfree=1 rollback=1 table_uncertain=0",
+    "[  165.810465] M5_CP_CAPID_REQUEST seq=2 qid=0x90280964 source=0xa5a5a5a5 ptr=ffffff80cf9ffb40 reply=0000000000000000 size=16 raw=000200006f0977820000000000000000 tgid=438 sync=0 rc=-1024 published=0 req_owner=1 reply_owner=0 alloc=1 send=1 reqfree=1 replyfree=1 rollback=1 table_uncertain=0",
+    "[  165.810824] M5_CP_CAPID_REQUEST seq=3 qid=0x90280964 source=0xa5a5a5a5 ptr=ffffff80cf9ffb40 reply=0000000000000000 size=16 raw=010300006f0977820100000000000000 tgid=438 sync=0 rc=-1024 published=0 req_owner=1 reply_owner=0 alloc=1 send=1 reqfree=1 replyfree=1 rollback=1 table_uncertain=0"
+  ],
+  "cp_not_called_sentinel": 1,
+  "after_protocol_failure": "original sequence/sequence_cold_boot.cpp:154 error0xd4; SIDB nread(a50000,6) !=6. Earlier line41 interpretation preserved under cold-sequence-v36/main-earlier-interpretation"
+}

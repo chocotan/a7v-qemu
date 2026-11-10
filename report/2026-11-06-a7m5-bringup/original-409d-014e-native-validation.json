@@ -1,0 +1,25 @@
+{
+  "run": "runtime/runs/ap-batch-v79-20261110-123041",
+  "original409d_failed_result_consumed": true,
+  "original014e_owned_configuration_consumed": true,
+  "native_markers": [
+    "[   66.401736] M5_CP_IMAGING_UNAVAILABLE seq=127 command=0x409d cookie=0x8000002e status=0xf001 prepares=1 controls=6 virtual=1 not_Sony_data=1 prepared=0 downstream_applied=0 frames=0 rc=0",
+    "[   66.402591] M5_DISPLAY_CONTROL seq=42 generation=1794285005003421635 qid=0x92840747 source=0x81cf6153 ptr=ffffff807e5f7d80 size=16 raw=0d204e01100001800300010000eb8080 tgid=439 tid=546 transport_sync=0 rc=0 committed=1 published=1 reply=ffffff807e5f7d00 req_owner=4 reply_owner=3 alloc=0 send=0 reqfree=0 replyfree=1 rollback=0 value_slot=29 value_scalar=0x0 value_readback_rc=0 physical_LCD=0 HDMI=0 frames=0"
+  ],
+  "original_request_frees": true,
+  "physical_color_plane_applied": false,
+  "next_original_refusals": [
+    "015d 10B mode0 control",
+    "4000 24B mode transition"
+  ],
+  "abort_trace_incomplete": true,
+  "shutdown": {
+    "pid": 2631251,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_home_verified": false,
+  "original_MENU_verified": false
+}

@@ -1,0 +1,20 @@
+{
+  "run": "runtime/runs/ap-batch-v79-20261110-111833",
+  "original302c_failed_result_consumed": true,
+  "actual_status": "0xf001",
+  "prepared": false,
+  "native_reply_published": true,
+  "original_request_freed": true,
+  "original_AP_continued_to": "4073 type5 configuration",
+  "next_original_assert_retained": true,
+  "shutdown": {
+    "pid": 2215987,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_home_verified": false,
+  "original_MENU_verified": false,
+  "physical_prepare_verified": false
+}

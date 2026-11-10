@@ -1,0 +1,434 @@
+{
+  "page": "https://oss.sony.net/Products/Linux/DI/ILCE-7M5_Ver200.html",
+  "model": "ILCE-7M5",
+  "version": "2.00",
+  "checked_at": "2026-11-06T14:21:52.169256+00:00",
+  "complete": true,
+  "packages": 60,
+  "total_bytes": 268767134,
+  "files": [
+    {
+      "name": "AX88179_178A-Driver.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/AX88179_178A-Driver.tar.gz",
+      "bytes": 70606,
+      "sha256": "afd5853da313530a924c65acab6e349cae1448c30d6e28fbe0ac5862d0298adb",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "GStreamer-gst-plugins-bad-1.18.6.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/GStreamer-gst-plugins-bad-1.18.6.tar.gz",
+      "bytes": 8722992,
+      "sha256": "44f9e7a689eb7a7cf7fc8d389c6460ccefca5d824b2bc89cf6ea3503db404b8f",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "R8152-USB-ETHER-Driver.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/R8152-USB-ETHER-Driver.tar.gz",
+      "bytes": 114873,
+      "sha256": "99166e00d360b19f031076a55b968154e8d62246398e7fdf0234243cfe42293d",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "RTMP-Dump-v2.4.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/RTMP-Dump-v2.4.tar.gz",
+      "bytes": 91979,
+      "sha256": "f0bb23c0be555e3728ed12e1ec735aad39158b39dd4138ed0d1910bf34bb7ce5",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "SRT.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/SRT.tar.gz",
+      "bytes": 1668854,
+      "sha256": "957804ab10c8d769a7b7daf7fef0a2d5314973b16d9e241f2deeb0ff500da770",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "audit_2.8.5-2ubuntu6-p2623184.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/audit_2.8.5-2ubuntu6-p2623184.tar.xz",
+      "bytes": 673576,
+      "sha256": "f29a612ec339989ef1525fd1485721fb4939ac53a36da358d50b3e60bb106c41",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "bind9_9.18.30-0ubuntu0.20.04.2-p2627790.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/bind9_9.18.30-0ubuntu0.20.04.2-p2627790.tar.xz",
+      "bytes": 5824120,
+      "sha256": "51c896d619d3f0f3e8ecba567e3a70dd62e2d125ab7f4b22b744571ef6d036c3",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "busybox_1.36.1-6ubuntu3.1-p2628615.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/busybox_1.36.1-6ubuntu3.1-p2628615.tar.xz",
+      "bytes": 2644540,
+      "sha256": "861b4d46732e264fb2305849ffff9387a0c3886105c78d8b6d167e88a90afc87",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "cemmc-init.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/cemmc-init.tar.gz",
+      "bytes": 6975,
+      "sha256": "065fc96bfda11cf36de2130f27b5bb8b915051bcfe782e5793332174569c021a",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "coreutils_6.9-p2623001.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/coreutils_6.9-p2623001.tar.xz",
+      "bytes": 3516300,
+      "sha256": "6095ab528aafa5990749524594ee8a128270d5f4ec7e9375525022efea5ebc3b",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "cryptoram.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/cryptoram.tar.gz",
+      "bytes": 33221,
+      "sha256": "69639f9a25f9716dc5bda6ce6882175d6a186765330c06e843bbffaf568c2d3d",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "cryptsetup_2.2.2-3ubuntu2.4-p2628970.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/cryptsetup_2.2.2-3ubuntu2.4-p2628970.tar.xz",
+      "bytes": 10570808,
+      "sha256": "a2064cecaab2b7ced2d866ee45c268b6cbe4a9fff42be43edc017c3ff1dc7a5b",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "dhcpcd5_8.1.6-p2623010.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/dhcpcd5_8.1.6-p2623010.tar.xz",
+      "bytes": 239296,
+      "sha256": "2952d376c6e403f77bb1aa2a339abab0ce04d262f141a1002750d7944a8a2e4f",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "dosfstools_2.11-p2623015.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/dosfstools_2.11-p2623015.tar.xz",
+      "bytes": 60780,
+      "sha256": "84909a74118492c9912837efcbe60d80dfc5733189974f87b07d5b721458ce9f",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "e2fsprogs_1.45.5-2ubuntu1.2-p2628971.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/e2fsprogs_1.45.5-2ubuntu1.2-p2628971.tar.xz",
+      "bytes": 5604660,
+      "sha256": "f3a615c72fe152a76746458503f7047353d6ba3d72e945eff041940e032083e7",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "glib2.0_2.64.6-1~ubuntu20.04.8-p2623226.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/glib2.0_2.64.6-1~ubuntu20.04.8-p2623226.tar.xz",
+      "bytes": 5387516,
+      "sha256": "4f480eecd38fe87577d8f795c2f75d88d113a5768dc325924fb74859c6efaa72",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "glibc_2.31-0ubuntu9.17-p2621091.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/glibc_2.31-0ubuntu9.17-p2621091.tar.xz",
+      "bytes": 18870248,
+      "sha256": "0ed0028bf96b4fd50ca1fc4cf2557f127e271b40a38b014a80d8c0e4bec8a100",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "grep_2.5.1a-p2623025.tar.bz2",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/grep_2.5.1a-p2623025.tar.bz2",
+      "bytes": 514517,
+      "sha256": "6d23b90116e87293e83d607a4bf9c8bd38f272f7d8213d31a21d9221555c7214",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "gst-plugins-base-1.18.6.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/gst-plugins-base-1.18.6.tar.xz",
+      "bytes": 3180564,
+      "sha256": "56a9ff2fe9e6603b9e658cf6897d412a173d2180829fe01e92568549c6bd0f5b",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "gstreamer-1.18.6.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/gstreamer-1.18.6.tar.xz",
+      "bytes": 2713892,
+      "sha256": "4ec816010dd4d3a93cf470ad0a6f25315f52b204eb1d71dfa70ab8a1c3bd06e6",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "gzip_1.3.12-p2623034.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/gzip_1.3.12-p2623034.tar.xz",
+      "bytes": 354968,
+      "sha256": "16cf692372c2f8f74a5736f82c9b928eedf17495b0afe419466040fdc0b1835c",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "hostname_3.23-p2627044.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/hostname_3.23-p2627044.tar.gz",
+      "bytes": 13740,
+      "sha256": "cf878c3b6bc0e5e4c04efe82b51228bb97635ae0b75c09874def9161efd17ff5",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "iperf_2.0.13+dfsg1-1build1-p2627066.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/iperf_2.0.13+dfsg1-1build1-p2627066.tar.xz",
+      "bytes": 229932,
+      "sha256": "03a98aade367b56bb4397589380b86868ece8ca6be659d1731a00dd0d00b11fb",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "iptables_1.8.4-3ubuntu2.1-p2623266.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/iptables_1.8.4-3ubuntu2.1-p2623266.tar.xz",
+      "bytes": 751912,
+      "sha256": "969ee55f03ce472e5efe23b8bfbae2ba2313c8f3735b447e52911bf8d4dd9fb7",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "isc-dhcp_4.4.1-2.1ubuntu5.20.04.5-p2627067.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/isc-dhcp_4.4.1-2.1ubuntu5.20.04.5-p2627067.tar.xz",
+      "bytes": 973932,
+      "sha256": "b417b3b70856a20811a7e441b191a3d6e849f29ae3cfa84a29f26a0bfa84b242",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "keyutils_1.6-6ubuntu1.1-p2623279.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/keyutils_1.6-6ubuntu1.1-p2623279.tar.xz",
+      "bytes": 105832,
+      "sha256": "acefb9bd5c1ed2597826c5677482d239a702bc6ae0b131b758d5f2f368551db8",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "kmod_27-1ubuntu2.1-p2623280.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/kmod_27-1ubuntu2.1-p2623280.tar.xz",
+      "bytes": 265096,
+      "sha256": "011f13f063621e2c32ac40cd17f55612c01072e617a227949fa4dbbae623236c",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "ldec.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/ldec.tar.gz",
+      "bytes": 23157,
+      "sha256": "e1220a416db113e67cdc9f082b00625baa71f12942d785157bab8d344b18e790",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libcap-ng_0.7.9-2.1build1-p2623297.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libcap-ng_0.7.9-2.1build1-p2623297.tar.xz",
+      "bytes": 277276,
+      "sha256": "4cc8007ec569bf0c20468d95fd299a8ff64e743ea88023239e9e893efb28d74a",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libgcrypt20_1.8.5-5ubuntu1.1-p2623328.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libgcrypt20_1.8.5-5ubuntu1.1-p2623328.tar.xz",
+      "bytes": 2556072,
+      "sha256": "0652a8c0c4eae911af1e7de2bbd905ccbe36c9c7935e595aa46f63b4e825b380",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libgpg-error_1.37-1-p2623332.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libgpg-error_1.37-1-p2623332.tar.xz",
+      "bytes": 714284,
+      "sha256": "ef72e88cbfa3322cb48a57c8cebdf3eaa706413515b77ad94b3be43d85279cc0",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libimobiledevice.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libimobiledevice.tar.gz",
+      "bytes": 292715,
+      "sha256": "efac1a1f7627ab6cc2be791603b4ed374593f1d2c811caa8e59b0ced0a66138f",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libmnl_1.0.4-2-p2627157.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libmnl_1.0.4-2-p2627157.tar.xz",
+      "bytes": 248280,
+      "sha256": "30f076f75b60c4054554624d5bffb096dbd37fea66be98a2498548266aea143f",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libnl3_3.4.0-1ubuntu0.1-p2627168.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libnl3_3.4.0-1ubuntu0.1-p2627168.tar.xz",
+      "bytes": 685724,
+      "sha256": "7147ddf2b018932509d36439f2bf7888447f41f52e7c5ae03f90991c0f2edb33",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libplist.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libplist.tar.gz",
+      "bytes": 207110,
+      "sha256": "35823db8dcc655794ce8698a34a67fa2a1060febbab1c6be6c2b651ee2646440",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libsepol_3.0-1ubuntu0.1-p2623412.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libsepol_3.0-1ubuntu0.1-p2623412.tar.xz",
+      "bytes": 348708,
+      "sha256": "b50e9f85a46c74055cc5a3e640a292d879acec81451a1350ca92286c0c217f64",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libssh_0.9.3-2ubuntu2.5-p2623421.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libssh_0.9.3-2ubuntu2.5-p2623421.tar.xz",
+      "bytes": 554612,
+      "sha256": "59a88f88ee564714211853150ac8dd6fc7ae34e2f5ae0e04ca511997d15103db",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libusb-1.0_1.0.23-2build1-p2627198.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libusb-1.0_1.0.23-2build1-p2627198.tar.xz",
+      "bytes": 521956,
+      "sha256": "14f426debbbcbd37b42f76171e35c043aa409aafea3e3a3c5c143829acf33435",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libusb_0.1.12-32-p2623451.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libusb_0.1.12-32-p2623451.tar.xz",
+      "bytes": 241788,
+      "sha256": "994bcdb67f6644708a8e1cf893acffad9fe6d0f9b30a4b74901606f7b425b717",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libusbmuxd.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libusbmuxd.tar.gz",
+      "bytes": 54245,
+      "sha256": "2ef012f9aa185229a41c84535e388174dacb15036a7b47a0585eeacedaae262f",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "libxcrypt_4.4.10-10ubuntu4-p2623473.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/libxcrypt_4.4.10-10ubuntu4-p2623473.tar.xz",
+      "bytes": 376560,
+      "sha256": "fe1d212a399e3269c8eadee3f3468442b09610ef1ec28fca76df3ac793ad8d44",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "linux-kernel.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/linux-kernel.tar.gz",
+      "bytes": 151536976,
+      "sha256": "a0bfc71e8ec4c2296fe736884ed6b0e8ca12ad0fa544089b5454c7f966584f80",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "lvm2_2.03.07-1ubuntu1-p2623520.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/lvm2_2.03.07-1ubuntu1-p2623520.tar.xz",
+      "bytes": 1705364,
+      "sha256": "83bf6cf1feea1075a2e5fd6c76cdec4c1b5e39b22dd5019a39ffe1aaf72418a8",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "net-tools_1.60+git20180626.aebd88e-1ubuntu1-p2627309.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/net-tools_1.60+git20180626.aebd88e-1ubuntu1-p2627309.tar.xz",
+      "bytes": 258804,
+      "sha256": "00ee9d1d1c6a63c13f86092de3b093ebd9dbd8f3a5573c5a76423ed108510d29",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "pam_1.3.1-5ubuntu4.7-p2623562.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/pam_1.3.1-5ubuntu4.7-p2623562.tar.xz",
+      "bytes": 1067544,
+      "sha256": "3fcb75011b345751fec929b83ece03f3516672bf8365f2e4a8aeb223829b8858",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "procps_3.3.16-1ubuntu2.4-p2623590.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/procps_3.3.16-1ubuntu2.4-p2623590.tar.xz",
+      "bytes": 652504,
+      "sha256": "e55cffbf450953f38f1b35a4c5edeb2b37e5c6ab0044ea84a2048332583cd61d",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "qrencode.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/qrencode.tar.gz",
+      "bytes": 305097,
+      "sha256": "14d2665133965627f00c0c547e1ba19b00bf92b7ec23aea99cafe9ee1a2e4790",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "readline5_5.2+dfsg-3build3-p2623613.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/readline5_5.2+dfsg-3build3-p2623613.tar.gz",
+      "bytes": 665423,
+      "sha256": "e884a469dbb931cee5e9096f44bf61b1ff3a6df69a8a900732af54249c6f1c1b",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "sed_4.1.2-p2623106.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/sed_4.1.2-p2623106.tar.gz",
+      "bytes": 814219,
+      "sha256": "4290b733ef0daac9f06e1122f162476dfef66ce433b6f53a188f9d13d9ac8eb2",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "shadow_4.8.1-1ubuntu5.20.04.5-p2623630.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/shadow_4.8.1-1ubuntu5.20.04.5-p2623630.tar.xz",
+      "bytes": 1757956,
+      "sha256": "24976ccbcb28eb2b18c1dfe90e499ab39f2b2db4ba44c2a1455e26620c1ab645",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "sio.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/sio.tar.gz",
+      "bytes": 10933,
+      "sha256": "ab668e105f0af65fd7833088c1c70aadf836789df64ce63f05dd8e420bd505be",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "soundtouch_2.1.2+ds1-1build1-p2627509.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/soundtouch_2.1.2+ds1-1build1-p2627509.tar.xz",
+      "bytes": 91580,
+      "sha256": "63fdf1350785cb61613b50014390959e6103f69dba1c86509538706f90f5548d",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "systemd_245.4-4ubuntu3.24-p2623648.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/systemd_245.4-4ubuntu3.24-p2623648.tar.xz",
+      "bytes": 7694128,
+      "sha256": "5d76625a1d45e10d638828ecc341b22b74bc8ac6d7946a4a50c13effe5dfaf15",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "sysvinit_2.96-2.1ubuntu1-p2627532.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/sysvinit_2.96-2.1ubuntu1-p2627532.tar.xz",
+      "bytes": 243352,
+      "sha256": "34d5259275cfe6cc30062c888d99d17c5de27e3c48c7ff7695cc0b75b50fffdb",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "tar_1.17-p2623108.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/tar_1.17-p2623108.tar.xz",
+      "bytes": 1431964,
+      "sha256": "3921a38dc9218394433b4c9eacca520e73e560633732d37fd662ae0227d58f59",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "usbmuxd.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/usbmuxd.tar.gz",
+      "bytes": 67190,
+      "sha256": "4c22b2c4464c8d3fa8a7e75fb32c0711f3fd7b7fb89b5c6d408d88f9a9f97d7f",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "util-linux_2.34-0.1ubuntu9.6-p2623669.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/util-linux_2.34-0.1ubuntu9.6-p2623669.tar.xz",
+      "bytes": 4470580,
+      "sha256": "7175ac0d370baeb94593c12889d707ee4e2d70b1d94451af0ff4ec00182c2696",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "wireless-tools_30~pre9-13ubuntu1-p2627597.tar.xz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/wireless-tools_30~pre9-13ubuntu1-p2627597.tar.xz",
+      "bytes": 192180,
+      "sha256": "a6dda75f1a132153b7bfbe0e79ad769d92fad4fdfc8438dad3c201e63f3b686c",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "wlanDriver.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/wlanDriver.tar.gz",
+      "bytes": 14774305,
+      "sha256": "165e94dec6824ac895ea0001064cc0d7971775b95872e6769af996766122455d",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    },
+    {
+      "name": "zbar-0.10.tar.gz",
+      "url": "https://prodgpl.blob.core.windows.net/download/DI/20260514/ILCE-7M5_Ver.2.00/zbar-0.10.tar.gz",
+      "bytes": 718819,
+      "sha256": "343efdf658145ba1d0beab840a9416d5a24032392f3b6e12d3472eacfadfdf22",
+      "validation": "magic plus full `tar -tf` listing (decompression stream read to end)"
+    }
+  ],
+  "failures": [],
+  "self_test": false,
+  "archive_checks": "tar -tf on every tar.* (magic checked first), unzip -t on zip, RPM lead+header magic; packages are never extracted or executed."
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "original_ap_consumed_selector4_13_18_and_next_imaging_then_4084_refused",
+  "run": "ap-batch-v64-20261108-142829",
+  "module_version": 18,
+  "module_sha256": "52133c4afb9d4979938852ae5f865de2db2294666f9508b795d846bc5a090b7a",
+  "selector4037": {
+    "lease_generation": 1,
+    "instance_generation": 1,
+    "resource": 18446743798842067224,
+    "initial_writes": 26,
+    "initial_readbacks": 26,
+    "readbacks": 6,
+    "accepted": 3,
+    "origin": 1431524151,
+    "enabled": 1,
+    "initialized": 1,
+    "last_index": 13,
+    "tail_pending": 1,
+    "event_sent": 0,
+    "resource_completed": 0,
+    "used": [
+      {
+        "index": 4,
+        "flag_known": 1,
+        "token_known": 1,
+        "flag": 0,
+        "token": 2147483663,
+        "revision": 1
+      },
+      {
+        "index": 13,
+        "flag_known": 1,
+        "token_known": 1,
+        "flag": 0,
+        "token": 2147483667,
+        "revision": 1
+      },
+      {
+        "index": 18,
+        "flag_known": 1,
+        "token_known": 1,
+        "flag": 0,
+        "token": 2147483658,
+        "revision": 1
+      }
+    ]
+  },
+  "release": {
+    "accepted": 7,
+    "reply_enqueued": 7,
+    "request_retired": 7,
+    "inventory_checks": 20,
+    "no_frame_reads": 40,
+    "table_bytes_checked": 655360,
+    "requested": 32768,
+    "suppressed": 0,
+    "effective": 32768,
+    "resource_completed": 0
+  },
+  "imaging_counters": {
+    "accepted": 12,
+    "handler_effects": 12,
+    "readbacks": 24,
+    "dirty_revision": 10
+  },
+  "next_failure": {
+    "sequence": 39,
+    "qid": 2416115713,
+    "source": 2147614722,
+    "command": 16516,
+    "size": 12,
+    "error": -1024,
+    "request_free_rc": 1,
+    "published": 0,
+    "raw": "0500844015000080"
+  },
+  "kernel_packet_body": "050084401500008000000000",
+  "original_selector_prestate_verified": false,
+  "selector_tail_completed": false,
+  "downstream_token_applied": false,
+  "display_completed_count": 0,
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "original_menu_verified": false,
+  "screenshot_available": false,
+  "ram": {
+    "bytes": 4294967296,
+    "sha256": "e8d661e4c470f71021da5fdf56982f9b47408c59741f8114b76da4ca6fc28f06",
+    "owner_pid": 2775412,
+    "qmp_quit": true,
+    "vm_signals_sent": [],
+    "owner_gone": true
+  },
+  "unified_commands": 16,
+  "module_copies": 28,
+  "pytest": 411,
+  "subtests": 30,
+  "host_checks": 42892433
+}

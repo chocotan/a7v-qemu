@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "hdmi_0127_reply_delivered_no_CP_rejection_then_AP_exception",
+  "run": "ap-batch-v67-20261108-163945",
+  "module_version": 21,
+  "module_sha256": "87b9306d933d779363e1d03295d29b8ef40c30bee2b73c0a92304b1c92a6f237",
+  "hdmi_0127_published": true,
+  "hdmi_0127_queue": [
+    0,
+    1,
+    0,
+    0
+  ],
+  "cp_first_failure_empty": true,
+  "imaging_counters": {
+    "accepted": 19,
+    "handler_effects": 19,
+    "readbacks": 38,
+    "dirty_revision": 17
+  },
+  "display_completed_count": 0,
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "original_menu_verified": false,
+  "screenshot_available": false,
+  "ram": {
+    "sha256": "3966a100e0cee8c253efda5e4892544d561ab019156f42a128d4ed906257b633",
+    "owner_pid": 3619148,
+    "qmp_quit": true,
+    "vm_signals_sent": [],
+    "owner_gone": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "run":"ap-batch-v45-20261107-190025",
+  "scope":"original shooting home -> MENU -> return; no WBI/fullboot",
+  "unified_build":{"commands":16,"embedded_copies":28,"pytest_passed":345,"subtests_passed":30,"warnings":1,"warning_kind":"pytest parametrization deprecation"},
+  "locale_initial":{"module_sha256":"9e39988ae11a1105406899f4fa4cb56599999525e93fcda12e950d45f19104d6","monitor_sha256":"4dcea2bfbb6460f7abf4b9553eea9635f488f2d55d65c95a65f6d9568b96ec62","generation":1794049054394714748,"profile":"ui-locale-english-v1","field_count":38,"actual_full_raw_hex":"0102020202020202020202020202020202020202020202020202020202020202020202020001","raw_sha256":"059a9f125cf313023aee37b70bb984c7aca1b83fb2012c702277cf2984f1f9f4","original_asset_guards_passed":11,"reads":0,"writes":0,"revision":0,"readback_verified":true,"factory_or_saved_original_values_claimed":false,"Sony_bank_created":false},
+  "original_locale_consumption":{"exact_38_ID_set_main_verified":true,"READ_records":38,"English_current_WRITE_raw":0,"WRITE_count":1,"revision_after_WRITE":1,"kernel_write_readback_succeeded":true,"client_independent_READ_after_WRITE_directly_logged":false,"old_lib_backup_language_assert_observed":false},
+  "MP":{"own_completion_observed":true,"evidence":"validation/batch-v45-mp-consumption.json"},
+  "new_failure":{"original_terminal":"lib_assert.cpp:59 notify_model_system_error false / libc abort","actual_first_producer":"under investigation from original EM frames and metadata","reconstructed_first_app_caller":"appFw+0x3a72840 (saved LR0x3a72920)","next_saved_LR":"0x3a7d13c","LCD_completed":0},
+  "driver_boundary":{"observed_error":"TimeoutError: serial command timeout","original_result_app_command_submitted":false,"actual_AP_execution_proven_by_locale_IO_and_EM":true,"submission_acknowledgement":"unknown","cause":"old driver set app_command_submitted only after guest.run returned","fix":"separate attempted/submitted/ack; preserve full RAM after any app launch attempt","fix_host_tests_passed":8},
+  "failure_preservation":{"full_RAM_preserved":false,"full_RAM_missing_due_old_attempt_flag":true,"missing_RAM_not_backfilled":true,"original_console_EM_preserved":true,"LCD_bytes":8388608,"monitor_ring_bytes":32768,"capid_bytes":20480,"failure_LCD_nonzero_bytes":0},
+  "shutdown":{"owner_pid":1237266,"QMP_quit":true,"returncode":0,"exited":true,"main_proc_absent_verified":true,"vm_signals_sent":[]},
+  "original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false
+}

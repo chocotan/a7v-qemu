@@ -1,0 +1,14 @@
+{
+  "run":"ap-batch-v55-20261108-020055",
+  "goal":"original shooting home -> MENU -> return",
+  "unified":{"commands":16,"pytest_passed":411,"subtests_passed":30,"payload_newc_readbacks":28,"CEC_CP_mixed_O2_and_ASan_checks_each":9444924,"repeated_local_global_checks_not_independent_feature_counts":true},
+  "CP_module":{"version":9,"sha256":"9a5c5a4382cea9d83c76498b7fe42d43d7a90521707f15a9fd1c95d44a169dce","bytes":303344},
+  "CEC":{"profile":"virtual-ui-cec-power-v1","initial_source":"new explicit virtual controller off, not Sony factory state","same_owner_and_controller_resource_pointer_verified":true,"generation":1,"instance_generation":1,"initialized":1,"suspended":0,"known":1,"status":0,"initial_writes":1,"initial_readbacks":1,"desired_power":1,"applied_power":1,"controller_power":1,"logical_state":1,"apply_count":1,"control_readbacks":1,"GET_count":2,"commits":1,"rollbacks":0,"native_SET_POWER_handoff_and_reply_publication_verified":true,"original_AP_reply_copyfree_independent_edge_observed":false,"physical_CEC_communication_verified":false,"external_HDMI_connected_verified":false},
+  "main_RAM_proof":"runtime/research/cec-power-impl/main-v55-state.json",
+  "next_original_request":{"destination":"909a015a","family":"2500","command":"0109","source":"81cf614b","bytes":12,"raw":"002509010c00010000000000","CP_sequence":19,"core_error":-1024,"allocate_send_requestfree":"NOT_CALLED","request_owner":"caller retained","expected_reply_bytes":12,"expected_reply_header":"002509810c000100","original_CP_consumer":"under bounded investigation; no empty ACK implementation"},
+  "original_EM":{"thread":"SeqQueueCommon","tid":525,"APpid":417,"app_bias":"7fc64d1000","APP_LRs":["3b26924","3a72318","3a79150","3a53ce0","366b294","37f75c4","3c78db4"]},
+  "negative_host_records":["worker initial compilation signedness error log kept; final cast passed","main first fullO2 run rejected a test's distinct-pointer assertion: allocator can reuse the released request address during late reentry; fixed by checking full raw snapshot and live owned nested packet, preserving isolation"],
+  "independent_review":{"report":"runtime/research/cec-power-review/REPORT.md","reviewed_subset_mustfix":0,"full_audit_pass_not_claimed":true,"main_10_source_hashes_match":true},
+  "preservation":{"RAM_bytes":4294967296,"RAM_sha256":"f299000027f4984a04e18f0b7bc114335b17287d21498b6020647f33dc3516af","main_full_readback":"runtime/research/ui-media-native-proof/ap-batch-v55-20261108-020055-ram-review.json","owner_pid":1990078,"normal_QMP_quit_rc":0,"vm_signals_sent":[],"owner_gone_main_verified":true,"module_and_receipt_preserved":"runtime/research/prechange-v55/"},
+  "LCD_completed":0,"original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false,"WBI":false,"fullboot":false
+}

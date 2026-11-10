@@ -1,0 +1,478 @@
+{
+  "status": "passed",
+  "generation": 1794290911040248239,
+  "dtb": "runtime/research/ui-batch-build/planned-board.dtb",
+  "dtb_sha256": "305332538a4314fd63f50637396e5a0368101f10fb024416d5502a7dbcab622a",
+  "launch_root": "runtime/research/ui-batch-build/launch-1794290911040248239/root",
+  "initrd": "runtime/research/ui-batch-build/launch-1794290911040248239/root.cpio",
+  "initrd_sha256": "dd9db5ef7c283008b4912434dfa10a4cb7f3e6ae36638009c9a4f94f51f6db3c",
+  "module_copies": {
+    "usr/kmod/a7m5_virtual_input.ko": {
+      "source": "runtime/research/input-batch-impl/module/a7m5_virtual_input.ko",
+      "sha256": "a5f935ca265476f9da82dc9050b475c578a3767ad5340c34e9b21b2024614eba",
+      "bytes": 107520
+    },
+    "usr/kmod/a7m5_dmm_audio.ko": {
+      "source": "runtime/research/dmm-buddy-impl/module/a7m5_dmm_audio.ko",
+      "sha256": "74fdf7af636226a1b1be11650cf155017046c8b2ee8a2a2b17c21412a30e96a0",
+      "bytes": 124216
+    },
+    "usr/kmod/a7m5_display_control.ko": {
+      "source": "runtime/research/display-control-impl/module/a7m5_display_control.ko",
+      "sha256": "977104a8cddf686b5a9c9215c28989b8abfaa0c09d927a3dbe4c6d4f5fdcc5e1",
+      "bytes": 149104
+    },
+    "usr/kmod/a7m5_ui_setup.ko": {
+      "source": "runtime/research/ui-setup-native-impl/module/a7m5_ui_setup.ko",
+      "sha256": "483dccbbc2b7b429ee75601a7ede9023f0213311aa1103d34d47d6d66bdbb279",
+      "bytes": 154248
+    },
+    "usr/kmod/a7m5_cp_capid.ko": {
+      "source": "runtime/research/mp-cp7-impl/cp-capid-build/module/a7m5_cp_capid.ko",
+      "sha256": "fce44dc9c2ec849ff541ce6e1b890d61d72fc6d5d8bc0e495d76236a826a7dc5",
+      "bytes": 527008
+    },
+    "usr/kmod/a7m5_tee_transport.ko": {
+      "source": "runtime/research/tee-transport-impl/module/a7m5_tee_transport.ko",
+      "sha256": "9ebc27e0f87dca05e08c5d6e5c5a8ca09bcf54320be6eca7d5d6df0a4759ee7d",
+      "bytes": 67240
+    },
+    "a7m5-payloads/virtual-version.dat4": {
+      "source": "runtime/research/virtual-version/dat4",
+      "sha256": "fcf0a6c700dd13e274b6fba8deea8dd9b26e4eedde3495717cac8408c9c5177f",
+      "bytes": 2
+    },
+    "a7m5-payloads/virtual-version.json": {
+      "source": "runtime/research/virtual-version/version.json",
+      "sha256": "53767230dfe0e10409cce5997906cc0fcd1c12628561e22d276b3d9681fe4bb2",
+      "bytes": 714
+    },
+    "a7m5-payloads/libmonitor.so": {
+      "source": "runtime/research/bootstrap/libm5-monitor-memory.so",
+      "sha256": "dd895ea8c675ac5153c58721409560c1fe140227dc9b3ec2f0f0bd6037412cf5",
+      "bytes": 44656
+    },
+    "a7m5-payloads/liba7m5-ui.so": {
+      "source": "runtime/research/display-build/liba7m5-ui.so",
+      "sha256": "3c7e7d4460deb5264916eaff0da6b253aff1fb18b5138b40ef76dc1ab3f48732",
+      "bytes": 133264
+    },
+    "a7m5-payloads/liba7m5-display.so": {
+      "source": "runtime/research/display-build/liba7m5-display.so",
+      "sha256": "b7459f510f93eb55fca9997811dc4a88ec64481bf1c0a49eac132c24f9a7945c",
+      "bytes": 138352
+    },
+    "a7m5-payloads/a7m5-key": {
+      "source": "runtime/research/input-build/a7m5-key",
+      "sha256": "8993db2fb06715f25056c8a612dd5fcb4e5857488c5fd135bb592c121509c04a",
+      "bytes": 8832
+    },
+    "a7m5-payloads/libm5-key-observe.so": {
+      "source": "runtime/research/input-build/libm5-key-observe.so",
+      "sha256": "aeac66215ede7a4b83586e1808c00f2d0c79864ea23a3339cba4d2e496d14143",
+      "bytes": 7112
+    },
+    "a7m5-payloads/libm5-boot-observe.so": {
+      "source": "runtime/research/bootstrap/libm5-boot-observe.so",
+      "sha256": "502ed303abba5bf1e3c1a4a16e89f77e42f608ba2d3b120392c163274d0165ea",
+      "bytes": 18328
+    },
+    "a7m5-payloads/virtual-input.ko": {
+      "source": "runtime/research/input-batch-impl/module/a7m5_virtual_input.ko",
+      "sha256": "a5f935ca265476f9da82dc9050b475c578a3767ad5340c34e9b21b2024614eba",
+      "bytes": 107520
+    },
+    "a7m5-payloads/a7m5-virtual-key": {
+      "source": "runtime/research/input-batch-impl/a7m5-virtual-key",
+      "sha256": "e0f2efc7a16b7438118e852a7f8185ac3c044a9d4fd34b9d8c659b85fe64d8d7",
+      "bytes": 14008
+    },
+    "a7m5-payloads/dmm-audio.ko": {
+      "source": "runtime/research/dmm-buddy-impl/module/a7m5_dmm_audio.ko",
+      "sha256": "74fdf7af636226a1b1be11650cf155017046c8b2ee8a2a2b17c21412a30e96a0",
+      "bytes": 124216
+    },
+    "a7m5-payloads/display-control.ko": {
+      "source": "runtime/research/display-control-impl/module/a7m5_display_control.ko",
+      "sha256": "977104a8cddf686b5a9c9215c28989b8abfaa0c09d927a3dbe4c6d4f5fdcc5e1",
+      "bytes": 149104
+    },
+    "a7m5-payloads/libm5-bt-log-guard.so": {
+      "source": "runtime/research/bootstrap/libm5-bt-log-guard.so",
+      "sha256": "d05e1e8f03f83c44e4a75727b58a0d309ad6de92665be113bea38b79fde4716c",
+      "bytes": 4352
+    },
+    "a7m5-payloads/libm5-abort-trace.so": {
+      "source": "runtime/research/bootstrap/libm5-abort-trace.so",
+      "sha256": "2ee7a1f75dfa8fb671d8be831578029f9f5769d860144f443f1b050582ed36ed",
+      "bytes": 10392
+    },
+    "a7m5-payloads/a7m5_backup_memory.ko": {
+      "source": "runtime/research/backup-memory-impl/module/a7m5_backup_memory.ko",
+      "sha256": "7a6ed94d4dc71e0c47b71e3847744894304d6fef130a375524324f6661233456",
+      "bytes": 62968
+    },
+    "a7m5-payloads/a7m5_indctr_memory.ko": {
+      "source": "runtime/research/backup-memory-impl/module/a7m5_indctr_memory.ko",
+      "sha256": "8af8a7df84166f6d165ef5074f5e8eba80f2f4d9211bd736cfb3e19368681610",
+      "bytes": 41048
+    },
+    "a7m5-payloads/libm5-dlopen-trace.so": {
+      "source": "runtime/research/bootstrap/libm5-dlopen-trace.so",
+      "sha256": "3a945f576bee6cd31853e86d510209f4a461d0ec69515b75a950f701c06945e6",
+      "bytes": 4064
+    },
+    "a7m5-payloads/libm5-new-shim.so": {
+      "source": "runtime/research/bootstrap/libm5-new-shim.so",
+      "sha256": "4e043b87aa5bf64125f3b8a1eadb03e0e634e16929e044ad80ed7947670d4525",
+      "bytes": 3960
+    },
+    "a7m5-payloads/libm5-msg-observe.so": {
+      "source": "runtime/research/bootstrap/libm5-msg-observe.so",
+      "sha256": "2c59be7b0c636bfee1adaedf50ec29753756fc3ad40d91651f5e7b0ebe122844",
+      "bytes": 6576
+    },
+    "a7m5-payloads/libIMDB-ui.so": {
+      "source": "runtime/research/bootstrap/libIMDB-ui.so",
+      "sha256": "82e83ab1433899ca7d73ce46d5a35624cfe8ff4c049ce2e0ac14d8b963dd75fb",
+      "bytes": 79784
+    },
+    "a7m5-payloads/ui-resources.ko": {
+      "source": "runtime/research/bootstrap-kmod/ui-mode-resource/module/a7m5_ui_resources.ko",
+      "sha256": "a706617c7740bb819cec6783fa8b8dc311fd859c7758182289380920e96dbfc8",
+      "bytes": 35544
+    },
+    "a7m5-payloads/DmmConfig.bin": {
+      "source": "runtime/research/bootstrap/p1/etc/DmmConfig.bin",
+      "sha256": "2a3159623ea246ec62caeb10f1b0786f3a7b40ee5291390e81bc7876bf6dc798",
+      "bytes": 62544
+    },
+    "a7m5-payloads/ulogio.bin": {
+      "source": "runtime/research/bootstrap/p1/etc/ulogio.bin",
+      "sha256": "fab14ecf349c4a6489ca0d79fec592027454f0061f279046442bfc8308e348b5",
+      "bytes": 2700
+    },
+    "a7m5-payloads/kikilog-memory.ko": {
+      "source": "runtime/research/kikilog-build/module/a7m5_kikilog_memory.ko",
+      "sha256": "250e85012d90cd4df248eb70691fc3ac5d73d0b4a8b28cf3ee132961f269de7d",
+      "bytes": 104936
+    },
+    "a7m5-payloads/upm-memory.ko": {
+      "source": "runtime/research/upm-build/module/a7m5_upm_memory.ko",
+      "sha256": "4e647b557e3da129879b0d42d0c456035a557b90b994448adc0c350de624ea77",
+      "bytes": 102264
+    },
+    "a7m5-payloads/boot-factor.ko": {
+      "source": "runtime/research/boot-factor-build/module/a7m5_boot_factor.ko",
+      "sha256": "7388a89e65ec4e6bd8991f393edfa0c303bae1a8eb10240ba3ce7f11d2238af9",
+      "bytes": 73520
+    },
+    "a7m5-payloads/stream2-memory.ko": {
+      "source": "runtime/research/stream2-build/module/a7m5_stream2_memory.ko",
+      "sha256": "81248dd036673bee86dfc1db9cc9f9f2ff7437da059c70832f895c3cc52da91a",
+      "bytes": 134648
+    },
+    "a7m5-payloads/cp-capid.ko": {
+      "source": "runtime/research/mp-cp7-impl/cp-capid-build/module/a7m5_cp_capid.ko",
+      "sha256": "fce44dc9c2ec849ff541ce6e1b890d61d72fc6d5d8bc0e495d76236a826a7dc5",
+      "bytes": 527008
+    },
+    "a7m5-payloads/tee-transport.ko": {
+      "source": "runtime/research/tee-transport-impl/module/a7m5_tee_transport.ko",
+      "sha256": "9ebc27e0f87dca05e08c5d6e5c5a8ca09bcf54320be6eca7d5d6df0a4759ee7d",
+      "bytes": 67240
+    },
+    "a7m5-payloads/a7m5-stream2-selfcheck": {
+      "source": "runtime/research/stream2-selfcheck-build/a7m5-stream2-selfcheck",
+      "sha256": "65c2fd734d6a7cec486b7bbbfaf662d8ffc211f469d3a482384de6f88e90ae57",
+      "bytes": 9488
+    }
+  },
+  "profile": {
+    "app": true,
+    "display": true,
+    "functional_dmm": true,
+    "mp_resources": true,
+    "mpr_memory": true,
+    "dmm_audio": true
+  },
+  "commands": [
+    {
+      "label": "display-control-host-cross",
+      "command": [],
+      "returncode": 0,
+      "reused_current_receipt": "runtime/research/display-control-impl/build-receipt.json",
+      "receipt_sha256": "d0b5777f4537977639c628a8c5172536a80f92e75eb858cb782f2584ca257c3f",
+      "full_source_and_artifact_rechecked": true
+    },
+    {
+      "label": "CP-display-integration-host-cross",
+      "command": [],
+      "returncode": 0,
+      "reused_current_receipt": "runtime/research/mp-cp7-impl/cp-capid-build/build-receipt.json",
+      "receipt_sha256": "6837877ed0feb3131a3eac0987acac6d868c9a459550360f70d5ba29389251ab",
+      "full_source_and_artifact_rechecked": true
+    },
+    {
+      "label": "preflight-2",
+      "command": [
+        "python3",
+        "-B",
+        "source/services/dmm-audio/build.py",
+        "--verify-launch-root",
+        "/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/research/ui-batch-build/launch-1794290911040248239/root",
+        "--kernel",
+        "/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/prepared/imports/dev/vmlinux.bin",
+        "--dtb",
+        "/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/research/ui-batch-build/planned-board.dtb"
+      ],
+      "returncode": 0,
+      "seconds": 0.14384921197779477,
+      "stdout": "launch-dtb-decode 0\nDMM_AUDIO_LAUNCH_CONTENT_PASS native_runtime_verified=0 DMA=0\n",
+      "stderr": ""
+    },
+    {
+      "label": "preflight-3",
+      "command": [
+        "python3",
+        "-B",
+        "source/services/display-control/build.py",
+        "--verify-launch-root",
+        "/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/research/ui-batch-build/launch-1794290911040248239/root",
+        "--kernel",
+        "/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/prepared/imports/dev/vmlinux.bin"
+      ],
+      "returncode": 0,
+      "seconds": 0.1510385919827968,
+      "stdout": "DISPLAY_CONTROL_LAUNCH_CONTENT_PASS\n",
+      "stderr": ""
+    },
+    {
+      "label": "preflight-4",
+      "command": [
+        "python3",
+        "-B",
+        "source/services/cp-capid/build.py",
+        "--verify-launch-root",
+        "/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/research/ui-batch-build/launch-1794290911040248239/root",
+        "--kernel",
+        "/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/prepared/imports/dev/vmlinux.bin",
+        "--dtb",
+        "/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/research/ui-batch-build/planned-board.dtb",
+        "--dmm-audio-profile",
+        "functional-audio-unit063a-v1",
+        "--display-profile",
+        "display-control-ui-v1",
+        "--display-generation",
+        "1794290911040248239",
+        "--display-info-profile",
+        "virtual-vdf-info-v1",
+        "--imaging-profile",
+        "virtual-ui-imaging-config-v1",
+        "--cec-profile",
+        "virtual-ui-cec-power-v1",
+        "--cec-initial-power",
+        "0",
+        "--release-profile",
+        "virtual-ui-release-lock-accept-v1",
+        "--selector-profile",
+        "virtual-ui-selector4037-v1",
+        "--cold-profile",
+        "virtual-cold-stage0-normal-v1",
+        "--cold-boot-words",
+        "2,1,2,0,1,0,0,0,0",
+        "--mp-profile",
+        "virtual-ui-sparse-models-v1",
+        "--mp-boot-byte",
+        "0"
+      ],
+      "returncode": 0,
+      "seconds": 0.32523867196869105,
+      "stdout": "launch-dtb-decode 0\nCP_CAPID_LAUNCH_CONTENT_PASS\n",
+      "stderr": ""
+    },
+    {
+      "label": "host-worker-0",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "--color=no",
+        "tests/test_runtime.py",
+        "tests/test_bootstrap.py",
+        "tests/test_accept.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.631705760024488,
+      "stdout": "..................................................  [100%]\n50 passed, 21 subtests passed in 0.50s\n",
+      "stderr": ""
+    },
+    {
+      "label": "host-worker-1",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "--color=no",
+        "tests/test_batch.py",
+        "tests/test_display_control.py",
+        "tests/cp-capid/test_build.py"
+      ],
+      "returncode": 0,
+      "seconds": 3.4895064029842615,
+      "stdout": ".........                                                                [100%]\n9 passed in 3.35s\n",
+      "stderr": ""
+    }
+  ],
+  "receipts": {
+    "runtime/research/input-batch-impl/build-receipt.json": "f0b238cfeda2fb4a5226de1383c76df2c80959d40dc5a363e377307042db8f61",
+    "runtime/research/dmm-buddy-impl/build-receipt.json": "8e1f0623b37863804404c9bca23da951bcf2dd0e8a551faf0b005c223d895caa",
+    "runtime/research/display-control-impl/build-receipt.json": "d0b5777f4537977639c628a8c5172536a80f92e75eb858cb782f2584ca257c3f",
+    "runtime/research/ui-setup-native-impl/build-receipt.json": "fc0234610ebdaa8c14b332556595a8971ac5801f9b1c4e24bcc410500aa85d5c",
+    "runtime/research/backup-memory-impl/build-receipt.json": "b95addbde783dc07146e5d2c8b5834154dda33e36ee1b3dd8376e4150d3282d1",
+    "runtime/research/tee-transport-impl/build-receipt.json": "a7c0252bdaa936856aa1df115c327033bd9ddd5874e8646356db7dbaa1bd6dad",
+    "runtime/research/mp-cp7-impl/cp-capid-build/build-receipt.json": "6837877ed0feb3131a3eac0987acac6d868c9a459550360f70d5ba29389251ab",
+    "runtime/research/bootstrap/build.json": "b65ca7696078f68af8bda3c65af8c25afdc173b27a1ac5f17261340bd6877d51",
+    "runtime/research/input-build/build.json": "2bf8863ab140da8c49de2f475638c83903dc96b26b14ed2f0e6ab228f843dc71",
+    "runtime/research/virtual-version/version.json": "53767230dfe0e10409cce5997906cc0fcd1c12628561e22d276b3d9681fe4bb2",
+    "runtime/research/display-build/validation.json": "e312205d6dbad4e44121b31c98de5a28cc2c1ce234e9ffeb673b30577ea7c604",
+    "runtime/qemu/build-receipt.json": "b64523bbc30ff5c35a0e8789699c22fae5c7db55412d364c469c35ca7278374c",
+    "runtime/research/ui-build/test-results.json": "2f1942762fd8e6bb6db4947e133f8abf0d4816021e2a235edf05f56b7d7fec35",
+    "runtime/research/native-media-routing-20261110/panel-outputinfo-original-check.json": "02171b60ff8afff9a4309b0ed4ce185eec498b5f3f2c602123b98ccde6677c78",
+    "runtime/research/native-media-routing-20261110/native-blit-alpha-original-check.json": "94958cc0a4e0cc4ee093f79458577c5197138803883af3f039a7e98a4d6fe1e1",
+    "runtime/research/native-media-routing-20261110/MP-frame-original-check.json": "89c067c3cdf484537f6dc108ddc824eacaf4f42e02a08c389da8b52e7de16583",
+    "runtime/research/native-media-routing-20261110/host-acceptance-1794267457565564807/result.json": "1c8f808d1482dddd2dcf611d9cefbc7c052e03952067d5de65c69af1b81c0b5e",
+    "runtime/research/native-media-routing-20261110/original-work-image-check.json": "5dd3431a25bb740d3be8844d364712914407b810c6d7dc702a95fdbce0b9dbf5",
+    "runtime/research/native-media-routing-20261110/original-empty-RM-check.json": "290792fe36b64b9d668f6ba564011b146f856fe01898d4f8b7b9ed3ebe89effe",
+    "runtime/research/native-media-routing-20261110/host-acceptance-1794273914629511645/result.json": "f353704e790ee26f341cc5f167c12e5bf0d206c425c493b29c50f4513db2730c",
+    "runtime/research/native-media-routing-20261110/host-acceptance-1794274501981090169/result.json": "724055a76b9860f07ad36261b617a872014ddaa91d33dd97b7edb02747218ded",
+    "runtime/research/native-media-routing-20261110/original-display0145-check.json": "c27092d86f87bf9481593c8ea57498c0eff941ec8731b7fc45c3e7ceb3c5d5e5",
+    "runtime/research/native-media-routing-20261110/original-frame-metadata-check.json": "815d060e26a3d888412f06d2746da99ac53d588c81b6049e7fe62e71410a5481",
+    "runtime/research/native-media-routing-20261110/original-display-config-check.json": "07984dd83ee2759d5f9cfa84bb5610ac148d21c3c3f104a2be9abd5e307ae96b",
+    "runtime/research/native-media-routing-20261110/original-still-ee-failure-check.json": "db2ee022e35b52549dce63239a1a624c49de36535dd8f3282d7c5c291a4395c7",
+    "runtime/research/native-media-routing-20261110/original-bulk4063-check.json": "6cb119453175a486b6d7bb95612cedf6c7bb590cf29634ffb53bbdb8e68eee77",
+    "runtime/research/native-media-routing-20261110/original-sequence-controls-check.json": "0e9bae282d270c23ed867bc0692ecfac10db26f4b02b04c869e95d4d38ef3f6e",
+    "runtime/research/native-media-routing-20261110/original-display014e-check.json": "ff08a635f900cc06db393194b47c1f354486d3b0791efa9ff961b79286b55ad3",
+    "runtime/research/native-media-routing-20261110/original-display015d-check.json": "698e201f8531bddad1c3f5473ecde91a97e248e3a0f2ca73811d19787dbac302",
+    "runtime/research/native-media-routing-20261110/original-sequence30-check.json": "8755c4f90e402c9177de069658fc6b382a96bdb388707a24ece6dd66d1002c92",
+    "runtime/research/native-media-routing-20261110/original-display013e-check.json": "1e1f1205e5a145e773a101aa2639819e378196023354f7f039d84c0018cbbee8",
+    "runtime/research/native-media-routing-20261110/original-display-negative-batch-check.json": "b425fa821b0b4c8ee43af42fd7271cb57e9039f4c9d9d4b4df5d17698518d9a8",
+    "runtime/research/native-media-routing-20261110/original-display-fields-check.json": "9c8ac62517a33aba65d1a2a161edb30a89796105b861000ce072d486450f94fd",
+    "runtime/research/native-media-routing-20261110/original-menu-darker-check.json": "e60cbd21d3b6e355f6f712724145595c9757eab5e0932bf65a31f7bc6514bcc0"
+  },
+  "vm_started": false,
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "original_menu_verified": false,
+  "resumed_test_workers": 2,
+  "interrupted_test_receipt": "runtime/research/native-media-routing-20261110/batch-build-v1-timeout.json",
+  "incremental_from_generation": 1794290314809321402,
+  "unchanged_full_test_history": "runtime/research/native-media-routing-20261110/pre-return-page-check/validation/ui-batch-build.json",
+  "incremental_test_workers": 2,
+  "changed_sources": {
+    "runtime/research/native-media-routing-20261110/refresh-display-negative-batch-build.py": "441b7b9c57fe1554972cd47509f18c533dc8643a801666c33fee32fc49469d9a",
+    "runtime/research/native-media-routing-20261110/verify-original-display-fields.py": "46e8517017701723eed7f2497dca839994793652b15452f01776029abbf055a4",
+    "runtime/research/native-media-routing-20261110/verify-original-display-negative-batch.py": "04bad7dea54901e526780232f1b22a7ed067e534c4e3265a311d9fa789077967",
+    "runtime/research/native-media-routing-20261110/verify-original-sequence-controls.py": "d2ec7a9de352051a687e655c4f73fdce356236b94980f98a70dced4d45d5d84e",
+    "source/services/cp-capid/CEC.md": "adafe1e5f241ed37b9e9147fbc0e65749cdff64eb5edcaa1a5d21b97e32e603b",
+    "source/services/cp-capid/IMAGING.md": "f14a2eb8c919746c17468075510bc659c05812ca6647ab75854dd2d53aa880f1",
+    "source/services/cp-capid/Makefile": "ba2d4c74ea9673326a4d3bf57ddc809c3b957f97e0faf2c94c0106e33426fad8",
+    "source/services/cp-capid/README.md": "019ff336d1d6247b5492dd10ac5b804d0b05a0a04315850f5beffddadd40ab57",
+    "source/services/cp-capid/RELEASE-LOCK.md": "b2930ef53baa229f12662970f51b4495e3e5ebf01f59d60cf8edcdfed7dfe640",
+    "source/services/cp-capid/SELECTOR-4037.md": "3afa19b741c1497d7fdfacbec2e02235229a66176f513d8f1508f5148c3cd355",
+    "source/services/cp-capid/TC-OUTPUT.md": "8ec37e54d0ceaff6b2d028d77fb07605fdcaa48406d83b1dfca92e8adcad68cc",
+    "source/services/cp-capid/actor_abi_probe.c": "291906951a4a96a628ed48f8ebf44c0dd240f22698621deda6dd4456c6e602b9",
+    "source/services/cp-capid/assets.py": "ebdc65992c1b622a5aaf3dfcaaad622dba3a90ef8669d2e284b8cb86f661a5d0",
+    "source/services/cp-capid/build.py": "46ef0f4461b2f76da01417d8d3f41d06e7b0daed16174ea8e9fc32c8323ffc67",
+    "source/services/cp-capid/cec.c": "50d74b2bdd42fea0b8c83b2a40b8eb1a7598e611f3678d1011f92bfc5f9b1ef9",
+    "source/services/cp-capid/cec.h": "fd1751a2d1adcd9d3b50fa660ee42b23fb34be085b3dfd01c12d6db95e9cbee3",
+    "source/services/cp-capid/cold_normal.c": "161aaffced9bf28fd6b7fb45ae0d5a0a25f36c68c37e427ba6d8f66e4c28a8d6",
+    "source/services/cp-capid/cold_normal.h": "2e054b136344e227f89cb0ac8b3a0af7b8d7369af6d5bae84b2d92fc4e2deb7d",
+    "source/services/cp-capid/core.c": "67f42aae6119199abe671a2bd7b8b50adbae12425d6afb4095cdc6e30af87ccf",
+    "source/services/cp-capid/core.h": "52ae1136d26bf3ce78a598b39384443cb8da1140d79d3669bab061fe2e9100c3",
+    "source/services/cp-capid/device.c": "95b67a50723d0add948d67e08c792ad4116a5b5a64909f6a96f746017b5742d0",
+    "source/services/cp-capid/display_route.c": "a14bed8187392aacbcf57aa4ada054eaca89eb1cde266c2053366b3528d97bb3",
+    "source/services/cp-capid/display_route.h": "8abe06a6bbfebc36c905297c0a7db4cc25d646f77b72224bf59a866ef8e12a13",
+    "source/services/cp-capid/dmm_audio.c": "b7ddf86eb596ca03b9c0f09707d33e4a88aee0757d343abbfe7f4facf17749e6",
+    "source/services/cp-capid/dmm_audio.h": "78eb424d74a8b2148a331712d0f7f35acb2b54cb04c52e192dbb8e1e061f791f",
+    "source/services/cp-capid/hdmi.c": "769772617dba9d13560ed903e1f7344946c2c3dd12ba4ed29cbb8b70afd20c71",
+    "source/services/cp-capid/hdmi.h": "d83b0f826f08e55d26a128271e23cd48d57930eb9ca24bf36e8ac843aa1c4f4b",
+    "source/services/cp-capid/imaging.c": "07c71e96297001c5920193a001c5fa679bbb4c22bffd438ef50b8f890296887d",
+    "source/services/cp-capid/imaging.h": "80a991ff03d47c8e1d1f9f877c8523e2b3cdfc18c457d8258f563313e6a31386",
+    "source/services/cp-capid/imaging_params.h": "4bc7cf59b6f3fad1908f96b24d7c44550400c1d652b0f6af4b9035ee90de3762",
+    "source/services/cp-capid/mp.c": "fafb7e0e90b83acb35e38fc0766ccb1d0f879204833676c11561d929cb48d16c",
+    "source/services/cp-capid/mp.h": "033c7a9bd285fe7d3359b13dd9057964c9d5d8c119c77f82d1afad600e18e4a6",
+    "source/services/cp-capid/mp_state.h": "902edf05d97630eedfce8954fba543afa1ccb81604bc0747423e276de8ae7efa",
+    "source/services/cp-capid/native_abi.h": "cb8ba50cab9703b6be2f0877755add9ccf8ad25c1e0dc940ef8245041f2b4604",
+    "source/services/cp-capid/release_lock.c": "181a3b5b32ac9598c3bf5c4399374cdbedd375858f3b00ef13a6107779a006e8",
+    "source/services/cp-capid/release_lock.h": "ee2126a3f0704cc75e4580d34a463b59dd11e81acd2a16ea7b66edd2df72df2c",
+    "source/services/cp-capid/selector.c": "dffbd50c8c3f7522dcfaae89a69afdeac3cbb0a94baeef168110cdfd0505f970",
+    "source/services/cp-capid/selector.h": "e512b49e3fd0fbbe9dc57056ac7e3923a08cd5f6db3508645461514e36cc44bf",
+    "source/services/display-control/BANKS.md": "b496c375921ddd4b5585cbb4fa5004a647464fa8c494893e29e8547a4de9d547",
+    "source/services/display-control/DEVICE-INFO.md": "2c7af4d30a0007599351ab287982cdf2432cde831f819ef49af61daacbfcabcd",
+    "source/services/display-control/LAYOUT.md": "b17277c08e44cb2e4ddcbdacd9b250cb2288f6fca6c756f3b54fff90ea4130b9",
+    "source/services/display-control/Makefile": "e06a319949dff7b03bb060915e3cc4a13a779f2b3fb76d84ced2b4977352b533",
+    "source/services/display-control/README.md": "5b2b0bab2101031fac8a53a97d8bd59a8ffd92e37ec10f22d9f2b560f2194c9c",
+    "source/services/display-control/actor_abi_probe.c": "b29686f42fc56afecc40f29c25e1a3d6a53d599c87decb7af58b6942707ec385",
+    "source/services/display-control/build.py": "c5fa00411aba0a6e572da101f3e0219de3cfd7c13177f26d35ecada4c8e360ec",
+    "source/services/display-control/core.c": "01ca79f8b8921a983d3ca7ae28e325628b1b6fe4f48a1563e931f4ecf78e51c6",
+    "source/services/display-control/core.h": "2a295cd4d40f4a474852e870ee149d4f9db053fc9dd7b1d037a9646c76ff2c62",
+    "source/services/display-control/device.c": "e33814963f8d0767c786ccc9a6d2f0482d7a68878596258cb4df26ce8e825573",
+    "source/services/display-control/evidence.py": "3326c82f85ddf1809137fafa365a0f19fc1d3fea2328775f98905e52a8addd99",
+    "source/services/display-control/fields.c": "2df92490dec12703b296437e097e6fb82b8a4ad94cde0ff24dea57fdf538cdd0",
+    "source/services/display-control/fields.h": "6a4593f94a2c50da71b0a302c940e4659b18666b9b053089a9b0078559c863ba",
+    "source/services/display-control/native_abi.h": "7e0f3f78136774f89461331b2e3e00a06557624b6e43ece59651e582670abf14",
+    "source/services/display-control/selfcheck.c": "4946a638c8a241dadfc44652d8e401cdba732e525683ea91666e7cc1eade29c0",
+    "tests/cp-capid/display_cases.h": "d41aa098a9906c05a6d4826506cf65555a9bb6ebda9a1c24c247933a84531df6",
+    "tests/test_accept.py": "c8f78f41bd359bcb50e27b9ee88a8e28e865e321091e05b2780e408419a162a6",
+    "tests/test_display_control.py": "049af208a86cb02bcbc0b359f870c6f4967a41667e3e4ac703bd0dfe5651c28d",
+    "tools/a7m5_batch.py": "f2b6a042508f6cdfff93fae1071caedf6b0be6f258cd245a2e368e8582a95c6a",
+    "tools/a7m5_ui_accept.py": "f075b3b3891454e63361c41e1d1fd6f5d880a392a887915b817090a10eb75d29",
+    "tools/a7m5_vm.py": "314dce9b4b677bed3a9703d077a6790282474114666b0cae42c71854446b4f63"
+  },
+  "scope": "software-dual-gpe-panel640-v3+MP-scanout640-v1+virtual-gpe-ram-v1+virtual-ui-cache16-v1+original-SetWorkImage+unscaled-icon-blit+automatic-stretch+virtual-empty-media-slots+MP-failure-stage+MP-bounded-quiescence+virtual-display0145-mode01+original-FrameBufferMetaInfo-byte01+original-display0301-0170-config+original-display0110-config+virtual-still-ee-unavailable-f001+virtual4073-unavailable-f001+virtual-aggregate4063-pending-v1+remaining-sequence-negative-controls+original416f-policy+409d-unavailable+finite014e-color+4000-unavailable+finite015d-mode0+source-sequence30-unavailable+source4073-bool01+async013e-scoped-unavailable+28-source-display-18-owned-fields-10-unavailable+original-mode2-darken-virtual-pixels+exact-home-return-frame-identity",
+  "host_test_groups": 2,
+  "qemu_sha256": "c807950379642557f8392a52f477ec7c0217e102059d41462868a080acba5de9",
+  "receipt_admission": {
+    "original_gate_sha256": "6e05d6242876a71ff768a344c20e8db5dc339e162897086da4656a7913a30b0e",
+    "promoted_existing_primary_guards": [
+      "runtime/qemu/build-receipt.json",
+      "runtime/research/ui-build/test-results.json"
+    ],
+    "all_actual_hashes_rechecked": true,
+    "test_commands_unchanged": true,
+    "vm_started": false
+  },
+  "panel_model": {
+    "profile": "software-dual-gpe-panel640-v3",
+    "not_Sony_data": true,
+    "native_CP_outputinfo_consumed": false,
+    "LCD_verified": false
+  },
+  "host_acceptance_revision": "runtime/research/native-media-routing-20261110/host-acceptance-1794274501981090169/result.json",
+  "UI_cache_RAM": {
+    "profile": "virtual-ui-cache16-v1",
+    "not_Sony_data": true,
+    "properties": [
+      "0xfa0191",
+      "0xfa0192"
+    ],
+    "original_arena_table_modified": false,
+    "native_consumed": false
+  },
+  "display0145": {
+    "admitted_modes": [
+      0,
+      1
+    ],
+    "not_Sony_data": true,
+    "owned_state_readback": true,
+    "physical_apply_verified": false,
+    "native_consumed": false
+  },
+  "physical_darker_rounding_verified": false
+}

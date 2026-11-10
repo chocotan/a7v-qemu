@@ -1,0 +1,10 @@
+{
+  "run":"ap-batch-v47-20261107-213054",
+  "goal":"original shooting home -> MENU -> return",
+  "module_init_and_media_preflight":{"module_version":3,"sha256":"a3ffc7d38861cd2f12e1c524ae91255c7ee2c6c0fc622788f2c4de56e07c976a","original_media_libraries_hashed":3,"full_cfg64_readback_sha256":"22db24743ca1d6c16d4fd2c635c935993a475ca17115c9ce8eac1b878728ee03","original_AP_consumed":false},
+  "failure":{"kind":"startup transport","startup_single_line_ASCII_bytes":1080,"actual_truncated_exec_path":"/usr/b","acknowledged":true,"shell_rc":127,"original_AP_executed":false,"checker_original_error":"OriginalFrameTimeout initial-ui","reason":"single shell line truncated near1022 bytes by original guest console input, losing complete bootin command","not_a_media_constructor_failure":true},
+  "fix":{"startup_env_each_export_own_short_line":true,"all_original_flags_and_background_tail_retained":true,"shared_submit_reject_line_over512_before_send":true,"nonzero_shell_rc_immediate_error":true,"targeted_host_checks":15,"same_unchanged_native_modules_reused_by_v48":true},
+  "preservation":{"RAM_bytes":4294967296,"RAM_sha256":"2a90aa59f71da90fc9d414d6877b1dc2d5de732aa7b4f8b0a94db0ddb392690e","main_full_readback_record":"runtime/research/ui-media-native-proof/ap-batch-v47-20261107-213054-ram-review.json","owner_pid":1466929,"QMP_quit_rc":0,"vm_signals_sent":[],"owner_gone_main_checked":true},
+  "main_diagnostic_failures_retained":["first AST match selected earlier243B version-install command; corrected by matching A7M5_UI_SETUP_PROFILE to real1080B startup assignment","foreground fullRAM hash timed out at60s and was not marked verified; separate background full8GiB verification later completed"],
+  "original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false
+}

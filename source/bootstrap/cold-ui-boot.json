@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "profile": "a7m5-ui-cold-power-button-v1",
+  "service_tag": "boot-factor-ui-memory-v1",
+  "scope": "Explicit local functional boot record; not a Sony physical loader/Backup record",
+  "instance_facts": {
+    "launch": "fresh isolated QEMU cold launch with modeled PowerButton event",
+    "wbi_restore": false,
+    "apo_resume": false,
+    "usb_boot_transaction": false,
+    "media_update_transaction": false
+  },
+  "fields": [
+    {"name": "boot_key", "body_offset": 4, "raw": 2, "provenance": "Original BF_KEY_POWER enum; modeled virtual launch event"},
+    {"name": "boot_type", "body_offset": 8, "raw": 1, "provenance": "Explicit functional cold-to-raw1 convention; physical enum name unverified"},
+    {"name": "eecap", "body_offset": 12, "raw": 2, "provenance": "Select original model1 classification path; preserve actual cache/20a3 dependency; not readiness"},
+    {"name": "key_level", "body_offset": 16, "raw": 0, "provenance": "Virtual input model has no key held after its modeled launch event; physical bit encoding unverified"},
+    {"name": "bis", "body_offset": 20, "raw": 1, "provenance": "Explicit non-BIS functional convention; original projection to model0"},
+    {"name": "attr", "body_offset": 24, "raw": 0, "provenance": "Preserve original classification checks; do not select attr1 bypass"},
+    {"name": "video_standard_selector", "body_offset": 28, "raw": 0, "provenance": "Explicit selector-raw0; PAL/NTSC numeric name not claimed"},
+    {"name": "boot_after_apo", "body_offset": 32, "raw": 0, "provenance": "This instance starts cold with no prior APO/resume"},
+    {"name": "ext_mode", "body_offset": 36, "raw": 0, "provenance": "Select neither recovered BT-special nor PowerButton/ext2 extra request"}
+  ],
+  "source_evidence": [
+    "runtime/research/boot-record-contract/recovered.md",
+    "runtime/research/boot-record-contract/next/recovered.md",
+    "runtime/research/boot-record-contract/cold-enums/functional-profile-advice.json",
+    "validation/boot-query-observed.json"
+  ],
+  "physical_record_verified": false,
+  "original_ap_consumed": false,
+  "original_model_commit_verified": false,
+  "original_lcd_verified": false
+}

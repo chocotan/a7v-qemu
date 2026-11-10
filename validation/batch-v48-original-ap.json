@@ -1,0 +1,12 @@
+{
+  "run":"ap-batch-v48-20261107-214001",
+  "goal":"original shooting home -> MENU -> return",
+  "unified_host":{"commands":16,"pytest_passed":404,"subtests_passed":30,"payload_readbacks":28},
+  "startup_transport":{"short_ASCII_lines":true,"submission_acknowledged":true,"shell_rc":0,"targeted_accept_batch_checks_passed":15,"checks_overlap_previous_suite":true,"v47_truncated_1080B_line_not_backfilled":true},
+  "original_media_config":{"profile":"ui-media-simulated-v1","logical_id":"7f4d0001","logical_id_origin":"explicit virtual owner token, not Sony factory data","descriptor":"e100:/nondev/simulate:type9","active_attribute_indices":[39],"configured_slots":1,"actual_Backup_read_multi_calls":16,"actual_config_bytes":1024,"all_16x64B_main_readback_compared":true,"slot0_cfg_sha256":"22db24743ca1d6c16d4fd2c635c935993a475ca17115c9ce8eac1b878728ee03","other15_slots":"explicit all-zero unconfigured records","AP_selector0_count":1,"AP_selector0_first_id":"7f4d0001","AP_selector39_count":1,"AP_selector39_first_id":"7f4d0001","AP_selector8_count":0,"AP_selector9_count":0,"original_config_consumed":true,"original_AP_internal40B_table_direct_readback":false,"original_inout_notification_consumed":false,"NoCard_verified":false,"physical_media_ready_verified":false,"filesystem_verified":false},
+  "previous_slices":{"MP_original_55B_delivery_still_observed":true,"TC0422_u32_readback1_and_requestfree0_still_observed":true,"not_independent_new_features":true},
+  "first_remaining_failure":{"assertion":"lib_assert.cpp:59 notify_model_system_error false","original_thread":"SeqQueueCommon","tid":520,"source_or_status":"sequence_media_start_inout.cpp24; runFP7fbaad47f0 inputu32=0/statusu32=19, savedLRapp+37f75c4; original global table is nonempty, requested ID0 does not match7f4d0001","main_frame_evidence":"runtime/research/ui-media-native-proof/main-v48-run-frame.json"},
+  "preservation":{"RAM_bytes":4294967296,"RAM_sha256":"88bb85cad66a44ece970c02fa11251057addb1a90069ec8305a8dddf31ce3e14","main_full_readback_record":"runtime/research/ui-media-native-proof/ap-batch-v48-20261107-214001-ram-review.json","owner_pid":1482157,"QMP_quit_rc":0,"vm_signals_sent":[],"owner_gone_main_checked":true},
+  "console_sha256":"0bb80af80131fcbb3dae5e2a9fa73ede620b2a3d519d68e41d11b1a7d652069a",
+  "original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false,"WBI":false,"fullboot":false
+}

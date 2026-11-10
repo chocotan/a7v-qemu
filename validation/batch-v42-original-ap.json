@@ -1,0 +1,34 @@
+{
+  "run": "ap-batch-v42-20261107-153009",
+  "app_started": true,
+  "all_resource_modules_loaded": true,
+  "original_stream2_native_check": true,
+  "audio_owned_pages": {
+    "base": "0x2cf800000",
+    "bytes": 4202496,
+    "page_count": 1026,
+    "all_pages_valid_contiguous_nonreserved": true,
+    "zero_readback_bytes": 4202496
+  },
+  "original_320B_input_config_read": true,
+  "original_im_reader_bound": true,
+  "original_four_input_threads_directly_observed": false,
+  "native_audio_allocation_reply_requestfree_zero": true,
+  "audio_requests": [
+    "[   10.019336] M5_DMM_AUDIO_REQUEST seq=1 qid=0x9061003c source=0x81cf6147 bytes=40 raw=200000003a06000000000000ffffffff000000000000010000000000000000000000000000000000 tgid=404 tid=484 rc=0 request=ffffff807e21e000 reply=ffffff807e3ffc40 published=1 req_owner=4 reply_owner=3 handle=0x8400 instance=3997903602694252056 serial=1 physical=0x2cf800000 wire_bytes=0x200300 alloc=0 send=0 reqfree=0 replyfree=1 unmap=1 DMA=0 codec=0 playback=0",
+    "[   10.024787] M5_DMM_AUDIO_REQUEST seq=2 qid=0x9061003c source=0x81cf6147 bytes=40 raw=200000003a06000000000000ffffffff000000000000010000000000000000000000000000000000 tgid=404 tid=484 rc=0 request=ffffff807e21e000 reply=ffffff807e3ffb80 published=1 req_owner=4 reply_owner=3 handle=0x8401 instance=3997903602694252056 serial=2 physical=0x2cfa01000 wire_bytes=0x200300 alloc=0 send=0 reqfree=0 replyfree=1 unmap=1 DMA=0 codec=0 playback=0"
+  ],
+  "native_clock32_original_query_passed": true,
+  "original_lcd_verified": false,
+  "original_menu_verified": false,
+  "display_completion_count": 0,
+  "failure": "new original SEQUENCE FATAL ERROR; actual producer/file/line under source investigation",
+  "console_sha256": "09ab8b05ec902875b2f941731ca5680d2eb3210b9ae369d8c5e6e47309a37a73",
+  "shutdown": {
+    "pid": 802584,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  }
+}

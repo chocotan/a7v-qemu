@@ -1,0 +1,48 @@
+{
+  "status": "original_readable_text_and_icon_LCD_verified_home_MENU_incomplete",
+  "run": "runtime/runs/ap-batch-v79-20261110-084331",
+  "generation": 1794271375366632988,
+  "frames": [
+    {
+      "stage": "initial-firstuse-001",
+      "epoch": 1,
+      "pixel_sha256": "4d359ee67d67f6b6a7faafe3cc23db175ccfaadd1f33abdcd0db40b801794169",
+      "png_sha256": "ebe470a75200130329481b650dca73944915bf9d8882f254a56c113fb6e3b1d1",
+      "image": "original-readable-format-cancel.png",
+      "independent_all_RGBA4444_pixels_match_PNG": true,
+      "source_physical": "0x241e431a0",
+      "human_review": "original format prompt with Cancel selected",
+      "home_verified": false,
+      "menu_verified": false
+    },
+    {
+      "stage": "first-use-002-capture-001",
+      "epoch": 3,
+      "pixel_sha256": "25bd1d8d8bc2da29c040208edbeb54245098411ae5173152b53a36ee63c9b117",
+      "png_sha256": "0ef6111c376bc555751b5268dd367654b8741bdaae1d8e9ac4b91c94eba24df0",
+      "image": "original-readable-media-caution.png",
+      "independent_all_RGBA4444_pixels_match_PNG": true,
+      "source_physical": "0x241e431a0",
+      "human_review": "original unreadable-card caution, legible text and border",
+      "home_verified": false,
+      "menu_verified": false
+    }
+  ],
+  "physical_ASIC_or_LCD_verified": false,
+  "virtual_scanout": true,
+  "not_Sony_virtual_resource_values": true,
+  "normal_ENTER_cancel_then_MENU_edges_consumed": true,
+  "formatting_executed": false,
+  "UI_memory_fields_patched": false,
+  "initial_ENTER_frame_was_transitional_black": true,
+  "later_separate_capture_was_epoch3": true,
+  "MENU_advanced_frame": false,
+  "native_failure_or_timeout_preserved": true,
+  "shutdown": {
+    "pid": 1683644,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  }
+}

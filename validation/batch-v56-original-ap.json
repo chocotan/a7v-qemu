@@ -1,0 +1,13 @@
+{
+  "run":"ap-batch-v56-20261108-021805",
+  "goal":"original shooting home -> MENU -> return",
+  "unified":{"commands":16,"pytest_passed":411,"subtests_passed":30,"payload_newc_readbacks":28,"HDMI_TC_local_O2_and_ASan_checks_each":3270408},
+  "CP_module":{"version":10,"sha256":"fd01224a2a28a3b5720b3ab130192eaad637e5342d20ba6bc0c37ee27cb6790d","bytes":304592},
+  "original_HDMI_TC":{"destination":"909a015a","command":"2500:0109","request":"002509010c00010000000000","same_owned_parameter_static_operation":true,"tc_known":1,"full_u32_tc_output":0,"actual_writes":1,"independent_readbacks":1,"HDMI_control_commits_total":3,"HDMI_control_rollbacks":0,"original_parameter_and_reply_handoff_consumed":true,"original_AP_reply_copyfree_independent_edge_observed":false,"physical_active_output_or_clock_verified":false},
+  "CEC_previous_path":{"known":1,"controller_power":1,"desired_power":1,"applied_power":1,"logical_state":1,"apply_count":1,"control_readbacks":1,"GET_count":2,"commits":1,"physical_CEC_verified":false},
+  "main_RAM_state_proof":"runtime/research/hdmi-tc-impl/main-v56-state.json",
+  "next_original_request":{"sequence":20,"destination":"90040193","source":"80020002","type":5,"command_u16_at2":"403d","request_bytes":16,"raw16":"05003d40020000800080000001000000","cookie_u32_at4":"80000002","mask_u32_at8":"00008000","control_u8_at12":1,"remaining3_bytes_zero":true,"expected_reply_bytes":12,"AP_expected_result_u32_at8":"0000f000","core_error":-1024,"published":false,"request_owner":"caller retained","allocate_send_requestfree":"NOT_CALLED","old_unknown_endpoint_record_command_field":"80000002 is genericbody+4 cookie, not decoded403d; raw16 is authority","resource_completion_or_idle_not_claimed":true},
+  "original_EM":{"thread":"SeqQueueCommon","APpid":416,"tid":524,"app_bias":"7fc67d1000","APP_LRs":["3b26924","3ab1818","3ab7760","3a5db50","39f3eec","37f75c4","3c78db4"]},
+  "preservation":{"RAM_bytes":4294967296,"RAM_sha256":"80d02e20b3fb883c7a125eca5019bc33f3c39cff5628c7a098fc483b9cb34b9c","main_full_readback":"runtime/research/ui-media-native-proof/ap-batch-v56-20261108-021805-ram-review.json","owner_pid":2075881,"QMP_quit_rc":0,"vm_signals_sent":[],"owner_gone_main_verified":true,"exact_module_and_receipt_archive":"runtime/research/prechange-v56/"},
+  "LCD_completed":0,"original_ap_verified":false,"original_lcd_verified":false,"original_menu_verified":false,"capture_verified":false,"WBI":false,"fullboot":false
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "status": "msg_observer_perturbs_original_ap_then_hang",
+  "run": "ap-batch-v71-20261108-181126",
+  "change": "libm5-msg-observe.so added to the preload chain (osal_snd_msg/osal_snd_sync_msg forwarders, A7M5_UI_TRACE_MSG=1)",
+  "observed": {
+    "error": "OriginalFrameTimeout",
+    "abort_trace_lines": 0,
+    "m5_msg_lines": 0,
+    "M5_DISPLAY_CONTROL_lines": 1,
+    "M5_UI_SETUP_LOCALE_IO_lines": 0,
+    "note": "the app stopped long before its own locale/display work; two uipc_proxy threads were blocked in cdev_ioctl"
+  },
+  "conclusion": "in-process interposition of the OSAL senders changes this app's behaviour (same guarded-sender risk the bootstrap README records for ipc-observe); it is not usable for diagnosis here",
+  "reverted_in": "v72",
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "shutdown": {
+    "qmp_quit": true,
+    "vm_signals_sent": [],
+    "exited": true
+  },
+  "ram_sha256": "a61485cbc93318ceb07bbca113e6114e763c258798fb885942b0c909a6043125"
+}

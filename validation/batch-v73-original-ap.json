@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "status": "serial_boundary_timeout_no_conclusion",
+  "run": "ap-batch-v73-20261108-182241",
+  "observed": {
+    "error": "TimeoutError: serial command timeout",
+    "serial_boundary_uncertain": true,
+    "stage": "payload readback (instance.mac) before the original app was started",
+    "files": 43
+  },
+  "conclusion": "guest console stopped answering right after the instance identity upload (crng init done); the harness correctly sent no further guest commands and preserved nothing else. Not an original AP result and not a module failure.",
+  "retried_as": "ap-batch-v74 (same code, plus the lens/mss UPM channels and corrected command constants)",
+  "original_ap_verified": false,
+  "original_lcd_verified": false
+}

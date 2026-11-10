@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "ap_factor_queue_added_boot_path_changed_new_blocker_sequence_hdmi_info_display",
+  "run": "ap-batch-v70-20261108-175508",
+  "module_version": 21,
+  "module_sha256": "87b9306d933d779363e1d03295d29b8ef40c30bee2b73c0a92304b1c92a6f237",
+  "upm_module": {
+    "path": "runtime/research/upm-build/module/a7m5_upm_memory.ko",
+    "sha256": "6c40a0be8638ebbf9f84f5541fe06cc0c7448556b0dcacd9566f3cd92ec46340",
+    "change": "explicit virtual power-factor sync store for qid 0x809243d8 (72B, GET/SET/SET_EX only)",
+    "registered": true,
+    "registration_log": "M5_UPM_MEMORY ... factor_qid=0x809243d8 factor_origin=guest-provided-or-zero-not-Sony-factors",
+    "initial_state_readback": "factor_qid=0x809243d8 factor_registered=1 factor_requests=0 factor_gets=0 factor_sets=0 factor_rejected=0 factor_revision=0",
+    "factor_requests_served": 0
+  },
+  "unified_host": {
+    "commands": 16,
+    "pytest_passed": 413,
+    "subtests_passed": 30,
+    "newc_payload_readbacks": 29,
+    "added_tests": ["tests/test_abort_trace.py", "tests/test_upm_factor.py"]
+  },
+  "abort_trace": {
+    "reason": "assert:void lib::assert::notify_model_system_error():59:lib_assert.cpp:false",
+    "sequence": "model::sequence_hdmi_info_display::run()",
+    "frames": [
+      "libm5-abort-trace.so+0x10b78",
+      "libm5-abort-trace.so+0x10d18",
+      "appFw.so+0x3b26924  (notify_model_system_error __assert_fail)",
+      "appFw.so+0x3a72920  (infra_wrapper_bb::detail::send_no_wait_i line 1076)",
+      "appFw.so+0x3a74ed8  (SendAsync body builder: 200d:0154, 10B)",
+      "appFw.so+0x3a51e60",
+      "appFw.so+0x366afb8  (model::sequence_hdmi_info_display::run)",
+      "appFw.so+0x37f75c4  (lib::thread body)",
+      "appFw.so+0x3c78db4  (lib_thread.cpp trampoline)",
+      "libosal_utm.so+0x10e4 (original OSAL thread entry)"
+    ],
+    "different_from_v69": true
+  },
+  "new_blocker": {
+    "call_site": "infra_wrapper_bb::detail::send_no_wait_i (appFw+0x3a72840), assert line 1076",
+    "condition": "osal_snd_msg(0x92840747, body) returned non-zero",
+    "request_payload_hex": "0d2054010a0001800700",
+    "request_decode": {
+      "family": "0x200d",
+      "command": "0x0154",
+      "bytes": 10,
+      "header_word": "0x80010a015420 0d -> bytes 0d 20 54 01 | 0a 00 01 80",
+      "flags_byte": "derived from caller bitfield (0x07 in this run)",
+      "origin": "appFw+0x3a74e7c builds it and calls send_no_wait_i with length 10"
+    },
+    "guest_stderr_text": [
+      "[SEQ]virtual void model::sequence_get_version::run()(46) err = 0x15B",
+      "[INFRA_WRAPPER]SendAsync(252) ret = 0xFFFFFFE0",
+      "cate=0x200D msg=0x1500 unknown msg#",
+      "assert at infra_wrapper_bb.cpp:1076",
+      "function:void infra_wrapper_bb::detail::send_no_wait_i(OSAL_ID, const void*, int32_t)",
+      "get_lensversion(330) [get_lensversion] can't get lens version [err:0001]"
+    ],
+    "uipc_warning_flood_not_new": {"v68": 5343, "v69": 4598, "v70": 6161, "meaning": "pre-existing unimplemented-queue noise, not the new failure"}
+  },
+  "sequence_boot_1158_path": {
+    "reached_in_v70": false,
+    "factor_requests_served": 0,
+    "explanation": "v70 aborted at t=17.9s in another thread before sequence_boot reached its factor step, so the v69 fix is registered but still unverified"
+  },
+  "cp_first_failure_empty": true,
+  "display_completed_count": 0,
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "original_menu_verified": false,
+  "screenshot_available": false,
+  "ram": {
+    "sha256": "477fb8206f363c97a1621b31edbd38325f27d64f8f278dd5f7f2475a203c0add",
+    "owner_pid": 3949225,
+    "qmp_quit": true,
+    "vm_signals_sent": [],
+    "exited": true
+  },
+  "not_proven": [
+    "that the 0x809243d8 factor store actually unblocks sequence_boot:1158 (no request reached it in v70)",
+    "why osal_snd_msg refused the 10B 0x200d:0154 body while the display queue was registered",
+    "what 'cate=0x200D msg=0x1500 unknown msg#' refers to (a different message id from 0x0154)",
+    "any lens/AF/CMOS subsystem behaviour behind err=0x15B"
+  ]
+}

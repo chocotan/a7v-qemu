@@ -1,0 +1,23 @@
+{
+  "command": "python3 -m unittest discover -s tests -v",
+  "tests": 14,
+  "passed": 14,
+  "failed": 0,
+  "guest_execution_in_host_tests": false,
+  "log": "runtime/host-tests.log",
+  "separate_checks": {
+    "source_downloader_self_test": "passed",
+    "all_60_source_sizes_and_sha256": "passed; independently recalculated",
+    "official_page_archive_url_set": "60 URLs, equal to all downloaded packages",
+    "sha256sum_source_index_and_archives": "61/61 passed",
+    "readonly_e2fsck": "nflasha7/nflasha15/initrd.img: all rc0",
+    "legacy_script_sync_check": "passed"
+  },
+  "independent_review": {
+    "model": "jkl/gpt-6.1-sol",
+    "findings": 4,
+    "main_code_reviewed_and_regression_fixed": 4,
+    "glm_review": "provider unavailable; no review delivered"
+  },
+  "does_not_claim_original_ap_lcd_or_capture": true
+}

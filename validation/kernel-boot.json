@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "run": "20261106-225653-552757",
+  "qemu_sha256": "07331d69db97469b7c2f1f9dd3ea548ba3730fd64a55bc4f65ce2c3013692190",
+  "kernel_sha256": "b907775b223736b15350436cf06abcec33ef2579d57b4ab10493721657e293e3",
+  "initrd_sha256": "fa4257259b3c0a8167ce1b941a15c17fb198352aaa52cfc9d2dbd18839cbfe57",
+  "uid": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "gid": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "original_kernel_boot_verified": true,
+  "guest_shell_command_returncode": 0,
+  "ram_write_compare_delete_verified": true,
+  "qmp_quit": true,
+  "owner_returncode": 0,
+  "owner_exited": true,
+  "vm_signals_sent": [],
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "capture_verified": false,
+  "evidence": {
+    "console.log": "abef792d3174ccef37acc5b98304d5e712e7c7132c5ef3da49bdbdfd45d28dca",
+    "launch.json": "78e9d12b9e246c724289d198d6446f3337130c798c7956eb687b439c22a9c629",
+    "result.json": "d10ba3d8aba6db88cc417a14e822eabd3354cf5ba961ac4309ee8c1fce3429c4",
+    "shutdown.json": "1d8a9c546f17e6d1a9a3781f8323200d9a934f05b00261af42aa01625b80a87b"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "run": "ap-v37-20261107-101654",
+  "shutdown": {
+    "pid": 191932,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_main_menu_verified": false,
+  "capture_verified": false,
+  "source": "configured persistent local virtual instance",
+  "bytes": 6,
+  "locally_administered_unicast": true,
+  "identity_sha256": "afc824989bcdb5496a22c19264029ad40ff5631b70f2241aee1900ed883ccb94",
+  "original_sidb_read_caller_rva": "1f3cbc",
+  "output_matches_original_g_macAddr_symbol": true,
+  "original_caller_line": "M5_INSTANCE_IDENTITY_CALLER id=0xa50000 bytes=6 output=0x7fdc198130 caller=/usr/lib/libmpr.so+1f3cbc",
+  "physical_factory_identity": false,
+  "network_attached": false,
+  "sidb_full_thread_and_media_map_verified": false
+}

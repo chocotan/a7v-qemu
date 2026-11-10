@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "status": "pre_AP_host_gate_failed",
+  "run": "ap-batch-v61-20261108-132628",
+  "app_command_attempted": false,
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "original_menu_verified": false,
+  "selector_consumed": false,
+  "root_cause": "host expected selector_token=0 but actual %#x diagnostic is selector_token=0x0",
+  "guest_selector_initialization_readback": true,
+  "cp_module_sha256": "f13d73fafb99a024b5324678e3f5e246668c1e7f4af7c8fed0e579c0cefe7cba",
+  "full_failure_ram_expected": false,
+  "console_sha256": "9e4a6fb86137b6c9bcb14f07b5f70a45ad406e622ae116ed42802aa57533552f",
+  "qmp_quit": true,
+  "vm_signals_sent": [],
+  "owner_pid": 2632767,
+  "returncode": 0,
+  "exited": true
+}

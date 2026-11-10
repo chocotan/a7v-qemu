@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "run": "ap-batch-v63-20261108-142141",
+  "ram": {
+    "bytes": 4294967296,
+    "sha256": "0df6563f9e552b3a0c37c7d74e7fbdd992a172cd7164c81981dd5fec165ecd4b",
+    "note": "sha computed 2026-11-08 during evidence cleanup from the retained dump before pruning"
+  },
+  "original_ap_verified": false,
+  "original_lcd_verified": false,
+  "screenshot_available": false
+}

@@ -1,0 +1,157 @@
+{
+  "ambiguous": false,
+  "ap_own_local4": true,
+  "control_consumed": true,
+  "evidence_error_observed": false,
+  "home_verified": false,
+  "lcd_verified": false,
+  "limits": {
+    "local4_per_run": 1,
+    "max_events": 64,
+    "max_marker_line_chars": 2048,
+    "max_text_chars": 16777216,
+    "requests_per_run": 1,
+    "run_binding": "caller_supplied_single_run_text",
+    "snapshots_per_run": 1
+  },
+  "original_receive": true,
+  "own_completion_observed": true,
+  "provider_published": true,
+  "reasons": [],
+  "receives": [
+    {
+      "fields": {
+        "before_original_dispatch": 1,
+        "captured": 55,
+        "n": 0,
+        "pid": 415,
+        "queue": 2199849424,
+        "raw": "01000000370000000700000008000000ffffffff000000000a0000000200000000000b00000004000000000000000c0000000100000000",
+        "size": 55,
+        "source": 2458913231,
+        "type": 1
+      },
+      "framing_valid": true,
+      "kind": "snapshot",
+      "line": 5204,
+      "reasons": [],
+      "records": [
+        {
+          "id": 7,
+          "raw": "ffffffff00000000",
+          "size": 8
+        },
+        {
+          "id": 10,
+          "raw": "0000",
+          "size": 2
+        },
+        {
+          "id": 11,
+          "raw": "00000000",
+          "size": 4
+        },
+        {
+          "id": 12,
+          "raw": "00",
+          "size": 1
+        }
+      ]
+    },
+    {
+      "fields": {
+        "before_original_dispatch": 1,
+        "captured": 4,
+        "n": 1,
+        "pid": 415,
+        "queue": 2199849425,
+        "raw": "04000000",
+        "size": 4,
+        "source": 2199849424,
+        "type": 4
+      },
+      "framing_valid": true,
+      "kind": "local4",
+      "line": 5209,
+      "reasons": []
+    }
+  ],
+  "requests": [
+    {
+      "control_consumed": true,
+      "fields": {
+        "allocation_uncertain": 0,
+        "bytes": 8,
+        "control": 0,
+        "control_readback": 0,
+        "cp_state": [
+          1,
+          4
+        ],
+        "direct_consumer": 1,
+        "flag": [
+          0,
+          1
+        ],
+        "internal_alloc": 0,
+        "internal_enqueued": 0,
+        "internal_free": 0,
+        "internal_owner": 4,
+        "internal_size": 4,
+        "internal_source": 2458913231,
+        "metadata": 0,
+        "model_mask": 7296,
+        "preflight": 0,
+        "published": 1,
+        "qid": 2458913231,
+        "raw": "0000000008000000",
+        "rc": 0,
+        "registry_revision": 2,
+        "reply_alloc": 0,
+        "reply_free": 1,
+        "reply_owner": 3,
+        "request_free": 0,
+        "request_owner": 4,
+        "revision": [
+          1,
+          2
+        ],
+        "rollback": 1,
+        "send": 0,
+        "seq": 1,
+        "source": 2199849425,
+        "tgid": 415,
+        "tid": 491
+      },
+      "line": 5215,
+      "native_rc_observations": [
+        0
+      ],
+      "provider_published": true,
+      "queue_actual": {
+        "callback_identity_verified": false,
+        "generation_verified": false,
+        "guard_ok": true,
+        "guard_rc": 0,
+        "native_stat_ok": true,
+        "native_stat_rc": 0,
+        "observed": true,
+        "qid": 2199849424,
+        "raw": "00000000010000000000000000000000",
+        "words": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "reasons": []
+    }
+  ],
+  "run_identity_verified": false,
+  "schema": "a7m5-mp-log-evidence-v1",
+  "status": "own_completion_observed",
+  "timer_free_verified": false,
+  "timer_irq_verified": false,
+  "timer_lifecycle_verified": false
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "a7m5-ui-backend-abi-v1",
+  "evidence": "runtime/research/display/REPORT.md, port-map.json, a7m5-gpe-workers.asm, a7m5-extra-workers.asm, a7m5-completion-detail.asm, a7m5-multi-rect.asm, a7m5-multi-producer.asm, a7m5-frame-api-completion.asm",
+  "worker_abi": ["w0=gpe", "w1=core", "w2=sequence", "w3=source", "x4=parameters"],
+  "libgpe.so": {
+    "sha256": "8940a5bc3f969d8c522a5f546e63cb5894a3daa03d126596975862a34418b8ae",
+    "size": 131192,
+    "anchor": "_ZN5mpgpe13GpermFillRectENS_3GpeENS_7IntCoreEPjRKNS_13FillRectParamE",
+    "anchor_va": "0xa1dc",
+    "slots": [
+      ["0x2f6c0", "0xd000", "_ZN5mpgpe14InitializeDrawENS_3GpeE"],
+      ["0x2f588", "0xae3c", "_ZNK5mpgpe5Gperm4InitEv"],
+      ["0x2f6d0", "0xd3e0", "_ZN5mpgpe8FillRectENS_3GpeENS_7IntCoreEjjRKNS_13FillRectParamE"],
+      ["0x2f188", "0xe2f0", "_ZN5mpgpe7BitBlitENS_3GpeENS_7IntCoreEjjRKNS_12BitBlitParamE"],
+      ["0x2f338", "0xd9fc", "_ZN5mpgpe17StretchRotateBlitENS_3GpeENS_7IntCoreEjjRKNS_12BitBlitParamE"],
+      ["0x2f178", "0xef38", "_ZN5mpgpe17DrawVariousFramesENS_3GpeENS_7IntCoreEjjRKNS_15DrawFramesParamE"],
+      ["0x2f130", "0xd868", "_ZN5mpgpe5FlushENS_3GpeENS_7IntCoreEjjRKNS_10FlushParamE"],
+      ["0x2f208", "0xeddc", "_ZN5mpgpe15BitBlitCMEMultiENS_3GpeENS_7IntCoreEjjRKNS_21BitBlitMultiDrawParamE"]
+    ],
+    "pins": {
+      "0xa288": "020780d2", "0xa384": "021280d2", "0xa7c0": "026380d2", "0xa538": "021e80d2",
+      "0xae50": "000840b9", "0xee80": "808242b9", "0xee70": "96220a91", "0xeee0": "84220c91",
+      "0xefe0": "e01e4079", "0xbf4c": "e20f0429", "0xbf54": "820c40a9",
+      "0xb6e0": "e07f0629", "0xb6e8": "e01f00f9", "0xb6f0": "20003fd6", "0xb61c": "a5f8ff97",
+      "0xc400": "820e4229", "0xc424": "61024529", "0xc470": "80064329",
+      "0xf074": "a1944039", "0xf07c": "a0904039", "0xf050": "a8031b29",
+      "0xf91c": "e303002ae00301aae10302aae203032a57ffff17",
+      "0xd9b8": "431840b9460040f9449440a9411040f9200100352201009040a00a91465401f9049400a9031800b9011000f900008052c0035fd62201009040400b91466801f9f8ffff17"
+    },
+    "send_draw_comp": "0xf91c",
+    "set_work_image": "0xd9b8", "work_image_state": "0x312a8", "work_image_state_stride": "0x28",
+    "callback_payload": {"bytes": 16, "sequence": 0, "reserved_zero": 4, "argument": 8, "send_success": "nonzero bool"}
+  },
+  "libObj.so": {
+    "sha256": "80fd8491ade7d51ee1baa83cfc78f608c53b94c39d22ae316b7c6a1c1c412768",
+    "size": 3278384,
+    "anchor": "_ZN6stella12MemoryStreamC1EPKvmb",
+    "anchor_va": "0x141f48",
+    "slots": [["0x2be3a8", "0x169c94", ""]],
+    "pins": {
+      "0x141d34": "000840f9c0035fd6", "0x13e9e4": "020040f9e30301aa41008052442440f9020080d2f00304aa00021fd6",
+      "0x13ea00": "010040f9212840f9f00301aa00021fd6",
+      "0x169cb8": "140840f9", "0x169cf0": "c00640f9", "0x169d80": "c01a40b9",
+      "0x169d98": "d33a4079", "0x169da0": "c13e4079", "0x169dc0": "c02240b9",
+      "0x174488": "5729ff97", "0x1744ac": "5529ff97", "0x1a2da8": "3f4c0071", "0x1a2dc0": "3f500071"
+    },
+    "relative_guards": [["0x2be3a8", "0x169c94"], ["0x2beef0", "0x174460"], ["0x2b9f10", "0x141d34"]],
+    "memory_stream_vptr": "0x2b9eb8", "memory_stream_getter": "0x141d34",
+    "write_lock": "0x13e9e4", "write_unlock": "0x13ea00"
+  },
+  "libosal_uipc.so": {
+    "sha256": "a50fbb0540ba093f2df266289aa13a3caec77323887e24eb74f634c42880977d", "size": 52000,
+    "anchor": "osal_rcv_msg_tmo", "anchor_va": "0x6998", "slots": [],
+    "pins": {
+      "0x6998": "fd7ba7a904380072fd030091f55b02a9", "0x8558": "600000b400805fb8c0035fd6e07f8012",
+      "0x8578": "00405fb8c0035fd6fd7ba9a9027c1c53", "0x6f00": "fd7bbea903380072fd030091f30b00f9",
+      "0x73f0": "e203002a210100b40338007220010054",
+      "0x6cf8": "fd7baaa9fd030091f76303a9b70000b0",
+      "0x8570": "01401fb8c0035fd600405fb8c0035fd6",
+      "0x62e0": "ffc305d1fd7b01a9fd430091f55b03a9"
+    },
+    "receive": "0x6998", "message_size": "0x8558", "message_source": "0x8578", "release": "0x6f00", "queue_stat": "0x73f0",
+    "allocate": "0x6cf8", "set_source": "0x8570", "send": "0x62e0"
+  },
+  "runtime_profile": {"physical_ram": "explicit ranges only", "dmm_payload": "explicit page-aligned ranges inside RAM; no copied M4/C2 absolute bounds", "callback": "NULL or explicitly allowed exact executable entrypoint"},
+  "original_ap_verified": false, "lcd_verified": false
+}

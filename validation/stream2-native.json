@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "run": "ap-v36-20261107-093249",
+  "console_sha256": "3c7d438ee3a8400d37e06cfdf8b519130175d7695dc824ac8ab3cc79d21d8fe3",
+  "shutdown": {
+    "pid": 159814,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_main_menu_verified": false,
+  "capture_verified": false,
+  "physical_asic_verified": false,
+  "native_kernel_mmap_verified": true,
+  "three_typed_domains": true,
+  "independent_devmem_crosscheck": true,
+  "produced_and_restored_bytes": 192,
+  "fork_fd_rejected": true,
+  "vma_dontcopy_verified": true,
+  "fd_closed_before_unmap_verified": true,
+  "evidence": "runtime/runs/ap-v36-20261107-093249/stream2-native-selfcheck.txt",
+  "evidence_sha256": "49437827356da797ab0724e0fe1b0258944102f1e359b5e492ad8b14f3e2dc7d"
+}

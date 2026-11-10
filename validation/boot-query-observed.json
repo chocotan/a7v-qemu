@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "run": "ap-v33-20261107-062928",
+  "console_sha256": "94f193d89708db1e62aef6dbbf67154ae412633e6656157ded8a97e700df70ce",
+  "appfw_sha256": "23ab675f1551f19d17cbe54dff0cbf28ffeaef7e765585f4093d36cdada33472",
+  "allocation_return": 0,
+  "sync_return": -1020,
+  "qid": "80924127",
+  "source": "a5a5a5a5",
+  "source_is_native_allocator_default_not_an_owner_lease": true,
+  "bytes": 40,
+  "command": "00920111",
+  "request_hex": "11019200000000007777777700000000000000000000000000000000000000000000000000000000",
+  "request_tail_initialized_by_caller": false,
+  "reply_valid": false,
+  "stage": "sync_failed",
+  "queue_vs_consumer_not_dynamically_distinguished": true,
+  "original_lines": [
+    "M5_BOOT ALLOC pid=396 tid=472 tx=1 id=80924127 ptr=0x7ff76038c0 bytes=40 flags=00000001 rc=0 errno=1020 caller=/usr/lib/appFw.so+3b1cfa8 pc=0x7fcd2fbfa8",
+    "M5_BOOT SYNC_BEFORE pid=396 tid=472 tx=1 id=80924127 ptr=0x7ff76038c0 bytes=40 flags=00000001 rc=pending errno=1020 caller=/usr/lib/appFw.so+3b1cfc8 pc=0x7fcd2fbfc8 observed=40 header=000000000000000002410100a5a5a5a52800000055555555 source=a5a5a5a5 command=00920111 raw=11019200000000007777777700000000000000000000000000000000000000000000000000000000 reply=request",
+    "M5_BOOT SYNC_RETURN pid=396 tid=472 tx=1 id=80924127 ptr=0x7ff76038c0 bytes=40 flags=00000001 rc=-1020 errno=1020 caller=/usr/lib/appFw.so+3b1cfc8 pc=0x7fcd2fbfc8 observed=40 header=000000000000000002410100a5a5a5a52800000055555555 source=a5a5a5a5 command=00920111 raw=1101920000000000777777770000000000000000000000000000000000000000000000000000[  101.812686] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020"
+  ],
+  "shutdown": {
+    "pid": 4153769,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_ap_verified": false,
+  "original_lcd_verified": false
+}

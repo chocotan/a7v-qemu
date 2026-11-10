@@ -1,0 +1,23 @@
+{
+  "original_sha256": "836f18221a1784c9be4a26e2f19defc08c9f15efaaae0b400fa76ab59e3f90b8",
+  "windows": {
+    "_ZN8BTUtils_6BTBlog13serializeDataEPhmhti": {
+      "va": 14428,
+      "bytes": 56,
+      "raw": "631c0012843c0012410100b45f1c00f1090100540000403920000039200080522304003924040079250400b9c0035fd600008052feffff17",
+      "sha256": "6beeb40b9cec8413935e4fc2548c0255fcb9d131f58edf3066afbf8a3f48d6e4"
+    }
+  },
+  "abi": [
+    "x0=this",
+    "x1=buffer",
+    "x2=size_t",
+    "w3=u8 type",
+    "w4=u16 code",
+    "w5=int value",
+    "w0 low byte=bool"
+  ],
+  "behavior": "null optional logger returns false; native callers skip log publication; non-null forwards six args",
+  "bluetooth_hardware_verified": false,
+  "original_ap_input_verified": false
+}

@@ -1,0 +1,23 @@
+{
+  "run": "runtime/runs/ap-batch-v79-20261110-125946",
+  "original4073_bool1_failed_result_consumed": true,
+  "native_marker": "[   74.313347] M5_CP_CAPID_REQUEST seq=135 qid=0x90030001 source=0x80020002 ptr=ffffff807e5f9580 reply=ffffff807e5f9500 size=12 raw=050073402e00008001000000 tgid=440 tid=547 sync=0 rc=0 published=1 req_owner=4 reply_owner=3 alloc=0 send=0 reqfree=0 replyfree=1 rollback=1 table_uncertain=0 setter=1 readback=1 control_before=0/0/0 control_after=0/0/0 control_uncertain=0 release_stage=0",
+  "prepared": false,
+  "next_original_refusal": {
+    "command": "0x013e",
+    "request_bytes": 8,
+    "raw8": "0d203e0108000180",
+    "actual_source": "0x80946114",
+    "operation": "asyncYUVreadstart, no ready claim"
+  },
+  "scoped_source_evidence": "original013e-scoped-source.json",
+  "shutdown": {
+    "pid": 2659359,
+    "vm_signals_sent": [],
+    "qmp_quit": true,
+    "returncode": 0,
+    "exited": true
+  },
+  "original_home_verified": false,
+  "original_MENU_verified": false
+}

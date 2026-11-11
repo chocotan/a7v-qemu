@@ -339,8 +339,8 @@
         "tests/test_runtime.py"
       ],
       "returncode": 0,
-      "seconds": 0.1918534900760278,
-      "stdout": "..........................                          [100%]\n26 passed, 21 subtests passed in 0.05s\n",
+      "seconds": 0.17984605999663472,
+      "stdout": "...........................                         [100%]\n27 passed, 21 subtests passed in 0.05s\n",
       "stderr": ""
     },
     {
@@ -348,8 +348,8 @@
       "returncode": 0,
       "initrd_unchanged": true,
       "dtb_unchanged": true,
-      "qemu_sha256": "e3d477f4e043d97a782d4a1dd7a2c88e9ffee29a839ea7b95fbb985d7aae60ae",
-      "patch_sha256": "46bce7810a5cdf1d1a9b6d24d414d0ef2093dda80afacd10d8ad5d5e4e68c702"
+      "qemu_sha256": "4992054f0b658e895c96a9b84b1fd15c52351ad749f8b52981133ff63fc40607",
+      "patch_sha256": "ebdddcbda673ee0ebde2b58c1c4669aedc36d11f8f6fc0b15e8e34b9baad1adb"
     }
   ],
   "receipts": {
@@ -364,7 +364,7 @@
     "runtime/research/input-build/build.json": "2bf8863ab140da8c49de2f475638c83903dc96b26b14ed2f0e6ab228f843dc71",
     "runtime/research/virtual-version/version.json": "53767230dfe0e10409cce5997906cc0fcd1c12628561e22d276b3d9681fe4bb2",
     "runtime/research/display-build/validation.json": "e312205d6dbad4e44121b31c98de5a28cc2c1ce234e9ffeb673b30577ea7c604",
-    "runtime/qemu/build-receipt.json": "8b609b3f3af1d0c4b15539ea1f3f0a847f66c834059404811e8be03dd259630b",
+    "runtime/qemu/build-receipt.json": "43f64c281d7148d31cd6163023544afa26537ef81bb111c2fb8c2264f2ee5422",
     "runtime/research/ui-build/test-results.json": "2f1942762fd8e6bb6db4947e133f8abf0d4816021e2a235edf05f56b7d7fec35",
     "runtime/research/native-media-routing-20261110/panel-outputinfo-original-check.json": "02171b60ff8afff9a4309b0ed4ce185eec498b5f3f2c602123b98ccde6677c78",
     "runtime/research/native-media-routing-20261110/native-blit-alpha-original-check.json": "94958cc0a4e0cc4ee093f79458577c5197138803883af3f039a7e98a4d6fe1e1",
@@ -398,15 +398,15 @@
   "unchanged_full_test_history": "runtime/research/sd-sidb-validation/pre-sd-ui-batch-build.json",
   "incremental_test_workers": 2,
   "changed_sources": {
-    "source/qemu-a7m5.patch": "46bce7810a5cdf1d1a9b6d24d414d0ef2093dda80afacd10d8ad5d5e4e68c702",
-    "source/manifest.json": "0cd5da0dcdeb91b82350665007cfa07e69078efe9e0839976f140987270f100a",
-    "tools/a7m5_vm.py": "a536ecf428abb067957d2a940df611b52ad466b5a3ed54ee0e8d5c279eacb451",
-    "tools/a7m5_ui_accept.py": "d7a626f9f8ff5c2ab007aa0579a712d9dda1a6c4807f4394c1482db330904ff6",
-    "tests/test_runtime.py": "2fc1b3893d47d7b890b1733d7647e81e66f54252c7af7553cf04e42d394fb42e"
+    "source/qemu-a7m5.patch": "ebdddcbda673ee0ebde2b58c1c4669aedc36d11f8f6fc0b15e8e34b9baad1adb",
+    "source/manifest.json": "693b44e0503ed6025e56823b49fc59bf812a1806d285b5ea949a245e2eee7a87",
+    "tools/a7m5_vm.py": "49299d4852147dc80784d3184b69eaaa2197814a422076a8560e93b65c40f3ca",
+    "tools/a7m5_ui_accept.py": "91143e70a60d1049365478aaa31399c1d6d014f42c0bced051131e9b52dac3bf",
+    "tests/test_runtime.py": "ff91492608bced6144c2839d3b9ba64fc523331c92d6743e531a47dd66527e1f"
   },
   "scope": "virtual-sd-mmc0-unit1+original-ap-ui",
   "host_test_groups": 2,
-  "qemu_sha256": "e3d477f4e043d97a782d4a1dd7a2c88e9ffee29a839ea7b95fbb985d7aae60ae",
+  "qemu_sha256": "4992054f0b658e895c96a9b84b1fd15c52351ad749f8b52981133ff63fc40607",
   "receipt_admission": {
     "original_gate_sha256": "6e05d6242876a71ff768a344c20e8db5dc339e162897086da4656a7913a30b0e",
     "promoted_existing_primary_guards": [

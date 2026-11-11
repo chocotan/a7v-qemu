@@ -66,7 +66,7 @@
      if (nb_redist_regions == 2) {
          sysbus_mmio_map(gicbusdev, 2, vms->memmap[VIRT_HIGH_GIC_REDIST2].base);
      }
-@@ -1500,7 +1515,462 @@
+@@ -1500,7 +1515,425 @@
      }
  }
  
@@ -230,42 +230,12 @@
 +    return s;
 +}
 +
-+/* Diagnostic only: A7M5_SD_VENDOR_STUB=<off>[,<off>...] makes the listed
-+ * vendor offsets read non-zero so the original driver's poll gates can be
-+ * identified by differential runs. Disabled by default; the value is
-+ * model-provided, not measured. */
-+#define A7M5_VENDOR_STUB_MAX 8
-+static hwaddr a7m5_vendor_stub[A7M5_VENDOR_STUB_MAX];
-+static unsigned a7m5_vendor_stub_n;
-+
-+static void a7m5_vendor_stub_parse(void)
-+{
-+    const char *env = getenv("A7M5_SD_VENDOR_STUB");
-+    const char *p = env;
-+
-+    a7m5_vendor_stub_n = 0;
-+    while (p && *p && a7m5_vendor_stub_n < A7M5_VENDOR_STUB_MAX) {
-+        a7m5_vendor_stub[a7m5_vendor_stub_n++] = (hwaddr)strtoull(p, (char **)&p, 0);
-+        if (*p == ',') {
-+            p++;
-+        }
-+    }
-+}
-+
 +static uint64_t a7m5_emmc_vendor_read(void *opaque, hwaddr addr, unsigned size)
 +{
 +    uint64_t value = 0;
-+    unsigned i;
-+
 +    if (addr == A7M5_EMMC_VENDOR_READY_OFF || addr == A7M5_SD_IK_READY_OFF) {
 +        /* IK waits for bit1; SDH30 then waits for bit0. */
 +        value = 0x3;
-+    }
-+    for (i = 0; i < a7m5_vendor_stub_n; i++) {
-+        if (addr == a7m5_vendor_stub[i]) {
-+            value = 1;
-+            break;
-+        }
 +    }
 +    qemu_log_mask(LOG_GUEST_ERROR,
 +                  "a7m5-sdh-vendor-read off=0x%" HWADDR_PRIx
@@ -380,7 +350,7 @@
 +    DriveInfo *dinfo = drive_get(IF_SD, 0, 1);
 +    DeviceState *dev, *card;
 +    SysBusDevice *bus;
-+    MemoryRegion *window, *vendor, *unknown, *alias;
++    MemoryRegion *window, *vendor, *unknown;
 +
 +    if (!dinfo) {
 +        return;
@@ -393,26 +363,19 @@
 +    vendor = g_new(MemoryRegion, 1);
 +    /* The original f_sdh30 setup also polls the vendor ready register at
 +     * +0x1214, outside the UDIF-reported 0x1000 SDHCI window. */
-+    memory_region_init(window, OBJECT(vms), "a7m5-sd-window", 0x4000);
++    memory_region_init(window, OBJECT(vms), "a7m5-sd-window", 0x2000);
 +    memory_region_add_subregion(window, 0, sysbus_mmio_get_region(bus, 0));
 +    memory_region_init_io(vendor, OBJECT(vms), &a7m5_emmc_vendor_ops, vms,
-+                          "a7m5-sd-vendor", 0x4000 - 0x100);
++                          "a7m5-sd-vendor", 0x2000 - 0x100);
 +    memory_region_add_subregion(window, 0x100, vendor);
 +    /* Original UDIF mmc0: 0xf0cd8000/0x1000, INTID 243. */
 +    memory_region_add_subregion(get_system_memory(), 0xf0cd8000, window);
-+    /* mmc_drv.ko hardcodes base 0xf1000000 (module .rodata) and reads
-+     * +0x24 and +0x27f4, so the same window is also visible there. */
-+    alias = g_new(MemoryRegion, 1);
-+    memory_region_init_alias(alias, OBJECT(vms), "a7m5-sd-alias-0xf1000000",
-+                             window, 0, 0x4000);
-+    memory_region_add_subregion(get_system_memory(), 0xf1000000, alias);
 +    sysbus_connect_irq(bus, 0, qdev_get_gpio_in(vms->gic, 243 - 32));
 +    card = qdev_new(TYPE_SD_CARD);
 +    qdev_prop_set_drive_err(card, "drive", blk_by_legacy_dinfo(dinfo),
 +                            &error_fatal);
 +    qdev_realize_and_unref(card, qdev_get_child_bus(dev, "sd-bus"),
 +                           &error_fatal);
-+    a7m5_vendor_stub_parse();
 +    unknown = g_new(MemoryRegion, 1);
 +    memory_region_init_io(unknown, OBJECT(vms), &a7m5_sd_unknown_ops, NULL,
 +                          "a7m5-sd-unknown", 0x10000000);
@@ -530,7 +493,7 @@
                          MemoryRegion *mem, Chardev *chr, bool secure)
  {
      char *nodename;
-@@ -1509,10 +1979,17 @@
+@@ -1509,10 +1942,17 @@
      int irq = vms->irqmap[uart];
      const char compat[] = "arm,pl011\0arm,primecell";
      const char clocknames[] = "uartclk\0apb_pclk";
@@ -550,7 +513,7 @@
      qdev_prop_set_chr(dev, "chardev", chr);
      sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
      memory_region_add_subregion(mem, base,
-@@ -2537,6 +3014,9 @@
+@@ -2537,6 +2977,9 @@
      for (i = 0; i < ARRAY_SIZE(base_memmap); i++) {
          vms->memmap[i] = base_memmap[i];
      }
@@ -560,7 +523,7 @@
  
      if (ms->ram_slots > ACPI_MAX_RAM_SLOTS) {
          error_report("unsupported number of memory slots: %"PRIu64,
-@@ -3041,6 +3521,9 @@
+@@ -3041,6 +3484,9 @@
          cpuobj = object_new(possible_cpus->cpus[n].type);
          object_property_set_int(cpuobj, "mp-affinity",
                                  possible_cpus->cpus[n].arch_id, NULL);
@@ -570,7 +533,7 @@
  
          cs = CPU(cpuobj);
          cs->cpu_index = n;
-@@ -3260,10 +3743,42 @@
+@@ -3260,10 +3706,42 @@
      vms->bootinfo.psci_conduit = vms->psci_conduit;
      arm_load_kernel(ARM_CPU(first_cpu), machine, &vms->bootinfo);
  
@@ -613,7 +576,7 @@
  static bool virt_get_secure(Object *obj, Error **errp)
  {
      VirtMachineState *vms = VIRT_MACHINE(obj);
-@@ -4208,6 +4723,16 @@
+@@ -4208,6 +4686,16 @@
      mc->default_ram_id = "mach-virt.ram";
      mc->default_nic = "virtio-net-pci";
  
@@ -630,7 +593,7 @@
      object_class_property_add(oc, "acpi", "OnOffAuto",
          virt_get_acpi, virt_set_acpi,
          NULL, NULL);
-@@ -4437,6 +4962,7 @@
+@@ -4437,6 +4925,7 @@
  
  static void machvirt_machine_init(void)
  {

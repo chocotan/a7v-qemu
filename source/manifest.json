@@ -1,7 +1,7 @@
 {
   "qemu_version": "11.1.2",
   "archive_sha256": "731b5681e4bb18be313231579b8efd0296c5b015fa36dc533874b639ba838016",
-  "patch_sha256": "395e893c7f15561fb02a40006e2013eda27223360aaa20d608fd68bf2eaf8bdb",
+  "patch_sha256": "6d306131d1536dbbc00909f0907dd7f1e449ed0034ce770504d75d7586169c42",
   "patched_files": {
     "hw/arm/Kconfig": {
       "before": "75fb56926a49c78fa387ac8ac3813afb65bf471999db409d29eb30f88deef7fc",
@@ -9,15 +9,15 @@
     },
     "hw/arm/virt.c": {
       "before": "d6073388bed5bfc2b20f9d8928d0715d524db835a0f5a7f533eb690dda4068a4",
-      "after": "08c5250427d9ced03dd26f3d50d0da48409d517427b20f56b6995b86f6d33a1a"
+      "after": "9218c27bb703f7ba79f020ce2939f83836818b5c848026435f39a66c72c2993b"
     },
     "include/hw/arm/virt.h": {
       "before": "5f9d94a2ffa15ad158170f6af43f44bf8091a19b7b1190fcd4d840da171b52c3",
-      "after": "d5b496d6e870339d089cad88442f11a4f9eabdc33a1e873f223eee3a6930744d"
+      "after": "65585a5aff19eaec644184efa0895be886faeaff69a75c9368e752a026821193"
     },
     "configs/devices/aarch64-softmmu/a7m5.mak": {
       "before": null,
-      "after": "3f3fe67edbc1c093607952818e8f664f42a92ef7c222ad674d23d93e20a3d25e"
+      "after": "50af2beed445aa6b102f73a8dce6e3633f1ce1f2b82b20d47cf3d19ca7acc30a"
     },
     "hw/char/serial.c": {
       "before": "b67d258a7dcb02174ad25eac3fc8ebc89b625aabf87e74f6f8ace7d94eb8b18f",
@@ -33,7 +33,7 @@
     },
     "hw/timer/cxd90201.c": {
       "before": null,
-      "after": "2975d8ebbb962cfdbe6b3ec42c556288323e817eafa5577641e3b52f9500e5e9"
+      "after": "d2f7317c908033135fc76aaae1f2d0ed88d511d14e874ecf717525892d1ca8e2"
     },
     "target/arm/helper.c": {
       "before": "5f20c7fc533d89e42277956c10d6951d90192049a9b6aef321b7a92f303427b6",

@@ -300,7 +300,12 @@ def dts_text(cmdline, size, app=False):
     return text
 
 
-def command_line(qemu, kernel, initrd, dtb, qmp, entry, app=False, mp_file=None, gpe_ram=False):
+def sd_storage_budget(image_bytes, minimal=False):
+    overhead = (1 << 30) if minimal else (4 << 30) + (512 << 20) + (12 << 30)
+    return (64 << 30) + overhead + image_bytes
+
+
+def command_line(qemu, kernel, initrd, dtb, qmp, entry, app=False, mp_file=None, gpe_ram=False, sd_card=None):
     if gpe_ram and not app:
         raise ValueError('virtual GPE RAM requires the original AP functional profile')
     machine = 'virt,a7m5=on,secure=off,gic-version=3'
@@ -318,6 +323,12 @@ def command_line(qemu, kernel, initrd, dtb, qmp, entry, app=False, mp_file=None,
             '-device', 'loader,addr=%#x,cpu-num=0' % ENTRY_ADDR]
     if mp_file is not None:
         args += ['-device', 'loader,file=%s,addr=%#x,force-raw=on' % (mp_file, MP_RESOURCE_ADDR)]
+    if sd_card is not None:
+        # IF_SD unit 0 is the internal eMMC; unit 1 is the removable mmc0 card.
+        args += ['-drive', 'if=sd,format=raw,file=%s,id=sd0,unit=1' % sd_card,
+                 '-d', 'guest_errors,unimp', '-D', str(Path(sd_card).parent / 'qemu.log'),
+                 '-trace', 'enable=sdhci_access', '-trace', 'enable=sdhci_send_command',
+                 '-trace', 'enable=sdhci_error']
     return args
 
 
@@ -336,13 +347,31 @@ def remove_qmp_directory(directory):
 
 
 class Guest:
-    def __init__(self, run_dir, qemu=QEMU, dtc=DTC, app=False, display=False, functional_dmm=False, mp_resources=False, mpr_memory=False, dmm_audio=False, expected_dtb=None, initrd_image=None):
+    def __init__(self, run_dir, qemu=QEMU, dtc=DTC, app=False, display=False, functional_dmm=False, mp_resources=False, mpr_memory=False, dmm_audio=False, expected_dtb=None, initrd_image=None, sd_image=None, minimal_sd=False):
         self.manifest = verify_prepared()
         if not qemu.is_file() or not dtc.is_file():
             raise RuntimeError('run ./build-qemu.sh first (QEMU and dtc required)')
         self.build = verify_build(qemu, dtc)
         self.dir = Path(run_dir).resolve()
         self.dir.mkdir(parents=True, exist_ok=False)
+        sd_value = sd_image or os.environ.get('A7M5_SD_IMAGE')
+        sd_card = None
+        if sd_value:
+            sd_source = Path(sd_value)
+            if sd_source.is_symlink():
+                raise ValueError('SD input must not be a symlink')
+            sd_source = sd_source.resolve()
+            if (not sd_source.is_file() or not sd_source.is_relative_to((ROOT / 'runtime').resolve())
+                    or not sd_source.stat().st_size or sd_source.stat().st_size % 512):
+                raise ValueError('SD input must be a nonempty 512-byte-aligned regular file under runtime')
+            budget = sd_storage_budget(sd_source.stat().st_size, minimal=minimal_sd)
+            if shutil.disk_usage(self.dir).free < budget:
+                raise ValueError('storage budget refused for isolated SD run')
+            sd_card = self.dir / 'sd-card.img'
+            subprocess.run(['cp', '--reflink=auto', '--sparse=always', '--',
+                            str(sd_source), str(sd_card)], check=True)
+            if digest(sd_card) != digest(sd_source):
+                raise ValueError('SD copy readback digest mismatch')
         initrd = Path(initrd_image).resolve() if initrd_image is not None else PREPARED / 'root.cpio'
         if not initrd.is_file() or (initrd_image is not None and not initrd.resolve().is_relative_to((ROOT/'runtime').resolve())):
             raise ValueError('initramfs must be a regular experiment file under runtime')
@@ -372,7 +401,7 @@ class Guest:
             entry = self.dir / 'entry.bin'
             entry.write_bytes(entry_stub())
             argv = command_line(qemu.resolve(), kernel, initrd, dtb, self.qmp_path, entry,
-                                app=app, mp_file=mp_file, gpe_ram=functional_dmm)
+                                app=app, mp_file=mp_file, gpe_ram=functional_dmm, sd_card=sd_card)
             env = {key: value for key, value in os.environ.items() if not key.startswith('QEMU_SONY_')}
             self.launch = {'argv': argv, 'qemu_sha256': digest(qemu),
                            'archive_sha256': self.manifest['archive_sha256'],
@@ -402,6 +431,12 @@ class Guest:
             self.proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=self.log,
                                          stderr=subprocess.STDOUT, cwd=self.dir, env=env)
             self.resources.callback(self.proc.stdin.close)
+            if sd_card is not None:
+                self.launch['virtual_sd'] = {'source': str(sd_source), 'source_sha256': digest(sd_source),
+                                             'run_copy': str(sd_card), 'run_copy_sha256': digest(sd_card),
+                                             'bytes': sd_card.stat().st_size, 'controller': 'mmc0',
+                                             'physical_base': 0xf0cd8000, 'intid': 243,
+                                             'physical_device': False}
             self.launch['pid'] = self.proc.pid
             (self.dir / 'launch.json').write_text(json.dumps(self.launch, indent=2) + '\n')
         except BaseException:

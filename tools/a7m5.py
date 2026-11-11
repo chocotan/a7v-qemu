@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -17,6 +18,7 @@ def main():
     imp.add_argument('--archive', type=Path, default=ROOT / 'dev.tar')
     sub.add_parser('status', help='verify prepared boot assets and show capability status')
     boot = sub.add_parser('boot', help='boot the original 5.15 kernel and run shell commands')
+    boot.add_argument('--app', action='store_true', help='use the existing app hardware/resource DT profile with the root shell')
     boot.add_argument('--command', action='append', default=[])
     boot.add_argument('--timeout', type=float, default=60)
     args = parser.parse_args()
@@ -35,7 +37,7 @@ def main():
     from a7m5_vm import Guest
     run_dir = ROOT / 'runtime/runs' / (time.strftime('%Y%m%d-%H%M%S') + '-' + str(time.time_ns() % 1000000))
     print('EVIDENCE=' + str(run_dir), flush=True)
-    guest = Guest(run_dir)
+    guest = Guest(run_dir, app=args.app, minimal_sd=bool(os.environ.get('A7M5_SD_IMAGE')))
     result = {'guest_ready': False, 'commands': [], 'original_ap_verified': False,
               'original_lcd_verified': False, 'capture_verified': False}
     rc = 1

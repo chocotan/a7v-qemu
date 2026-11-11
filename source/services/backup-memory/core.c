@@ -31,7 +31,7 @@ struct bm_record {
  * Backup_read must return the same length, and the u32 at +4 is the device count
  * (the driver rejects a value <= 0x13). The seed below is an explicit zero table of
  * that shape, not Sony content; enable it with seed_indctr=1. */
-static int seed_indctr, seed_fill, seed_setup;
+static int seed_indctr, seed_fill, seed_setup, seed_media;
 /* Original backup.ko serves user-space through these osal queues (its own
  * backup_osal_init registers 0x3e014d sync / 0x3e0150 async). Until they have a
  * consumer every user-space Backup call ends in UDIF "uipc warning ret=-1020". */
@@ -75,6 +75,8 @@ static void backup_async_consume(void *body, void *context)
             *(u32 *)body, *(u32 *)((char *)body + 4));
     (void)context;
 }
+module_param(seed_media, int, 0400);
+MODULE_PARM_DESC(seed_media, "1 = write 0xf9000855/56 = 1 so the MMC media-exist path sees inserted media (explicit virtual)");
 module_param(seed_setup, int, 0400);
 MODULE_PARM_DESC(seed_setup, "1 = create the A7M5 first-setup records so the AP skips the setup flow");
 module_param(seed_indctr, int, 0400);
@@ -300,6 +302,25 @@ static void bm_seed_setup(void)
     pr_info("A7M5 backup memory: seeded first-setup records 02cf0014=0 01070140=0 02cf136b=1 (explicit virtual)\n");
 }
 
+/* mcmnd_insmedia_arch_getinsll (mcmn_drv.ko 0xc57c, case 0xb1) reads these two
+ * Backup words to decide whether media is inserted. Seeding is an explicit
+ * virtual instance choice; the card is later probed over real SDHCI commands. */
+static void bm_seed_media(void)
+{
+    static const u32 ids[] = { 0xf9000855u, 0xf9000856u };
+    unsigned i;
+    for (i = 0; i < ARRAY_SIZE(ids); i++) {
+        unsigned char *data = kzalloc(4, GFP_KERNEL);
+        if (!data) continue;
+        *(u32 *)data = 1;
+        records[record_count].id = ids[i];
+        records[record_count].bytes = 4;
+        records[record_count].data = data;
+        record_count++;
+    }
+    pr_info("A7M5 backup memory: seeded media-insert words f9000855=1 f9000856=1 (explicit virtual)\n");
+}
+
 extern int osal_reg_sync_msg_queue_cb(u32, void **, void (*)(void *, void *), void *);
 extern int osal_reg_msg_queue_cb(u32, void **, void (*)(void *, void *), void *);
 
@@ -327,6 +348,7 @@ static int __init bm_init(void)
     if (!records) return -ENOMEM;
     if (seed_indctr == 1) { bm_seed_indctr(); bm_seed_indctr_user(); }
     if (seed_setup == 1) bm_seed_setup();
+    if (seed_media == 1) bm_seed_media();
     if (serve_sync == 1) {
         int rc = osal_reg_sync_msg_queue_cb(0x3e014du, (void **)&sync_handle, backup_sync_consume, NULL);
         pr_info("A7M5 backup memory: sync queue 0x3e014d registration rc=%d\n", rc);

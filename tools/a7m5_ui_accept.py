@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import subprocess
 import struct
+import shlex
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -140,15 +141,19 @@ def original_app_command(generation):
         if mp_scanout!='software-mp-scanout640-v1' or software_queue!='software-dual-gpe-panel640-v3':
             raise ValueError('exact MP scanout profile and dual GPE panel640 required')
         environment['A7M5_UI_MP_SCANOUT']=mp_scanout
+    preload = ('/tmp/a7m5-ui/libmonitor.so /tmp/a7m5-ui/libm5-key-observe.so '
+               '/tmp/a7m5-ui/libm5-bt-log-guard.so /tmp/a7m5-ui/libm5-boot-observe.so '
+               '/tmp/a7m5-ui/libm5-abort-trace.so /tmp/a7m5-ui/libm5-new-shim.so '
+               '/tmp/a7m5-ui/libm5-dlopen-trace.so')
+    if os.environ.get('A7M5_SD_IMAGE'):
+        preload += ' /tmp/a7m5-ui/sd-ap-observe.so'
     # Diagnostic probe only: keeps the AP alive past a model system error so one run
     # enumerates every remaining refusal. Never set for an acceptance run.
     if os.environ.get('A7M5_ACCEPT_CONTINUE')=='1': environment['A7M5_UI_ABORT_CONTINUE']='1'
     if os.environ.get('A7M5_ACCEPT_TRACE_PINS')=='1': environment['A7M5_UI_TRACE_PINS']='1'
     return '\n'.join(['cd /tmp/a7m5-ui || exit 1',
         *('export '+key+'='+value for key,value in environment.items()),
-        'echo /tmp/a7m5-ui/libmonitor.so /tmp/a7m5-ui/libm5-key-observe.so '
-        '/tmp/a7m5-ui/libm5-bt-log-guard.so /tmp/a7m5-ui/libm5-boot-observe.so '
-        '/tmp/a7m5-ui/libm5-abort-trace.so /tmp/a7m5-ui/libm5-new-shim.so /tmp/a7m5-ui/libm5-dlopen-trace.so > /etc/ld.so.preload',
+        'echo ' + preload + ' > /etc/ld.so.preload',
         "/bin/busybox taskset 1 /usr/bin/bootin.elf 'target=qemu ' dmode=3 > /dev/console 2>&1 &"])
 
 
@@ -274,6 +279,9 @@ def main():
             raise RuntimeError('guest copy from persistent initramfs payload directory failed')
         files={name:ROOT/relative for name,relative in STATIC_PAYLOADS.items()}
         files['instance.mac']=run/'instance.mac'
+        if os.environ.get('A7M5_SD_IMAGE'):
+            files['sd-fsys-probe'] = ROOT/'runtime/research/sd-sidb-validation/sd-fsys-probe'
+            files['sd-ap-observe.so'] = ROOT/'runtime/research/sd-sidb-validation/sd-ap-observe.so'
         for name, expected in [('stream2-memory.ko', '81248dd036673bee86dfc1db9cc9f9f2ff7437da059c70832f895c3cc52da91a'),
                                ('a7m5-stream2-selfcheck', '65c2fd734d6a7cec486b7bbbfaf662d8ffc211f469d3a482384de6f88e90ae57')]:
             if hashlib.sha256(files[name].read_bytes()).hexdigest() != expected:
@@ -310,7 +318,7 @@ def main():
         for name, library in files.items():
             target = '/tmp/a7m5-ui/' + name
             expected = hashlib.sha256(library.read_bytes()).hexdigest()
-            if name=='instance.mac':
+            if name in ('instance.mac', 'sd-fsys-probe', 'sd-ap-observe.so'):
                 payload=base64.encodebytes(library.read_bytes()).decode('ascii')
                 command='mkdir -p /tmp/a7m5-ui\n/usr/bin/openssl base64 -d -out '+target+" <<'PAYLOAD_M5_UI'\n"+payload+'PAYLOAD_M5_UI\n/usr/bin/openssl dgst -sha256 '+target
             else:
@@ -318,7 +326,7 @@ def main():
                 if record['sha256']!=expected:
                     raise RuntimeError('embedded payload no longer matches batch: '+name)
                 command='test -f '+target+' && /usr/bin/openssl dgst -sha256 '+target
-            output, rc = guest.run(command, 10)
+            output, rc = guest.run(command, 120 if name in ('sd-fsys-probe', 'sd-ap-observe.so') else 10)
             (run / (name + '-readback.txt')).write_bytes(output)
             if rc or expected.encode() not in output:
                 raise RuntimeError('payload readback failed: ' + name)
@@ -655,6 +663,25 @@ def main():
         result['virtual_TEE']={'profile':'virtual-tee-unavailable-v1','device_registered':True,
             'shared_memory_native_consumed':False,'TA_available':False,'cipher_executed':False,
             'physical_secure_world':False,'origin':'explicit virtual transport; not Sony data'}
+        if os.environ.get('A7M5_SD_IMAGE'):
+            for path in ('/tmp/a7m5-ui/modules-off/usr/kmod/mcmn_drv.ko',
+                         '/tmp/a7m5-ui/modules-off/usr/kmod/mmc_drv.ko'):
+                output, rc = guest.run('insmod ' + path, 90)
+                result['modules'].append({'path': path, 'returncode': rc})
+                if rc:
+                    (run / 'sd-driver-error.txt').write_bytes(output)
+                    raise RuntimeError('virtual SD driver failed: ' + path)
+            output, rc = guest.run('cat /proc/modules; cat /proc/udm/drivers; ls -l /dev', 15)
+            (run / 'sd-driver-readback.txt').write_bytes(output)
+            result['virtual_sd_driver_readback'] = rc == 0
+            probe_path = os.environ.get('A7M5_SD_PROBE_PATH', 'A:/SDPROBE.TXT')
+            output, rc = guest.run('chmod 755 /tmp/a7m5-ui/sd-fsys-probe && '
+                                   'LD_PRELOAD=/tmp/a7m5-ui/sd-ap-observe.so '
+                                   '/tmp/a7m5-ui/sd-fsys-probe ' + shlex.quote(probe_path), 180)
+            (run / 'sd-fsys-probe.txt').write_bytes(output)
+            result['virtual_sd_fsys_readback'] = rc == 0 and b'SD_FSYS_READBACK_PASS' in output
+            if not result['virtual_sd_fsys_readback']:
+                raise RuntimeError('original Fsys SD readback failed')
         command=original_app_command(generation)
         (run/'original-app-startup.sh').write_text(command+'\n',encoding='ascii')
         output, rc = submit_original_app(guest, result, command)

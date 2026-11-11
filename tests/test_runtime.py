@@ -161,6 +161,23 @@ class LaunchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             command_line(*arguments, gpe_ram=True)
 
+    def test_virtual_sd_uses_separate_unit_and_explicit_copy(self):
+        arguments = [Path('/' + name) for name in ('qemu', 'kernel', 'cpio', 'dtb', 'qmp', 'entry')]
+        baseline = command_line(*arguments, app=True)
+        enabled = command_line(*arguments, app=True, sd_card=Path('/run/sd-card.img'))
+        self.assertFalse(any(arg.startswith('-drive') for arg in baseline))
+        self.assertIn('-drive', enabled)
+        drive = enabled[enabled.index('-drive') + 1]
+        self.assertEqual(drive, 'if=sd,format=raw,file=/run/sd-card.img,id=sd0,unit=1')
+        self.assertNotIn('a7m5-sd=on', enabled[2])
+
+    def test_sd_budget_keeps_64gib_and_separates_minimal_probe_overhead(self):
+        from a7m5_vm import sd_storage_budget
+        image = 1 << 30
+        reserve = 64 << 30
+        self.assertEqual(sd_storage_budget(image, minimal=True), reserve + (2 << 30))
+        self.assertEqual(sd_storage_budget(image), reserve + (17 << 30) + (512 << 20))
+
     def test_qmp_socket_cleanup_requires_actual_close(self):
         directory = Path(tempfile.mkdtemp(prefix='m5-test-', dir='/run/user/%d' % os.getuid()))
         path = directory / 'sock'

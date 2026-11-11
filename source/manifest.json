@@ -1,7 +1,7 @@
 {
   "qemu_version": "11.1.2",
   "archive_sha256": "731b5681e4bb18be313231579b8efd0296c5b015fa36dc533874b639ba838016",
-  "patch_sha256": "6d306131d1536dbbc00909f0907dd7f1e449ed0034ce770504d75d7586169c42",
+  "patch_sha256": "ebdddcbda673ee0ebde2b58c1c4669aedc36d11f8f6fc0b15e8e34b9baad1adb",
   "patched_files": {
     "hw/arm/Kconfig": {
       "before": "75fb56926a49c78fa387ac8ac3813afb65bf471999db409d29eb30f88deef7fc",
@@ -9,7 +9,7 @@
     },
     "hw/arm/virt.c": {
       "before": "d6073388bed5bfc2b20f9d8928d0715d524db835a0f5a7f533eb690dda4068a4",
-      "after": "9218c27bb703f7ba79f020ce2939f83836818b5c848026435f39a66c72c2993b"
+      "after": "287a48d453c8e61aa951fbeb4f198cf41813e41cf3938f3e93b627c31380b578"
     },
     "include/hw/arm/virt.h": {
       "before": "5f9d94a2ffa15ad158170f6af43f44bf8091a19b7b1190fcd4d840da171b52c3",

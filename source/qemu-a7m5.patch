@@ -406,6 +406,15 @@
 +    memory_region_init_alias(alias, OBJECT(vms), "a7m5-sd-alias-0xf1000000",
 +                             window, 0, 0x4000);
 +    memory_region_add_subregion(get_system_memory(), 0xf1000000, alias);
++    /* mmc_ss0: SD subsystem registers at 0xf1208000 (module .rodata slot table).
++     * The driver writes an unlock sequence (0xc8e006e5) then polls status.
++     * Provide a stub window: reads return 0, writes are ignored (logged). */
++    {
++        MemoryRegion *ss0 = g_new(MemoryRegion, 1);
++        memory_region_init_io(ss0, OBJECT(vms), &a7m5_sd_unknown_ops, NULL,
++                              "a7m5-sd-ss0", 0x4000);
++        memory_region_add_subregion(get_system_memory(), 0xf1208000, ss0);
++    }
 +    sysbus_connect_irq(bus, 0, qdev_get_gpio_in(vms->gic, 243 - 32));
 +    card = qdev_new(TYPE_SD_CARD);
 +    qdev_prop_set_drive_err(card, "drive", blk_by_legacy_dinfo(dinfo),

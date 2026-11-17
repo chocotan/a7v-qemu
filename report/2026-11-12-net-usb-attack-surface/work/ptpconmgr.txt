@@ -1,0 +1,3829 @@
+
+libInfraPtpControl.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000001aa70 <_ZN17PtptConnMgrThread11GetMySocketEv@@Base>:
+   1aa70:	12800000 	mov	w0, #0xffffffff            	// #-1
+   1aa74:	d65f03c0 	ret
+
+000000000001aa78 <_ZN17PtptConnMgrThread17OnReadPollTimeOutEv@@Base>:
+   1aa78:	52800000 	mov	w0, #0x0                   	// #0
+   1aa7c:	d65f03c0 	ret
+
+000000000001aa80 <_ZN17PtptConnMgrThread18OnWritePollTimeOutEv@@Base>:
+   1aa80:	d65f03c0 	ret
+
+000000000001aa84 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base>:
+   1aa84:	b941bc00 	ldr	w0, [x0, #444]
+   1aa88:	d65f03c0 	ret
+   1aa8c:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1aa90:	910003fd 	mov	x29, sp
+   1aa94:	a90153f3 	stp	x19, x20, [sp, #16]
+   1aa98:	d00000f3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1aa9c:	aa0003f4 	mov	x20, x0
+   1aaa0:	f947b260 	ldr	x0, [x19, #3936]
+   1aaa4:	a902ffff 	stp	xzr, xzr, [sp, #40]
+   1aaa8:	f9400001 	ldr	x1, [x0]
+   1aaac:	f90027e1 	str	x1, [sp, #72]
+   1aab0:	d2800001 	mov	x1, #0x0                   	// #0
+   1aab4:	52800400 	mov	w0, #0x20                  	// #32
+   1aab8:	f900029f 	str	xzr, [x20]
+   1aabc:	9100a3e1 	add	x1, sp, #0x28
+   1aac0:	b9002be0 	str	w0, [sp, #40]
+   1aac4:	52800020 	mov	w0, #0x1                   	// #1
+   1aac8:	a903ffff 	stp	xzr, xzr, [sp, #56]
+   1aacc:	b9003be0 	str	w0, [sp, #56]
+   1aad0:	52800840 	mov	w0, #0x42                  	// #66
+   1aad4:	72a01220 	movk	w0, #0x91, lsl #16
+   1aad8:	97ffcc4e 	bl	dc10 <osal_snd_sync_direct@plt>
+   1aadc:	35000040 	cbnz	w0, 1aae4 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x60>
+   1aae0:	b9403fe0 	ldr	w0, [sp, #60]
+   1aae4:	f947b273 	ldr	x19, [x19, #3936]
+   1aae8:	f94023e1 	ldr	x1, [sp, #64]
+   1aaec:	f9000281 	str	x1, [x20]
+   1aaf0:	f94027e1 	ldr	x1, [sp, #72]
+   1aaf4:	f9400262 	ldr	x2, [x19]
+   1aaf8:	eb020021 	subs	x1, x1, x2
+   1aafc:	d2800002 	mov	x2, #0x0                   	// #0
+   1ab00:	54000040 	b.eq	1ab08 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x84>  // b.none
+   1ab04:	97ffcc7f 	bl	dd00 <__stack_chk_fail@plt>
+   1ab08:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1ab0c:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1ab10:	d65f03c0 	ret
+   1ab14:	a9ba7bfd 	stp	x29, x30, [sp, #-96]!
+   1ab18:	910003fd 	mov	x29, sp
+   1ab1c:	f9400000 	ldr	x0, [x0]
+   1ab20:	f9000bf3 	str	x19, [sp, #16]
+   1ab24:	d00000f3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1ab28:	a9027fff 	stp	xzr, xzr, [sp, #32]
+   1ab2c:	f947b263 	ldr	x3, [x19, #3936]
+   1ab30:	a9037fff 	stp	xzr, xzr, [sp, #48]
+   1ab34:	f9400064 	ldr	x4, [x3]
+   1ab38:	f9002fe4 	str	x4, [sp, #88]
+   1ab3c:	d2800004 	mov	x4, #0x0                   	// #0
+   1ab40:	52800703 	mov	w3, #0x38                  	// #56
+   1ab44:	b90023e3 	str	w3, [sp, #32]
+   1ab48:	52800043 	mov	w3, #0x2                   	// #2
+   1ab4c:	a9047fff 	stp	xzr, xzr, [sp, #64]
+   1ab50:	a90387e0 	stp	x0, x1, [sp, #56]
+   1ab54:	52800800 	mov	w0, #0x40                  	// #64
+   1ab58:	910083e1 	add	x1, sp, #0x20
+   1ab5c:	72a01220 	movk	w0, #0x91, lsl #16
+   1ab60:	b90033e3 	str	w3, [sp, #48]
+   1ab64:	b9004be2 	str	w2, [sp, #72]
+   1ab68:	f9002bff 	str	xzr, [sp, #80]
+   1ab6c:	97ffcc29 	bl	dc10 <osal_snd_sync_direct@plt>
+   1ab70:	35000040 	cbnz	w0, 1ab78 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0xf4>
+   1ab74:	b94037e0 	ldr	w0, [sp, #52]
+   1ab78:	f947b273 	ldr	x19, [x19, #3936]
+   1ab7c:	f9402fe1 	ldr	x1, [sp, #88]
+   1ab80:	f9400262 	ldr	x2, [x19]
+   1ab84:	eb020021 	subs	x1, x1, x2
+   1ab88:	d2800002 	mov	x2, #0x0                   	// #0
+   1ab8c:	54000040 	b.eq	1ab94 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x110>  // b.none
+   1ab90:	97ffcc5c 	bl	dd00 <__stack_chk_fail@plt>
+   1ab94:	f9400bf3 	ldr	x19, [sp, #16]
+   1ab98:	a8c67bfd 	ldp	x29, x30, [sp], #96
+   1ab9c:	d65f03c0 	ret
+   1aba0:	d00000e1 	adrp	x1, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1aba4:	9121a021 	add	x1, x1, #0x868
+   1aba8:	91004021 	add	x1, x1, #0x10
+   1abac:	f9000001 	str	x1, [x0]
+   1abb0:	f9400400 	ldr	x0, [x0, #8]
+   1abb4:	17ffcd07 	b	dfd0 <pthread_mutex_unlock@plt>
+   1abb8:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1abbc:	910003fd 	mov	x29, sp
+   1abc0:	f9000bf3 	str	x19, [sp, #16]
+   1abc4:	aa0003f3 	mov	x19, x0
+   1abc8:	97fffff6 	bl	1aba0 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x11c>
+   1abcc:	aa1303e0 	mov	x0, x19
+   1abd0:	d2800201 	mov	x1, #0x10                  	// #16
+   1abd4:	f9400bf3 	ldr	x19, [sp, #16]
+   1abd8:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1abdc:	17ffce81 	b	e5e0 <_ZdlPvm@plt>
+
+000000000001abe0 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base>:
+   1abe0:	b941c000 	ldr	w0, [x0, #448]
+   1abe4:	d2800022 	mov	x2, #0x1                   	// #1
+   1abe8:	17ffd016 	b	ec40 <write@plt>
+   1abec:	a9b97bfd 	stp	x29, x30, [sp, #-112]!
+   1abf0:	910003fd 	mov	x29, sp
+   1abf4:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1abf8:	d00000f6 	adrp	x22, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1abfc:	f947b2c1 	ldr	x1, [x22, #3936]
+   1ac00:	a90153f3 	stp	x19, x20, [sp, #16]
+   1ac04:	aa0003f3 	mov	x19, x0
+   1ac08:	f9400022 	ldr	x2, [x1]
+   1ac0c:	f90037e2 	str	x2, [sp, #104]
+   1ac10:	d2800002 	mov	x2, #0x0                   	// #0
+   1ac14:	97ffcd67 	bl	e1b0 <osal_get_msg_src@plt>
+   1ac18:	52800801 	mov	w1, #0x40                  	// #64
+   1ac1c:	72a01221 	movk	w1, #0x91, lsl #16
+   1ac20:	6b01001f 	cmp	w0, w1
+   1ac24:	54000440 	b.eq	1acac <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0xcc>  // b.none
+   1ac28:	aa1303e0 	mov	x0, x19
+   1ac2c:	97ffcd61 	bl	e1b0 <osal_get_msg_src@plt>
+   1ac30:	90000041 	adrp	x1, 22000 <_ZN17PtptThreadControl10ProcOpenIfEPcjbj@@Base+0x150>
+   1ac34:	2a0003e2 	mov	w2, w0
+   1ac38:	911f4c21 	add	x1, x1, #0x7d3
+   1ac3c:	52800020 	mov	w0, #0x1                   	// #1
+   1ac40:	97ffd11c 	bl	f0b0 <__printf_chk@plt>
+   1ac44:	b4000273 	cbz	x19, 1ac90 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0xb0>
+   1ac48:	90000055 	adrp	x21, 22000 <_ZN17PtptThreadControl10ProcOpenIfEPcjbj@@Base+0x150>
+   1ac4c:	91203eb5 	add	x21, x21, #0x80f
+   1ac50:	d2800014 	mov	x20, #0x0                   	// #0
+   1ac54:	aa1303e2 	mov	x2, x19
+   1ac58:	90000041 	adrp	x1, 22000 <_ZN17PtptThreadControl10ProcOpenIfEPcjbj@@Base+0x150>
+   1ac5c:	52800020 	mov	w0, #0x1                   	// #1
+   1ac60:	91200421 	add	x1, x1, #0x801
+   1ac64:	97ffd113 	bl	f0b0 <__printf_chk@plt>
+   1ac68:	38746a62 	ldrb	w2, [x19, x20]
+   1ac6c:	aa1503e1 	mov	x1, x21
+   1ac70:	91000694 	add	x20, x20, #0x1
+   1ac74:	52800020 	mov	w0, #0x1                   	// #1
+   1ac78:	97ffd10e 	bl	f0b0 <__printf_chk@plt>
+   1ac7c:	f100629f 	cmp	x20, #0x18
+   1ac80:	54ffff41 	b.ne	1ac68 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x88>  // b.any
+   1ac84:	90000040 	adrp	x0, 22000 <_ZN17PtptThreadControl10ProcOpenIfEPcjbj@@Base+0x150>
+   1ac88:	91205400 	add	x0, x0, #0x815
+   1ac8c:	97ffcb91 	bl	dad0 <puts@plt>
+   1ac90:	f947b2c0 	ldr	x0, [x22, #3936]
+   1ac94:	f94037e1 	ldr	x1, [sp, #104]
+   1ac98:	f9400002 	ldr	x2, [x0]
+   1ac9c:	eb020021 	subs	x1, x1, x2
+   1aca0:	d2800002 	mov	x2, #0x0                   	// #0
+   1aca4:	540002c0 	b.eq	1acfc <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x11c>  // b.none
+   1aca8:	97ffcc16 	bl	dd00 <__stack_chk_fail@plt>
+   1acac:	a9400660 	ldp	x0, x1, [x19]
+   1acb0:	a90407e0 	stp	x0, x1, [sp, #64]
+   1acb4:	a9410660 	ldp	x0, x1, [x19, #16]
+   1acb8:	a90507e0 	stp	x0, x1, [sp, #80]
+   1acbc:	f9401260 	ldr	x0, [x19, #32]
+   1acc0:	f90033e0 	str	x0, [sp, #96]
+   1acc4:	b9401260 	ldr	w0, [x19, #16]
+   1acc8:	aa1303e1 	mov	x1, x19
+   1accc:	97ffd149 	bl	f1f0 <osal_free_msg@plt>
+   1acd0:	a94407e2 	ldp	x2, x1, [sp, #64]
+   1acd4:	f9402fe0 	ldr	x0, [sp, #88]
+   1acd8:	f9001fe0 	str	x0, [sp, #56]
+   1acdc:	9100e3e0 	add	x0, sp, #0x38
+   1ace0:	d63f0040 	blr	x2
+   1ace4:	f94033e1 	ldr	x1, [sp, #96]
+   1ace8:	b4fffd41 	cbz	x1, 1ac90 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0xb0>
+   1acec:	910163e0 	add	x0, sp, #0x58
+   1acf0:	52800062 	mov	w2, #0x3                   	// #3
+   1acf4:	97ffff88 	bl	1ab14 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x90>
+   1acf8:	17ffffe6 	b	1ac90 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0xb0>
+   1acfc:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1ad00:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1ad04:	a8c77bfd 	ldp	x29, x30, [sp], #112
+   1ad08:	d65f03c0 	ret
+   1ad0c:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+   1ad10:	52800003 	mov	w3, #0x0                   	// #0
+   1ad14:	52800502 	mov	w2, #0x28                  	// #40
+   1ad18:	910003fd 	mov	x29, sp
+   1ad1c:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1ad20:	d00000f6 	adrp	x22, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1ad24:	9100c3f5 	add	x21, sp, #0x30
+   1ad28:	a90153f3 	stp	x19, x20, [sp, #16]
+   1ad2c:	aa0003f4 	mov	x20, x0
+   1ad30:	f947b2c0 	ldr	x0, [x22, #3936]
+   1ad34:	f9400001 	ldr	x1, [x0]
+   1ad38:	f9001fe1 	str	x1, [sp, #56]
+   1ad3c:	d2800001 	mov	x1, #0x0                   	// #0
+   1ad40:	52802740 	mov	w0, #0x13a                 	// #314
+   1ad44:	aa1503e1 	mov	x1, x21
+   1ad48:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1ad4c:	97ffcd3d 	bl	e240 <osal_valloc_msg_wait@plt>
+   1ad50:	35000700 	cbnz	w0, 1ae30 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x250>
+   1ad54:	f9401bf3 	ldr	x19, [sp, #48]
+   1ad58:	d2800040 	mov	x0, #0x2                   	// #2
+   1ad5c:	f2a01940 	movk	x0, #0xca, lsl #16
+   1ad60:	f2c00020 	movk	x0, #0x1, lsl #32
+   1ad64:	f9000260 	str	x0, [x19]
+   1ad68:	52800100 	mov	w0, #0x8                   	// #8
+   1ad6c:	b9000a60 	str	w0, [x19, #8]
+   1ad70:	91004260 	add	x0, x19, #0x10
+   1ad74:	97ffff46 	bl	1aa8c <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x8>
+   1ad78:	f9400280 	ldr	x0, [x20]
+   1ad7c:	f9000e60 	str	x0, [x19, #24]
+   1ad80:	f9401be0 	ldr	x0, [sp, #48]
+   1ad84:	52802741 	mov	w1, #0x13a                 	// #314
+   1ad88:	72a011e1 	movk	w1, #0x8f, lsl #16
+   1ad8c:	97ffcb79 	bl	db70 <osal_set_msg_src@plt>
+   1ad90:	f9401be1 	ldr	x1, [sp, #48]
+   1ad94:	52802740 	mov	w0, #0x13a                 	// #314
+   1ad98:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1ad9c:	97ffcc89 	bl	dfc0 <osal_snd_msg@plt>
+   1ada0:	2a0003f3 	mov	w19, w0
+   1ada4:	34000380 	cbz	w0, 1ae14 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x234>
+   1ada8:	52806260 	mov	w0, #0x313                 	// #787
+   1adac:	aa1503e1 	mov	x1, x21
+   1adb0:	52800003 	mov	w3, #0x0                   	// #0
+   1adb4:	52800402 	mov	w2, #0x20                  	// #32
+   1adb8:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1adbc:	97ffcd21 	bl	e240 <osal_valloc_msg_wait@plt>
+   1adc0:	350002a0 	cbnz	w0, 1ae14 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x234>
+   1adc4:	f9401be0 	ldr	x0, [sp, #48]
+   1adc8:	d28001e1 	mov	x1, #0xf                   	// #15
+   1adcc:	f2a01941 	movk	x1, #0xca, lsl #16
+   1add0:	f2c00021 	movk	x1, #0x1, lsl #32
+   1add4:	91004000 	add	x0, x0, #0x10
+   1add8:	f81f0001 	stur	x1, [x0, #-16]
+   1addc:	b81f801f 	stur	wzr, [x0, #-8]
+   1ade0:	97ffff2b 	bl	1aa8c <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x8>
+   1ade4:	f9401be0 	ldr	x0, [sp, #48]
+   1ade8:	52802741 	mov	w1, #0x13a                 	// #314
+   1adec:	72a011e1 	movk	w1, #0x8f, lsl #16
+   1adf0:	97ffcb60 	bl	db70 <osal_set_msg_src@plt>
+   1adf4:	f9401be1 	ldr	x1, [sp, #48]
+   1adf8:	52806260 	mov	w0, #0x313                 	// #787
+   1adfc:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1ae00:	97ffd068 	bl	efa0 <osal_snd_sync_msg@plt>
+   1ae04:	f9401be1 	ldr	x1, [sp, #48]
+   1ae08:	52806260 	mov	w0, #0x313                 	// #787
+   1ae0c:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1ae10:	97ffd0f8 	bl	f1f0 <osal_free_msg@plt>
+   1ae14:	f947b2c0 	ldr	x0, [x22, #3936]
+   1ae18:	f9401fe1 	ldr	x1, [sp, #56]
+   1ae1c:	f9400002 	ldr	x2, [x0]
+   1ae20:	eb020021 	subs	x1, x1, x2
+   1ae24:	d2800002 	mov	x2, #0x0                   	// #0
+   1ae28:	54000080 	b.eq	1ae38 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x258>  // b.none
+   1ae2c:	97ffcbb5 	bl	dd00 <__stack_chk_fail@plt>
+   1ae30:	2a0003f3 	mov	w19, w0
+   1ae34:	17ffffdd 	b	1ada8 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x1c8>
+   1ae38:	2a1303e0 	mov	w0, w19
+   1ae3c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1ae40:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1ae44:	a8c47bfd 	ldp	x29, x30, [sp], #64
+   1ae48:	d65f03c0 	ret
+   1ae4c:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   1ae50:	910003fd 	mov	x29, sp
+   1ae54:	f9000bf3 	str	x19, [sp, #16]
+   1ae58:	d00000f3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1ae5c:	390087e0 	strb	w0, [sp, #33]
+   1ae60:	910083e0 	add	x0, sp, #0x20
+   1ae64:	f947b273 	ldr	x19, [x19, #3936]
+   1ae68:	790047e1 	strh	w1, [sp, #34]
+   1ae6c:	b90027e2 	str	w2, [sp, #36]
+   1ae70:	f9400263 	ldr	x3, [x19]
+   1ae74:	f90017e3 	str	x3, [sp, #40]
+   1ae78:	d2800003 	mov	x3, #0x0                   	// #0
+   1ae7c:	52800e83 	mov	w3, #0x74                  	// #116
+   1ae80:	390083e3 	strb	w3, [sp, #32]
+   1ae84:	97ffffa2 	bl	1ad0c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x12c>
+   1ae88:	f94017e0 	ldr	x0, [sp, #40]
+   1ae8c:	f9400261 	ldr	x1, [x19]
+   1ae90:	eb010000 	subs	x0, x0, x1
+   1ae94:	d2800001 	mov	x1, #0x0                   	// #0
+   1ae98:	54000040 	b.eq	1aea0 <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x2c0>  // b.none
+   1ae9c:	97ffcb99 	bl	dd00 <__stack_chk_fail@plt>
+   1aea0:	f9400bf3 	ldr	x19, [sp, #16]
+   1aea4:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   1aea8:	d65f03c0 	ret
+
+000000000001aeac <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base>:
+   1aeac:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   1aeb0:	910003fd 	mov	x29, sp
+   1aeb4:	a90153f3 	stp	x19, x20, [sp, #16]
+   1aeb8:	aa0003f4 	mov	x20, x0
+   1aebc:	aa0003f3 	mov	x19, x0
+   1aec0:	f8444681 	ldr	x1, [x20], #68
+   1aec4:	f9401021 	ldr	x1, [x1, #32]
+   1aec8:	f90013f5 	str	x21, [sp, #32]
+   1aecc:	d63f0020 	blr	x1
+   1aed0:	2a0003e2 	mov	w2, w0
+   1aed4:	52800241 	mov	w1, #0x12                  	// #18
+   1aed8:	528001a0 	mov	w0, #0xd                   	// #13
+   1aedc:	97ffffdc 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1aee0:	f804427f 	stur	xzr, [x19, #68]
+   1aee4:	b941ca61 	ldr	w1, [x19, #456]
+   1aee8:	aa1403e2 	mov	x2, x20
+   1aeec:	aa1303e0 	mov	x0, x19
+   1aef0:	52800005 	mov	w5, #0x0                   	// #0
+   1aef4:	12800004 	mov	w4, #0xffffffff            	// #-1
+   1aef8:	52800103 	mov	w3, #0x8                   	// #8
+   1aefc:	97ffcd25 	bl	e390 <_ZN14PtptThreadBase10ReadSocketEiPhiij@plt>
+   1af00:	36f800e0 	tbz	w0, #31, 1af1c <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x70>
+   1af04:	2a0003f4 	mov	w20, w0
+   1af08:	52806fc2 	mov	w2, #0x37e                 	// #894
+   1af0c:	52800201 	mov	w1, #0x10                  	// #16
+   1af10:	52800080 	mov	w0, #0x4                   	// #4
+   1af14:	97ffffce 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1af18:	14000014 	b	1af68 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0xbc>
+   1af1c:	b9404a60 	ldr	w0, [x19, #72]
+   1af20:	71000c1f 	cmp	w0, #0x3
+   1af24:	54000081 	b.ne	1af34 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x88>  // b.any
+   1af28:	b9404660 	ldr	w0, [x19, #68]
+   1af2c:	7100301f 	cmp	w0, #0xc
+   1af30:	54000260 	b.eq	1af7c <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0xd0>  // b.none
+   1af34:	528070a2 	mov	w2, #0x385                 	// #901
+   1af38:	52800201 	mov	w1, #0x10                  	// #16
+   1af3c:	52800040 	mov	w0, #0x2                   	// #2
+   1af40:	97ffffc3 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1af44:	b9404a62 	ldr	w2, [x19, #72]
+   1af48:	52800201 	mov	w1, #0x10                  	// #16
+   1af4c:	52800060 	mov	w0, #0x3                   	// #3
+   1af50:	128000d4 	mov	w20, #0xfffffff9            	// #-7
+   1af54:	97ffffbe 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1af58:	b9404662 	ldr	w2, [x19, #68]
+   1af5c:	52800201 	mov	w1, #0x10                  	// #16
+   1af60:	52800060 	mov	w0, #0x3                   	// #3
+   1af64:	97ffffba 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1af68:	2a1403e0 	mov	w0, w20
+   1af6c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1af70:	f94013f5 	ldr	x21, [sp, #32]
+   1af74:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   1af78:	d65f03c0 	ret
+   1af7c:	91073262 	add	x2, x19, #0x1cc
+   1af80:	b900605f 	str	wzr, [x2, #96]
+   1af84:	aa1303e0 	mov	x0, x19
+   1af88:	52800005 	mov	w5, #0x0                   	// #0
+   1af8c:	12800004 	mov	w4, #0xffffffff            	// #-1
+   1af90:	52800083 	mov	w3, #0x4                   	// #4
+   1af94:	a9007c5f 	stp	xzr, xzr, [x2]
+   1af98:	a9017c5f 	stp	xzr, xzr, [x2, #16]
+   1af9c:	a9027c5f 	stp	xzr, xzr, [x2, #32]
+   1afa0:	a9037c5f 	stp	xzr, xzr, [x2, #48]
+   1afa4:	a9047c5f 	stp	xzr, xzr, [x2, #64]
+   1afa8:	a9057c5f 	stp	xzr, xzr, [x2, #80]
+   1afac:	b941ca61 	ldr	w1, [x19, #456]
+   1afb0:	97ffccf8 	bl	e390 <_ZN14PtptThreadBase10ReadSocketEiPhiij@plt>
+   1afb4:	2a0003f4 	mov	w20, w0
+   1afb8:	36f80060 	tbz	w0, #31, 1afc4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x118>
+   1afbc:	52807242 	mov	w2, #0x392                 	// #914
+   1afc0:	17ffffd3 	b	1af0c <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x60>
+   1afc4:	f9401660 	ldr	x0, [x19, #40]
+   1afc8:	52800014 	mov	w20, #0x0                   	// #0
+   1afcc:	b941ce75 	ldr	w21, [x19, #460]
+   1afd0:	97ffcd8c 	bl	e600 <_ZN19PtptSocketContainer19GetConnectionNumberEv@plt>
+   1afd4:	6b15001f 	cmp	w0, w21
+   1afd8:	54fffc80 	b.eq	1af68 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0xbc>  // b.none
+   1afdc:	2a1503e2 	mov	w2, w21
+   1afe0:	528000e1 	mov	w1, #0x7                   	// #7
+   1afe4:	528000c0 	mov	w0, #0x6                   	// #6
+   1afe8:	12800094 	mov	w20, #0xfffffffb            	// #-5
+   1afec:	97ffff98 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1aff0:	17ffffde 	b	1af68 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0xbc>
+   1aff4:	2a0103e2 	mov	w2, w1
+   1aff8:	72001c1f 	tst	w0, #0xff
+   1affc:	54000081 	b.ne	1b00c <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x160>  // b.any
+   1b000:	52800201 	mov	w1, #0x10                  	// #16
+   1b004:	52800180 	mov	w0, #0xc                   	// #12
+   1b008:	17ffff91 	b	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b00c:	d65f03c0 	ret
+
+000000000001b010 <_ZN17PtptConnMgrThread13TimerCallbackEPPvS0_@@Base>:
+   1b010:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1b014:	f100003f 	cmp	x1, #0x0
+   1b018:	1a9f07e0 	cset	w0, ne	// ne = any
+   1b01c:	910003fd 	mov	x29, sp
+   1b020:	f9000bf3 	str	x19, [sp, #16]
+   1b024:	aa0103f3 	mov	x19, x1
+   1b028:	52803c41 	mov	w1, #0x1e2                 	// #482
+   1b02c:	97fffff2 	bl	1aff4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x148>
+   1b030:	f0000021 	adrp	x1, 22000 <_ZN17PtptThreadControl10ProcOpenIfEPcjbj@@Base+0x150>
+   1b034:	911c7021 	add	x1, x1, #0x71c
+   1b038:	f9400260 	ldr	x0, [x19]
+   1b03c:	f9402802 	ldr	x2, [x0, #80]
+   1b040:	aa1303e0 	mov	x0, x19
+   1b044:	f9400bf3 	ldr	x19, [sp, #16]
+   1b048:	aa0203f0 	mov	x16, x2
+   1b04c:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1b050:	d61f0200 	br	x16
+
+000000000001b054 <_ZN17PtptConnMgrThread4execEMS_FivE@@Base>:
+   1b054:	aa0003e3 	mov	x3, x0
+   1b058:	9341fc44 	asr	x4, x2, #1
+   1b05c:	8b820400 	add	x0, x0, x2, asr #1
+   1b060:	36000062 	tbz	w2, #0, 1b06c <_ZN17PtptConnMgrThread4execEMS_FivE@@Base+0x18>
+   1b064:	f8646862 	ldr	x2, [x3, x4]
+   1b068:	f8616841 	ldr	x1, [x2, x1]
+   1b06c:	aa0103f0 	mov	x16, x1
+   1b070:	d61f0200 	br	x16
+
+000000000001b074 <_Z11BkDmn_writejPKvi@@Base>:
+   1b074:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1b078:	b00000e3 	adrp	x3, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b07c:	910003fd 	mov	x29, sp
+   1b080:	a90363f7 	stp	x23, x24, [sp, #48]
+   1b084:	2a0003f7 	mov	w23, w0
+   1b088:	f947b060 	ldr	x0, [x3, #3936]
+   1b08c:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1b090:	aa0103f6 	mov	x22, x1
+   1b094:	f9400001 	ldr	x1, [x0]
+   1b098:	f90027e1 	str	x1, [sp, #72]
+   1b09c:	d2800001 	mov	x1, #0x0                   	// #0
+   1b0a0:	a90153f3 	stp	x19, x20, [sp, #16]
+   1b0a4:	f10002df 	cmp	x22, #0x0
+   1b0a8:	7a401844 	ccmp	w2, #0x0, #0x4, ne	// ne = any
+   1b0ac:	aa0303f4 	mov	x20, x3
+   1b0b0:	54000520 	b.eq	1b154 <_Z11BkDmn_writejPKvi@@Base+0xe0>  // b.none
+   1b0b4:	52811c00 	mov	w0, #0x8e0                 	// #2272
+   1b0b8:	2a0203f5 	mov	w21, w2
+   1b0bc:	910103e1 	add	x1, sp, #0x40
+   1b0c0:	11006042 	add	w2, w2, #0x18
+   1b0c4:	52800023 	mov	w3, #0x1                   	// #1
+   1b0c8:	72b059a0 	movk	w0, #0x82cd, lsl #16
+   1b0cc:	97ffcc5d 	bl	e240 <osal_valloc_msg_wait@plt>
+   1b0d0:	2a0003f3 	mov	w19, w0
+   1b0d4:	35000320 	cbnz	w0, 1b138 <_Z11BkDmn_writejPKvi@@Base+0xc4>
+   1b0d8:	f94023f3 	ldr	x19, [sp, #64]
+   1b0dc:	93407ea2 	sxtw	x2, w21
+   1b0e0:	53107ef8 	lsr	w24, w23, #16
+   1b0e4:	52800040 	mov	w0, #0x2                   	// #2
+   1b0e8:	aa1603e1 	mov	x1, x22
+   1b0ec:	b9000260 	str	w0, [x19]
+   1b0f0:	91005260 	add	x0, x19, #0x14
+   1b0f4:	79000a78 	strh	w24, [x19, #4]
+   1b0f8:	29017e77 	stp	w23, wzr, [x19, #8]
+   1b0fc:	b9001275 	str	w21, [x19, #16]
+   1b100:	97ffca40 	bl	da00 <memcpy@plt>
+   1b104:	aa1303e0 	mov	x0, x19
+   1b108:	53103b01 	ubfiz	w1, w24, #16, #15
+   1b10c:	97ffca99 	bl	db70 <osal_set_msg_src@plt>
+   1b110:	f94023e1 	ldr	x1, [sp, #64]
+   1b114:	52811c00 	mov	w0, #0x8e0                 	// #2272
+   1b118:	72b059a0 	movk	w0, #0x82cd, lsl #16
+   1b11c:	97ffcba9 	bl	dfc0 <osal_snd_msg@plt>
+   1b120:	2a0003f3 	mov	w19, w0
+   1b124:	340000a0 	cbz	w0, 1b138 <_Z11BkDmn_writejPKvi@@Base+0xc4>
+   1b128:	f94023e1 	ldr	x1, [sp, #64]
+   1b12c:	52811c00 	mov	w0, #0x8e0                 	// #2272
+   1b130:	72b059a0 	movk	w0, #0x82cd, lsl #16
+   1b134:	97ffd02f 	bl	f1f0 <osal_free_msg@plt>
+   1b138:	f947b283 	ldr	x3, [x20, #3936]
+   1b13c:	f94027e0 	ldr	x0, [sp, #72]
+   1b140:	f9400061 	ldr	x1, [x3]
+   1b144:	eb010000 	subs	x0, x0, x1
+   1b148:	d2800001 	mov	x1, #0x0                   	// #0
+   1b14c:	54000080 	b.eq	1b15c <_Z11BkDmn_writejPKvi@@Base+0xe8>  // b.none
+   1b150:	97ffcaec 	bl	dd00 <__stack_chk_fail@plt>
+   1b154:	12807ff3 	mov	w19, #0xfffffc00            	// #-1024
+   1b158:	17fffff8 	b	1b138 <_Z11BkDmn_writejPKvi@@Base+0xc4>
+   1b15c:	2a1303e0 	mov	w0, w19
+   1b160:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1b164:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1b168:	a94363f7 	ldp	x23, x24, [sp, #48]
+   1b16c:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1b170:	d65f03c0 	ret
+
+000000000001b174 <_ZN17PtptConnMgrThread19SetPairingNecessityE22PTPT_PAIRING_NECESSITY@@Base>:
+   1b174:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1b178:	b00000e2 	adrp	x2, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b17c:	9121a042 	add	x2, x2, #0x868
+   1b180:	910003fd 	mov	x29, sp
+   1b184:	a90153f3 	stp	x19, x20, [sp, #16]
+   1b188:	b00000f3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b18c:	91004042 	add	x2, x2, #0x10
+   1b190:	f947b273 	ldr	x19, [x19, #3936]
+   1b194:	f9001fe2 	str	x2, [sp, #56]
+   1b198:	f00000e2 	adrp	x2, 3a000 <__bss_start@@Base+0x1c0>
+   1b19c:	aa0003f4 	mov	x20, x0
+   1b1a0:	f9400260 	ldr	x0, [x19]
+   1b1a4:	f90027e0 	str	x0, [sp, #72]
+   1b1a8:	d2800000 	mov	x0, #0x0                   	// #0
+   1b1ac:	f90013f5 	str	x21, [sp, #32]
+   1b1b0:	91030040 	add	x0, x2, #0xc0
+   1b1b4:	2a0103f5 	mov	w21, w1
+   1b1b8:	f90023e0 	str	x0, [sp, #64]
+   1b1bc:	97ffcaa5 	bl	dc50 <pthread_mutex_lock@plt>
+   1b1c0:	710006bf 	cmp	w21, #0x1
+   1b1c4:	1a9f17e0 	cset	w0, eq	// eq = none
+   1b1c8:	3901a280 	strb	w0, [x20, #104]
+   1b1cc:	9100e3e0 	add	x0, sp, #0x38
+   1b1d0:	97fffe74 	bl	1aba0 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x11c>
+   1b1d4:	f94027e0 	ldr	x0, [sp, #72]
+   1b1d8:	f9400261 	ldr	x1, [x19]
+   1b1dc:	eb010000 	subs	x0, x0, x1
+   1b1e0:	d2800001 	mov	x1, #0x0                   	// #0
+   1b1e4:	54000040 	b.eq	1b1ec <_ZN17PtptConnMgrThread19SetPairingNecessityE22PTPT_PAIRING_NECESSITY@@Base+0x78>  // b.none
+   1b1e8:	97ffcac6 	bl	dd00 <__stack_chk_fail@plt>
+   1b1ec:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1b1f0:	f94013f5 	ldr	x21, [sp, #32]
+   1b1f4:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1b1f8:	d65f03c0 	ret
+
+000000000001b1fc <_ZN17PtptConnMgrThread18SetConnectionLimitEb@@Base>:
+   1b1fc:	3901a401 	strb	w1, [x0, #105]
+   1b200:	d65f03c0 	ret
+
+000000000001b204 <_ZN17PtptConnMgrThread24RespondForPairingRequestE21PTPT_PAIRING_RESPONSE@@Base>:
+   1b204:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1b208:	b00000e2 	adrp	x2, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b20c:	9121a042 	add	x2, x2, #0x868
+   1b210:	910003fd 	mov	x29, sp
+   1b214:	a90153f3 	stp	x19, x20, [sp, #16]
+   1b218:	b00000f3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b21c:	aa0003f4 	mov	x20, x0
+   1b220:	f947b260 	ldr	x0, [x19, #3936]
+   1b224:	91004042 	add	x2, x2, #0x10
+   1b228:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1b22c:	2a0103f5 	mov	w21, w1
+   1b230:	f9400001 	ldr	x1, [x0]
+   1b234:	f90027e1 	str	x1, [sp, #72]
+   1b238:	d2800001 	mov	x1, #0x0                   	// #0
+   1b23c:	f00000e0 	adrp	x0, 3a000 <__bss_start@@Base+0x1c0>
+   1b240:	91030000 	add	x0, x0, #0xc0
+   1b244:	a90383e2 	stp	x2, x0, [sp, #56]
+   1b248:	9100e3f6 	add	x22, sp, #0x38
+   1b24c:	97ffca81 	bl	dc50 <pthread_mutex_lock@plt>
+   1b250:	b9406280 	ldr	w0, [x20, #96]
+   1b254:	9100c3e1 	add	x1, sp, #0x30
+   1b258:	52800023 	mov	w3, #0x1                   	// #1
+   1b25c:	52800082 	mov	w2, #0x4                   	// #4
+   1b260:	97ffcbf8 	bl	e240 <osal_valloc_msg_wait@plt>
+   1b264:	340000c0 	cbz	w0, 1b27c <_ZN17PtptConnMgrThread24RespondForPairingRequestE21PTPT_PAIRING_RESPONSE@@Base+0x78>
+   1b268:	52802f62 	mov	w2, #0x17b                 	// #379
+   1b26c:	52800201 	mov	w1, #0x10                  	// #16
+   1b270:	52800040 	mov	w0, #0x2                   	// #2
+   1b274:	97fffef6 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b278:	1400000c 	b	1b2a8 <_ZN17PtptConnMgrThread24RespondForPairingRequestE21PTPT_PAIRING_RESPONSE@@Base+0xa4>
+   1b27c:	f9401be0 	ldr	x0, [sp, #48]
+   1b280:	b4000100 	cbz	x0, 1b2a0 <_ZN17PtptConnMgrThread24RespondForPairingRequestE21PTPT_PAIRING_RESPONSE@@Base+0x9c>
+   1b284:	b9000015 	str	w21, [x0]
+   1b288:	b9406280 	ldr	w0, [x20, #96]
+   1b28c:	f9401be1 	ldr	x1, [sp, #48]
+   1b290:	97ffcb4c 	bl	dfc0 <osal_snd_msg@plt>
+   1b294:	340000a0 	cbz	w0, 1b2a8 <_ZN17PtptConnMgrThread24RespondForPairingRequestE21PTPT_PAIRING_RESPONSE@@Base+0xa4>
+   1b298:	528030a2 	mov	w2, #0x185                 	// #389
+   1b29c:	17fffff4 	b	1b26c <_ZN17PtptConnMgrThread24RespondForPairingRequestE21PTPT_PAIRING_RESPONSE@@Base+0x68>
+   1b2a0:	52803142 	mov	w2, #0x18a                 	// #394
+   1b2a4:	17fffff2 	b	1b26c <_ZN17PtptConnMgrThread24RespondForPairingRequestE21PTPT_PAIRING_RESPONSE@@Base+0x68>
+   1b2a8:	aa1603e0 	mov	x0, x22
+   1b2ac:	97fffe3d 	bl	1aba0 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x11c>
+   1b2b0:	f947b273 	ldr	x19, [x19, #3936]
+   1b2b4:	f94027e0 	ldr	x0, [sp, #72]
+   1b2b8:	f9400261 	ldr	x1, [x19]
+   1b2bc:	eb010000 	subs	x0, x0, x1
+   1b2c0:	d2800001 	mov	x1, #0x0                   	// #0
+   1b2c4:	540000e0 	b.eq	1b2e0 <_ZN17PtptConnMgrThread24RespondForPairingRequestE21PTPT_PAIRING_RESPONSE@@Base+0xdc>  // b.none
+   1b2c8:	97ffca8e 	bl	dd00 <__stack_chk_fail@plt>
+   1b2cc:	aa0003f3 	mov	x19, x0
+   1b2d0:	aa1603e0 	mov	x0, x22
+   1b2d4:	97fffe33 	bl	1aba0 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x11c>
+   1b2d8:	aa1303e0 	mov	x0, x19
+   1b2dc:	97ffcf3d 	bl	efd0 <_Unwind_Resume@plt>
+   1b2e0:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1b2e4:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1b2e8:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1b2ec:	d65f03c0 	ret
+
+000000000001b2f0 <_ZN17PtptConnMgrThread14GetPairingInfoEP17PTPT_PAIRING_INFO@@Base>:
+   1b2f0:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1b2f4:	910003fd 	mov	x29, sp
+   1b2f8:	a90153f3 	stp	x19, x20, [sp, #16]
+   1b2fc:	b00000f4 	adrp	x20, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b300:	aa0003f3 	mov	x19, x0
+   1b304:	f947b294 	ldr	x20, [x20, #3936]
+   1b308:	9106ae73 	add	x19, x19, #0x1ab
+   1b30c:	f9400280 	ldr	x0, [x20]
+   1b310:	f90027e0 	str	x0, [sp, #72]
+   1b314:	d2800000 	mov	x0, #0x0                   	// #0
+   1b318:	f90013f5 	str	x21, [sp, #32]
+   1b31c:	b00000e0 	adrp	x0, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b320:	9121a000 	add	x0, x0, #0x868
+   1b324:	91004000 	add	x0, x0, #0x10
+   1b328:	aa0103f5 	mov	x21, x1
+   1b32c:	f9001fe0 	str	x0, [sp, #56]
+   1b330:	f00000e0 	adrp	x0, 3a000 <__bss_start@@Base+0x1c0>
+   1b334:	91030000 	add	x0, x0, #0xc0
+   1b338:	f90023e0 	str	x0, [sp, #64]
+   1b33c:	97ffca45 	bl	dc50 <pthread_mutex_lock@plt>
+   1b340:	a9400660 	ldp	x0, x1, [x19]
+   1b344:	a90006a0 	stp	x0, x1, [x21]
+   1b348:	9100e3e0 	add	x0, sp, #0x38
+   1b34c:	97fffe15 	bl	1aba0 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x11c>
+   1b350:	f94027e0 	ldr	x0, [sp, #72]
+   1b354:	f9400281 	ldr	x1, [x20]
+   1b358:	eb010000 	subs	x0, x0, x1
+   1b35c:	d2800001 	mov	x1, #0x0                   	// #0
+   1b360:	54000040 	b.eq	1b368 <_ZN17PtptConnMgrThread14GetPairingInfoEP17PTPT_PAIRING_INFO@@Base+0x78>  // b.none
+   1b364:	97ffca67 	bl	dd00 <__stack_chk_fail@plt>
+   1b368:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1b36c:	f94013f5 	ldr	x21, [sp, #32]
+   1b370:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1b374:	d65f03c0 	ret
+
+000000000001b378 <_ZN17PtptConnMgrThread10CONV_ERRCDEi@@Base>:
+   1b378:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1b37c:	910003fd 	mov	x29, sp
+   1b380:	f9000bf3 	str	x19, [sp, #16]
+   1b384:	2a0103f3 	mov	w19, w1
+   1b388:	11001c21 	add	w1, w1, #0x7
+   1b38c:	71001c3f 	cmp	w1, #0x7
+   1b390:	540001e8 	b.hi	1b3cc <_ZN17PtptConnMgrThread10CONV_ERRCDEi@@Base+0x54>  // b.pmore
+   1b394:	f0000020 	adrp	x0, 22000 <_ZN17PtptThreadControl10ProcOpenIfEPcjbj@@Base+0x150>
+   1b398:	91206000 	add	x0, x0, #0x818
+   1b39c:	38614800 	ldrb	w0, [x0, w1, uxtw]
+   1b3a0:	10000061 	adr	x1, 1b3ac <_ZN17PtptConnMgrThread10CONV_ERRCDEi@@Base+0x34>
+   1b3a4:	8b208820 	add	x0, x1, w0, sxtb #2
+   1b3a8:	d61f0000 	br	x0
+   1b3ac:	52800060 	mov	w0, #0x3                   	// #3
+   1b3b0:	f9400bf3 	ldr	x19, [sp, #16]
+   1b3b4:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1b3b8:	d65f03c0 	ret
+   1b3bc:	52800040 	mov	w0, #0x2                   	// #2
+   1b3c0:	17fffffc 	b	1b3b0 <_ZN17PtptConnMgrThread10CONV_ERRCDEi@@Base+0x38>
+   1b3c4:	52800020 	mov	w0, #0x1                   	// #1
+   1b3c8:	17fffffa 	b	1b3b0 <_ZN17PtptConnMgrThread10CONV_ERRCDEi@@Base+0x38>
+   1b3cc:	528043c2 	mov	w2, #0x21e                 	// #542
+   1b3d0:	52800201 	mov	w1, #0x10                  	// #16
+   1b3d4:	52800040 	mov	w0, #0x2                   	// #2
+   1b3d8:	97fffe9d 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b3dc:	52800060 	mov	w0, #0x3                   	// #3
+   1b3e0:	2a1303e1 	mov	w1, w19
+   1b3e4:	52800002 	mov	w2, #0x0                   	// #0
+   1b3e8:	97fffe99 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b3ec:	52800000 	mov	w0, #0x0                   	// #0
+   1b3f0:	17fffff0 	b	1b3b0 <_ZN17PtptConnMgrThread10CONV_ERRCDEi@@Base+0x38>
+   1b3f4:	52820000 	mov	w0, #0x1000                	// #4096
+   1b3f8:	17ffffee 	b	1b3b0 <_ZN17PtptConnMgrThread10CONV_ERRCDEi@@Base+0x38>
+
+000000000001b3fc <_ZN17PtptConnMgrThread16getNextProcIndexENS_9ProcErrCdEj@@Base>:
+   1b3fc:	12003c21 	and	w1, w1, #0xffff
+   1b400:	2a0203e0 	mov	w0, w2
+   1b404:	7100043f 	cmp	w1, #0x1
+   1b408:	540000a0 	b.eq	1b41c <_ZN17PtptConnMgrThread16getNextProcIndexENS_9ProcErrCdEj@@Base+0x20>  // b.none
+   1b40c:	7140043f 	cmp	w1, #0x1, lsl #12
+   1b410:	54000081 	b.ne	1b420 <_ZN17PtptConnMgrThread16getNextProcIndexENS_9ProcErrCdEj@@Base+0x24>  // b.any
+   1b414:	7100005f 	cmp	w2, #0x0
+   1b418:	1a9f17e0 	cset	w0, eq	// eq = none
+   1b41c:	d65f03c0 	ret
+   1b420:	52800000 	mov	w0, #0x0                   	// #0
+   1b424:	17fffffe 	b	1b41c <_ZN17PtptConnMgrThread16getNextProcIndexENS_9ProcErrCdEj@@Base+0x20>
+
+000000000001b428 <_ZN17PtptConnMgrThread10PtptThreadEv@@Base>:
+   1b428:	a9b97bfd 	stp	x29, x30, [sp, #-112]!
+   1b42c:	910003fd 	mov	x29, sp
+   1b430:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1b434:	b00000f6 	adrp	x22, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b438:	910123f5 	add	x21, sp, #0x48
+   1b43c:	f947b2c1 	ldr	x1, [x22, #3936]
+   1b440:	a90153f3 	stp	x19, x20, [sp, #16]
+   1b444:	aa0003f3 	mov	x19, x0
+   1b448:	f9400022 	ldr	x2, [x1]
+   1b44c:	f90037e2 	str	x2, [sp, #104]
+   1b450:	d2800002 	mov	x2, #0x0                   	// #0
+   1b454:	d00000e1 	adrp	x1, 39000 <_ZN19PtptCallBackWrapperC2Ev@@Base+0x1ec2c>
+   1b458:	91370021 	add	x1, x1, #0xdc0
+   1b45c:	52800014 	mov	w20, #0x0                   	// #0
+   1b460:	a9400c22 	ldp	x2, x3, [x1]
+   1b464:	a9048fe2 	stp	x2, x3, [sp, #72]
+   1b468:	a9410c22 	ldp	x2, x3, [x1, #16]
+   1b46c:	a9058fe2 	stp	x2, x3, [sp, #88]
+   1b470:	f9400001 	ldr	x1, [x0]
+   1b474:	f9401021 	ldr	x1, [x1, #32]
+   1b478:	f9001bf7 	str	x23, [sp, #48]
+   1b47c:	d63f0020 	blr	x1
+   1b480:	2a0003e2 	mov	w2, w0
+   1b484:	528000e1 	mov	w1, #0x7                   	// #7
+   1b488:	528001a0 	mov	w0, #0xd                   	// #13
+   1b48c:	97fffe70 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b490:	97ffcab0 	bl	df50 <osal_thread_id@plt>
+   1b494:	d28001e1 	mov	x1, #0xf                   	// #15
+   1b498:	97ffcb82 	bl	e2a0 <osal_set_cpu@plt>
+   1b49c:	71000a9f 	cmp	w20, #0x2
+   1b4a0:	52802421 	mov	w1, #0x121                 	// #289
+   1b4a4:	1a9f87e0 	cset	w0, ls	// ls = plast
+   1b4a8:	97fffed3 	bl	1aff4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x148>
+   1b4ac:	d37c7e81 	ubfiz	x1, x20, #4, #32
+   1b4b0:	8b0102a0 	add	x0, x21, x1
+   1b4b4:	f8616aa1 	ldr	x1, [x21, x1]
+   1b4b8:	f9400402 	ldr	x2, [x0, #8]
+   1b4bc:	9341fc43 	asr	x3, x2, #1
+   1b4c0:	8b820660 	add	x0, x19, x2, asr #1
+   1b4c4:	36000062 	tbz	w2, #0, 1b4d0 <_ZN17PtptConnMgrThread10PtptThreadEv@@Base+0xa8>
+   1b4c8:	f8636a62 	ldr	x2, [x19, x3]
+   1b4cc:	f8616841 	ldr	x1, [x2, x1]
+   1b4d0:	d63f0020 	blr	x1
+   1b4d4:	12003c17 	and	w23, w0, #0xffff
+   1b4d8:	2a1403e2 	mov	w2, w20
+   1b4dc:	2a1703e1 	mov	w1, w23
+   1b4e0:	aa1303e0 	mov	x0, x19
+   1b4e4:	97ffce3f 	bl	ede0 <_ZN17PtptConnMgrThread16getNextProcIndexENS_9ProcErrCdEj@plt>
+   1b4e8:	2a0003f4 	mov	w20, w0
+   1b4ec:	71000eff 	cmp	w23, #0x3
+   1b4f0:	54fffd61 	b.ne	1b49c <_ZN17PtptConnMgrThread10PtptThreadEv@@Base+0x74>  // b.any
+   1b4f4:	f9400260 	ldr	x0, [x19]
+   1b4f8:	f9401001 	ldr	x1, [x0, #32]
+   1b4fc:	aa1303e0 	mov	x0, x19
+   1b500:	d63f0020 	blr	x1
+   1b504:	2a0003e2 	mov	w2, w0
+   1b508:	52800101 	mov	w1, #0x8                   	// #8
+   1b50c:	528001a0 	mov	w0, #0xd                   	// #13
+   1b510:	97fffe4f 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b514:	f947b2c0 	ldr	x0, [x22, #3936]
+   1b518:	f94037e1 	ldr	x1, [sp, #104]
+   1b51c:	f9400002 	ldr	x2, [x0]
+   1b520:	eb020021 	subs	x1, x1, x2
+   1b524:	d2800002 	mov	x2, #0x0                   	// #0
+   1b528:	54000040 	b.eq	1b530 <_ZN17PtptConnMgrThread10PtptThreadEv@@Base+0x108>  // b.none
+   1b52c:	97ffc9f5 	bl	dd00 <__stack_chk_fail@plt>
+   1b530:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1b534:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1b538:	f9401bf7 	ldr	x23, [sp, #48]
+   1b53c:	a8c77bfd 	ldp	x29, x30, [sp], #112
+   1b540:	17ffcdf8 	b	ed20 <osal_exit_thread@plt>
+
+000000000001b544 <_ZN17PtptConnMgrThread5EntryEPv@@Base>:
+   1b544:	17ffc923 	b	d9d0 <_ZN17PtptConnMgrThread10PtptThreadEv@plt>
+
+000000000001b548 <_ZN17PtptConnMgrThread12acceptSocketERi@@Base>:
+   1b548:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1b54c:	910003fd 	mov	x29, sp
+   1b550:	a90153f3 	stp	x19, x20, [sp, #16]
+   1b554:	b00000f3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b558:	aa0103f4 	mov	x20, x1
+   1b55c:	f90013f5 	str	x21, [sp, #32]
+   1b560:	aa0003f5 	mov	x21, x0
+   1b564:	f947b260 	ldr	x0, [x19, #3936]
+   1b568:	f9400001 	ldr	x1, [x0]
+   1b56c:	f90027e1 	str	x1, [sp, #72]
+   1b570:	d2800001 	mov	x1, #0x0                   	// #0
+   1b574:	b9400280 	ldr	w0, [x20]
+   1b578:	52805641 	mov	w1, #0x2b2                 	// #690
+   1b57c:	3100041f 	cmn	w0, #0x1
+   1b580:	1a9f17e0 	cset	w0, eq	// eq = none
+   1b584:	97fffe9c 	bl	1aff4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x148>
+   1b588:	9100e3e1 	add	x1, sp, #0x38
+   1b58c:	aa1503e0 	mov	x0, x21
+   1b590:	12800002 	mov	w2, #0xffffffff            	// #-1
+   1b594:	97ffcd33 	bl	ea60 <_ZN14PtptThreadBase12AcceptSocketEP11sockaddr_ini@plt>
+   1b598:	37f80060 	tbnz	w0, #31, 1b5a4 <_ZN17PtptConnMgrThread12acceptSocketERi@@Base+0x5c>
+   1b59c:	b9000280 	str	w0, [x20]
+   1b5a0:	52800000 	mov	w0, #0x0                   	// #0
+   1b5a4:	f947b273 	ldr	x19, [x19, #3936]
+   1b5a8:	f94027e1 	ldr	x1, [sp, #72]
+   1b5ac:	f9400262 	ldr	x2, [x19]
+   1b5b0:	eb020021 	subs	x1, x1, x2
+   1b5b4:	d2800002 	mov	x2, #0x0                   	// #0
+   1b5b8:	54000040 	b.eq	1b5c0 <_ZN17PtptConnMgrThread12acceptSocketERi@@Base+0x78>  // b.none
+   1b5bc:	97ffc9d1 	bl	dd00 <__stack_chk_fail@plt>
+   1b5c0:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1b5c4:	f94013f5 	ldr	x21, [sp, #32]
+   1b5c8:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1b5cc:	d65f03c0 	ret
+
+000000000001b5d0 <_ZN17PtptConnMgrThread16acceptDataSocketEv@@Base>:
+   1b5d0:	91071001 	add	x1, x0, #0x1c4
+   1b5d4:	17ffca8f 	b	e010 <_ZN17PtptConnMgrThread12acceptSocketERi@plt>
+
+000000000001b5d8 <_ZN17PtptConnMgrThread17acceptEventSocketEv@@Base>:
+   1b5d8:	91072001 	add	x1, x0, #0x1c8
+   1b5dc:	17ffca8d 	b	e010 <_ZN17PtptConnMgrThread12acceptSocketERi@plt>
+
+000000000001b5e0 <_ZN17PtptConnMgrThread19notifyConnectionEvtEv@@Base>:
+   1b5e0:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   1b5e4:	910003fd 	mov	x29, sp
+   1b5e8:	a90153f3 	stp	x19, x20, [sp, #16]
+   1b5ec:	b00000f3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b5f0:	aa0003f4 	mov	x20, x0
+   1b5f4:	f947b273 	ldr	x19, [x19, #3936]
+   1b5f8:	f9400261 	ldr	x1, [x19]
+   1b5fc:	f90017e1 	str	x1, [sp, #40]
+   1b600:	d2800001 	mov	x1, #0x0                   	// #0
+   1b604:	f9400001 	ldr	x1, [x0]
+   1b608:	f9401021 	ldr	x1, [x1, #32]
+   1b60c:	d63f0020 	blr	x1
+   1b610:	b90027e0 	str	w0, [sp, #36]
+   1b614:	f9401a80 	ldr	x0, [x20, #48]
+   1b618:	f9400001 	ldr	x1, [x0]
+   1b61c:	f9401c22 	ldr	x2, [x1, #56]
+   1b620:	910093e1 	add	x1, sp, #0x24
+   1b624:	d63f0040 	blr	x2
+   1b628:	f94017e0 	ldr	x0, [sp, #40]
+   1b62c:	f9400261 	ldr	x1, [x19]
+   1b630:	eb010000 	subs	x0, x0, x1
+   1b634:	d2800001 	mov	x1, #0x0                   	// #0
+   1b638:	54000040 	b.eq	1b640 <_ZN17PtptConnMgrThread19notifyConnectionEvtEv@@Base+0x60>  // b.none
+   1b63c:	97ffc9b1 	bl	dd00 <__stack_chk_fail@plt>
+   1b640:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1b644:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   1b648:	d65f03c0 	ret
+
+000000000001b64c <_ZN17PtptConnMgrThread21isValidConnectionDestEPKh@@Base>:
+   1b64c:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1b650:	910003fd 	mov	x29, sp
+   1b654:	a90153f3 	stp	x19, x20, [sp, #16]
+   1b658:	aa0003f3 	mov	x19, x0
+   1b65c:	aa0103f4 	mov	x20, x1
+   1b660:	97ffcd18 	bl	eac0 <_ZN14PtptThreadBase18IsAlreadyConnectedEv@plt>
+   1b664:	72001c1f 	tst	w0, #0xff
+   1b668:	54000140 	b.eq	1b690 <_ZN17PtptConnMgrThread21isValidConnectionDestEPKh@@Base+0x44>  // b.none
+   1b66c:	aa1403e1 	mov	x1, x20
+   1b670:	9106ae60 	add	x0, x19, #0x1ab
+   1b674:	d2800202 	mov	x2, #0x10                  	// #16
+   1b678:	97ffc9fe 	bl	de70 <memcmp@plt>
+   1b67c:	7100001f 	cmp	w0, #0x0
+   1b680:	1a9f17e0 	cset	w0, eq	// eq = none
+   1b684:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1b688:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1b68c:	d65f03c0 	ret
+   1b690:	52800020 	mov	w0, #0x1                   	// #1
+   1b694:	17fffffc 	b	1b684 <_ZN17PtptConnMgrThread21isValidConnectionDestEPKh@@Base+0x38>
+
+000000000001b698 <_ZN17PtptConnMgrThread25receiveInitCommandRequestEv@@Base>:
+   1b698:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   1b69c:	910003fd 	mov	x29, sp
+   1b6a0:	a90153f3 	stp	x19, x20, [sp, #16]
+   1b6a4:	aa0003f4 	mov	x20, x0
+   1b6a8:	aa0003f3 	mov	x19, x0
+   1b6ac:	f8444681 	ldr	x1, [x20], #68
+   1b6b0:	f9401021 	ldr	x1, [x1, #32]
+   1b6b4:	f90013f5 	str	x21, [sp, #32]
+   1b6b8:	d63f0020 	blr	x1
+   1b6bc:	2a0003e2 	mov	w2, w0
+   1b6c0:	52800201 	mov	w1, #0x10                  	// #16
+   1b6c4:	528001a0 	mov	w0, #0xd                   	// #13
+   1b6c8:	97fffde1 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b6cc:	f804427f 	stur	xzr, [x19, #68]
+   1b6d0:	b941c661 	ldr	w1, [x19, #452]
+   1b6d4:	aa1403e2 	mov	x2, x20
+   1b6d8:	aa1303e0 	mov	x0, x19
+   1b6dc:	52800005 	mov	w5, #0x0                   	// #0
+   1b6e0:	12800004 	mov	w4, #0xffffffff            	// #-1
+   1b6e4:	52800103 	mov	w3, #0x8                   	// #8
+   1b6e8:	97ffcb2a 	bl	e390 <_ZN14PtptThreadBase10ReadSocketEiPhiij@plt>
+   1b6ec:	36f800e0 	tbz	w0, #31, 1b708 <_ZN17PtptConnMgrThread25receiveInitCommandRequestEv@@Base+0x70>
+   1b6f0:	2a0003f4 	mov	w20, w0
+   1b6f4:	528059c2 	mov	w2, #0x2ce                 	// #718
+   1b6f8:	52800201 	mov	w1, #0x10                  	// #16
+   1b6fc:	52800080 	mov	w0, #0x4                   	// #4
+   1b700:	97fffdd3 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b704:	14000015 	b	1b758 <_ZN17PtptConnMgrThread25receiveInitCommandRequestEv@@Base+0xc0>
+   1b708:	b9404a60 	ldr	w0, [x19, #72]
+   1b70c:	7100041f 	cmp	w0, #0x1
+   1b710:	540000a1 	b.ne	1b724 <_ZN17PtptConnMgrThread25receiveInitCommandRequestEv@@Base+0x8c>  // b.any
+   1b714:	b9404674 	ldr	w20, [x19, #68]
+   1b718:	51007a80 	sub	w0, w20, #0x1e
+   1b71c:	7101381f 	cmp	w0, #0x4e
+   1b720:	54000269 	b.ls	1b76c <_ZN17PtptConnMgrThread25receiveInitCommandRequestEv@@Base+0xd4>  // b.plast
+   1b724:	52805ae2 	mov	w2, #0x2d7                 	// #727
+   1b728:	52800201 	mov	w1, #0x10                  	// #16
+   1b72c:	52800040 	mov	w0, #0x2                   	// #2
+   1b730:	97fffdc7 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b734:	b9404a62 	ldr	w2, [x19, #72]
+   1b738:	52800201 	mov	w1, #0x10                  	// #16
+   1b73c:	52800060 	mov	w0, #0x3                   	// #3
+   1b740:	128000d4 	mov	w20, #0xfffffff9            	// #-7
+   1b744:	97fffdc2 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b748:	b9404662 	ldr	w2, [x19, #68]
+   1b74c:	52800201 	mov	w1, #0x10                  	// #16
+   1b750:	52800060 	mov	w0, #0x3                   	// #3
+   1b754:	97fffdbe 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b758:	2a1403e0 	mov	w0, w20
+   1b75c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1b760:	f94013f5 	ldr	x21, [sp, #32]
+   1b764:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   1b768:	d65f03c0 	ret
+   1b76c:	91073275 	add	x21, x19, #0x1cc
+   1b770:	51002294 	sub	w20, w20, #0x8
+   1b774:	71018e9f 	cmp	w20, #0x63
+   1b778:	b90062bf 	str	wzr, [x21, #96]
+   1b77c:	1a9f87e0 	cset	w0, ls	// ls = plast
+   1b780:	52805c21 	mov	w1, #0x2e1                 	// #737
+   1b784:	a9007ebf 	stp	xzr, xzr, [x21]
+   1b788:	a9017ebf 	stp	xzr, xzr, [x21, #16]
+   1b78c:	a9027ebf 	stp	xzr, xzr, [x21, #32]
+   1b790:	a9037ebf 	stp	xzr, xzr, [x21, #48]
+   1b794:	a9047ebf 	stp	xzr, xzr, [x21, #64]
+   1b798:	a9057ebf 	stp	xzr, xzr, [x21, #80]
+   1b79c:	97fffe16 	bl	1aff4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x148>
+   1b7a0:	b941c661 	ldr	w1, [x19, #452]
+   1b7a4:	2a1403e3 	mov	w3, w20
+   1b7a8:	aa1503e2 	mov	x2, x21
+   1b7ac:	aa1303e0 	mov	x0, x19
+   1b7b0:	52800005 	mov	w5, #0x0                   	// #0
+   1b7b4:	12800004 	mov	w4, #0xffffffff            	// #-1
+   1b7b8:	97ffcaf6 	bl	e390 <_ZN14PtptThreadBase10ReadSocketEiPhiij@plt>
+   1b7bc:	2a0003f4 	mov	w20, w0
+   1b7c0:	36f80060 	tbz	w0, #31, 1b7cc <_ZN17PtptConnMgrThread25receiveInitCommandRequestEv@@Base+0x134>
+   1b7c4:	52805ca2 	mov	w2, #0x2e5                 	// #741
+   1b7c8:	17ffffcc 	b	1b6f8 <_ZN17PtptConnMgrThread25receiveInitCommandRequestEv@@Base+0x60>
+   1b7cc:	aa1503e1 	mov	x1, x21
+   1b7d0:	aa1303e0 	mov	x0, x19
+   1b7d4:	52800014 	mov	w20, #0x0                   	// #0
+   1b7d8:	97ffca26 	bl	e070 <_ZN17PtptConnMgrThread21isValidConnectionDestEPKh@plt>
+   1b7dc:	72001c1f 	tst	w0, #0xff
+   1b7e0:	54fffbc1 	b.ne	1b758 <_ZN17PtptConnMgrThread25receiveInitCommandRequestEv@@Base+0xc0>  // b.any
+   1b7e4:	b941da62 	ldr	w2, [x19, #472]
+   1b7e8:	528000c1 	mov	w1, #0x6                   	// #6
+   1b7ec:	12800094 	mov	w20, #0xfffffffb            	// #-5
+   1b7f0:	2a0103e0 	mov	w0, w1
+   1b7f4:	97fffd96 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b7f8:	17ffffd8 	b	1b758 <_ZN17PtptConnMgrThread25receiveInitCommandRequestEv@@Base+0xc0>
+
+000000000001b7fc <_ZN17PtptConnMgrThread16releaseTmpSocketERi@@Base>:
+   1b7fc:	b9400020 	ldr	w0, [x1]
+   1b800:	37f801c0 	tbnz	w0, #31, 1b838 <_ZN17PtptConnMgrThread16releaseTmpSocketERi@@Base+0x3c>
+   1b804:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1b808:	910003fd 	mov	x29, sp
+   1b80c:	f9000bf3 	str	x19, [sp, #16]
+   1b810:	aa0103f3 	mov	x19, x1
+   1b814:	52800041 	mov	w1, #0x2                   	// #2
+   1b818:	97ffce0a 	bl	f040 <shutdown@plt>
+   1b81c:	b9400260 	ldr	w0, [x19]
+   1b820:	97ffccbc 	bl	eb10 <close@plt>
+   1b824:	12800000 	mov	w0, #0xffffffff            	// #-1
+   1b828:	b9000260 	str	w0, [x19]
+   1b82c:	f9400bf3 	ldr	x19, [sp, #16]
+   1b830:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1b834:	d65f03c0 	ret
+   1b838:	d65f03c0 	ret
+
+000000000001b83c <_ZN17PtptConnMgrThread23setTmpSocketToContainerEv@@Base>:
+   1b83c:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1b840:	910003fd 	mov	x29, sp
+   1b844:	f9000bf3 	str	x19, [sp, #16]
+   1b848:	aa0003f3 	mov	x19, x0
+   1b84c:	f9402c00 	ldr	x0, [x0, #88]
+   1b850:	97ffce50 	bl	f190 <_ZN19PtptSocketContainer15IsSocketEnabledEv@plt>
+   1b854:	72001c1f 	tst	w0, #0xff
+   1b858:	540001c1 	b.ne	1b890 <_ZN17PtptConnMgrThread23setTmpSocketToContainerEv@@Base+0x54>  // b.any
+   1b85c:	f9402e60 	ldr	x0, [x19, #88]
+   1b860:	97ffc8dc 	bl	dbd0 <_ZN19PtptSocketContainer16UnregisterSocketEv@plt>
+   1b864:	b941c661 	ldr	w1, [x19, #452]
+   1b868:	b941ca62 	ldr	w2, [x19, #456]
+   1b86c:	f9402e60 	ldr	x0, [x19, #88]
+   1b870:	91080273 	add	x19, x19, #0x200
+   1b874:	97ffcbff 	bl	e870 <_ZN19PtptSocketContainer14RegisterSocketEii@plt>
+   1b878:	92800000 	mov	x0, #0xffffffffffffffff    	// #-1
+   1b87c:	f81c4260 	stur	x0, [x19, #-60]
+   1b880:	52800000 	mov	w0, #0x0                   	// #0
+   1b884:	f9400bf3 	ldr	x19, [sp, #16]
+   1b888:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1b88c:	d65f03c0 	ret
+   1b890:	91071261 	add	x1, x19, #0x1c4
+   1b894:	aa1303e0 	mov	x0, x19
+   1b898:	97ffcaf2 	bl	e460 <_ZN17PtptConnMgrThread16releaseTmpSocketERi@plt>
+   1b89c:	91072261 	add	x1, x19, #0x1c8
+   1b8a0:	aa1303e0 	mov	x0, x19
+   1b8a4:	97ffcaef 	bl	e460 <_ZN17PtptConnMgrThread16releaseTmpSocketERi@plt>
+   1b8a8:	52800040 	mov	w0, #0x2                   	// #2
+   1b8ac:	52807f62 	mov	w2, #0x3fb                 	// #1019
+   1b8b0:	52800201 	mov	w1, #0x10                  	// #16
+   1b8b4:	97fffd66 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b8b8:	12800000 	mov	w0, #0xffffffff            	// #-1
+   1b8bc:	17fffff2 	b	1b884 <_ZN17PtptConnMgrThread23setTmpSocketToContainerEv@@Base+0x48>
+
+000000000001b8c0 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base>:
+   1b8c0:	a9b87bfd 	stp	x29, x30, [sp, #-128]!
+   1b8c4:	910003fd 	mov	x29, sp
+   1b8c8:	a90153f3 	stp	x19, x20, [sp, #16]
+   1b8cc:	b00000f4 	adrp	x20, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1b8d0:	52800013 	mov	w19, #0x0                   	// #0
+   1b8d4:	f947b281 	ldr	x1, [x20, #3936]
+   1b8d8:	a9067fff 	stp	xzr, xzr, [sp, #96]
+   1b8dc:	f9400022 	ldr	x2, [x1]
+   1b8e0:	f9003fe2 	str	x2, [sp, #120]
+   1b8e4:	d2800002 	mov	x2, #0x0                   	// #0
+   1b8e8:	d2800101 	mov	x1, #0x8                   	// #8
+   1b8ec:	f2c00081 	movk	x1, #0x4, lsl #32
+   1b8f0:	f9003be1 	str	x1, [sp, #112]
+   1b8f4:	b941c801 	ldr	w1, [x0, #456]
+   1b8f8:	b90063e1 	str	w1, [sp, #96]
+   1b8fc:	52800181 	mov	w1, #0xc                   	// #12
+   1b900:	7900cbe1 	strh	w1, [sp, #100]
+   1b904:	f9400001 	ldr	x1, [x0]
+   1b908:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1b90c:	aa0003f5 	mov	x21, x0
+   1b910:	a90363f7 	stp	x23, x24, [sp, #48]
+   1b914:	910183f7 	add	x23, sp, #0x60
+   1b918:	52800118 	mov	w24, #0x8                   	// #8
+   1b91c:	f9403821 	ldr	x1, [x1, #112]
+   1b920:	f90023f9 	str	x25, [sp, #64]
+   1b924:	39017fff 	strb	wzr, [sp, #95]
+   1b928:	9101c3f9 	add	x25, sp, #0x70
+   1b92c:	d63f0020 	blr	x1
+   1b930:	b9006be0 	str	w0, [sp, #104]
+   1b934:	52800120 	mov	w0, #0x9                   	// #9
+   1b938:	7900dbe0 	strh	w0, [sp, #108]
+   1b93c:	aa1703e0 	mov	x0, x23
+   1b940:	528ea602 	mov	w2, #0x7530                	// #30000
+   1b944:	d2800041 	mov	x1, #0x2                   	// #2
+   1b948:	7900cfff 	strh	wzr, [sp, #102]
+   1b94c:	7900dfff 	strh	wzr, [sp, #110]
+   1b950:	97ffcd98 	bl	efb0 <poll@plt>
+   1b954:	2a0003f6 	mov	w22, w0
+   1b958:	7100001f 	cmp	w0, #0x0
+   1b95c:	540006ad 	b.le	1ba30 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0x170>
+   1b960:	79c0cfe1 	ldrsh	w1, [sp, #102]
+   1b964:	79c0dfe0 	ldrsh	w0, [sp, #110]
+   1b968:	2a000022 	orr	w2, w1, w0
+   1b96c:	721d085f 	tst	w2, #0x38
+   1b970:	540000e0 	b.eq	1b98c <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0xcc>  // b.none
+   1b974:	528096c2 	mov	w2, #0x4b6                 	// #1206
+   1b978:	52800201 	mov	w1, #0x10                  	// #16
+   1b97c:	52800040 	mov	w0, #0x2                   	// #2
+   1b980:	12800093 	mov	w19, #0xfffffffb            	// #-5
+   1b984:	97fffd32 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b988:	14000016 	b	1b9e0 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0x120>
+   1b98c:	36100381 	tbz	w1, #2, 1b9fc <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0x13c>
+   1b990:	b94063e0 	ldr	w0, [sp, #96]
+   1b994:	4b130302 	sub	w2, w24, w19
+   1b998:	8b33c321 	add	x1, x25, w19, sxtw
+   1b99c:	52800003 	mov	w3, #0x0                   	// #0
+   1b9a0:	97ffc81c 	bl	da10 <send@plt>
+   1b9a4:	aa0003f6 	mov	x22, x0
+   1b9a8:	7100001f 	cmp	w0, #0x0
+   1b9ac:	5400014c 	b.gt	1b9d4 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0x114>
+   1b9b0:	528097a2 	mov	w2, #0x4bd                 	// #1213
+   1b9b4:	52800201 	mov	w1, #0x10                  	// #16
+   1b9b8:	52800040 	mov	w0, #0x2                   	// #2
+   1b9bc:	97fffd24 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1b9c0:	97ffcbd8 	bl	e920 <__errno_location@plt>
+   1b9c4:	b9400002 	ldr	w2, [x0]
+   1b9c8:	2a1603e1 	mov	w1, w22
+   1b9cc:	52800060 	mov	w0, #0x3                   	// #3
+   1b9d0:	17ffffec 	b	1b980 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0xc0>
+   1b9d4:	0b000273 	add	w19, w19, w0
+   1b9d8:	7100227f 	cmp	w19, #0x8
+   1b9dc:	54fffb01 	b.ne	1b93c <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0x7c>  // b.any
+   1b9e0:	f947b294 	ldr	x20, [x20, #3936]
+   1b9e4:	f9403fe0 	ldr	x0, [sp, #120]
+   1b9e8:	f9400281 	ldr	x1, [x20]
+   1b9ec:	eb010000 	subs	x0, x0, x1
+   1b9f0:	d2800001 	mov	x1, #0x0                   	// #0
+   1b9f4:	54000300 	b.eq	1ba54 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0x194>  // b.none
+   1b9f8:	97ffc8c2 	bl	dd00 <__stack_chk_fail@plt>
+   1b9fc:	36000160 	tbz	w0, #0, 1ba28 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0x168>
+   1ba00:	b9406be0 	ldr	w0, [sp, #104]
+   1ba04:	91017ff3 	add	x19, sp, #0x5f
+   1ba08:	d2800022 	mov	x2, #0x1                   	// #1
+   1ba0c:	aa1303e1 	mov	x1, x19
+   1ba10:	97ffc9d8 	bl	e170 <read@plt>
+   1ba14:	aa1303e1 	mov	x1, x19
+   1ba18:	aa1503e0 	mov	x0, x21
+   1ba1c:	97ffcaed 	bl	e5d0 <_ZN14PtptThreadBase19ConvPipeDataToErrCdERKh@plt>
+   1ba20:	2a0003f3 	mov	w19, w0
+   1ba24:	17ffffef 	b	1b9e0 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0x120>
+   1ba28:	52809962 	mov	w2, #0x4cb                 	// #1227
+   1ba2c:	17ffffd3 	b	1b978 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0xb8>
+   1ba30:	540000e1 	b.ne	1ba4c <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0x18c>  // b.any
+   1ba34:	52809a02 	mov	w2, #0x4d0                 	// #1232
+   1ba38:	52800201 	mov	w1, #0x10                  	// #16
+   1ba3c:	52800040 	mov	w0, #0x2                   	// #2
+   1ba40:	12800053 	mov	w19, #0xfffffffd            	// #-3
+   1ba44:	97fffd02 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1ba48:	17ffffe6 	b	1b9e0 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0x120>
+   1ba4c:	52809aa2 	mov	w2, #0x4d5                 	// #1237
+   1ba50:	17ffffd9 	b	1b9b4 <_ZN17PtptConnMgrThread16sendInitEventAckEv@@Base+0xf4>
+   1ba54:	2a1303e0 	mov	w0, w19
+   1ba58:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1ba5c:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1ba60:	a94363f7 	ldp	x23, x24, [sp, #48]
+   1ba64:	f94023f9 	ldr	x25, [sp, #64]
+   1ba68:	a8c87bfd 	ldp	x29, x30, [sp], #128
+   1ba6c:	d65f03c0 	ret
+
+000000000001ba70 <_ZN17PtptConnMgrThread19respondInitEventAckEv@@Base>:
+   1ba70:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1ba74:	910003fd 	mov	x29, sp
+   1ba78:	f9400001 	ldr	x1, [x0]
+   1ba7c:	f9000bf3 	str	x19, [sp, #16]
+   1ba80:	aa0003f3 	mov	x19, x0
+   1ba84:	f9401021 	ldr	x1, [x1, #32]
+   1ba88:	d63f0020 	blr	x1
+   1ba8c:	2a0003e2 	mov	w2, w0
+   1ba90:	52800261 	mov	w1, #0x13                  	// #19
+   1ba94:	528001a0 	mov	w0, #0xd                   	// #13
+   1ba98:	97fffced 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1ba9c:	aa1303e0 	mov	x0, x19
+   1baa0:	97ffc844 	bl	dbb0 <_ZN17PtptConnMgrThread16sendInitEventAckEv@plt>
+   1baa4:	7100001f 	cmp	w0, #0x0
+   1baa8:	1a9fd000 	csel	w0, w0, wzr, le
+   1baac:	f9400bf3 	ldr	x19, [sp, #16]
+   1bab0:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1bab4:	d65f03c0 	ret
+
+000000000001bab8 <_ZN17PtptConnMgrThread12sendInitFailEj@@Base>:
+   1bab8:	a9b87bfd 	stp	x29, x30, [sp, #-128]!
+   1babc:	910003fd 	mov	x29, sp
+   1bac0:	b90073e1 	str	w1, [sp, #112]
+   1bac4:	d2800181 	mov	x1, #0xc                   	// #12
+   1bac8:	f2c000a1 	movk	x1, #0x5, lsl #32
+   1bacc:	f90037e1 	str	x1, [sp, #104]
+   1bad0:	b941c401 	ldr	w1, [x0, #452]
+   1bad4:	a905ffff 	stp	xzr, xzr, [sp, #88]
+   1bad8:	b9005be1 	str	w1, [sp, #88]
+   1badc:	52800181 	mov	w1, #0xc                   	// #12
+   1bae0:	7900bbe1 	strh	w1, [sp, #92]
+   1bae4:	f9400001 	ldr	x1, [x0]
+   1bae8:	a90153f3 	stp	x19, x20, [sp, #16]
+   1baec:	b00000f4 	adrp	x20, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1baf0:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1baf4:	aa0003f5 	mov	x21, x0
+   1baf8:	52800013 	mov	w19, #0x0                   	// #0
+   1bafc:	f947b282 	ldr	x2, [x20, #3936]
+   1bb00:	a90363f7 	stp	x23, x24, [sp, #48]
+   1bb04:	910163f7 	add	x23, sp, #0x58
+   1bb08:	f9403821 	ldr	x1, [x1, #112]
+   1bb0c:	f9400043 	ldr	x3, [x2]
+   1bb10:	f9003fe3 	str	x3, [sp, #120]
+   1bb14:	d2800003 	mov	x3, #0x0                   	// #0
+   1bb18:	f90023f9 	str	x25, [sp, #64]
+   1bb1c:	9101a3f9 	add	x25, sp, #0x68
+   1bb20:	39015fff 	strb	wzr, [sp, #87]
+   1bb24:	52800198 	mov	w24, #0xc                   	// #12
+   1bb28:	d63f0020 	blr	x1
+   1bb2c:	b90063e0 	str	w0, [sp, #96]
+   1bb30:	52800120 	mov	w0, #0x9                   	// #9
+   1bb34:	7900cbe0 	strh	w0, [sp, #100]
+   1bb38:	aa1703e0 	mov	x0, x23
+   1bb3c:	528ea602 	mov	w2, #0x7530                	// #30000
+   1bb40:	d2800041 	mov	x1, #0x2                   	// #2
+   1bb44:	7900bfff 	strh	wzr, [sp, #94]
+   1bb48:	7900cfff 	strh	wzr, [sp, #102]
+   1bb4c:	97ffcd19 	bl	efb0 <poll@plt>
+   1bb50:	2a0003f6 	mov	w22, w0
+   1bb54:	7100001f 	cmp	w0, #0x0
+   1bb58:	540006ad 	b.le	1bc2c <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0x174>
+   1bb5c:	79c0bfe1 	ldrsh	w1, [sp, #94]
+   1bb60:	79c0cfe0 	ldrsh	w0, [sp, #102]
+   1bb64:	2a000022 	orr	w2, w1, w0
+   1bb68:	721d085f 	tst	w2, #0x38
+   1bb6c:	540000e0 	b.eq	1bb88 <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0xd0>  // b.none
+   1bb70:	5280a2a2 	mov	w2, #0x515                 	// #1301
+   1bb74:	52800201 	mov	w1, #0x10                  	// #16
+   1bb78:	52800040 	mov	w0, #0x2                   	// #2
+   1bb7c:	12800093 	mov	w19, #0xfffffffb            	// #-5
+   1bb80:	97fffcb3 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1bb84:	14000016 	b	1bbdc <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0x124>
+   1bb88:	36100381 	tbz	w1, #2, 1bbf8 <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0x140>
+   1bb8c:	b9405be0 	ldr	w0, [sp, #88]
+   1bb90:	4b130302 	sub	w2, w24, w19
+   1bb94:	8b33c321 	add	x1, x25, w19, sxtw
+   1bb98:	52800003 	mov	w3, #0x0                   	// #0
+   1bb9c:	97ffc79d 	bl	da10 <send@plt>
+   1bba0:	aa0003f6 	mov	x22, x0
+   1bba4:	7100001f 	cmp	w0, #0x0
+   1bba8:	5400014c 	b.gt	1bbd0 <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0x118>
+   1bbac:	5280a382 	mov	w2, #0x51c                 	// #1308
+   1bbb0:	52800201 	mov	w1, #0x10                  	// #16
+   1bbb4:	52800040 	mov	w0, #0x2                   	// #2
+   1bbb8:	97fffca5 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1bbbc:	97ffcb59 	bl	e920 <__errno_location@plt>
+   1bbc0:	b9400002 	ldr	w2, [x0]
+   1bbc4:	2a1603e1 	mov	w1, w22
+   1bbc8:	52800060 	mov	w0, #0x3                   	// #3
+   1bbcc:	17ffffec 	b	1bb7c <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0xc4>
+   1bbd0:	0b000273 	add	w19, w19, w0
+   1bbd4:	7100327f 	cmp	w19, #0xc
+   1bbd8:	54fffb01 	b.ne	1bb38 <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0x80>  // b.any
+   1bbdc:	f947b294 	ldr	x20, [x20, #3936]
+   1bbe0:	f9403fe0 	ldr	x0, [sp, #120]
+   1bbe4:	f9400281 	ldr	x1, [x20]
+   1bbe8:	eb010000 	subs	x0, x0, x1
+   1bbec:	d2800001 	mov	x1, #0x0                   	// #0
+   1bbf0:	54000300 	b.eq	1bc50 <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0x198>  // b.none
+   1bbf4:	97ffc843 	bl	dd00 <__stack_chk_fail@plt>
+   1bbf8:	36000160 	tbz	w0, #0, 1bc24 <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0x16c>
+   1bbfc:	b94063e0 	ldr	w0, [sp, #96]
+   1bc00:	91015ff3 	add	x19, sp, #0x57
+   1bc04:	d2800022 	mov	x2, #0x1                   	// #1
+   1bc08:	aa1303e1 	mov	x1, x19
+   1bc0c:	97ffc959 	bl	e170 <read@plt>
+   1bc10:	aa1303e1 	mov	x1, x19
+   1bc14:	aa1503e0 	mov	x0, x21
+   1bc18:	97ffca6e 	bl	e5d0 <_ZN14PtptThreadBase19ConvPipeDataToErrCdERKh@plt>
+   1bc1c:	2a0003f3 	mov	w19, w0
+   1bc20:	17ffffef 	b	1bbdc <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0x124>
+   1bc24:	5280a542 	mov	w2, #0x52a                 	// #1322
+   1bc28:	17ffffd3 	b	1bb74 <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0xbc>
+   1bc2c:	540000e1 	b.ne	1bc48 <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0x190>  // b.any
+   1bc30:	5280a5e2 	mov	w2, #0x52f                 	// #1327
+   1bc34:	52800201 	mov	w1, #0x10                  	// #16
+   1bc38:	52800040 	mov	w0, #0x2                   	// #2
+   1bc3c:	12800053 	mov	w19, #0xfffffffd            	// #-3
+   1bc40:	97fffc83 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1bc44:	17ffffe6 	b	1bbdc <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0x124>
+   1bc48:	5280a682 	mov	w2, #0x534                 	// #1332
+   1bc4c:	17ffffd9 	b	1bbb0 <_ZN17PtptConnMgrThread12sendInitFailEj@@Base+0xf8>
+   1bc50:	2a1303e0 	mov	w0, w19
+   1bc54:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1bc58:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1bc5c:	a94363f7 	ldp	x23, x24, [sp, #48]
+   1bc60:	f94023f9 	ldr	x25, [sp, #64]
+   1bc64:	a8c87bfd 	ldp	x29, x30, [sp], #128
+   1bc68:	d65f03c0 	ret
+
+000000000001bc6c <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base>:
+   1bc6c:	f100003f 	cmp	x1, #0x0
+   1bc70:	fa401864 	ccmp	x3, #0x0, #0x4, ne	// ne = any
+   1bc74:	54000860 	b.eq	1bd80 <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x114>  // b.none
+   1bc78:	0b040480 	add	w0, w4, w4, lsl #1
+   1bc7c:	6b40045f 	cmp	w2, w0, lsr #1
+   1bc80:	54000803 	b.cc	1bd80 <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x114>  // b.lo, b.ul, b.last
+   1bc84:	370007e4 	tbnz	w4, #0, 1bd80 <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x114>
+   1bc88:	53017c84 	lsr	w4, w4, #1
+   1bc8c:	51000484 	sub	w4, w4, #0x1
+   1bc90:	78647860 	ldrh	w0, [x3, x4, lsl #1]
+   1bc94:	35000760 	cbnz	w0, 1bd80 <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x114>
+   1bc98:	5299ffe4 	mov	w4, #0xcfff                	// #53247
+   1bc9c:	529bffe5 	mov	w5, #0xdfff                	// #57343
+   1bca0:	79400060 	ldrh	w0, [x3]
+   1bca4:	35000060 	cbnz	w0, 1bcb0 <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x44>
+   1bca8:	3900003f 	strb	wzr, [x1]
+   1bcac:	d65f03c0 	ret
+   1bcb0:	7101fc1f 	cmp	w0, #0x7f
+   1bcb4:	54000088 	b.hi	1bcc4 <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x58>  // b.pmore
+   1bcb8:	38001420 	strb	w0, [x1], #1
+   1bcbc:	91000863 	add	x3, x3, #0x2
+   1bcc0:	17fffff8 	b	1bca0 <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x34>
+   1bcc4:	51020002 	sub	w2, w0, #0x80
+   1bcc8:	12003c42 	and	w2, w2, #0xffff
+   1bccc:	711dfc5f 	cmp	w2, #0x77f
+   1bcd0:	54000128 	b.hi	1bcf4 <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x88>  // b.pmore
+   1bcd4:	53067c02 	lsr	w2, w0, #6
+   1bcd8:	12001400 	and	w0, w0, #0x3f
+   1bcdc:	321a6442 	orr	w2, w2, #0xffffffc0
+   1bce0:	32196000 	orr	w0, w0, #0xffffff80
+   1bce4:	91000821 	add	x1, x1, #0x2
+   1bce8:	381fe022 	sturb	w2, [x1, #-2]
+   1bcec:	381ff020 	sturb	w0, [x1, #-1]
+   1bcf0:	17fffff3 	b	1bcbc <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x50>
+   1bcf4:	51200002 	sub	w2, w0, #0x800
+   1bcf8:	6b22209f 	cmp	w4, w2, uxth
+   1bcfc:	7a453002 	ccmp	w0, w5, #0x2, cc	// cc = lo, ul, last
+   1bd00:	54000189 	b.ls	1bd30 <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0xc4>  // b.plast
+   1bd04:	530c7c02 	lsr	w2, w0, #12
+   1bd08:	91000c21 	add	x1, x1, #0x3
+   1bd0c:	321b6842 	orr	w2, w2, #0xffffffe0
+   1bd10:	381fd022 	sturb	w2, [x1, #-3]
+   1bd14:	d3462c02 	ubfx	x2, x0, #6, #6
+   1bd18:	12001400 	and	w0, w0, #0x3f
+   1bd1c:	32196042 	orr	w2, w2, #0xffffff80
+   1bd20:	32196000 	orr	w0, w0, #0xffffff80
+   1bd24:	381fe022 	sturb	w2, [x1, #-2]
+   1bd28:	381ff020 	sturb	w0, [x1, #-1]
+   1bd2c:	17ffffe4 	b	1bcbc <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x50>
+   1bd30:	79400462 	ldrh	w2, [x3, #2]
+   1bd34:	53162400 	ubfiz	w0, w0, #10, #10
+   1bd38:	91001021 	add	x1, x1, #0x4
+   1bd3c:	91000863 	add	x3, x3, #0x2
+   1bd40:	12002442 	and	w2, w2, #0x3ff
+   1bd44:	2a000040 	orr	w0, w2, w0
+   1bd48:	11404000 	add	w0, w0, #0x10, lsl #12
+   1bd4c:	53127c02 	lsr	w2, w0, #18
+   1bd50:	321c6c42 	orr	w2, w2, #0xfffffff0
+   1bd54:	381fc022 	sturb	w2, [x1, #-4]
+   1bd58:	d34c4402 	ubfx	x2, x0, #12, #6
+   1bd5c:	32196042 	orr	w2, w2, #0xffffff80
+   1bd60:	381fd022 	sturb	w2, [x1, #-3]
+   1bd64:	d3462c02 	ubfx	x2, x0, #6, #6
+   1bd68:	12001400 	and	w0, w0, #0x3f
+   1bd6c:	32196042 	orr	w2, w2, #0xffffff80
+   1bd70:	32196000 	orr	w0, w0, #0xffffff80
+   1bd74:	381fe022 	sturb	w2, [x1, #-2]
+   1bd78:	381ff020 	sturb	w0, [x1, #-1]
+   1bd7c:	17ffffd0 	b	1bcbc <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x50>
+   1bd80:	12800000 	mov	w0, #0xffffffff            	// #-1
+   1bd84:	17ffffca 	b	1bcac <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@@Base+0x40>
+
+000000000001bd88 <_ZN17PtptConnMgrThread22sndSyncMsgToNetDevInfoEPv@@Base>:
+   1bd88:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   1bd8c:	910003fd 	mov	x29, sp
+   1bd90:	a90153f3 	stp	x19, x20, [sp, #16]
+   1bd94:	b00000f3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1bd98:	aa0103f4 	mov	x20, x1
+   1bd9c:	f947b273 	ldr	x19, [x19, #3936]
+   1bda0:	910093e2 	add	x2, sp, #0x24
+   1bda4:	52801cc1 	mov	w1, #0xe6                  	// #230
+   1bda8:	b90027ff 	str	wzr, [sp, #36]
+   1bdac:	f9400260 	ldr	x0, [x19]
+   1bdb0:	f90017e0 	str	x0, [sp, #40]
+   1bdb4:	d2800000 	mov	x0, #0x0                   	// #0
+   1bdb8:	52800520 	mov	w0, #0x29                  	// #41
+   1bdbc:	97ffca3d 	bl	e6b0 <osal_dynamic_id@plt>
+   1bdc0:	b94027e1 	ldr	w1, [sp, #36]
+   1bdc4:	aa1403e0 	mov	x0, x20
+   1bdc8:	97ffc76a 	bl	db70 <osal_set_msg_src@plt>
+   1bdcc:	52908180 	mov	w0, #0x840c                	// #33804
+   1bdd0:	aa1403e1 	mov	x1, x20
+   1bdd4:	72a028e0 	movk	w0, #0x147, lsl #16
+   1bdd8:	97ffcc72 	bl	efa0 <osal_snd_sync_msg@plt>
+   1bddc:	b94027e2 	ldr	w2, [sp, #36]
+   1bde0:	52800001 	mov	w1, #0x0                   	// #0
+   1bde4:	2a0003f4 	mov	w20, w0
+   1bde8:	52800920 	mov	w0, #0x49                  	// #73
+   1bdec:	97ffca31 	bl	e6b0 <osal_dynamic_id@plt>
+   1bdf0:	f94017e0 	ldr	x0, [sp, #40]
+   1bdf4:	f9400261 	ldr	x1, [x19]
+   1bdf8:	eb010000 	subs	x0, x0, x1
+   1bdfc:	d2800001 	mov	x1, #0x0                   	// #0
+   1be00:	54000040 	b.eq	1be08 <_ZN17PtptConnMgrThread22sndSyncMsgToNetDevInfoEPv@@Base+0x80>  // b.none
+   1be04:	97ffc7bf 	bl	dd00 <__stack_chk_fail@plt>
+   1be08:	2a1403e0 	mov	w0, w20
+   1be0c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1be10:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   1be14:	d65f03c0 	ret
+
+000000000001be18 <_ZN17PtptConnMgrThread18getDeviceUniqueValERA6_h@@Base>:
+   1be18:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+   1be1c:	52800023 	mov	w3, #0x1                   	// #1
+   1be20:	52802b02 	mov	w2, #0x158                 	// #344
+   1be24:	910003fd 	mov	x29, sp
+   1be28:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1be2c:	b00000f5 	adrp	x21, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1be30:	aa0103f6 	mov	x22, x1
+   1be34:	a90153f3 	stp	x19, x20, [sp, #16]
+   1be38:	aa0003f3 	mov	x19, x0
+   1be3c:	f947b2a0 	ldr	x0, [x21, #3936]
+   1be40:	f9400001 	ldr	x1, [x0]
+   1be44:	f9001fe1 	str	x1, [sp, #56]
+   1be48:	d2800001 	mov	x1, #0x0                   	// #0
+   1be4c:	52908180 	mov	w0, #0x840c                	// #33804
+   1be50:	9100c3e1 	add	x1, sp, #0x30
+   1be54:	72a028e0 	movk	w0, #0x147, lsl #16
+   1be58:	97ffc8fa 	bl	e240 <osal_valloc_msg_wait@plt>
+   1be5c:	340001a0 	cbz	w0, 1be90 <_ZN17PtptConnMgrThread18getDeviceUniqueValERA6_h@@Base+0x78>
+   1be60:	5280aa42 	mov	w2, #0x552                 	// #1362
+   1be64:	52800201 	mov	w1, #0x10                  	// #16
+   1be68:	52800040 	mov	w0, #0x2                   	// #2
+   1be6c:	97fffbf8 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1be70:	12800093 	mov	w19, #0xfffffffb            	// #-5
+   1be74:	f947b2a0 	ldr	x0, [x21, #3936]
+   1be78:	f9401fe1 	ldr	x1, [sp, #56]
+   1be7c:	f9400002 	ldr	x2, [x0]
+   1be80:	eb020021 	subs	x1, x1, x2
+   1be84:	d2800002 	mov	x2, #0x0                   	// #0
+   1be88:	54000400 	b.eq	1bf08 <_ZN17PtptConnMgrThread18getDeviceUniqueValERA6_h@@Base+0xf0>  // b.none
+   1be8c:	97ffc79d 	bl	dd00 <__stack_chk_fail@plt>
+   1be90:	f9401bf4 	ldr	x20, [sp, #48]
+   1be94:	528000a0 	mov	w0, #0x5                   	// #5
+   1be98:	aa1403e1 	mov	x1, x20
+   1be9c:	b9000280 	str	w0, [x20]
+   1bea0:	aa1303e0 	mov	x0, x19
+   1bea4:	97ffc6ff 	bl	daa0 <_ZN17PtptConnMgrThread22sndSyncMsgToNetDevInfoEPv@plt>
+   1bea8:	2a0003f3 	mov	w19, w0
+   1beac:	34000140 	cbz	w0, 1bed4 <_ZN17PtptConnMgrThread18getDeviceUniqueValERA6_h@@Base+0xbc>
+   1beb0:	5280ab42 	mov	w2, #0x55a                 	// #1370
+   1beb4:	52800201 	mov	w1, #0x10                  	// #16
+   1beb8:	52800040 	mov	w0, #0x2                   	// #2
+   1bebc:	97fffbe4 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1bec0:	f9401be1 	ldr	x1, [sp, #48]
+   1bec4:	52908180 	mov	w0, #0x840c                	// #33804
+   1bec8:	72a028e0 	movk	w0, #0x147, lsl #16
+   1becc:	97ffccc9 	bl	f1f0 <osal_free_msg@plt>
+   1bed0:	17ffffe8 	b	1be70 <_ZN17PtptConnMgrThread18getDeviceUniqueValERA6_h@@Base+0x58>
+   1bed4:	b9415680 	ldr	w0, [x20, #340]
+   1bed8:	34000060 	cbz	w0, 1bee4 <_ZN17PtptConnMgrThread18getDeviceUniqueValERA6_h@@Base+0xcc>
+   1bedc:	5280ac02 	mov	w2, #0x560                 	// #1376
+   1bee0:	17fffff5 	b	1beb4 <_ZN17PtptConnMgrThread18getDeviceUniqueValERA6_h@@Base+0x9c>
+   1bee4:	b9401680 	ldr	w0, [x20, #20]
+   1bee8:	b90002c0 	str	w0, [x22]
+   1beec:	f9401be1 	ldr	x1, [sp, #48]
+   1bef0:	79403280 	ldrh	w0, [x20, #24]
+   1bef4:	79000ac0 	strh	w0, [x22, #4]
+   1bef8:	52908180 	mov	w0, #0x840c                	// #33804
+   1befc:	72a028e0 	movk	w0, #0x147, lsl #16
+   1bf00:	97ffccbc 	bl	f1f0 <osal_free_msg@plt>
+   1bf04:	17ffffdc 	b	1be74 <_ZN17PtptConnMgrThread18getDeviceUniqueValERA6_h@@Base+0x5c>
+   1bf08:	2a1303e0 	mov	w0, w19
+   1bf0c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1bf10:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1bf14:	a8c47bfd 	ldp	x29, x30, [sp], #64
+   1bf18:	d65f03c0 	ret
+
+000000000001bf1c <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base>:
+   1bf1c:	a9af7bfd 	stp	x29, x30, [sp, #-272]!
+   1bf20:	910003fd 	mov	x29, sp
+   1bf24:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1bf28:	b00000f5 	adrp	x21, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1bf2c:	a90153f3 	stp	x19, x20, [sp, #16]
+   1bf30:	aa0003f4 	mov	x20, x0
+   1bf34:	9101e3b3 	add	x19, x29, #0x78
+   1bf38:	f947b2a0 	ldr	x0, [x21, #3936]
+   1bf3c:	a909ffbf 	stp	xzr, xzr, [x29, #152]
+   1bf40:	f9400001 	ldr	x1, [x0]
+   1bf44:	f90087a1 	str	x1, [x29, #264]
+   1bf48:	d2800001 	mov	x1, #0x0                   	// #0
+   1bf4c:	52800040 	mov	w0, #0x2                   	// #2
+   1bf50:	b9009fa0 	str	w0, [x29, #156]
+   1bf54:	f9401680 	ldr	x0, [x20, #40]
+   1bf58:	a90363f7 	stp	x23, x24, [sp, #48]
+   1bf5c:	f90023f9 	str	x25, [sp, #64]
+   1bf60:	d10043ff 	sub	sp, sp, #0x10
+   1bf64:	39017fbf 	strb	wzr, [x29, #95]
+   1bf68:	a90affbf 	stp	xzr, xzr, [x29, #168]
+   1bf6c:	a90bffbf 	stp	xzr, xzr, [x29, #184]
+   1bf70:	a90cffbf 	stp	xzr, xzr, [x29, #200]
+   1bf74:	a90dffbf 	stp	xzr, xzr, [x29, #216]
+   1bf78:	a90effbf 	stp	xzr, xzr, [x29, #232]
+   1bf7c:	a90fffbf 	stp	xzr, xzr, [x29, #248]
+   1bf80:	97ffc9a0 	bl	e600 <_ZN19PtptSocketContainer19GetConnectionNumberEv@plt>
+   1bf84:	9101c3a1 	add	x1, x29, #0x70
+   1bf88:	b900a3a0 	str	w0, [x29, #160]
+   1bf8c:	12800000 	mov	w0, #0xffffffff            	// #-1
+   1bf90:	b90073bf 	str	wzr, [x29, #112]
+   1bf94:	7900ebbf 	strh	wzr, [x29, #116]
+   1bf98:	79015ba0 	strh	w0, [x29, #172]
+   1bf9c:	aa1403e0 	mov	x0, x20
+   1bfa0:	97ffc920 	bl	e420 <_ZN17PtptConnMgrThread18getDeviceUniqueValERA6_h@plt>
+   1bfa4:	b94073a0 	ldr	w0, [x29, #112]
+   1bfa8:	528000a1 	mov	w1, #0x5                   	// #5
+   1bfac:	b80ae3a0 	stur	w0, [x29, #174]
+   1bfb0:	aa1303e2 	mov	x2, x19
+   1bfb4:	7940eba0 	ldrh	w0, [x29, #116]
+   1bfb8:	52800403 	mov	w3, #0x20                  	// #32
+   1bfbc:	72a007c1 	movk	w1, #0x3e, lsl #16
+   1bfc0:	790167a0 	strh	w0, [x29, #178]
+   1bfc4:	aa1403e0 	mov	x0, x20
+   1bfc8:	97ffc772 	bl	dd90 <_ZN14PtptThreadBase11read_backupEjPvi@plt>
+   1bfcc:	3100041f 	cmn	w0, #0x1
+   1bfd0:	54000980 	b.eq	1c100 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x1e4>  // b.none
+   1bfd4:	aa1303e0 	mov	x0, x19
+   1bfd8:	97ffc726 	bl	dc70 <strlen@plt>
+   1bfdc:	d37ff800 	lsl	x0, x0, #1
+   1bfe0:	91004400 	add	x0, x0, #0x11
+   1bfe4:	927cec01 	and	x1, x0, #0xfffffffffffffff0
+   1bfe8:	9270bc00 	and	x0, x0, #0xffffffffffff0000
+   1bfec:	cb2063e0 	sub	x0, sp, x0
+   1bff0:	eb2063ff 	cmp	sp, x0
+   1bff4:	54000080 	b.eq	1c004 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0xe8>  // b.none
+   1bff8:	d14043ff 	sub	sp, sp, #0x10, lsl #12
+   1bffc:	f90203ff 	str	xzr, [sp, #1024]
+   1c000:	17fffffc 	b	1bff0 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0xd4>
+   1c004:	92403c20 	and	x0, x1, #0xffff
+   1c008:	cb2063ff 	sub	sp, sp, x0
+   1c00c:	f110001f 	cmp	x0, #0x400
+   1c010:	f90003ff 	str	xzr, [sp]
+   1c014:	54000043 	b.cc	1c01c <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x100>  // b.lo, b.ul, b.last
+   1c018:	f90203ff 	str	xzr, [sp, #1024]
+   1c01c:	910043f6 	add	x22, sp, #0x10
+   1c020:	aa1303e2 	mov	x2, x19
+   1c024:	aa1603e1 	mov	x1, x22
+   1c028:	910263b7 	add	x23, x29, #0x98
+   1c02c:	aa1403e0 	mov	x0, x20
+   1c030:	97ffcc40 	bl	f130 <_ZN14PtptThreadBase13ChangeToUtf16EPcS0_@plt>
+   1c034:	910072e4 	add	x4, x23, #0x1c
+   1c038:	93407c13 	sxtw	x19, w0
+   1c03c:	aa1303e2 	mov	x2, x19
+   1c040:	d2800a83 	mov	x3, #0x54                  	// #84
+   1c044:	aa1603e1 	mov	x1, x22
+   1c048:	aa0403e0 	mov	x0, x4
+   1c04c:	97ffcb8d 	bl	ee80 <__memcpy_chk@plt>
+   1c050:	aa0003e4 	mov	x4, x0
+   1c054:	8b130000 	add	x0, x0, x19
+   1c058:	52a00021 	mov	w1, #0x10000               	// #65536
+   1c05c:	91001000 	add	x0, x0, #0x4
+   1c060:	910183b9 	add	x25, x29, #0x60
+   1c064:	cb170000 	sub	x0, x0, x23
+   1c068:	b8336881 	str	w1, [x4, x19]
+   1c06c:	7101c01f 	cmp	w0, #0x70
+   1c070:	528089e1 	mov	w1, #0x44f                 	// #1103
+   1c074:	2a0003f8 	mov	w24, w0
+   1c078:	b9009ba0 	str	w0, [x29, #152]
+   1c07c:	1a9f87e0 	cset	w0, ls	// ls = plast
+   1c080:	52800013 	mov	w19, #0x0                   	// #0
+   1c084:	97fffbdc 	bl	1aff4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x148>
+   1c088:	a9067fbf 	stp	xzr, xzr, [x29, #96]
+   1c08c:	b941c680 	ldr	w0, [x20, #452]
+   1c090:	b90063a0 	str	w0, [x29, #96]
+   1c094:	52800180 	mov	w0, #0xc                   	// #12
+   1c098:	7900cba0 	strh	w0, [x29, #100]
+   1c09c:	f9400280 	ldr	x0, [x20]
+   1c0a0:	f9403801 	ldr	x1, [x0, #112]
+   1c0a4:	aa1403e0 	mov	x0, x20
+   1c0a8:	d63f0020 	blr	x1
+   1c0ac:	b9006ba0 	str	w0, [x29, #104]
+   1c0b0:	52800120 	mov	w0, #0x9                   	// #9
+   1c0b4:	7900dba0 	strh	w0, [x29, #108]
+   1c0b8:	aa1903e0 	mov	x0, x25
+   1c0bc:	528ea602 	mov	w2, #0x7530                	// #30000
+   1c0c0:	d2800041 	mov	x1, #0x2                   	// #2
+   1c0c4:	7900cfbf 	strh	wzr, [x29, #102]
+   1c0c8:	7900dfbf 	strh	wzr, [x29, #110]
+   1c0cc:	97ffcbb9 	bl	efb0 <poll@plt>
+   1c0d0:	2a0003f6 	mov	w22, w0
+   1c0d4:	7100001f 	cmp	w0, #0x0
+   1c0d8:	540006ad 	b.le	1c1ac <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x290>
+   1c0dc:	79c0cfa1 	ldrsh	w1, [x29, #102]
+   1c0e0:	79c0dfa0 	ldrsh	w0, [x29, #110]
+   1c0e4:	2a000022 	orr	w2, w1, w0
+   1c0e8:	721d085f 	tst	w2, #0x38
+   1c0ec:	540000e0 	b.eq	1c108 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x1ec>  // b.none
+   1c0f0:	52808be2 	mov	w2, #0x45f                 	// #1119
+   1c0f4:	52800201 	mov	w1, #0x10                  	// #16
+   1c0f8:	52800040 	mov	w0, #0x2                   	// #2
+   1c0fc:	97fffb54 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c100:	12800093 	mov	w19, #0xfffffffb            	// #-5
+   1c104:	14000016 	b	1c15c <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x240>
+   1c108:	36100381 	tbz	w1, #2, 1c178 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x25c>
+   1c10c:	b94063a0 	ldr	w0, [x29, #96]
+   1c110:	4b130302 	sub	w2, w24, w19
+   1c114:	8b33c2e1 	add	x1, x23, w19, sxtw
+   1c118:	52800003 	mov	w3, #0x0                   	// #0
+   1c11c:	97ffc63d 	bl	da10 <send@plt>
+   1c120:	aa0003f6 	mov	x22, x0
+   1c124:	7100001f 	cmp	w0, #0x0
+   1c128:	5400014c 	b.gt	1c150 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x234>
+   1c12c:	52808cc2 	mov	w2, #0x466                 	// #1126
+   1c130:	52800201 	mov	w1, #0x10                  	// #16
+   1c134:	52800040 	mov	w0, #0x2                   	// #2
+   1c138:	97fffb45 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c13c:	97ffc9f9 	bl	e920 <__errno_location@plt>
+   1c140:	b9400002 	ldr	w2, [x0]
+   1c144:	2a1603e1 	mov	w1, w22
+   1c148:	52800060 	mov	w0, #0x3                   	// #3
+   1c14c:	17ffffec 	b	1c0fc <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x1e0>
+   1c150:	0b000273 	add	w19, w19, w0
+   1c154:	6b13031f 	cmp	w24, w19
+   1c158:	54fffb01 	b.ne	1c0b8 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x19c>  // b.any
+   1c15c:	f947b2b5 	ldr	x21, [x21, #3936]
+   1c160:	f94087a0 	ldr	x0, [x29, #264]
+   1c164:	f94002a1 	ldr	x1, [x21]
+   1c168:	eb010000 	subs	x0, x0, x1
+   1c16c:	d2800001 	mov	x1, #0x0                   	// #0
+   1c170:	54000300 	b.eq	1c1d0 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x2b4>  // b.none
+   1c174:	97ffc6e3 	bl	dd00 <__stack_chk_fail@plt>
+   1c178:	36000160 	tbz	w0, #0, 1c1a4 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x288>
+   1c17c:	b9406ba0 	ldr	w0, [x29, #104]
+   1c180:	91017fb3 	add	x19, x29, #0x5f
+   1c184:	d2800022 	mov	x2, #0x1                   	// #1
+   1c188:	aa1303e1 	mov	x1, x19
+   1c18c:	97ffc7f9 	bl	e170 <read@plt>
+   1c190:	aa1303e1 	mov	x1, x19
+   1c194:	aa1403e0 	mov	x0, x20
+   1c198:	97ffc90e 	bl	e5d0 <_ZN14PtptThreadBase19ConvPipeDataToErrCdERKh@plt>
+   1c19c:	2a0003f3 	mov	w19, w0
+   1c1a0:	17ffffef 	b	1c15c <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x240>
+   1c1a4:	52808e82 	mov	w2, #0x474                 	// #1140
+   1c1a8:	17ffffd3 	b	1c0f4 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x1d8>
+   1c1ac:	540000e1 	b.ne	1c1c8 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x2ac>  // b.any
+   1c1b0:	52808f22 	mov	w2, #0x479                 	// #1145
+   1c1b4:	52800201 	mov	w1, #0x10                  	// #16
+   1c1b8:	52800040 	mov	w0, #0x2                   	// #2
+   1c1bc:	12800053 	mov	w19, #0xfffffffd            	// #-3
+   1c1c0:	97fffb23 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c1c4:	17ffffe6 	b	1c15c <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x240>
+   1c1c8:	52808fc2 	mov	w2, #0x47e                 	// #1150
+   1c1cc:	17ffffd9 	b	1c130 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@@Base+0x214>
+   1c1d0:	910003bf 	mov	sp, x29
+   1c1d4:	2a1303e0 	mov	w0, w19
+   1c1d8:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1c1dc:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1c1e0:	a94363f7 	ldp	x23, x24, [sp, #48]
+   1c1e4:	f94023f9 	ldr	x25, [sp, #64]
+   1c1e8:	a8d17bfd 	ldp	x29, x30, [sp], #272
+   1c1ec:	d65f03c0 	ret
+
+000000000001c1f0 <_ZN17PtptConnMgrThread27GetConnectedSocketContainerEv@@Base>:
+   1c1f0:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+   1c1f4:	910003fd 	mov	x29, sp
+   1c1f8:	a90153f3 	stp	x19, x20, [sp, #16]
+   1c1fc:	aa0003f3 	mov	x19, x0
+   1c200:	f9401400 	ldr	x0, [x0, #40]
+   1c204:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1c208:	f9001bf7 	str	x23, [sp, #48]
+   1c20c:	f9402e77 	ldr	x23, [x19, #88]
+   1c210:	97ffc9d8 	bl	e970 <_ZN19PtptSocketContainer9GetIpAddrEv@plt>
+   1c214:	aa0003f5 	mov	x21, x0
+   1c218:	f9401660 	ldr	x0, [x19, #40]
+   1c21c:	97ffcbf9 	bl	f200 <_ZN19PtptSocketContainer9GetIpPortEv@plt>
+   1c220:	2a0003f6 	mov	w22, w0
+   1c224:	d2800880 	mov	x0, #0x44                  	// #68
+   1c228:	97ffc8d6 	bl	e580 <_Znwm@plt>
+   1c22c:	2a1603e2 	mov	w2, w22
+   1c230:	aa0003f4 	mov	x20, x0
+   1c234:	aa1503e1 	mov	x1, x21
+   1c238:	97ffcade 	bl	edb0 <_ZN19PtptSocketContainerC1EPcj@plt>
+   1c23c:	14000007 	b	1c258 <_ZN17PtptConnMgrThread27GetConnectedSocketContainerEv@@Base+0x68>
+   1c240:	d2800881 	mov	x1, #0x44                  	// #68
+   1c244:	aa0003f3 	mov	x19, x0
+   1c248:	aa1403e0 	mov	x0, x20
+   1c24c:	97ffc8e5 	bl	e5e0 <_ZdlPvm@plt>
+   1c250:	aa1303e0 	mov	x0, x19
+   1c254:	97ffcb5f 	bl	efd0 <_Unwind_Resume@plt>
+   1c258:	aa1703e0 	mov	x0, x23
+   1c25c:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1c260:	f9401bf7 	ldr	x23, [sp, #48]
+   1c264:	f9002e74 	str	x20, [x19, #88]
+   1c268:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1c26c:	a8c47bfd 	ldp	x29, x30, [sp], #64
+   1c270:	d65f03c0 	ret
+
+000000000001c274 <_ZN17PtptConnMgrThread24initPairedDeviceGuidListEv@@Base>:
+   1c274:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1c278:	910003fd 	mov	x29, sp
+   1c27c:	f9000bf3 	str	x19, [sp, #16]
+   1c280:	aa0003f3 	mov	x19, x0
+   1c284:	52800320 	mov	w0, #0x19                  	// #25
+   1c288:	72a05aa0 	movk	w0, #0x2d5, lsl #16
+   1c28c:	97ffc859 	bl	e3f0 <Backup_get_datasize@plt>
+   1c290:	7105001f 	cmp	w0, #0x140
+   1c294:	540000ed 	b.le	1c2b0 <_ZN17PtptConnMgrThread24initPairedDeviceGuidListEv@@Base+0x3c>
+   1c298:	5280c9a2 	mov	w2, #0x64d                 	// #1613
+   1c29c:	f9400bf3 	ldr	x19, [sp, #16]
+   1c2a0:	52800201 	mov	w1, #0x10                  	// #16
+   1c2a4:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1c2a8:	52800040 	mov	w0, #0x2                   	// #2
+   1c2ac:	17fffae8 	b	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c2b0:	52800320 	mov	w0, #0x19                  	// #25
+   1c2b4:	9101aa61 	add	x1, x19, #0x6a
+   1c2b8:	72a05aa0 	movk	w0, #0x2d5, lsl #16
+   1c2bc:	97ffc901 	bl	e6c0 <Backup_read@plt>
+   1c2c0:	36f80060 	tbz	w0, #31, 1c2cc <_ZN17PtptConnMgrThread24initPairedDeviceGuidListEv@@Base+0x58>
+   1c2c4:	5280cac2 	mov	w2, #0x656                 	// #1622
+   1c2c8:	17fffff5 	b	1c29c <_ZN17PtptConnMgrThread24initPairedDeviceGuidListEv@@Base+0x28>
+   1c2cc:	52800340 	mov	w0, #0x1a                  	// #26
+   1c2d0:	9106aa61 	add	x1, x19, #0x1aa
+   1c2d4:	72a05aa0 	movk	w0, #0x2d5, lsl #16
+   1c2d8:	97ffc8fa 	bl	e6c0 <Backup_read@plt>
+   1c2dc:	36f80060 	tbz	w0, #31, 1c2e8 <_ZN17PtptConnMgrThread24initPairedDeviceGuidListEv@@Base+0x74>
+   1c2e0:	5280cbc2 	mov	w2, #0x65e                 	// #1630
+   1c2e4:	17ffffee 	b	1c29c <_ZN17PtptConnMgrThread24initPairedDeviceGuidListEv@@Base+0x28>
+   1c2e8:	f9400bf3 	ldr	x19, [sp, #16]
+   1c2ec:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1c2f0:	d65f03c0 	ret
+
+000000000001c2f4 <_ZN17PtptConnMgrThread33writePairedDeviceGuidListToBackupEv@@Base>:
+   1c2f4:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1c2f8:	910003fd 	mov	x29, sp
+   1c2fc:	a90153f3 	stp	x19, x20, [sp, #16]
+   1c300:	900000f3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1c304:	aa0003f4 	mov	x20, x0
+   1c308:	f947b260 	ldr	x0, [x19, #3936]
+   1c30c:	f9400001 	ldr	x1, [x0]
+   1c310:	f90027e1 	str	x1, [sp, #72]
+   1c314:	d2800001 	mov	x1, #0x0                   	// #0
+   1c318:	d00000e0 	adrp	x0, 3a000 <__bss_start@@Base+0x1c0>
+   1c31c:	900000e1 	adrp	x1, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1c320:	9121a021 	add	x1, x1, #0x868
+   1c324:	91004021 	add	x1, x1, #0x10
+   1c328:	91030000 	add	x0, x0, #0xc0
+   1c32c:	f90013f5 	str	x21, [sp, #32]
+   1c330:	9100e3f5 	add	x21, sp, #0x38
+   1c334:	a90383e1 	stp	x1, x0, [sp, #56]
+   1c338:	97ffc646 	bl	dc50 <pthread_mutex_lock@plt>
+   1c33c:	52800320 	mov	w0, #0x19                  	// #25
+   1c340:	9101aa81 	add	x1, x20, #0x6a
+   1c344:	52802802 	mov	w2, #0x140                 	// #320
+   1c348:	72a05aa0 	movk	w0, #0x2d5, lsl #16
+   1c34c:	97ffc745 	bl	e060 <_Z11BkDmn_writejPKvi@plt>
+   1c350:	35000200 	cbnz	w0, 1c390 <_ZN17PtptConnMgrThread33writePairedDeviceGuidListToBackupEv@@Base+0x9c>
+   1c354:	52800340 	mov	w0, #0x1a                  	// #26
+   1c358:	9106aa81 	add	x1, x20, #0x1aa
+   1c35c:	52800022 	mov	w2, #0x1                   	// #1
+   1c360:	72a05aa0 	movk	w0, #0x2d5, lsl #16
+   1c364:	97ffc73f 	bl	e060 <_Z11BkDmn_writejPKvi@plt>
+   1c368:	350001e0 	cbnz	w0, 1c3a4 <_ZN17PtptConnMgrThread33writePairedDeviceGuidListToBackupEv@@Base+0xb0>
+   1c36c:	aa1503e0 	mov	x0, x21
+   1c370:	97fffa0c 	bl	1aba0 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x11c>
+   1c374:	f947b273 	ldr	x19, [x19, #3936]
+   1c378:	f94027e0 	ldr	x0, [sp, #72]
+   1c37c:	f9400261 	ldr	x1, [x19]
+   1c380:	eb010000 	subs	x0, x0, x1
+   1c384:	d2800001 	mov	x1, #0x0                   	// #0
+   1c388:	54000220 	b.eq	1c3cc <_ZN17PtptConnMgrThread33writePairedDeviceGuidListToBackupEv@@Base+0xd8>  // b.none
+   1c38c:	97ffc65d 	bl	dd00 <__stack_chk_fail@plt>
+   1c390:	5280d4c2 	mov	w2, #0x6a6                 	// #1702
+   1c394:	52800201 	mov	w1, #0x10                  	// #16
+   1c398:	52800040 	mov	w0, #0x2                   	// #2
+   1c39c:	97fffaac 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c3a0:	17ffffed 	b	1c354 <_ZN17PtptConnMgrThread33writePairedDeviceGuidListToBackupEv@@Base+0x60>
+   1c3a4:	5280d5a2 	mov	w2, #0x6ad                 	// #1709
+   1c3a8:	52800201 	mov	w1, #0x10                  	// #16
+   1c3ac:	52800040 	mov	w0, #0x2                   	// #2
+   1c3b0:	97fffaa7 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c3b4:	17ffffee 	b	1c36c <_ZN17PtptConnMgrThread33writePairedDeviceGuidListToBackupEv@@Base+0x78>
+   1c3b8:	aa0003f3 	mov	x19, x0
+   1c3bc:	aa1503e0 	mov	x0, x21
+   1c3c0:	97fff9f8 	bl	1aba0 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x11c>
+   1c3c4:	aa1303e0 	mov	x0, x19
+   1c3c8:	97ffcb02 	bl	efd0 <_Unwind_Resume@plt>
+   1c3cc:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1c3d0:	f94013f5 	ldr	x21, [sp, #32]
+   1c3d4:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1c3d8:	d65f03c0 	ret
+
+000000000001c3dc <_ZN17PtptConnMgrThread21isAlreadyPairedDeviceE9PTPT_GUID@@Base>:
+   1c3dc:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+   1c3e0:	910003fd 	mov	x29, sp
+   1c3e4:	a90153f3 	stp	x19, x20, [sp, #16]
+   1c3e8:	9101a814 	add	x20, x0, #0x6a
+   1c3ec:	9106a813 	add	x19, x0, #0x1aa
+   1c3f0:	f90013f5 	str	x21, [sp, #32]
+   1c3f4:	9100c3f5 	add	x21, sp, #0x30
+   1c3f8:	a9030be1 	stp	x1, x2, [sp, #48]
+   1c3fc:	aa1403e1 	mov	x1, x20
+   1c400:	aa1503e0 	mov	x0, x21
+   1c404:	d2800202 	mov	x2, #0x10                  	// #16
+   1c408:	97ffc69a 	bl	de70 <memcmp@plt>
+   1c40c:	34000120 	cbz	w0, 1c430 <_ZN17PtptConnMgrThread21isAlreadyPairedDeviceE9PTPT_GUID@@Base+0x54>
+   1c410:	91004294 	add	x20, x20, #0x10
+   1c414:	eb13029f 	cmp	x20, x19
+   1c418:	54ffff21 	b.ne	1c3fc <_ZN17PtptConnMgrThread21isAlreadyPairedDeviceE9PTPT_GUID@@Base+0x20>  // b.any
+   1c41c:	52800000 	mov	w0, #0x0                   	// #0
+   1c420:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1c424:	f94013f5 	ldr	x21, [sp, #32]
+   1c428:	a8c47bfd 	ldp	x29, x30, [sp], #64
+   1c42c:	d65f03c0 	ret
+   1c430:	52800020 	mov	w0, #0x1                   	// #1
+   1c434:	17fffffb 	b	1c420 <_ZN17PtptConnMgrThread21isAlreadyPairedDeviceE9PTPT_GUID@@Base+0x44>
+
+000000000001c438 <_ZN17PtptConnMgrThread18isPairingNecessaryEv@@Base>:
+   1c438:	3941a000 	ldrb	w0, [x0, #104]
+   1c43c:	d65f03c0 	ret
+
+000000000001c440 <_ZN17PtptConnMgrThread15isPairingModeOnEv@@Base>:
+   1c440:	b9406400 	ldr	w0, [x0, #100]
+   1c444:	7100041f 	cmp	w0, #0x1
+   1c448:	1a9f17e0 	cset	w0, eq	// eq = none
+   1c44c:	d65f03c0 	ret
+
+000000000001c450 <_ZN17PtptConnMgrThread26sendPairingDeviceDetectionEPh@@Base>:
+   1c450:	a9ba7bfd 	stp	x29, x30, [sp, #-96]!
+   1c454:	910003fd 	mov	x29, sp
+   1c458:	a90363f7 	stp	x23, x24, [sp, #48]
+   1c45c:	900000f8 	adrp	x24, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1c460:	a90153f3 	stp	x19, x20, [sp, #16]
+   1c464:	aa0003f4 	mov	x20, x0
+   1c468:	aa0103f3 	mov	x19, x1
+   1c46c:	f947b300 	ldr	x0, [x24, #3936]
+   1c470:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1c474:	f9400001 	ldr	x1, [x0]
+   1c478:	f9002fe1 	str	x1, [sp, #88]
+   1c47c:	d2800001 	mov	x1, #0x0                   	// #0
+   1c480:	d2800200 	mov	x0, #0x10                  	// #16
+   1c484:	97ffc83f 	bl	e580 <_Znwm@plt>
+   1c488:	aa0003f5 	mov	x21, x0
+   1c48c:	52820502 	mov	w2, #0x1028                	// #4136
+   1c490:	528c2181 	mov	w1, #0x610c                	// #24844
+   1c494:	97ffc59b 	bl	db00 <_ZN3MWF6ObjMsgC1Ejj@plt>
+   1c498:	d2800300 	mov	x0, #0x18                  	// #24
+   1c49c:	97ffc839 	bl	e580 <_Znwm@plt>
+   1c4a0:	aa1303e1 	mov	x1, x19
+   1c4a4:	aa0003f6 	mov	x22, x0
+   1c4a8:	52801e02 	mov	w2, #0xf0                  	// #240
+   1c4ac:	97ffc975 	bl	ea80 <_ZN3MWF19ParamArray_TemplateIhLNS_5Param4TypeE37EEC1EPKhi@plt>
+   1c4b0:	aa1603e2 	mov	x2, x22
+   1c4b4:	52832001 	mov	w1, #0x1900                	// #6400
+   1c4b8:	aa1503e0 	mov	x0, x21
+   1c4bc:	97ffcb39 	bl	f1a0 <_ZN3MWF6ObjMsg8AddParamEjRKNS_5ParamE@plt>
+   1c4c0:	f9400280 	ldr	x0, [x20]
+   1c4c4:	910103f3 	add	x19, sp, #0x40
+   1c4c8:	f9401401 	ldr	x1, [x0, #40]
+   1c4cc:	aa1403e0 	mov	x0, x20
+   1c4d0:	d63f0020 	blr	x1
+   1c4d4:	aa0003f7 	mov	x23, x0
+   1c4d8:	f9400280 	ldr	x0, [x20]
+   1c4dc:	f9401401 	ldr	x1, [x0, #40]
+   1c4e0:	aa1403e0 	mov	x0, x20
+   1c4e4:	d63f0020 	blr	x1
+   1c4e8:	97ffc5e2 	bl	dc70 <strlen@plt>
+   1c4ec:	11000402 	add	w2, w0, #0x1
+   1c4f0:	aa1703e1 	mov	x1, x23
+   1c4f4:	aa1303e0 	mov	x0, x19
+   1c4f8:	97ffc7aa 	bl	e3a0 <_ZN3MWF19ParamArray_TemplateIcLNS_5Param4TypeE35EEC1EPKci@plt>
+   1c4fc:	aa1303e2 	mov	x2, x19
+   1c500:	aa1503e0 	mov	x0, x21
+   1c504:	52840001 	mov	w1, #0x2000                	// #8192
+   1c508:	97ffcb26 	bl	f1a0 <_ZN3MWF6ObjMsg8AddParamEjRKNS_5ParamE@plt>
+   1c50c:	aa1303e0 	mov	x0, x19
+   1c510:	97ffc5bc 	bl	dc00 <_ZN3MWF19ParamArray_TemplateIcLNS_5Param4TypeE35EED1Ev@plt>
+   1c514:	f9400280 	ldr	x0, [x20]
+   1c518:	f9401801 	ldr	x1, [x0, #48]
+   1c51c:	aa1403e0 	mov	x0, x20
+   1c520:	d63f0020 	blr	x1
+   1c524:	2a0003e1 	mov	w1, w0
+   1c528:	aa1303e0 	mov	x0, x19
+   1c52c:	97ffc975 	bl	eb00 <_ZN3MWF17ParamStd_TemplateIjLNS_5Param4TypeE8EEC1Ej@plt>
+   1c530:	aa1303e2 	mov	x2, x19
+   1c534:	aa1503e0 	mov	x0, x21
+   1c538:	52840021 	mov	w1, #0x2001                	// #8193
+   1c53c:	97ffcb19 	bl	f1a0 <_ZN3MWF6ObjMsg8AddParamEjRKNS_5ParamE@plt>
+   1c540:	aa1303e0 	mov	x0, x19
+   1c544:	97ffca5b 	bl	eeb0 <_ZN3MWF17ParamStd_TemplateIjLNS_5Param4TypeE8EED1Ev@plt>
+   1c548:	f9400280 	ldr	x0, [x20]
+   1c54c:	f9401001 	ldr	x1, [x0, #32]
+   1c550:	aa1403e0 	mov	x0, x20
+   1c554:	d63f0020 	blr	x1
+   1c558:	2a0003e1 	mov	w1, w0
+   1c55c:	aa1303e0 	mov	x0, x19
+   1c560:	97ffc968 	bl	eb00 <_ZN3MWF17ParamStd_TemplateIjLNS_5Param4TypeE8EEC1Ej@plt>
+   1c564:	aa1303e2 	mov	x2, x19
+   1c568:	aa1503e0 	mov	x0, x21
+   1c56c:	52840041 	mov	w1, #0x2002                	// #8194
+   1c570:	97ffcb0c 	bl	f1a0 <_ZN3MWF6ObjMsg8AddParamEjRKNS_5ParamE@plt>
+   1c574:	aa1303e0 	mov	x0, x19
+   1c578:	97ffca4e 	bl	eeb0 <_ZN3MWF17ParamStd_TemplateIjLNS_5Param4TypeE8EED1Ev@plt>
+   1c57c:	d2800200 	mov	x0, #0x10                  	// #16
+   1c580:	97ffc800 	bl	e580 <_Znwm@plt>
+   1c584:	52800022 	mov	w2, #0x1                   	// #1
+   1c588:	aa0003f3 	mov	x19, x0
+   1c58c:	2a0203e1 	mov	w1, w2
+   1c590:	97ffc55c 	bl	db00 <_ZN3MWF6ObjMsgC1Ejj@plt>
+   1c594:	b9401e83 	ldr	w3, [x20, #28]
+   1c598:	aa1303e2 	mov	x2, x19
+   1c59c:	aa1503e1 	mov	x1, x21
+   1c5a0:	aa1403e0 	mov	x0, x20
+   1c5a4:	97ffc803 	bl	e5b0 <_ZN14PtptThreadBase10SndSyncMsgEPN3MWF6ObjMsgES2_j@plt>
+   1c5a8:	340000a0 	cbz	w0, 1c5bc <_ZN17PtptConnMgrThread26sendPairingDeviceDetectionEPh@@Base+0x16c>
+   1c5ac:	5280ec22 	mov	w2, #0x761                 	// #1889
+   1c5b0:	52800201 	mov	w1, #0x10                  	// #16
+   1c5b4:	52800040 	mov	w0, #0x2                   	// #2
+   1c5b8:	97fffa25 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c5bc:	aa1503e0 	mov	x0, x21
+   1c5c0:	97ffc9a4 	bl	ec50 <_ZN3MWF6ObjMsgD1Ev@plt>
+   1c5c4:	d2800201 	mov	x1, #0x10                  	// #16
+   1c5c8:	aa1503e0 	mov	x0, x21
+   1c5cc:	97ffc805 	bl	e5e0 <_ZdlPvm@plt>
+   1c5d0:	aa1303e0 	mov	x0, x19
+   1c5d4:	97ffc99f 	bl	ec50 <_ZN3MWF6ObjMsgD1Ev@plt>
+   1c5d8:	d2800201 	mov	x1, #0x10                  	// #16
+   1c5dc:	aa1303e0 	mov	x0, x19
+   1c5e0:	97ffc800 	bl	e5e0 <_ZdlPvm@plt>
+   1c5e4:	aa1603e0 	mov	x0, x22
+   1c5e8:	97ffc7a6 	bl	e480 <_ZN3MWF19ParamArray_TemplateIhLNS_5Param4TypeE37EED1Ev@plt>
+   1c5ec:	aa1603e0 	mov	x0, x22
+   1c5f0:	d2800301 	mov	x1, #0x18                  	// #24
+   1c5f4:	97ffc7fb 	bl	e5e0 <_ZdlPvm@plt>
+   1c5f8:	f947b300 	ldr	x0, [x24, #3936]
+   1c5fc:	f9402fe1 	ldr	x1, [sp, #88]
+   1c600:	f9400002 	ldr	x2, [x0]
+   1c604:	eb020021 	subs	x1, x1, x2
+   1c608:	d2800002 	mov	x2, #0x0                   	// #0
+   1c60c:	54000360 	b.eq	1c678 <_ZN17PtptConnMgrThread26sendPairingDeviceDetectionEPh@@Base+0x228>  // b.none
+   1c610:	97ffc5bc 	bl	dd00 <__stack_chk_fail@plt>
+   1c614:	aa0003f3 	mov	x19, x0
+   1c618:	aa1503e0 	mov	x0, x21
+   1c61c:	d2800201 	mov	x1, #0x10                  	// #16
+   1c620:	97ffc7f0 	bl	e5e0 <_ZdlPvm@plt>
+   1c624:	aa1303e0 	mov	x0, x19
+   1c628:	97ffca6a 	bl	efd0 <_Unwind_Resume@plt>
+   1c62c:	aa0003f3 	mov	x19, x0
+   1c630:	d2800301 	mov	x1, #0x18                  	// #24
+   1c634:	aa1603e0 	mov	x0, x22
+   1c638:	17fffffa 	b	1c620 <_ZN17PtptConnMgrThread26sendPairingDeviceDetectionEPh@@Base+0x1d0>
+   1c63c:	aa0003f4 	mov	x20, x0
+   1c640:	aa1303e0 	mov	x0, x19
+   1c644:	97ffc56f 	bl	dc00 <_ZN3MWF19ParamArray_TemplateIcLNS_5Param4TypeE35EED1Ev@plt>
+   1c648:	aa1403e0 	mov	x0, x20
+   1c64c:	17fffff7 	b	1c628 <_ZN17PtptConnMgrThread26sendPairingDeviceDetectionEPh@@Base+0x1d8>
+   1c650:	aa0003f4 	mov	x20, x0
+   1c654:	aa1303e0 	mov	x0, x19
+   1c658:	97ffca16 	bl	eeb0 <_ZN3MWF17ParamStd_TemplateIjLNS_5Param4TypeE8EED1Ev@plt>
+   1c65c:	17fffffb 	b	1c648 <_ZN17PtptConnMgrThread26sendPairingDeviceDetectionEPh@@Base+0x1f8>
+   1c660:	17fffffc 	b	1c650 <_ZN17PtptConnMgrThread26sendPairingDeviceDetectionEPh@@Base+0x200>
+   1c664:	aa0003f4 	mov	x20, x0
+   1c668:	d2800201 	mov	x1, #0x10                  	// #16
+   1c66c:	aa1303e0 	mov	x0, x19
+   1c670:	97ffc7dc 	bl	e5e0 <_ZdlPvm@plt>
+   1c674:	17fffff5 	b	1c648 <_ZN17PtptConnMgrThread26sendPairingDeviceDetectionEPh@@Base+0x1f8>
+   1c678:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1c67c:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1c680:	a94363f7 	ldp	x23, x24, [sp, #48]
+   1c684:	a8c67bfd 	ldp	x29, x30, [sp], #96
+   1c688:	d65f03c0 	ret
+
+000000000001c68c <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base>:
+   1c68c:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1c690:	910003fd 	mov	x29, sp
+   1c694:	f9001bf7 	str	x23, [sp, #48]
+   1c698:	900000f7 	adrp	x23, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1c69c:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1c6a0:	aa0203f5 	mov	x21, x2
+   1c6a4:	f947b2e2 	ldr	x2, [x23, #3936]
+   1c6a8:	a90153f3 	stp	x19, x20, [sp, #16]
+   1c6ac:	aa0003f3 	mov	x19, x0
+   1c6b0:	f9400043 	ldr	x3, [x2]
+   1c6b4:	f90027e3 	str	x3, [sp, #72]
+   1c6b8:	d2800003 	mov	x3, #0x0                   	// #0
+   1c6bc:	97ffc4e5 	bl	da50 <_ZN17PtptConnMgrThread26sendPairingDeviceDetectionEPh@plt>
+   1c6c0:	b9406260 	ldr	w0, [x19, #96]
+   1c6c4:	35000240 	cbnz	w0, 1c70c <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base+0x80>
+   1c6c8:	91018262 	add	x2, x19, #0x60
+   1c6cc:	52801cc1 	mov	w1, #0xe6                  	// #230
+   1c6d0:	52800520 	mov	w0, #0x29                  	// #41
+   1c6d4:	97ffc7f7 	bl	e6b0 <osal_dynamic_id@plt>
+   1c6d8:	340001a0 	cbz	w0, 1c70c <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base+0x80>
+   1c6dc:	12800094 	mov	w20, #0xfffffffb            	// #-5
+   1c6e0:	5280e282 	mov	w2, #0x714                 	// #1812
+   1c6e4:	52800201 	mov	w1, #0x10                  	// #16
+   1c6e8:	52800040 	mov	w0, #0x2                   	// #2
+   1c6ec:	97fff9d8 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c6f0:	f947b2e0 	ldr	x0, [x23, #3936]
+   1c6f4:	f94027e1 	ldr	x1, [sp, #72]
+   1c6f8:	f9400002 	ldr	x2, [x0]
+   1c6fc:	eb020021 	subs	x1, x1, x2
+   1c700:	d2800002 	mov	x2, #0x0                   	// #0
+   1c704:	54000600 	b.eq	1c7c4 <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base+0x138>  // b.none
+   1c708:	97ffc57e 	bl	dd00 <__stack_chk_fail@plt>
+   1c70c:	b9406260 	ldr	w0, [x19, #96]
+   1c710:	910103f6 	add	x22, sp, #0x40
+   1c714:	aa1603e1 	mov	x1, x22
+   1c718:	12800002 	mov	w2, #0xffffffff            	// #-1
+   1c71c:	97ffc669 	bl	e0c0 <osal_rcv_msg_tmo@plt>
+   1c720:	2a0003f4 	mov	w20, w0
+   1c724:	340000c0 	cbz	w0, 1c73c <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base+0xb0>
+   1c728:	12800094 	mov	w20, #0xfffffffb            	// #-5
+   1c72c:	5280e382 	mov	w2, #0x71c                 	// #1820
+   1c730:	52800201 	mov	w1, #0x10                  	// #16
+   1c734:	52800040 	mov	w0, #0x2                   	// #2
+   1c738:	97fff9c5 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c73c:	f94023e1 	ldr	x1, [sp, #64]
+   1c740:	b9400020 	ldr	w0, [x1]
+   1c744:	b90002a0 	str	w0, [x21]
+   1c748:	b9406260 	ldr	w0, [x19, #96]
+   1c74c:	97ffcaa9 	bl	f1f0 <osal_free_msg@plt>
+   1c750:	340000c0 	cbz	w0, 1c768 <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base+0xdc>
+   1c754:	12800094 	mov	w20, #0xfffffffb            	// #-5
+   1c758:	5280e562 	mov	w2, #0x72b                 	// #1835
+   1c75c:	52800201 	mov	w1, #0x10                  	// #16
+   1c760:	52800040 	mov	w0, #0x2                   	// #2
+   1c764:	97fff9ba 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c768:	b9406260 	ldr	w0, [x19, #96]
+   1c76c:	aa1603e1 	mov	x1, x22
+   1c770:	52800002 	mov	w2, #0x0                   	// #0
+   1c774:	97ffc653 	bl	e0c0 <osal_rcv_msg_tmo@plt>
+   1c778:	350000c0 	cbnz	w0, 1c790 <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base+0x104>
+   1c77c:	5280e6c2 	mov	w2, #0x736                 	// #1846
+   1c780:	52800201 	mov	w1, #0x10                  	// #16
+   1c784:	52800040 	mov	w0, #0x2                   	// #2
+   1c788:	97fff9b1 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c78c:	17fffff7 	b	1c768 <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base+0xdc>
+   1c790:	b9406262 	ldr	w2, [x19, #96]
+   1c794:	340000e2 	cbz	w2, 1c7b0 <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base+0x124>
+   1c798:	2a0203e2 	mov	w2, w2
+   1c79c:	52800001 	mov	w1, #0x0                   	// #0
+   1c7a0:	52800920 	mov	w0, #0x49                  	// #73
+   1c7a4:	97ffc7c3 	bl	e6b0 <osal_dynamic_id@plt>
+   1c7a8:	b900627f 	str	wzr, [x19, #96]
+   1c7ac:	17ffffd1 	b	1c6f0 <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base+0x64>
+   1c7b0:	5280e7e2 	mov	w2, #0x73f                 	// #1855
+   1c7b4:	52800201 	mov	w1, #0x10                  	// #16
+   1c7b8:	52800080 	mov	w0, #0x4                   	// #4
+   1c7bc:	97fff9a4 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c7c0:	17ffffcc 	b	1c6f0 <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@@Base+0x64>
+   1c7c4:	2a1403e0 	mov	w0, w20
+   1c7c8:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1c7cc:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1c7d0:	f9401bf7 	ldr	x23, [sp, #48]
+   1c7d4:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1c7d8:	d65f03c0 	ret
+
+000000000001c7dc <_ZN17PtptConnMgrThread17sendPairingResultEhPh@@Base>:
+   1c7dc:	a9ba7bfd 	stp	x29, x30, [sp, #-96]!
+   1c7e0:	910003fd 	mov	x29, sp
+   1c7e4:	a90363f7 	stp	x23, x24, [sp, #48]
+   1c7e8:	900000f8 	adrp	x24, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1c7ec:	12001c37 	and	w23, w1, #0xff
+   1c7f0:	a90153f3 	stp	x19, x20, [sp, #16]
+   1c7f4:	aa0003f4 	mov	x20, x0
+   1c7f8:	aa0203f3 	mov	x19, x2
+   1c7fc:	f947b300 	ldr	x0, [x24, #3936]
+   1c800:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1c804:	f9400001 	ldr	x1, [x0]
+   1c808:	f9002fe1 	str	x1, [sp, #88]
+   1c80c:	d2800001 	mov	x1, #0x0                   	// #0
+   1c810:	d2800200 	mov	x0, #0x10                  	// #16
+   1c814:	97ffc75b 	bl	e580 <_Znwm@plt>
+   1c818:	aa0003f5 	mov	x21, x0
+   1c81c:	52820522 	mov	w2, #0x1029                	// #4137
+   1c820:	528c2181 	mov	w1, #0x610c                	// #24844
+   1c824:	97ffc4b7 	bl	db00 <_ZN3MWF6ObjMsgC1Ejj@plt>
+   1c828:	d2800300 	mov	x0, #0x18                  	// #24
+   1c82c:	97ffc755 	bl	e580 <_Znwm@plt>
+   1c830:	aa1303e1 	mov	x1, x19
+   1c834:	aa0003f6 	mov	x22, x0
+   1c838:	52801e02 	mov	w2, #0xf0                  	// #240
+   1c83c:	97ffc891 	bl	ea80 <_ZN3MWF19ParamArray_TemplateIhLNS_5Param4TypeE37EEC1EPKhi@plt>
+   1c840:	aa1603e2 	mov	x2, x22
+   1c844:	910103f3 	add	x19, sp, #0x40
+   1c848:	52832001 	mov	w1, #0x1900                	// #6400
+   1c84c:	aa1503e0 	mov	x0, x21
+   1c850:	97ffca54 	bl	f1a0 <_ZN3MWF6ObjMsg8AddParamEjRKNS_5ParamE@plt>
+   1c854:	2a1703e1 	mov	w1, w23
+   1c858:	aa1303e0 	mov	x0, x19
+   1c85c:	97ffca21 	bl	f0e0 <_ZN3MWF17ParamStd_TemplateIhLNS_5Param4TypeE4EEC1Eh@plt>
+   1c860:	aa1303e2 	mov	x2, x19
+   1c864:	aa1503e0 	mov	x0, x21
+   1c868:	52832021 	mov	w1, #0x1901                	// #6401
+   1c86c:	97ffca4d 	bl	f1a0 <_ZN3MWF6ObjMsg8AddParamEjRKNS_5ParamE@plt>
+   1c870:	aa1303e0 	mov	x0, x19
+   1c874:	97ffc9bb 	bl	ef60 <_ZN3MWF17ParamStd_TemplateIhLNS_5Param4TypeE4EED1Ev@plt>
+   1c878:	f9400280 	ldr	x0, [x20]
+   1c87c:	f9401401 	ldr	x1, [x0, #40]
+   1c880:	aa1403e0 	mov	x0, x20
+   1c884:	d63f0020 	blr	x1
+   1c888:	aa0003f7 	mov	x23, x0
+   1c88c:	f9400280 	ldr	x0, [x20]
+   1c890:	f9401401 	ldr	x1, [x0, #40]
+   1c894:	aa1403e0 	mov	x0, x20
+   1c898:	d63f0020 	blr	x1
+   1c89c:	97ffc4f5 	bl	dc70 <strlen@plt>
+   1c8a0:	11000402 	add	w2, w0, #0x1
+   1c8a4:	aa1703e1 	mov	x1, x23
+   1c8a8:	aa1303e0 	mov	x0, x19
+   1c8ac:	97ffc6bd 	bl	e3a0 <_ZN3MWF19ParamArray_TemplateIcLNS_5Param4TypeE35EEC1EPKci@plt>
+   1c8b0:	aa1303e2 	mov	x2, x19
+   1c8b4:	aa1503e0 	mov	x0, x21
+   1c8b8:	52840001 	mov	w1, #0x2000                	// #8192
+   1c8bc:	97ffca39 	bl	f1a0 <_ZN3MWF6ObjMsg8AddParamEjRKNS_5ParamE@plt>
+   1c8c0:	aa1303e0 	mov	x0, x19
+   1c8c4:	97ffc4cf 	bl	dc00 <_ZN3MWF19ParamArray_TemplateIcLNS_5Param4TypeE35EED1Ev@plt>
+   1c8c8:	f9400280 	ldr	x0, [x20]
+   1c8cc:	f9401801 	ldr	x1, [x0, #48]
+   1c8d0:	aa1403e0 	mov	x0, x20
+   1c8d4:	d63f0020 	blr	x1
+   1c8d8:	2a0003e1 	mov	w1, w0
+   1c8dc:	aa1303e0 	mov	x0, x19
+   1c8e0:	97ffc888 	bl	eb00 <_ZN3MWF17ParamStd_TemplateIjLNS_5Param4TypeE8EEC1Ej@plt>
+   1c8e4:	aa1303e2 	mov	x2, x19
+   1c8e8:	aa1503e0 	mov	x0, x21
+   1c8ec:	52840021 	mov	w1, #0x2001                	// #8193
+   1c8f0:	97ffca2c 	bl	f1a0 <_ZN3MWF6ObjMsg8AddParamEjRKNS_5ParamE@plt>
+   1c8f4:	aa1303e0 	mov	x0, x19
+   1c8f8:	97ffc96e 	bl	eeb0 <_ZN3MWF17ParamStd_TemplateIjLNS_5Param4TypeE8EED1Ev@plt>
+   1c8fc:	f9400280 	ldr	x0, [x20]
+   1c900:	f9401001 	ldr	x1, [x0, #32]
+   1c904:	aa1403e0 	mov	x0, x20
+   1c908:	d63f0020 	blr	x1
+   1c90c:	2a0003e1 	mov	w1, w0
+   1c910:	aa1303e0 	mov	x0, x19
+   1c914:	97ffc87b 	bl	eb00 <_ZN3MWF17ParamStd_TemplateIjLNS_5Param4TypeE8EEC1Ej@plt>
+   1c918:	aa1303e2 	mov	x2, x19
+   1c91c:	aa1503e0 	mov	x0, x21
+   1c920:	52840041 	mov	w1, #0x2002                	// #8194
+   1c924:	97ffca1f 	bl	f1a0 <_ZN3MWF6ObjMsg8AddParamEjRKNS_5ParamE@plt>
+   1c928:	aa1303e0 	mov	x0, x19
+   1c92c:	97ffc961 	bl	eeb0 <_ZN3MWF17ParamStd_TemplateIjLNS_5Param4TypeE8EED1Ev@plt>
+   1c930:	d2800200 	mov	x0, #0x10                  	// #16
+   1c934:	97ffc713 	bl	e580 <_Znwm@plt>
+   1c938:	52800022 	mov	w2, #0x1                   	// #1
+   1c93c:	aa0003f3 	mov	x19, x0
+   1c940:	2a0203e1 	mov	w1, w2
+   1c944:	97ffc46f 	bl	db00 <_ZN3MWF6ObjMsgC1Ejj@plt>
+   1c948:	b9401e83 	ldr	w3, [x20, #28]
+   1c94c:	aa1303e2 	mov	x2, x19
+   1c950:	aa1503e1 	mov	x1, x21
+   1c954:	aa1403e0 	mov	x0, x20
+   1c958:	97ffc716 	bl	e5b0 <_ZN14PtptThreadBase10SndSyncMsgEPN3MWF6ObjMsgES2_j@plt>
+   1c95c:	340000a0 	cbz	w0, 1c970 <_ZN17PtptConnMgrThread17sendPairingResultEhPh@@Base+0x194>
+   1c960:	5280f0c2 	mov	w2, #0x786                 	// #1926
+   1c964:	52800201 	mov	w1, #0x10                  	// #16
+   1c968:	52800040 	mov	w0, #0x2                   	// #2
+   1c96c:	97fff938 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1c970:	aa1503e0 	mov	x0, x21
+   1c974:	97ffc8b7 	bl	ec50 <_ZN3MWF6ObjMsgD1Ev@plt>
+   1c978:	d2800201 	mov	x1, #0x10                  	// #16
+   1c97c:	aa1503e0 	mov	x0, x21
+   1c980:	97ffc718 	bl	e5e0 <_ZdlPvm@plt>
+   1c984:	aa1303e0 	mov	x0, x19
+   1c988:	97ffc8b2 	bl	ec50 <_ZN3MWF6ObjMsgD1Ev@plt>
+   1c98c:	d2800201 	mov	x1, #0x10                  	// #16
+   1c990:	aa1303e0 	mov	x0, x19
+   1c994:	97ffc713 	bl	e5e0 <_ZdlPvm@plt>
+   1c998:	aa1603e0 	mov	x0, x22
+   1c99c:	97ffc6b9 	bl	e480 <_ZN3MWF19ParamArray_TemplateIhLNS_5Param4TypeE37EED1Ev@plt>
+   1c9a0:	aa1603e0 	mov	x0, x22
+   1c9a4:	d2800301 	mov	x1, #0x18                  	// #24
+   1c9a8:	97ffc70e 	bl	e5e0 <_ZdlPvm@plt>
+   1c9ac:	f947b300 	ldr	x0, [x24, #3936]
+   1c9b0:	f9402fe1 	ldr	x1, [sp, #88]
+   1c9b4:	f9400002 	ldr	x2, [x0]
+   1c9b8:	eb020021 	subs	x1, x1, x2
+   1c9bc:	d2800002 	mov	x2, #0x0                   	// #0
+   1c9c0:	540003e0 	b.eq	1ca3c <_ZN17PtptConnMgrThread17sendPairingResultEhPh@@Base+0x260>  // b.none
+   1c9c4:	97ffc4cf 	bl	dd00 <__stack_chk_fail@plt>
+   1c9c8:	aa0003f3 	mov	x19, x0
+   1c9cc:	aa1503e0 	mov	x0, x21
+   1c9d0:	d2800201 	mov	x1, #0x10                  	// #16
+   1c9d4:	97ffc703 	bl	e5e0 <_ZdlPvm@plt>
+   1c9d8:	aa1303e0 	mov	x0, x19
+   1c9dc:	97ffc97d 	bl	efd0 <_Unwind_Resume@plt>
+   1c9e0:	aa0003f3 	mov	x19, x0
+   1c9e4:	d2800301 	mov	x1, #0x18                  	// #24
+   1c9e8:	aa1603e0 	mov	x0, x22
+   1c9ec:	17fffffa 	b	1c9d4 <_ZN17PtptConnMgrThread17sendPairingResultEhPh@@Base+0x1f8>
+   1c9f0:	aa0003f4 	mov	x20, x0
+   1c9f4:	aa1303e0 	mov	x0, x19
+   1c9f8:	97ffc95a 	bl	ef60 <_ZN3MWF17ParamStd_TemplateIhLNS_5Param4TypeE4EED1Ev@plt>
+   1c9fc:	aa1403e0 	mov	x0, x20
+   1ca00:	17fffff7 	b	1c9dc <_ZN17PtptConnMgrThread17sendPairingResultEhPh@@Base+0x200>
+   1ca04:	aa0003f4 	mov	x20, x0
+   1ca08:	aa1303e0 	mov	x0, x19
+   1ca0c:	97ffc47d 	bl	dc00 <_ZN3MWF19ParamArray_TemplateIcLNS_5Param4TypeE35EED1Ev@plt>
+   1ca10:	17fffffb 	b	1c9fc <_ZN17PtptConnMgrThread17sendPairingResultEhPh@@Base+0x220>
+   1ca14:	aa0003f4 	mov	x20, x0
+   1ca18:	aa1303e0 	mov	x0, x19
+   1ca1c:	97ffc925 	bl	eeb0 <_ZN3MWF17ParamStd_TemplateIjLNS_5Param4TypeE8EED1Ev@plt>
+   1ca20:	17fffff7 	b	1c9fc <_ZN17PtptConnMgrThread17sendPairingResultEhPh@@Base+0x220>
+   1ca24:	17fffffc 	b	1ca14 <_ZN17PtptConnMgrThread17sendPairingResultEhPh@@Base+0x238>
+   1ca28:	aa0003f4 	mov	x20, x0
+   1ca2c:	d2800201 	mov	x1, #0x10                  	// #16
+   1ca30:	aa1303e0 	mov	x0, x19
+   1ca34:	97ffc6eb 	bl	e5e0 <_ZdlPvm@plt>
+   1ca38:	17fffff1 	b	1c9fc <_ZN17PtptConnMgrThread17sendPairingResultEhPh@@Base+0x220>
+   1ca3c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1ca40:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1ca44:	a94363f7 	ldp	x23, x24, [sp, #48]
+   1ca48:	a8c67bfd 	ldp	x29, x30, [sp], #96
+   1ca4c:	d65f03c0 	ret
+
+000000000001ca50 <_ZN17PtptConnMgrThread13CancelPairingEv@@Base>:
+   1ca50:	a9ac7bfd 	stp	x29, x30, [sp, #-320]!
+   1ca54:	910003fd 	mov	x29, sp
+   1ca58:	a90153f3 	stp	x19, x20, [sp, #16]
+   1ca5c:	900000f4 	adrp	x20, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1ca60:	aa0003f3 	mov	x19, x0
+   1ca64:	f947b280 	ldr	x0, [x20, #3936]
+   1ca68:	f9400001 	ldr	x1, [x0]
+   1ca6c:	f9009fe1 	str	x1, [sp, #312]
+   1ca70:	d2800001 	mov	x1, #0x0                   	// #0
+   1ca74:	f90013f5 	str	x21, [sp, #32]
+   1ca78:	900000e1 	adrp	x1, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1ca7c:	9121a021 	add	x1, x1, #0x868
+   1ca80:	91004021 	add	x1, x1, #0x10
+   1ca84:	f9001fe1 	str	x1, [sp, #56]
+   1ca88:	d00000e1 	adrp	x1, 3a000 <__bss_start@@Base+0x1c0>
+   1ca8c:	91030020 	add	x0, x1, #0xc0
+   1ca90:	f90023e0 	str	x0, [sp, #64]
+   1ca94:	9100e3f5 	add	x21, sp, #0x38
+   1ca98:	97ffc46e 	bl	dc50 <pthread_mutex_lock@plt>
+   1ca9c:	b9406260 	ldr	w0, [x19, #96]
+   1caa0:	340002e0 	cbz	w0, 1cafc <_ZN17PtptConnMgrThread13CancelPairingEv@@Base+0xac>
+   1caa4:	9100c3e1 	add	x1, sp, #0x30
+   1caa8:	52800023 	mov	w3, #0x1                   	// #1
+   1caac:	52800082 	mov	w2, #0x4                   	// #4
+   1cab0:	97ffc5e4 	bl	e240 <osal_valloc_msg_wait@plt>
+   1cab4:	340000c0 	cbz	w0, 1cacc <_ZN17PtptConnMgrThread13CancelPairingEv@@Base+0x7c>
+   1cab8:	52803742 	mov	w2, #0x1ba                 	// #442
+   1cabc:	52800201 	mov	w1, #0x10                  	// #16
+   1cac0:	52800040 	mov	w0, #0x2                   	// #2
+   1cac4:	97fff8e2 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1cac8:	1400001a 	b	1cb30 <_ZN17PtptConnMgrThread13CancelPairingEv@@Base+0xe0>
+   1cacc:	f9401be1 	ldr	x1, [sp, #48]
+   1cad0:	b4000121 	cbz	x1, 1caf4 <_ZN17PtptConnMgrThread13CancelPairingEv@@Base+0xa4>
+   1cad4:	52800040 	mov	w0, #0x2                   	// #2
+   1cad8:	b9000020 	str	w0, [x1]
+   1cadc:	b9406260 	ldr	w0, [x19, #96]
+   1cae0:	f9401be1 	ldr	x1, [sp, #48]
+   1cae4:	97ffc537 	bl	dfc0 <osal_snd_msg@plt>
+   1cae8:	34000240 	cbz	w0, 1cb30 <_ZN17PtptConnMgrThread13CancelPairingEv@@Base+0xe0>
+   1caec:	52803882 	mov	w2, #0x1c4                 	// #452
+   1caf0:	17fffff3 	b	1cabc <_ZN17PtptConnMgrThread13CancelPairingEv@@Base+0x6c>
+   1caf4:	52803922 	mov	w2, #0x1c9                 	// #457
+   1caf8:	17fffff1 	b	1cabc <_ZN17PtptConnMgrThread13CancelPairingEv@@Base+0x6c>
+   1cafc:	aa1303e0 	mov	x0, x19
+   1cb00:	97ffc50c 	bl	df30 <_ZN17PtptConnMgrThread15isPairingModeOnEv@plt>
+   1cb04:	72001c1f 	tst	w0, #0xff
+   1cb08:	54000140 	b.eq	1cb30 <_ZN17PtptConnMgrThread13CancelPairingEv@@Base+0xe0>  // b.none
+   1cb0c:	910123e3 	add	x3, sp, #0x48
+   1cb10:	d2801e02 	mov	x2, #0xf0                  	// #240
+   1cb14:	52800001 	mov	w1, #0x0                   	// #0
+   1cb18:	aa0303e0 	mov	x0, x3
+   1cb1c:	97ffc511 	bl	df60 <memset@plt>
+   1cb20:	aa0003e2 	mov	x2, x0
+   1cb24:	52800021 	mov	w1, #0x1                   	// #1
+   1cb28:	aa1303e0 	mov	x0, x19
+   1cb2c:	97ffc479 	bl	dd10 <_ZN17PtptConnMgrThread17sendPairingResultEhPh@plt>
+   1cb30:	aa1503e0 	mov	x0, x21
+   1cb34:	97fff81b 	bl	1aba0 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x11c>
+   1cb38:	f947b280 	ldr	x0, [x20, #3936]
+   1cb3c:	f9409fe1 	ldr	x1, [sp, #312]
+   1cb40:	f9400002 	ldr	x2, [x0]
+   1cb44:	eb020021 	subs	x1, x1, x2
+   1cb48:	d2800002 	mov	x2, #0x0                   	// #0
+   1cb4c:	540000e0 	b.eq	1cb68 <_ZN17PtptConnMgrThread13CancelPairingEv@@Base+0x118>  // b.none
+   1cb50:	97ffc46c 	bl	dd00 <__stack_chk_fail@plt>
+   1cb54:	aa0003f3 	mov	x19, x0
+   1cb58:	aa1503e0 	mov	x0, x21
+   1cb5c:	97fff811 	bl	1aba0 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x11c>
+   1cb60:	aa1303e0 	mov	x0, x19
+   1cb64:	97ffc91b 	bl	efd0 <_Unwind_Resume@plt>
+   1cb68:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1cb6c:	f94013f5 	ldr	x21, [sp, #32]
+   1cb70:	a8d47bfd 	ldp	x29, x30, [sp], #320
+   1cb74:	d65f03c0 	ret
+
+000000000001cb78 <_ZN17PtptConnMgrThread14SetPairingModeE17PTPT_PAIRING_MODE@@Base>:
+   1cb78:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1cb7c:	900000e2 	adrp	x2, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1cb80:	910003fd 	mov	x29, sp
+   1cb84:	a90153f3 	stp	x19, x20, [sp, #16]
+   1cb88:	2a0103f4 	mov	w20, w1
+   1cb8c:	aa0203f3 	mov	x19, x2
+   1cb90:	f947b041 	ldr	x1, [x2, #3936]
+   1cb94:	f9400023 	ldr	x3, [x1]
+   1cb98:	f90027e3 	str	x3, [sp, #72]
+   1cb9c:	d2800003 	mov	x3, #0x0                   	// #0
+   1cba0:	f90013f5 	str	x21, [sp, #32]
+   1cba4:	aa0003f5 	mov	x21, x0
+   1cba8:	35000054 	cbnz	w20, 1cbb0 <_ZN17PtptConnMgrThread14SetPairingModeE17PTPT_PAIRING_MODE@@Base+0x38>
+   1cbac:	97ffc785 	bl	e9c0 <_ZN17PtptConnMgrThread13CancelPairingEv@plt>
+   1cbb0:	900000e2 	adrp	x2, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1cbb4:	9121a042 	add	x2, x2, #0x868
+   1cbb8:	91004042 	add	x2, x2, #0x10
+   1cbbc:	d00000e0 	adrp	x0, 3a000 <__bss_start@@Base+0x1c0>
+   1cbc0:	91030000 	add	x0, x0, #0xc0
+   1cbc4:	a90383e2 	stp	x2, x0, [sp, #56]
+   1cbc8:	97ffc422 	bl	dc50 <pthread_mutex_lock@plt>
+   1cbcc:	b90066b4 	str	w20, [x21, #100]
+   1cbd0:	9100e3e0 	add	x0, sp, #0x38
+   1cbd4:	97fff7f3 	bl	1aba0 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x11c>
+   1cbd8:	f947b262 	ldr	x2, [x19, #3936]
+   1cbdc:	f94027e0 	ldr	x0, [sp, #72]
+   1cbe0:	f9400041 	ldr	x1, [x2]
+   1cbe4:	eb010000 	subs	x0, x0, x1
+   1cbe8:	d2800001 	mov	x1, #0x0                   	// #0
+   1cbec:	54000040 	b.eq	1cbf4 <_ZN17PtptConnMgrThread14SetPairingModeE17PTPT_PAIRING_MODE@@Base+0x7c>  // b.none
+   1cbf0:	97ffc444 	bl	dd00 <__stack_chk_fail@plt>
+   1cbf4:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1cbf8:	f94013f5 	ldr	x21, [sp, #32]
+   1cbfc:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1cc00:	d65f03c0 	ret
+
+000000000001cc04 <_ZN17PtptConnMgrThread17isConnectionLimitEv@@Base>:
+   1cc04:	3941a400 	ldrb	w0, [x0, #105]
+   1cc08:	d65f03c0 	ret
+
+000000000001cc0c <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@@Base>:
+   1cc0c:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   1cc10:	910003fd 	mov	x29, sp
+   1cc14:	a90153f3 	stp	x19, x20, [sp, #16]
+   1cc18:	f90013f5 	str	x21, [sp, #32]
+   1cc1c:	350001a1 	cbnz	w1, 1cc50 <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@@Base+0x44>
+   1cc20:	97ffc3e0 	bl	dba0 <_ZN17PtptConnMgrThread18sendInitCommandAckEv@plt>
+   1cc24:	2a0003f3 	mov	w19, w0
+   1cc28:	36f800b3 	tbz	w19, #31, 1cc3c <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@@Base+0x30>
+   1cc2c:	5280f6e2 	mov	w2, #0x7b7                 	// #1975
+   1cc30:	52800201 	mov	w1, #0x10                  	// #16
+   1cc34:	52800080 	mov	w0, #0x4                   	// #4
+   1cc38:	97fff885 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1cc3c:	2a1303e0 	mov	w0, w19
+   1cc40:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1cc44:	f94013f5 	ldr	x21, [sp, #32]
+   1cc48:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   1cc4c:	d65f03c0 	ret
+   1cc50:	aa0003f5 	mov	x21, x0
+   1cc54:	2a0103f4 	mov	w20, w1
+   1cc58:	97ffc762 	bl	e9e0 <_ZN17PtptConnMgrThread12sendInitFailEj@plt>
+   1cc5c:	2a0003f3 	mov	w19, w0
+   1cc60:	f94016a0 	ldr	x0, [x21, #40]
+   1cc64:	97ffc667 	bl	e600 <_ZN19PtptSocketContainer19GetConnectionNumberEv@plt>
+   1cc68:	2a0003e2 	mov	w2, w0
+   1cc6c:	528000a1 	mov	w1, #0x5                   	// #5
+   1cc70:	528000c0 	mov	w0, #0x6                   	// #6
+   1cc74:	97fff876 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1cc78:	2a1403e2 	mov	w2, w20
+   1cc7c:	52800201 	mov	w1, #0x10                  	// #16
+   1cc80:	52800060 	mov	w0, #0x3                   	// #3
+   1cc84:	97fff872 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1cc88:	17ffffe8 	b	1cc28 <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@@Base+0x1c>
+
+000000000001cc8c <_ZN17PtptConnMgrThread20setPairingDeviceGuidEPKh@@Base>:
+   1cc8c:	9106ac00 	add	x0, x0, #0x1ab
+   1cc90:	a9400c22 	ldp	x2, x3, [x1]
+   1cc94:	a9000c02 	stp	x2, x3, [x0]
+   1cc98:	d65f03c0 	ret
+
+000000000001cc9c <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base>:
+   1cc9c:	a9ab7bfd 	stp	x29, x30, [sp, #-336]!
+   1cca0:	910003fd 	mov	x29, sp
+   1cca4:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1cca8:	900000f5 	adrp	x21, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1ccac:	f947b2a1 	ldr	x1, [x21, #3936]
+   1ccb0:	a90153f3 	stp	x19, x20, [sp, #16]
+   1ccb4:	aa0003f3 	mov	x19, x0
+   1ccb8:	f9400022 	ldr	x2, [x1]
+   1ccbc:	f900a7e2 	str	x2, [sp, #328]
+   1ccc0:	d2800002 	mov	x2, #0x0                   	// #0
+   1ccc4:	a90363f7 	stp	x23, x24, [sp, #48]
+   1ccc8:	91077017 	add	x23, x0, #0x1dc
+   1cccc:	f9400001 	ldr	x1, [x0]
+   1ccd0:	a9046bf9 	stp	x25, x26, [sp, #64]
+   1ccd4:	910163f8 	add	x24, sp, #0x58
+   1ccd8:	f9401021 	ldr	x1, [x1, #32]
+   1ccdc:	d63f0020 	blr	x1
+   1cce0:	2a0003e2 	mov	w2, w0
+   1cce4:	52800221 	mov	w1, #0x11                  	// #17
+   1cce8:	528001a0 	mov	w0, #0xd                   	// #13
+   1ccec:	97fff858 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1ccf0:	91073261 	add	x1, x19, #0x1cc
+   1ccf4:	aa1303e0 	mov	x0, x19
+   1ccf8:	97ffc54e 	bl	e230 <_ZN17PtptConnMgrThread20setPairingDeviceGuidEPKh@plt>
+   1ccfc:	b9404676 	ldr	w22, [x19, #68]
+   1cd00:	d2801e02 	mov	x2, #0xf0                  	// #240
+   1cd04:	52800001 	mov	w1, #0x0                   	// #0
+   1cd08:	aa1803e0 	mov	x0, x24
+   1cd0c:	510072d6 	sub	w22, w22, #0x1c
+   1cd10:	97ffc494 	bl	df60 <memset@plt>
+   1cd14:	2a1603e4 	mov	w4, w22
+   1cd18:	aa1703e3 	mov	x3, x23
+   1cd1c:	aa1803e1 	mov	x1, x24
+   1cd20:	aa1303e0 	mov	x0, x19
+   1cd24:	52801e02 	mov	w2, #0xf0                  	// #240
+   1cd28:	97ffc722 	bl	e9b0 <_ZN17PtptConnMgrThread18convertUtf16ToUtf8EPhjPtj@plt>
+   1cd2c:	340001a0 	cbz	w0, 1cd60 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0xc4>
+   1cd30:	8b36c2f7 	add	x23, x23, w22, sxtw
+   1cd34:	52806162 	mov	w2, #0x30b                 	// #779
+   1cd38:	52800201 	mov	w1, #0x10                  	// #16
+   1cd3c:	52800040 	mov	w0, #0x2                   	// #2
+   1cd40:	97fff843 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1cd44:	385fe2e2 	ldurb	w2, [x23, #-2]
+   1cd48:	2a1603e1 	mov	w1, w22
+   1cd4c:	385ff2e0 	ldurb	w0, [x23, #-1]
+   1cd50:	2a022002 	orr	w2, w0, w2, lsl #8
+   1cd54:	52800060 	mov	w0, #0x3                   	// #3
+   1cd58:	97fff83d 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1cd5c:	1400000f 	b	1cd98 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0xfc>
+   1cd60:	f9401660 	ldr	x0, [x19, #40]
+   1cd64:	b941da74 	ldr	w20, [x19, #472]
+   1cd68:	2a1403e1 	mov	w1, w20
+   1cd6c:	97ffc5c1 	bl	e470 <_ZN19PtptSocketContainer19SetConnectionNumberEj@plt>
+   1cd70:	f9402e60 	ldr	x0, [x19, #88]
+   1cd74:	2a1403e1 	mov	w1, w20
+   1cd78:	97ffc5be 	bl	e470 <_ZN19PtptSocketContainer19SetConnectionNumberEj@plt>
+   1cd7c:	aa1303e0 	mov	x0, x19
+   1cd80:	97ffc570 	bl	e340 <_ZN17PtptConnMgrThread17isConnectionLimitEv@plt>
+   1cd84:	72001c1f 	tst	w0, #0xff
+   1cd88:	540000c0 	b.eq	1cda0 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x104>  // b.none
+   1cd8c:	aa1303e0 	mov	x0, x19
+   1cd90:	52800041 	mov	w1, #0x2                   	// #2
+   1cd94:	97ffc43f 	bl	de90 <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@plt>
+   1cd98:	12800094 	mov	w20, #0xfffffffb            	// #-5
+   1cd9c:	1400000a 	b	1cdc4 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x128>
+   1cda0:	aa1303e0 	mov	x0, x19
+   1cda4:	97ffc6fb 	bl	e990 <_ZN17PtptConnMgrThread18isPairingNecessaryEv@plt>
+   1cda8:	72001c1f 	tst	w0, #0xff
+   1cdac:	540001a1 	b.ne	1cde0 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x144>  // b.any
+   1cdb0:	aa1303e0 	mov	x0, x19
+   1cdb4:	52800001 	mov	w1, #0x0                   	// #0
+   1cdb8:	97ffc436 	bl	de90 <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@plt>
+   1cdbc:	7100001f 	cmp	w0, #0x0
+   1cdc0:	1a9fd014 	csel	w20, w0, wzr, le
+   1cdc4:	f947b2b5 	ldr	x21, [x21, #3936]
+   1cdc8:	f940a7e0 	ldr	x0, [sp, #328]
+   1cdcc:	f94002a1 	ldr	x1, [x21]
+   1cdd0:	eb010000 	subs	x0, x0, x1
+   1cdd4:	d2800001 	mov	x1, #0x0                   	// #0
+   1cdd8:	54000f60 	b.eq	1cfc4 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x328>  // b.none
+   1cddc:	97ffc3c9 	bl	dd00 <__stack_chk_fail@plt>
+   1cde0:	9106ae7a 	add	x26, x19, #0x1ab
+   1cde4:	aa1303e0 	mov	x0, x19
+   1cde8:	97ffc452 	bl	df30 <_ZN17PtptConnMgrThread15isPairingModeOnEv@plt>
+   1cdec:	72001c1f 	tst	w0, #0xff
+   1cdf0:	aa1303e0 	mov	x0, x19
+   1cdf4:	a9400b41 	ldp	x1, x2, [x26]
+   1cdf8:	54000241 	b.ne	1ce40 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x1a4>  // b.any
+   1cdfc:	97ffc441 	bl	df00 <_ZN17PtptConnMgrThread21isAlreadyPairedDeviceE9PTPT_GUID@plt>
+   1ce00:	72001c1f 	tst	w0, #0xff
+   1ce04:	54fffd61 	b.ne	1cdb0 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x114>  // b.any
+   1ce08:	aa1303e0 	mov	x0, x19
+   1ce0c:	52800021 	mov	w1, #0x1                   	// #1
+   1ce10:	97ffc420 	bl	de90 <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@plt>
+   1ce14:	2a0003f3 	mov	w19, w0
+   1ce18:	52806542 	mov	w2, #0x32a                 	// #810
+   1ce1c:	8b36c2f6 	add	x22, x23, w22, sxtw
+   1ce20:	52800201 	mov	w1, #0x10                  	// #16
+   1ce24:	52800040 	mov	w0, #0x2                   	// #2
+   1ce28:	97fff809 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1ce2c:	2a1303e1 	mov	w1, w19
+   1ce30:	385fe2c2 	ldurb	w2, [x22, #-2]
+   1ce34:	385ff2c0 	ldurb	w0, [x22, #-1]
+   1ce38:	2a022002 	orr	w2, w0, w2, lsl #8
+   1ce3c:	17ffffc6 	b	1cd54 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0xb8>
+   1ce40:	97ffc430 	bl	df00 <_ZN17PtptConnMgrThread21isAlreadyPairedDeviceE9PTPT_GUID@plt>
+   1ce44:	72001c1f 	tst	w0, #0xff
+   1ce48:	54000180 	b.eq	1ce78 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x1dc>  // b.none
+   1ce4c:	aa1303e0 	mov	x0, x19
+   1ce50:	52800001 	mov	w1, #0x0                   	// #0
+   1ce54:	97ffc40f 	bl	de90 <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@plt>
+   1ce58:	2a0003f4 	mov	w20, w0
+   1ce5c:	37fffb40 	tbnz	w0, #31, 1cdc4 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x128>
+   1ce60:	aa1803e2 	mov	x2, x24
+   1ce64:	52800041 	mov	w1, #0x2                   	// #2
+   1ce68:	aa1303e0 	mov	x0, x19
+   1ce6c:	97ffc3a9 	bl	dd10 <_ZN17PtptConnMgrThread17sendPairingResultEhPh@plt>
+   1ce70:	52800014 	mov	w20, #0x0                   	// #0
+   1ce74:	17ffffd4 	b	1cdc4 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x128>
+   1ce78:	910153e2 	add	x2, sp, #0x54
+   1ce7c:	aa1803e1 	mov	x1, x24
+   1ce80:	aa1303e0 	mov	x0, x19
+   1ce84:	52800039 	mov	w25, #0x1                   	// #1
+   1ce88:	b90057f9 	str	w25, [sp, #84]
+   1ce8c:	97ffc301 	bl	da90 <_ZN17PtptConnMgrThread19waitPairingResponseEPhP21PTPT_PAIRING_RESPONSE@plt>
+   1ce90:	2a0003f4 	mov	w20, w0
+   1ce94:	36f80280 	tbz	w0, #31, 1cee4 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x248>
+   1ce98:	2a1903e1 	mov	w1, w25
+   1ce9c:	aa1303e0 	mov	x0, x19
+   1cea0:	97ffc3fc 	bl	de90 <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@plt>
+   1cea4:	aa1803e2 	mov	x2, x24
+   1cea8:	2a1903e1 	mov	w1, w25
+   1ceac:	aa1303e0 	mov	x0, x19
+   1ceb0:	97ffc398 	bl	dd10 <_ZN17PtptConnMgrThread17sendPairingResultEhPh@plt>
+   1ceb4:	528067c2 	mov	w2, #0x33e                 	// #830
+   1ceb8:	8b36c2f6 	add	x22, x23, w22, sxtw
+   1cebc:	52800201 	mov	w1, #0x10                  	// #16
+   1cec0:	52800040 	mov	w0, #0x2                   	// #2
+   1cec4:	97fff7e2 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1cec8:	2a1403e1 	mov	w1, w20
+   1cecc:	385ff2c0 	ldurb	w0, [x22, #-1]
+   1ced0:	385fe2c2 	ldurb	w2, [x22, #-2]
+   1ced4:	2a022002 	orr	w2, w0, w2, lsl #8
+   1ced8:	52800060 	mov	w0, #0x3                   	// #3
+   1cedc:	97fff7dc 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1cee0:	17ffffb9 	b	1cdc4 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x128>
+   1cee4:	b94057f4 	ldr	w20, [sp, #84]
+   1cee8:	35000374 	cbnz	w20, 1cf54 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x2b8>
+   1ceec:	aa1303e0 	mov	x0, x19
+   1cef0:	52800001 	mov	w1, #0x0                   	// #0
+   1cef4:	97ffc3e7 	bl	de90 <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@plt>
+   1cef8:	2a0003f4 	mov	w20, w0
+   1cefc:	36f800e0 	tbz	w0, #31, 1cf18 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x27c>
+   1cf00:	aa1803e2 	mov	x2, x24
+   1cf04:	2a1903e1 	mov	w1, w25
+   1cf08:	aa1303e0 	mov	x0, x19
+   1cf0c:	97ffc381 	bl	dd10 <_ZN17PtptConnMgrThread17sendPairingResultEhPh@plt>
+   1cf10:	52806902 	mov	w2, #0x348                 	// #840
+   1cf14:	17ffffe9 	b	1ceb8 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x21c>
+   1cf18:	3946aa60 	ldrb	w0, [x19, #426]
+   1cf1c:	a9400f42 	ldp	x2, x3, [x26]
+   1cf20:	8b001260 	add	x0, x19, x0, lsl #4
+   1cf24:	9101a800 	add	x0, x0, #0x6a
+   1cf28:	a9000c02 	stp	x2, x3, [x0]
+   1cf2c:	52800282 	mov	w2, #0x14                  	// #20
+   1cf30:	3946aa60 	ldrb	w0, [x19, #426]
+   1cf34:	11000400 	add	w0, w0, #0x1
+   1cf38:	12001c00 	and	w0, w0, #0xff
+   1cf3c:	1ac20801 	udiv	w1, w0, w2
+   1cf40:	1b028020 	msub	w0, w1, w2, w0
+   1cf44:	aa1803e2 	mov	x2, x24
+   1cf48:	52800001 	mov	w1, #0x0                   	// #0
+   1cf4c:	3906aa60 	strb	w0, [x19, #426]
+   1cf50:	17ffffc6 	b	1ce68 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x1cc>
+   1cf54:	7100069f 	cmp	w20, #0x1
+   1cf58:	540000e1 	b.ne	1cf74 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x2d8>  // b.any
+   1cf5c:	aa1303e0 	mov	x0, x19
+   1cf60:	2a1403e1 	mov	w1, w20
+   1cf64:	97ffc3cb 	bl	de90 <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@plt>
+   1cf68:	2a0003f3 	mov	w19, w0
+   1cf6c:	52806ae2 	mov	w2, #0x357                 	// #855
+   1cf70:	17ffffab 	b	1ce1c <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x180>
+   1cf74:	71000a9f 	cmp	w20, #0x2
+   1cf78:	54fff7c1 	b.ne	1ce70 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0x1d4>  // b.any
+   1cf7c:	2a1903e1 	mov	w1, w25
+   1cf80:	8b36c2f6 	add	x22, x23, w22, sxtw
+   1cf84:	aa1303e0 	mov	x0, x19
+   1cf88:	97ffc3c2 	bl	de90 <_ZN17PtptConnMgrThread33sendResponseForInitCommandRequestEj@plt>
+   1cf8c:	aa1803e2 	mov	x2, x24
+   1cf90:	2a0003fa 	mov	w26, w0
+   1cf94:	2a1903e1 	mov	w1, w25
+   1cf98:	aa1303e0 	mov	x0, x19
+   1cf9c:	97ffc35d 	bl	dd10 <_ZN17PtptConnMgrThread17sendPairingResultEhPh@plt>
+   1cfa0:	2a1403e0 	mov	w0, w20
+   1cfa4:	52806c02 	mov	w2, #0x360                 	// #864
+   1cfa8:	52800201 	mov	w1, #0x10                  	// #16
+   1cfac:	97fff7a8 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1cfb0:	385fe2c2 	ldurb	w2, [x22, #-2]
+   1cfb4:	2a1a03e1 	mov	w1, w26
+   1cfb8:	385ff2c0 	ldurb	w0, [x22, #-1]
+   1cfbc:	2a022002 	orr	w2, w0, w2, lsl #8
+   1cfc0:	17ffff65 	b	1cd54 <_ZN17PtptConnMgrThread21respondInitCommandAckEv@@Base+0xb8>
+   1cfc4:	2a1403e0 	mov	w0, w20
+   1cfc8:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1cfcc:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1cfd0:	a94363f7 	ldp	x23, x24, [sp, #48]
+   1cfd4:	a9446bf9 	ldp	x25, x26, [sp, #64]
+   1cfd8:	a8d57bfd 	ldp	x29, x30, [sp], #336
+   1cfdc:	d65f03c0 	ret
+
+000000000001cfe0 <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@@Base>:
+   1cfe0:	a9b67bfd 	stp	x29, x30, [sp, #-160]!
+   1cfe4:	910003fd 	mov	x29, sp
+   1cfe8:	a90153f3 	stp	x19, x20, [sp, #16]
+   1cfec:	aa0003f3 	mov	x19, x0
+   1cff0:	900000e0 	adrp	x0, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1cff4:	aa0203f4 	mov	x20, x2
+   1cff8:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1cffc:	aa0303f6 	mov	x22, x3
+   1d000:	f947b002 	ldr	x2, [x0, #3936]
+   1d004:	a90363f7 	stp	x23, x24, [sp, #48]
+   1d008:	aa0003f8 	mov	x24, x0
+   1d00c:	f9400043 	ldr	x3, [x2]
+   1d010:	f9004fe3 	str	x3, [sp, #152]
+   1d014:	d2800003 	mov	x3, #0x0                   	// #0
+   1d018:	a900067f 	stp	xzr, x1, [x19]
+   1d01c:	f90023f9 	str	x25, [sp, #64]
+   1d020:	b5000194 	cbnz	x20, 1d050 <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@@Base+0x70>
+   1d024:	5280fe82 	mov	w2, #0x7f4                 	// #2036
+   1d028:	52800201 	mov	w1, #0x10                  	// #16
+   1d02c:	52800040 	mov	w0, #0x2                   	// #2
+   1d030:	97fff787 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d034:	f947b300 	ldr	x0, [x24, #3936]
+   1d038:	f9404fe1 	ldr	x1, [sp, #152]
+   1d03c:	f9400002 	ldr	x2, [x0]
+   1d040:	eb020021 	subs	x1, x1, x2
+   1d044:	d2800002 	mov	x2, #0x0                   	// #0
+   1d048:	54000780 	b.eq	1d138 <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@@Base+0x158>  // b.none
+   1d04c:	97ffc32d 	bl	dd00 <__stack_chk_fail@plt>
+   1d050:	52800700 	mov	w0, #0x38                  	// #56
+   1d054:	a9067fff 	stp	xzr, xzr, [sp, #96]
+   1d058:	910183f9 	add	x25, sp, #0x60
+   1d05c:	b90063e0 	str	w0, [sp, #96]
+   1d060:	52800800 	mov	w0, #0x40                  	// #64
+   1d064:	aa1903e1 	mov	x1, x25
+   1d068:	72a01220 	movk	w0, #0x91, lsl #16
+   1d06c:	a9077fff 	stp	xzr, xzr, [sp, #112]
+   1d070:	a9087fff 	stp	xzr, xzr, [sp, #128]
+   1d074:	f9004bff 	str	xzr, [sp, #144]
+   1d078:	97ffc2e6 	bl	dc10 <osal_snd_sync_direct@plt>
+   1d07c:	35000040 	cbnz	w0, 1d084 <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@@Base+0xa4>
+   1d080:	b94077e0 	ldr	w0, [sp, #116]
+   1d084:	b94083f7 	ldr	w23, [sp, #128]
+   1d088:	f9403ff5 	ldr	x21, [sp, #120]
+   1d08c:	35fffcc0 	cbnz	w0, 1d024 <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@@Base+0x44>
+   1d090:	b0ffffe2 	adrp	x2, 1a000 <_ZN19PtptCallBackWrapper19UnregistTransportCbEv@@Base+0x38>
+   1d094:	910163e1 	add	x1, sp, #0x58
+   1d098:	912fb042 	add	x2, x2, #0xbec
+   1d09c:	2a1703e0 	mov	w0, w23
+   1d0a0:	d2800003 	mov	x3, #0x0                   	// #0
+   1d0a4:	97ffc87b 	bl	f290 <osal_reg_msg_queue_cb@plt>
+   1d0a8:	35000280 	cbnz	w0, 1d0f8 <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@@Base+0x118>
+   1d0ac:	52800700 	mov	w0, #0x38                  	// #56
+   1d0b0:	a9067fff 	stp	xzr, xzr, [sp, #96]
+   1d0b4:	aa1903e1 	mov	x1, x25
+   1d0b8:	b90063e0 	str	w0, [sp, #96]
+   1d0bc:	52800020 	mov	w0, #0x1                   	// #1
+   1d0c0:	a90757ff 	stp	xzr, x21, [sp, #112]
+   1d0c4:	b90073e0 	str	w0, [sp, #112]
+   1d0c8:	f9402fe0 	ldr	x0, [sp, #88]
+   1d0cc:	f9004be0 	str	x0, [sp, #144]
+   1d0d0:	52800800 	mov	w0, #0x40                  	// #64
+   1d0d4:	a9085bf4 	stp	x20, x22, [sp, #128]
+   1d0d8:	72a01220 	movk	w0, #0x91, lsl #16
+   1d0dc:	97ffc2cd 	bl	dc10 <osal_snd_sync_direct@plt>
+   1d0e0:	35000060 	cbnz	w0, 1d0ec <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@@Base+0x10c>
+   1d0e4:	b94077e0 	ldr	w0, [sp, #116]
+   1d0e8:	34000240 	cbz	w0, 1d130 <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@@Base+0x150>
+   1d0ec:	f9402fe1 	ldr	x1, [sp, #88]
+   1d0f0:	2a1703e0 	mov	w0, w23
+   1d0f4:	97ffc617 	bl	e950 <osal_unreg_msg_queue_cb@plt>
+   1d0f8:	52800700 	mov	w0, #0x38                  	// #56
+   1d0fc:	a9067fff 	stp	xzr, xzr, [sp, #96]
+   1d100:	aa1903e1 	mov	x1, x25
+   1d104:	b90063e0 	str	w0, [sp, #96]
+   1d108:	528000a0 	mov	w0, #0x5                   	// #5
+   1d10c:	a9077fff 	stp	xzr, xzr, [sp, #112]
+   1d110:	b90073e0 	str	w0, [sp, #112]
+   1d114:	52800800 	mov	w0, #0x40                  	// #64
+   1d118:	72a01220 	movk	w0, #0x91, lsl #16
+   1d11c:	f9003ff5 	str	x21, [sp, #120]
+   1d120:	a9087fff 	stp	xzr, xzr, [sp, #128]
+   1d124:	f9004bff 	str	xzr, [sp, #144]
+   1d128:	97ffc2ba 	bl	dc10 <osal_snd_sync_direct@plt>
+   1d12c:	17ffffbe 	b	1d024 <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@@Base+0x44>
+   1d130:	f9000275 	str	x21, [x19]
+   1d134:	17ffffc0 	b	1d034 <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@@Base+0x54>
+   1d138:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1d13c:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1d140:	a94363f7 	ldp	x23, x24, [sp, #48]
+   1d144:	f94023f9 	ldr	x25, [sp, #64]
+   1d148:	a8ca7bfd 	ldp	x29, x30, [sp], #160
+   1d14c:	d65f03c0 	ret
+
+000000000001d150 <_ZN17PtptConnMgrThread11StartThreadEv@@Base>:
+   1d150:	a9ba7bfd 	stp	x29, x30, [sp, #-96]!
+   1d154:	910003fd 	mov	x29, sp
+   1d158:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1d15c:	f00000d6 	adrp	x22, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1d160:	a90153f3 	stp	x19, x20, [sp, #16]
+   1d164:	aa0003f3 	mov	x19, x0
+   1d168:	f947b2c0 	ldr	x0, [x22, #3936]
+   1d16c:	f9400001 	ldr	x1, [x0]
+   1d170:	f9002fe1 	str	x1, [sp, #88]
+   1d174:	d2800001 	mov	x1, #0x0                   	// #0
+   1d178:	f9401660 	ldr	x0, [x19, #40]
+   1d17c:	97ffc715 	bl	edd0 <_ZN19PtptSocketContainer15GetTimeoutValueENS_14timeout_type_tE@plt>
+   1d180:	2a0003f5 	mov	w21, w0
+   1d184:	d2800200 	mov	x0, #0x10                  	// #16
+   1d188:	97ffc4fe 	bl	e580 <_Znwm@plt>
+   1d18c:	f00000c2 	adrp	x2, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1d190:	52807d01 	mov	w1, #0x3e8                 	// #1000
+   1d194:	aa0003f4 	mov	x20, x0
+   1d198:	aa1303e3 	mov	x3, x19
+   1d19c:	f947e842 	ldr	x2, [x2, #4048]
+   1d1a0:	9b217ea1 	smull	x1, w21, w1
+   1d1a4:	97ffc613 	bl	e9f0 <_ZN17PtptConnMgrThread6UtimerC1EmPFvPPvS1_ES1_@plt>
+   1d1a8:	f9011a74 	str	x20, [x19, #560]
+   1d1ac:	9106f260 	add	x0, x19, #0x1bc
+   1d1b0:	97ffc284 	bl	dbc0 <pipe@plt>
+   1d1b4:	340000a0 	cbz	w0, 1d1c8 <_ZN17PtptConnMgrThread11StartThreadEv@@Base+0x78>
+   1d1b8:	528019c2 	mov	w2, #0xce                  	// #206
+   1d1bc:	52800201 	mov	w1, #0x10                  	// #16
+   1d1c0:	52800040 	mov	w0, #0x2                   	// #2
+   1d1c4:	97fff722 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d1c8:	b0000021 	adrp	x1, 22000 <_ZN17PtptThreadControl10ProcOpenIfEPcjbj@@Base+0x150>
+   1d1cc:	91208021 	add	x1, x1, #0x820
+   1d1d0:	f9001be1 	str	x1, [sp, #48]
+   1d1d4:	f00000c1 	adrp	x1, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1d1d8:	52800080 	mov	w0, #0x4                   	// #4
+   1d1dc:	b9003be0 	str	w0, [sp, #56]
+   1d1e0:	f947d821 	ldr	x1, [x1, #4016]
+   1d1e4:	9100c3e0 	add	x0, sp, #0x30
+   1d1e8:	f90023e1 	str	x1, [sp, #64]
+   1d1ec:	91002261 	add	x1, x19, #0x8
+   1d1f0:	f90027f3 	str	x19, [sp, #72]
+   1d1f4:	b90057ff 	str	wzr, [sp, #84]
+   1d1f8:	97ffc2a2 	bl	dc80 <osal_create_waitable_thread@plt>
+   1d1fc:	36f800a0 	tbz	w0, #31, 1d210 <_ZN17PtptConnMgrThread11StartThreadEv@@Base+0xc0>
+   1d200:	52801b82 	mov	w2, #0xdc                  	// #220
+   1d204:	52800201 	mov	w1, #0x10                  	// #16
+   1d208:	52800040 	mov	w0, #0x2                   	// #2
+   1d20c:	97fff710 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d210:	f947b2c0 	ldr	x0, [x22, #3936]
+   1d214:	f9402fe1 	ldr	x1, [sp, #88]
+   1d218:	f9400002 	ldr	x2, [x0]
+   1d21c:	eb020021 	subs	x1, x1, x2
+   1d220:	d2800002 	mov	x2, #0x0                   	// #0
+   1d224:	54000100 	b.eq	1d244 <_ZN17PtptConnMgrThread11StartThreadEv@@Base+0xf4>  // b.none
+   1d228:	97ffc2b6 	bl	dd00 <__stack_chk_fail@plt>
+   1d22c:	d2800201 	mov	x1, #0x10                  	// #16
+   1d230:	aa0003f3 	mov	x19, x0
+   1d234:	aa1403e0 	mov	x0, x20
+   1d238:	97ffc4ea 	bl	e5e0 <_ZdlPvm@plt>
+   1d23c:	aa1303e0 	mov	x0, x19
+   1d240:	97ffc764 	bl	efd0 <_Unwind_Resume@plt>
+   1d244:	52800000 	mov	w0, #0x0                   	// #0
+   1d248:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1d24c:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1d250:	a8c67bfd 	ldp	x29, x30, [sp], #96
+   1d254:	d65f03c0 	ret
+
+000000000001d258 <_ZN17PtptConnMgrThreadC1EPcjP19PtptCallBackWrapperP12PtptPipeAcsrN14PtptThreadBase11osal_qids_tEjb@@Base>:
+   1d258:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1d25c:	910003fd 	mov	x29, sp
+   1d260:	a90153f3 	stp	x19, x20, [sp, #16]
+   1d264:	aa0003f3 	mov	x19, x0
+   1d268:	aa0103f4 	mov	x20, x1
+   1d26c:	2a0703e1 	mov	w1, w7
+   1d270:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1d274:	2a0203f6 	mov	w22, w2
+   1d278:	a90363f7 	stp	x23, x24, [sp, #48]
+   1d27c:	aa0503f8 	mov	x24, x5
+   1d280:	aa0603f7 	mov	x23, x6
+   1d284:	a9046bf9 	stp	x25, x26, [sp, #64]
+   1d288:	aa0303fa 	mov	x26, x3
+   1d28c:	aa0403f9 	mov	x25, x4
+   1d290:	97ffc394 	bl	e0e0 <_ZN14PtptThreadBaseC2Ej@plt>
+   1d294:	a905fe7f 	stp	xzr, xzr, [x19, #88]
+   1d298:	f00000c0 	adrp	x0, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1d29c:	52800001 	mov	w1, #0x0                   	// #0
+   1d2a0:	d2802822 	mov	x2, #0x141                 	// #321
+   1d2a4:	f947ac00 	ldr	x0, [x0, #3928]
+   1d2a8:	91004000 	add	x0, x0, #0x10
+   1d2ac:	f9000260 	str	x0, [x19]
+   1d2b0:	394143e0 	ldrb	w0, [sp, #80]
+   1d2b4:	3901a260 	strb	w0, [x19, #104]
+   1d2b8:	9101aa60 	add	x0, x19, #0x6a
+   1d2bc:	97ffc329 	bl	df60 <memset@plt>
+   1d2c0:	9106ae61 	add	x1, x19, #0x1ab
+   1d2c4:	91080260 	add	x0, x19, #0x200
+   1d2c8:	a9007c3f 	stp	xzr, xzr, [x1]
+   1d2cc:	92800001 	mov	x1, #0xffffffffffffffff    	// #-1
+   1d2d0:	f81bc01f 	stur	xzr, [x0, #-68]
+   1d2d4:	f81c4001 	stur	x1, [x0, #-60]
+   1d2d8:	91073260 	add	x0, x19, #0x1cc
+   1d2dc:	9108c261 	add	x1, x19, #0x230
+   1d2e0:	3800141f 	strb	wzr, [x0], #1
+   1d2e4:	eb01001f 	cmp	x0, x1
+   1d2e8:	54ffffc1 	b.ne	1d2e0 <_ZN17PtptConnMgrThreadC1EPcjP19PtptCallBackWrapperP12PtptPipeAcsrN14PtptThreadBase11osal_qids_tEjb@@Base+0x88>  // b.any
+   1d2ec:	f9011a7f 	str	xzr, [x19, #560]
+   1d2f0:	d2800880 	mov	x0, #0x44                  	// #68
+   1d2f4:	97ffc4a3 	bl	e580 <_Znwm@plt>
+   1d2f8:	aa0003f5 	mov	x21, x0
+   1d2fc:	2a1603e2 	mov	w2, w22
+   1d300:	aa1403e1 	mov	x1, x20
+   1d304:	97ffc6ab 	bl	edb0 <_ZN19PtptSocketContainerC1EPcj@plt>
+   1d308:	f9001675 	str	x21, [x19, #40]
+   1d30c:	aa1503e0 	mov	x0, x21
+   1d310:	97ffc360 	bl	e090 <_ZN19PtptSocketContainer10InitializeEv@plt>
+   1d314:	d2800880 	mov	x0, #0x44                  	// #68
+   1d318:	97ffc49a 	bl	e580 <_Znwm@plt>
+   1d31c:	aa0003f5 	mov	x21, x0
+   1d320:	2a1603e2 	mov	w2, w22
+   1d324:	aa1403e1 	mov	x1, x20
+   1d328:	97ffc6a2 	bl	edb0 <_ZN19PtptSocketContainerC1EPcj@plt>
+   1d32c:	b9404262 	ldr	w2, [x19, #64]
+   1d330:	52800021 	mov	w1, #0x1                   	// #1
+   1d334:	a9015e78 	stp	x24, x23, [x19, #16]
+   1d338:	528001a0 	mov	w0, #0xd                   	// #13
+   1d33c:	a903667a 	stp	x26, x25, [x19, #48]
+   1d340:	f9002e75 	str	x21, [x19, #88]
+   1d344:	3901a67f 	strb	wzr, [x19, #105]
+   1d348:	97fff6c1 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d34c:	aa1303e0 	mov	x0, x19
+   1d350:	97ffc4b0 	bl	e610 <_ZN17PtptConnMgrThread24initPairedDeviceGuidListEv@plt>
+   1d354:	aa1303e0 	mov	x0, x19
+   1d358:	97ffc74e 	bl	f090 <_ZN17PtptConnMgrThread11StartThreadEv@plt>
+   1d35c:	1400000c 	b	1d38c <_ZN17PtptConnMgrThreadC1EPcjP19PtptCallBackWrapperP12PtptPipeAcsrN14PtptThreadBase11osal_qids_tEjb@@Base+0x134>
+   1d360:	aa0003f4 	mov	x20, x0
+   1d364:	d2800881 	mov	x1, #0x44                  	// #68
+   1d368:	aa1503e0 	mov	x0, x21
+   1d36c:	97ffc49d 	bl	e5e0 <_ZdlPvm@plt>
+   1d370:	aa1303e0 	mov	x0, x19
+   1d374:	97ffc557 	bl	e8d0 <_ZN14PtptThreadBaseD2Ev@plt>
+   1d378:	aa1403e0 	mov	x0, x20
+   1d37c:	97ffc715 	bl	efd0 <_Unwind_Resume@plt>
+   1d380:	17fffff8 	b	1d360 <_ZN17PtptConnMgrThreadC1EPcjP19PtptCallBackWrapperP12PtptPipeAcsrN14PtptThreadBase11osal_qids_tEjb@@Base+0x108>
+   1d384:	aa0003f4 	mov	x20, x0
+   1d388:	17fffffa 	b	1d370 <_ZN17PtptConnMgrThreadC1EPcjP19PtptCallBackWrapperP12PtptPipeAcsrN14PtptThreadBase11osal_qids_tEjb@@Base+0x118>
+   1d38c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1d390:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1d394:	a94363f7 	ldp	x23, x24, [sp, #48]
+   1d398:	a9446bf9 	ldp	x25, x26, [sp, #64]
+   1d39c:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1d3a0:	d65f03c0 	ret
+
+000000000001d3a4 <_ZN17PtptConnMgrThread6UtimerD1Ev@@Base>:
+   1d3a4:	a9b97bfd 	stp	x29, x30, [sp, #-112]!
+   1d3a8:	910003fd 	mov	x29, sp
+   1d3ac:	a90153f3 	stp	x19, x20, [sp, #16]
+   1d3b0:	aa0003f3 	mov	x19, x0
+   1d3b4:	f00000c0 	adrp	x0, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1d3b8:	f947b001 	ldr	x1, [x0, #3936]
+   1d3bc:	f9400022 	ldr	x2, [x1]
+   1d3c0:	f90037e2 	str	x2, [sp, #104]
+   1d3c4:	d2800002 	mov	x2, #0x0                   	// #0
+   1d3c8:	f9400261 	ldr	x1, [x19]
+   1d3cc:	f90013f5 	str	x21, [sp, #32]
+   1d3d0:	aa0003f5 	mov	x21, x0
+   1d3d4:	b4000581 	cbz	x1, 1d484 <_ZN17PtptConnMgrThread6UtimerD1Ev@@Base+0xe0>
+   1d3d8:	52800700 	mov	w0, #0x38                  	// #56
+   1d3dc:	a9037fff 	stp	xzr, xzr, [sp, #48]
+   1d3e0:	9100c3f4 	add	x20, sp, #0x30
+   1d3e4:	b90033e0 	str	w0, [sp, #48]
+   1d3e8:	52800080 	mov	w0, #0x4                   	// #4
+   1d3ec:	a9047fff 	stp	xzr, xzr, [sp, #64]
+   1d3f0:	b90043e0 	str	w0, [sp, #64]
+   1d3f4:	52800800 	mov	w0, #0x40                  	// #64
+   1d3f8:	72a01220 	movk	w0, #0x91, lsl #16
+   1d3fc:	f90027e1 	str	x1, [sp, #72]
+   1d400:	aa1403e1 	mov	x1, x20
+   1d404:	a9057fff 	stp	xzr, xzr, [sp, #80]
+   1d408:	f90033ff 	str	xzr, [sp, #96]
+   1d40c:	97ffc201 	bl	dc10 <osal_snd_sync_direct@plt>
+   1d410:	2a0003e2 	mov	w2, w0
+   1d414:	35000040 	cbnz	w0, 1d41c <_ZN17PtptConnMgrThread6UtimerD1Ev@@Base+0x78>
+   1d418:	b94047e2 	ldr	w2, [sp, #68]
+   1d41c:	b94053e0 	ldr	w0, [sp, #80]
+   1d420:	f9402fe1 	ldr	x1, [sp, #88]
+   1d424:	35000282 	cbnz	w2, 1d474 <_ZN17PtptConnMgrThread6UtimerD1Ev@@Base+0xd0>
+   1d428:	97ffc54a 	bl	e950 <osal_unreg_msg_queue_cb@plt>
+   1d42c:	35000240 	cbnz	w0, 1d474 <_ZN17PtptConnMgrThread6UtimerD1Ev@@Base+0xd0>
+   1d430:	52800700 	mov	w0, #0x38                  	// #56
+   1d434:	a9037fff 	stp	xzr, xzr, [sp, #48]
+   1d438:	aa1403e1 	mov	x1, x20
+   1d43c:	b90033e0 	str	w0, [sp, #48]
+   1d440:	528000a0 	mov	w0, #0x5                   	// #5
+   1d444:	a9047fff 	stp	xzr, xzr, [sp, #64]
+   1d448:	b90043e0 	str	w0, [sp, #64]
+   1d44c:	f9400260 	ldr	x0, [x19]
+   1d450:	f90027e0 	str	x0, [sp, #72]
+   1d454:	52800800 	mov	w0, #0x40                  	// #64
+   1d458:	a9057fff 	stp	xzr, xzr, [sp, #80]
+   1d45c:	72a01220 	movk	w0, #0x91, lsl #16
+   1d460:	f90033ff 	str	xzr, [sp, #96]
+   1d464:	97ffc1eb 	bl	dc10 <osal_snd_sync_direct@plt>
+   1d468:	35000060 	cbnz	w0, 1d474 <_ZN17PtptConnMgrThread6UtimerD1Ev@@Base+0xd0>
+   1d46c:	b94047e0 	ldr	w0, [sp, #68]
+   1d470:	340000a0 	cbz	w0, 1d484 <_ZN17PtptConnMgrThread6UtimerD1Ev@@Base+0xe0>
+   1d474:	528100c2 	mov	w2, #0x806                 	// #2054
+   1d478:	52800201 	mov	w1, #0x10                  	// #16
+   1d47c:	52800040 	mov	w0, #0x2                   	// #2
+   1d480:	97fff673 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d484:	f947b2a0 	ldr	x0, [x21, #3936]
+   1d488:	f94037e1 	ldr	x1, [sp, #104]
+   1d48c:	f9400002 	ldr	x2, [x0]
+   1d490:	eb020021 	subs	x1, x1, x2
+   1d494:	d2800002 	mov	x2, #0x0                   	// #0
+   1d498:	54000040 	b.eq	1d4a0 <_ZN17PtptConnMgrThread6UtimerD1Ev@@Base+0xfc>  // b.none
+   1d49c:	97ffc219 	bl	dd00 <__stack_chk_fail@plt>
+   1d4a0:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1d4a4:	f94013f5 	ldr	x21, [sp, #32]
+   1d4a8:	a8c77bfd 	ldp	x29, x30, [sp], #112
+   1d4ac:	d65f03c0 	ret
+
+000000000001d4b0 <_ZN17PtptConnMgrThread10StopThreadEv@@Base>:
+   1d4b0:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1d4b4:	910003fd 	mov	x29, sp
+   1d4b8:	f9400001 	ldr	x1, [x0]
+   1d4bc:	a90153f3 	stp	x19, x20, [sp, #16]
+   1d4c0:	aa0003f3 	mov	x19, x0
+   1d4c4:	f9402822 	ldr	x2, [x1, #80]
+   1d4c8:	b0000021 	adrp	x1, 22000 <_ZN17PtptThreadControl10ProcOpenIfEPcjbj@@Base+0x150>
+   1d4cc:	911d6421 	add	x1, x1, #0x759
+   1d4d0:	d63f0040 	blr	x2
+   1d4d4:	f9400660 	ldr	x0, [x19, #8]
+   1d4d8:	97ffc24a 	bl	de00 <osal_wait_thread_exit@plt>
+   1d4dc:	340000a0 	cbz	w0, 1d4f0 <_ZN17PtptConnMgrThread10StopThreadEv@@Base+0x40>
+   1d4e0:	52801e82 	mov	w2, #0xf4                  	// #244
+   1d4e4:	52800201 	mov	w1, #0x10                  	// #16
+   1d4e8:	52800040 	mov	w0, #0x2                   	// #2
+   1d4ec:	97fff658 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d4f0:	f9411a74 	ldr	x20, [x19, #560]
+   1d4f4:	b40000f4 	cbz	x20, 1d510 <_ZN17PtptConnMgrThread10StopThreadEv@@Base+0x60>
+   1d4f8:	aa1403e0 	mov	x0, x20
+   1d4fc:	97ffc22d 	bl	ddb0 <_ZN17PtptConnMgrThread6UtimerD1Ev@plt>
+   1d500:	aa1403e0 	mov	x0, x20
+   1d504:	d2800201 	mov	x1, #0x10                  	// #16
+   1d508:	97ffc436 	bl	e5e0 <_ZdlPvm@plt>
+   1d50c:	f9011a7f 	str	xzr, [x19, #560]
+   1d510:	b941c660 	ldr	w0, [x19, #452]
+   1d514:	3100041f 	cmn	w0, #0x1
+   1d518:	54000241 	b.ne	1d560 <_ZN17PtptConnMgrThread10StopThreadEv@@Base+0xb0>  // b.any
+   1d51c:	b941ca60 	ldr	w0, [x19, #456]
+   1d520:	3100041f 	cmn	w0, #0x1
+   1d524:	1a9f17e0 	cset	w0, eq	// eq = none
+   1d528:	52801fc1 	mov	w1, #0xfe                  	// #254
+   1d52c:	97fff6b2 	bl	1aff4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x148>
+   1d530:	91071261 	add	x1, x19, #0x1c4
+   1d534:	aa1303e0 	mov	x0, x19
+   1d538:	97ffc3ca 	bl	e460 <_ZN17PtptConnMgrThread16releaseTmpSocketERi@plt>
+   1d53c:	91072261 	add	x1, x19, #0x1c8
+   1d540:	aa1303e0 	mov	x0, x19
+   1d544:	97ffc3c7 	bl	e460 <_ZN17PtptConnMgrThread16releaseTmpSocketERi@plt>
+   1d548:	b941be60 	ldr	w0, [x19, #444]
+   1d54c:	97ffc571 	bl	eb10 <close@plt>
+   1d550:	b941c260 	ldr	w0, [x19, #448]
+   1d554:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1d558:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1d55c:	17ffc56d 	b	eb10 <close@plt>
+   1d560:	52800000 	mov	w0, #0x0                   	// #0
+   1d564:	17fffff1 	b	1d528 <_ZN17PtptConnMgrThread10StopThreadEv@@Base+0x78>
+
+000000000001d568 <_ZN17PtptConnMgrThreadD1Ev@@Base>:
+   1d568:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1d56c:	f00000c1 	adrp	x1, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1d570:	910003fd 	mov	x29, sp
+   1d574:	f947ac21 	ldr	x1, [x1, #3928]
+   1d578:	a90153f3 	stp	x19, x20, [sp, #16]
+   1d57c:	aa0003f3 	mov	x19, x0
+   1d580:	91004021 	add	x1, x1, #0x10
+   1d584:	f9000001 	str	x1, [x0]
+   1d588:	97ffc6b6 	bl	f060 <_ZN17PtptConnMgrThread10StopThreadEv@plt>
+   1d58c:	aa1303e0 	mov	x0, x19
+   1d590:	97ffc42c 	bl	e640 <_ZN17PtptConnMgrThread33writePairedDeviceGuidListToBackupEv@plt>
+   1d594:	f9401660 	ldr	x0, [x19, #40]
+   1d598:	97ffc5a6 	bl	ec30 <_ZN19PtptSocketContainer8FinalizeEv@plt>
+   1d59c:	f9401674 	ldr	x20, [x19, #40]
+   1d5a0:	b40000d4 	cbz	x20, 1d5b8 <_ZN17PtptConnMgrThreadD1Ev@@Base+0x50>
+   1d5a4:	aa1403e0 	mov	x0, x20
+   1d5a8:	97ffc622 	bl	ee30 <_ZN19PtptSocketContainerD1Ev@plt>
+   1d5ac:	aa1403e0 	mov	x0, x20
+   1d5b0:	d2800881 	mov	x1, #0x44                  	// #68
+   1d5b4:	97ffc40b 	bl	e5e0 <_ZdlPvm@plt>
+   1d5b8:	f9402e60 	ldr	x0, [x19, #88]
+   1d5bc:	f900167f 	str	xzr, [x19, #40]
+   1d5c0:	97ffc184 	bl	dbd0 <_ZN19PtptSocketContainer16UnregisterSocketEv@plt>
+   1d5c4:	f9402e74 	ldr	x20, [x19, #88]
+   1d5c8:	b40000d4 	cbz	x20, 1d5e0 <_ZN17PtptConnMgrThreadD1Ev@@Base+0x78>
+   1d5cc:	aa1403e0 	mov	x0, x20
+   1d5d0:	97ffc618 	bl	ee30 <_ZN19PtptSocketContainerD1Ev@plt>
+   1d5d4:	aa1403e0 	mov	x0, x20
+   1d5d8:	d2800881 	mov	x1, #0x44                  	// #68
+   1d5dc:	97ffc401 	bl	e5e0 <_ZdlPvm@plt>
+   1d5e0:	b9404262 	ldr	w2, [x19, #64]
+   1d5e4:	52800041 	mov	w1, #0x2                   	// #2
+   1d5e8:	f9002e7f 	str	xzr, [x19, #88]
+   1d5ec:	528001a0 	mov	w0, #0xd                   	// #13
+   1d5f0:	97fff617 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d5f4:	aa1303e0 	mov	x0, x19
+   1d5f8:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1d5fc:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1d600:	17ffc4b4 	b	e8d0 <_ZN14PtptThreadBaseD2Ev@plt>
+
+000000000001d604 <_ZN17PtptConnMgrThreadD0Ev@@Base>:
+   1d604:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1d608:	910003fd 	mov	x29, sp
+   1d60c:	f9000bf3 	str	x19, [sp, #16]
+   1d610:	aa0003f3 	mov	x19, x0
+   1d614:	97ffc1eb 	bl	ddc0 <_ZN17PtptConnMgrThreadD1Ev@plt>
+   1d618:	aa1303e0 	mov	x0, x19
+   1d61c:	d2804701 	mov	x1, #0x238                 	// #568
+   1d620:	f9400bf3 	ldr	x19, [sp, #16]
+   1d624:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1d628:	17ffc3ee 	b	e5e0 <_ZdlPvm@plt>
+
+000000000001d62c <_ZN17PtptConnMgrThread6Utimer5startEv@@Base>:
+   1d62c:	f9400002 	ldr	x2, [x0]
+   1d630:	b40001c2 	cbz	x2, 1d668 <_ZN17PtptConnMgrThread6Utimer5startEv@@Base+0x3c>
+   1d634:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+   1d638:	52800002 	mov	w2, #0x0                   	// #0
+   1d63c:	910003fd 	mov	x29, sp
+   1d640:	f9400401 	ldr	x1, [x0, #8]
+   1d644:	97fff534 	bl	1ab14 <_ZN17PtptConnMgrThread15GetMyCancelPipeEv@@Base+0x90>
+   1d648:	340000c0 	cbz	w0, 1d660 <_ZN17PtptConnMgrThread6Utimer5startEv@@Base+0x34>
+   1d64c:	a8c17bfd 	ldp	x29, x30, [sp], #16
+   1d650:	52810322 	mov	w2, #0x819                 	// #2073
+   1d654:	52800201 	mov	w1, #0x10                  	// #16
+   1d658:	52800040 	mov	w0, #0x2                   	// #2
+   1d65c:	17fff5fc 	b	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d660:	a8c17bfd 	ldp	x29, x30, [sp], #16
+   1d664:	d65f03c0 	ret
+   1d668:	d65f03c0 	ret
+
+000000000001d66c <_ZN17PtptConnMgrThread6Utimer4stopEv@@Base>:
+   1d66c:	a9ba7bfd 	stp	x29, x30, [sp, #-96]!
+   1d670:	f00000c1 	adrp	x1, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1d674:	910003fd 	mov	x29, sp
+   1d678:	f947b022 	ldr	x2, [x1, #3936]
+   1d67c:	f9400000 	ldr	x0, [x0]
+   1d680:	f9400043 	ldr	x3, [x2]
+   1d684:	f9002fe3 	str	x3, [sp, #88]
+   1d688:	d2800003 	mov	x3, #0x0                   	// #0
+   1d68c:	f9000bf3 	str	x19, [sp, #16]
+   1d690:	aa0103f3 	mov	x19, x1
+   1d694:	b40002a0 	cbz	x0, 1d6e8 <_ZN17PtptConnMgrThread6Utimer4stopEv@@Base+0x7c>
+   1d698:	52800701 	mov	w1, #0x38                  	// #56
+   1d69c:	a9027fff 	stp	xzr, xzr, [sp, #32]
+   1d6a0:	a9037fff 	stp	xzr, xzr, [sp, #48]
+   1d6a4:	b90023e1 	str	w1, [sp, #32]
+   1d6a8:	52800061 	mov	w1, #0x3                   	// #3
+   1d6ac:	f9001fe0 	str	x0, [sp, #56]
+   1d6b0:	52800800 	mov	w0, #0x40                  	// #64
+   1d6b4:	72a01220 	movk	w0, #0x91, lsl #16
+   1d6b8:	b90033e1 	str	w1, [sp, #48]
+   1d6bc:	910083e1 	add	x1, sp, #0x20
+   1d6c0:	a9047fff 	stp	xzr, xzr, [sp, #64]
+   1d6c4:	f9002bff 	str	xzr, [sp, #80]
+   1d6c8:	97ffc152 	bl	dc10 <osal_snd_sync_direct@plt>
+   1d6cc:	35000060 	cbnz	w0, 1d6d8 <_ZN17PtptConnMgrThread6Utimer4stopEv@@Base+0x6c>
+   1d6d0:	b94037e0 	ldr	w0, [sp, #52]
+   1d6d4:	340000a0 	cbz	w0, 1d6e8 <_ZN17PtptConnMgrThread6Utimer4stopEv@@Base+0x7c>
+   1d6d8:	52810582 	mov	w2, #0x82c                 	// #2092
+   1d6dc:	52800201 	mov	w1, #0x10                  	// #16
+   1d6e0:	52800040 	mov	w0, #0x2                   	// #2
+   1d6e4:	97fff5da 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d6e8:	f947b261 	ldr	x1, [x19, #3936]
+   1d6ec:	f9402fe0 	ldr	x0, [sp, #88]
+   1d6f0:	f9400022 	ldr	x2, [x1]
+   1d6f4:	eb020000 	subs	x0, x0, x2
+   1d6f8:	d2800002 	mov	x2, #0x0                   	// #0
+   1d6fc:	54000040 	b.eq	1d704 <_ZN17PtptConnMgrThread6Utimer4stopEv@@Base+0x98>  // b.none
+   1d700:	97ffc180 	bl	dd00 <__stack_chk_fail@plt>
+   1d704:	f9400bf3 	ldr	x19, [sp, #16]
+   1d708:	a8c67bfd 	ldp	x29, x30, [sp], #96
+   1d70c:	d65f03c0 	ret
+
+000000000001d710 <_ZN17PtptConnMgrThread19procWaitInitCommandEv@@Base>:
+   1d710:	a9b87bfd 	stp	x29, x30, [sp, #-128]!
+   1d714:	910003fd 	mov	x29, sp
+   1d718:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1d71c:	f00000d5 	adrp	x21, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1d720:	52800016 	mov	w22, #0x0                   	// #0
+   1d724:	a90153f3 	stp	x19, x20, [sp, #16]
+   1d728:	aa0003f3 	mov	x19, x0
+   1d72c:	f947b2a0 	ldr	x0, [x21, #3936]
+   1d730:	f9400001 	ldr	x1, [x0]
+   1d734:	f9003fe1 	str	x1, [sp, #120]
+   1d738:	d2800001 	mov	x1, #0x0                   	// #0
+   1d73c:	900000e0 	adrp	x0, 39000 <_ZN19PtptCallBackWrapperC2Ev@@Base+0x1ec2c>
+   1d740:	91370000 	add	x0, x0, #0xdc0
+   1d744:	a9420c02 	ldp	x2, x3, [x0, #32]
+   1d748:	a9040fe2 	stp	x2, x3, [sp, #64]
+   1d74c:	a9430c02 	ldp	x2, x3, [x0, #48]
+   1d750:	a9050fe2 	stp	x2, x3, [sp, #80]
+   1d754:	a9440400 	ldp	x0, x1, [x0, #64]
+   1d758:	a90607e0 	stp	x0, x1, [sp, #96]
+   1d75c:	f9411a60 	ldr	x0, [x19, #560]
+   1d760:	52804b21 	mov	w1, #0x259                 	// #601
+   1d764:	f9001bf7 	str	x23, [sp, #48]
+   1d768:	910103f7 	add	x23, sp, #0x40
+   1d76c:	f100001f 	cmp	x0, #0x0
+   1d770:	1a9f07e0 	cset	w0, ne	// ne = any
+   1d774:	97fff620 	bl	1aff4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x148>
+   1d778:	f9411a60 	ldr	x0, [x19, #560]
+   1d77c:	97ffc481 	bl	e980 <_ZN17PtptConnMgrThread6Utimer4stopEv@plt>
+   1d780:	d37c7ec0 	ubfiz	x0, x22, #4, #32
+   1d784:	8b0002e0 	add	x0, x23, x0
+   1d788:	a9400801 	ldp	x1, x2, [x0]
+   1d78c:	aa1303e0 	mov	x0, x19
+   1d790:	97ffc600 	bl	ef90 <_ZN17PtptConnMgrThread4execEMS_FivE@plt>
+   1d794:	2a0003e1 	mov	w1, w0
+   1d798:	aa1303e0 	mov	x0, x19
+   1d79c:	97ffc3bd 	bl	e690 <_ZN17PtptConnMgrThread10CONV_ERRCDEi@plt>
+   1d7a0:	12003c14 	and	w20, w0, #0xffff
+   1d7a4:	7140069f 	cmp	w20, #0x1, lsl #12
+   1d7a8:	540002e0 	b.eq	1d804 <_ZN17PtptConnMgrThread19procWaitInitCommandEv@@Base+0xf4>  // b.none
+   1d7ac:	52816e80 	mov	w0, #0xb74                 	// #2932
+   1d7b0:	b90073e0 	str	w0, [sp, #112]
+   1d7b4:	9101c3e0 	add	x0, sp, #0x70
+   1d7b8:	7900ebf4 	strh	w20, [sp, #116]
+   1d7bc:	7900eff6 	strh	w22, [sp, #118]
+   1d7c0:	97fff553 	bl	1ad0c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x12c>
+   1d7c4:	7100029f 	cmp	w20, #0x0
+   1d7c8:	52804ca1 	mov	w1, #0x265                 	// #613
+   1d7cc:	1a9f07e0 	cset	w0, ne	// ne = any
+   1d7d0:	97fff609 	bl	1aff4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x148>
+   1d7d4:	7140069f 	cmp	w20, #0x1, lsl #12
+   1d7d8:	540001e0 	b.eq	1d814 <_ZN17PtptConnMgrThread19procWaitInitCommandEv@@Base+0x104>  // b.none
+   1d7dc:	91071261 	add	x1, x19, #0x1c4
+   1d7e0:	aa1303e0 	mov	x0, x19
+   1d7e4:	97ffc31f 	bl	e460 <_ZN17PtptConnMgrThread16releaseTmpSocketERi@plt>
+   1d7e8:	f947b2b5 	ldr	x21, [x21, #3936]
+   1d7ec:	f9403fe0 	ldr	x0, [sp, #120]
+   1d7f0:	f94002a1 	ldr	x1, [x21]
+   1d7f4:	eb010000 	subs	x0, x0, x1
+   1d7f8:	d2800001 	mov	x1, #0x0                   	// #0
+   1d7fc:	54000120 	b.eq	1d820 <_ZN17PtptConnMgrThread19procWaitInitCommandEv@@Base+0x110>  // b.none
+   1d800:	97ffc140 	bl	dd00 <__stack_chk_fail@plt>
+   1d804:	110006d6 	add	w22, w22, #0x1
+   1d808:	71000edf 	cmp	w22, #0x3
+   1d80c:	54fffba1 	b.ne	1d780 <_ZN17PtptConnMgrThread19procWaitInitCommandEv@@Base+0x70>  // b.any
+   1d810:	17ffffed 	b	1d7c4 <_ZN17PtptConnMgrThread19procWaitInitCommandEv@@Base+0xb4>
+   1d814:	f9411a60 	ldr	x0, [x19, #560]
+   1d818:	97ffc41a 	bl	e880 <_ZN17PtptConnMgrThread6Utimer5startEv@plt>
+   1d81c:	17fffff3 	b	1d7e8 <_ZN17PtptConnMgrThread19procWaitInitCommandEv@@Base+0xd8>
+   1d820:	2a1403e0 	mov	w0, w20
+   1d824:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1d828:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1d82c:	f9401bf7 	ldr	x23, [sp, #48]
+   1d830:	a8c87bfd 	ldp	x29, x30, [sp], #128
+   1d834:	d65f03c0 	ret
+
+000000000001d838 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base>:
+   1d838:	a9b87bfd 	stp	x29, x30, [sp, #-128]!
+   1d83c:	910003fd 	mov	x29, sp
+   1d840:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1d844:	f00000d6 	adrp	x22, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1d848:	52800015 	mov	w21, #0x0                   	// #0
+   1d84c:	a90153f3 	stp	x19, x20, [sp, #16]
+   1d850:	aa0003f3 	mov	x19, x0
+   1d854:	f947b2c0 	ldr	x0, [x22, #3936]
+   1d858:	f9400001 	ldr	x1, [x0]
+   1d85c:	f9003fe1 	str	x1, [sp, #120]
+   1d860:	d2800001 	mov	x1, #0x0                   	// #0
+   1d864:	900000e0 	adrp	x0, 39000 <_ZN19PtptCallBackWrapperC2Ev@@Base+0x1ec2c>
+   1d868:	91370000 	add	x0, x0, #0xdc0
+   1d86c:	a9450c02 	ldp	x2, x3, [x0, #80]
+   1d870:	a9040fe2 	stp	x2, x3, [sp, #64]
+   1d874:	a9460c02 	ldp	x2, x3, [x0, #96]
+   1d878:	a9050fe2 	stp	x2, x3, [sp, #80]
+   1d87c:	a9470400 	ldp	x0, x1, [x0, #112]
+   1d880:	a90607e0 	stp	x0, x1, [sp, #96]
+   1d884:	f9411a60 	ldr	x0, [x19, #560]
+   1d888:	f9001bf7 	str	x23, [sp, #48]
+   1d88c:	910103f7 	add	x23, sp, #0x40
+   1d890:	528050a1 	mov	w1, #0x285                 	// #645
+   1d894:	f100001f 	cmp	x0, #0x0
+   1d898:	1a9f07e0 	cset	w0, ne	// ne = any
+   1d89c:	97fff5d6 	bl	1aff4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x148>
+   1d8a0:	d37c7ea1 	ubfiz	x1, x21, #4, #32
+   1d8a4:	aa1303e0 	mov	x0, x19
+   1d8a8:	8b0102e1 	add	x1, x23, x1
+   1d8ac:	a9400821 	ldp	x1, x2, [x1]
+   1d8b0:	97ffc5b8 	bl	ef90 <_ZN17PtptConnMgrThread4execEMS_FivE@plt>
+   1d8b4:	2a0003e1 	mov	w1, w0
+   1d8b8:	aa1303e0 	mov	x0, x19
+   1d8bc:	97ffc375 	bl	e690 <_ZN17PtptConnMgrThread10CONV_ERRCDEi@plt>
+   1d8c0:	12003c14 	and	w20, w0, #0xffff
+   1d8c4:	7140069f 	cmp	w20, #0x1, lsl #12
+   1d8c8:	540003e0 	b.eq	1d944 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0x10c>  // b.none
+   1d8cc:	52816e80 	mov	w0, #0xb74                 	// #2932
+   1d8d0:	7900ebf4 	strh	w20, [sp, #116]
+   1d8d4:	72a00020 	movk	w0, #0x1, lsl #16
+   1d8d8:	b90073e0 	str	w0, [sp, #112]
+   1d8dc:	9101c3e0 	add	x0, sp, #0x70
+   1d8e0:	7900eff5 	strh	w21, [sp, #118]
+   1d8e4:	97fff50a 	bl	1ad0c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x12c>
+   1d8e8:	7100029f 	cmp	w20, #0x0
+   1d8ec:	52805201 	mov	w1, #0x290                 	// #656
+   1d8f0:	1a9f07e0 	cset	w0, ne	// ne = any
+   1d8f4:	97fff5c0 	bl	1aff4 <_ZN17PtptConnMgrThread23receiveInitEventRequestEv@@Base+0x148>
+   1d8f8:	7140069f 	cmp	w20, #0x1, lsl #12
+   1d8fc:	540002c0 	b.eq	1d954 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0x11c>  // b.none
+   1d900:	51000a81 	sub	w1, w20, #0x2
+   1d904:	12003c21 	and	w1, w1, #0xffff
+   1d908:	7100043f 	cmp	w1, #0x1
+   1d90c:	54000088 	b.hi	1d91c <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0xe4>  // b.pmore
+   1d910:	91071261 	add	x1, x19, #0x1c4
+   1d914:	aa1303e0 	mov	x0, x19
+   1d918:	97ffc2d2 	bl	e460 <_ZN17PtptConnMgrThread16releaseTmpSocketERi@plt>
+   1d91c:	91072261 	add	x1, x19, #0x1c8
+   1d920:	aa1303e0 	mov	x0, x19
+   1d924:	97ffc2cf 	bl	e460 <_ZN17PtptConnMgrThread16releaseTmpSocketERi@plt>
+   1d928:	f947b2c0 	ldr	x0, [x22, #3936]
+   1d92c:	f9403fe1 	ldr	x1, [sp, #120]
+   1d930:	f9400002 	ldr	x2, [x0]
+   1d934:	eb020021 	subs	x1, x1, x2
+   1d938:	d2800002 	mov	x2, #0x0                   	// #0
+   1d93c:	54000380 	b.eq	1d9ac <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0x174>  // b.none
+   1d940:	97ffc0f0 	bl	dd00 <__stack_chk_fail@plt>
+   1d944:	110006b5 	add	w21, w21, #0x1
+   1d948:	71000ebf 	cmp	w21, #0x3
+   1d94c:	54fffaa1 	b.ne	1d8a0 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0x68>  // b.any
+   1d950:	17ffffe6 	b	1d8e8 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0xb0>
+   1d954:	f9400260 	ldr	x0, [x19]
+   1d958:	f9401001 	ldr	x1, [x0, #32]
+   1d95c:	aa1303e0 	mov	x0, x19
+   1d960:	d63f0020 	blr	x1
+   1d964:	2a0003e2 	mov	w2, w0
+   1d968:	52800281 	mov	w1, #0x14                  	// #20
+   1d96c:	528001a0 	mov	w0, #0xd                   	// #13
+   1d970:	97fff537 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d974:	f9411a60 	ldr	x0, [x19, #560]
+   1d978:	97ffc402 	bl	e980 <_ZN17PtptConnMgrThread6Utimer4stopEv@plt>
+   1d97c:	aa1303e0 	mov	x0, x19
+   1d980:	97ffc448 	bl	eaa0 <_ZN17PtptConnMgrThread23setTmpSocketToContainerEv@plt>
+   1d984:	35fffd20 	cbnz	w0, 1d928 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0xf0>
+   1d988:	aa1303e0 	mov	x0, x19
+   1d98c:	97ffc065 	bl	db20 <_ZN17PtptConnMgrThread19notifyConnectionEvtEv@plt>
+   1d990:	f9401660 	ldr	x0, [x19, #40]
+   1d994:	97ffc31b 	bl	e600 <_ZN19PtptSocketContainer19GetConnectionNumberEv@plt>
+   1d998:	2a0003e2 	mov	w2, w0
+   1d99c:	52800081 	mov	w1, #0x4                   	// #4
+   1d9a0:	528000c0 	mov	w0, #0x6                   	// #6
+   1d9a4:	97fff52a 	bl	1ae4c <_ZN17PtptConnMgrThread12CancelMyPipeEPKc@@Base+0x26c>
+   1d9a8:	17ffffe0 	b	1d928 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0xf0>
+   1d9ac:	2a1403e0 	mov	w0, w20
+   1d9b0:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1d9b4:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1d9b8:	f9401bf7 	ldr	x23, [sp, #48]
+   1d9bc:	a8c87bfd 	ldp	x29, x30, [sp], #128
+   1d9c0:	d65f03c0 	ret
+   1d9c4:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1d9c8:	910003fd 	mov	x29, sp
+   1d9cc:	a90153f3 	stp	x19, x20, [sp, #16]
+   1d9d0:	f00000d3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1d9d4:	aa0003f4 	mov	x20, x0
+   1d9d8:	f947b260 	ldr	x0, [x19, #3936]
+   1d9dc:	a902ffff 	stp	xzr, xzr, [sp, #40]
+   1d9e0:	f9400001 	ldr	x1, [x0]
+   1d9e4:	f90027e1 	str	x1, [sp, #72]
+   1d9e8:	d2800001 	mov	x1, #0x0                   	// #0
+   1d9ec:	52800400 	mov	w0, #0x20                  	// #32
+   1d9f0:	f900029f 	str	xzr, [x20]
+   1d9f4:	9100a3e1 	add	x1, sp, #0x28
+   1d9f8:	b9002be0 	str	w0, [sp, #40]
+   1d9fc:	52800020 	mov	w0, #0x1                   	// #1
+   1da00:	a903ffff 	stp	xzr, xzr, [sp, #56]
+   1da04:	b9003be0 	str	w0, [sp, #56]
+   1da08:	52800840 	mov	w0, #0x42                  	// #66
+   1da0c:	72a01220 	movk	w0, #0x91, lsl #16
+   1da10:	97ffc080 	bl	dc10 <osal_snd_sync_direct@plt>
+   1da14:	35000040 	cbnz	w0, 1da1c <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0x1e4>
+   1da18:	b9403fe0 	ldr	w0, [sp, #60]
+   1da1c:	f947b273 	ldr	x19, [x19, #3936]
+   1da20:	f94023e1 	ldr	x1, [sp, #64]
+   1da24:	f9000281 	str	x1, [x20]
+   1da28:	f94027e1 	ldr	x1, [sp, #72]
+   1da2c:	f9400262 	ldr	x2, [x19]
+   1da30:	eb020021 	subs	x1, x1, x2
+   1da34:	d2800002 	mov	x2, #0x0                   	// #0
+   1da38:	54000040 	b.eq	1da40 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0x208>  // b.none
+   1da3c:	97ffc0b1 	bl	dd00 <__stack_chk_fail@plt>
+   1da40:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1da44:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1da48:	d65f03c0 	ret
+
+000000000001da4c <_ZN31PtptMultiSessionCallBackWrapper17RegistTransportCbEPK21_ptpt_ip_transport_cb@@Base>:
+   1da4c:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1da50:	f00000c2 	adrp	x2, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1da54:	910003fd 	mov	x29, sp
+   1da58:	f947b442 	ldr	x2, [x2, #3944]
+   1da5c:	a90153f3 	stp	x19, x20, [sp, #16]
+   1da60:	f00000d3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1da64:	aa0003f4 	mov	x20, x0
+   1da68:	91004042 	add	x2, x2, #0x10
+   1da6c:	f947b273 	ldr	x19, [x19, #3936]
+   1da70:	f9001fe2 	str	x2, [sp, #56]
+   1da74:	b00000e2 	adrp	x2, 3a000 <__bss_start@@Base+0x1c0>
+   1da78:	f9400260 	ldr	x0, [x19]
+   1da7c:	f90027e0 	str	x0, [sp, #72]
+   1da80:	d2800000 	mov	x0, #0x0                   	// #0
+   1da84:	f90013f5 	str	x21, [sp, #32]
+   1da88:	9103c040 	add	x0, x2, #0xf0
+   1da8c:	aa0103f5 	mov	x21, x1
+   1da90:	f90023e0 	str	x0, [sp, #64]
+   1da94:	97ffc06f 	bl	dc50 <pthread_mutex_lock@plt>
+   1da98:	f9000695 	str	x21, [x20, #8]
+   1da9c:	9100e3e0 	add	x0, sp, #0x38
+   1daa0:	97ffc210 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1daa4:	f94027e0 	ldr	x0, [sp, #72]
+   1daa8:	f9400261 	ldr	x1, [x19]
+   1daac:	eb010000 	subs	x0, x0, x1
+   1dab0:	d2800001 	mov	x1, #0x0                   	// #0
+   1dab4:	54000040 	b.eq	1dabc <_ZN31PtptMultiSessionCallBackWrapper17RegistTransportCbEPK21_ptpt_ip_transport_cb@@Base+0x70>  // b.none
+   1dab8:	97ffc092 	bl	dd00 <__stack_chk_fail@plt>
+   1dabc:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1dac0:	f94013f5 	ldr	x21, [sp, #32]
+   1dac4:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1dac8:	d65f03c0 	ret
+
+000000000001dacc <_ZN31PtptMultiSessionCallBackWrapper19UnregistTransportCbEv@@Base>:
+   1dacc:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+   1dad0:	f00000c1 	adrp	x1, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1dad4:	910003fd 	mov	x29, sp
+   1dad8:	f947b421 	ldr	x1, [x1, #3944]
+   1dadc:	a90153f3 	stp	x19, x20, [sp, #16]
+   1dae0:	f00000d3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1dae4:	aa0003f4 	mov	x20, x0
+   1dae8:	91004021 	add	x1, x1, #0x10
+   1daec:	f947b273 	ldr	x19, [x19, #3936]
+   1daf0:	f90017e1 	str	x1, [sp, #40]
+   1daf4:	b00000e1 	adrp	x1, 3a000 <__bss_start@@Base+0x1c0>
+   1daf8:	f9400260 	ldr	x0, [x19]
+   1dafc:	f9001fe0 	str	x0, [sp, #56]
+   1db00:	d2800000 	mov	x0, #0x0                   	// #0
+   1db04:	9103c020 	add	x0, x1, #0xf0
+   1db08:	f9001be0 	str	x0, [sp, #48]
+   1db0c:	97ffc051 	bl	dc50 <pthread_mutex_lock@plt>
+   1db10:	f900069f 	str	xzr, [x20, #8]
+   1db14:	9100a3e0 	add	x0, sp, #0x28
+   1db18:	97ffc1f2 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1db1c:	f9401fe0 	ldr	x0, [sp, #56]
+   1db20:	f9400261 	ldr	x1, [x19]
+   1db24:	eb010000 	subs	x0, x0, x1
+   1db28:	d2800001 	mov	x1, #0x0                   	// #0
+   1db2c:	54000040 	b.eq	1db34 <_ZN31PtptMultiSessionCallBackWrapper19UnregistTransportCbEv@@Base+0x68>  // b.none
+   1db30:	97ffc074 	bl	dd00 <__stack_chk_fail@plt>
+   1db34:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1db38:	a8c47bfd 	ldp	x29, x30, [sp], #64
+   1db3c:	d65f03c0 	ret
+
+000000000001db40 <_ZN31PtptMultiSessionCallBackWrapper10OnWriteCmpEPviiS0_@@Base>:
+   1db40:	a9ba7bfd 	stp	x29, x30, [sp, #-96]!
+   1db44:	f00000c5 	adrp	x5, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1db48:	910003fd 	mov	x29, sp
+   1db4c:	a90153f3 	stp	x19, x20, [sp, #16]
+   1db50:	f00000d3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1db54:	aa0003f4 	mov	x20, x0
+   1db58:	f947b4a5 	ldr	x5, [x5, #3944]
+   1db5c:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1db60:	aa0103f6 	mov	x22, x1
+   1db64:	f947b260 	ldr	x0, [x19, #3936]
+   1db68:	910040a5 	add	x5, x5, #0x10
+   1db6c:	aa0403f5 	mov	x21, x4
+   1db70:	a90363f7 	stp	x23, x24, [sp, #48]
+   1db74:	f9400001 	ldr	x1, [x0]
+   1db78:	f9002fe1 	str	x1, [sp, #88]
+   1db7c:	d2800001 	mov	x1, #0x0                   	// #0
+   1db80:	2a0203f7 	mov	w23, w2
+   1db84:	b00000e0 	adrp	x0, 3a000 <__bss_start@@Base+0x1c0>
+   1db88:	2a0303f8 	mov	w24, w3
+   1db8c:	9103c000 	add	x0, x0, #0xf0
+   1db90:	a90483e5 	stp	x5, x0, [sp, #72]
+   1db94:	97ffc02f 	bl	dc50 <pthread_mutex_lock@plt>
+   1db98:	b40001f5 	cbz	x21, 1dbd4 <_ZN31PtptMultiSessionCallBackWrapper10OnWriteCmpEPviiS0_@@Base+0x94>
+   1db9c:	b94002a3 	ldr	w3, [x21]
+   1dba0:	f9400680 	ldr	x0, [x20, #8]
+   1dba4:	3901429f 	strb	wzr, [x20, #80]
+   1dba8:	910123f4 	add	x20, sp, #0x48
+   1dbac:	b5000180 	cbnz	x0, 1dbdc <_ZN31PtptMultiSessionCallBackWrapper10OnWriteCmpEPviiS0_@@Base+0x9c>
+   1dbb0:	aa1403e0 	mov	x0, x20
+   1dbb4:	97ffc1cb 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1dbb8:	f947b273 	ldr	x19, [x19, #3936]
+   1dbbc:	f9402fe0 	ldr	x0, [sp, #88]
+   1dbc0:	f9400261 	ldr	x1, [x19]
+   1dbc4:	eb010000 	subs	x0, x0, x1
+   1dbc8:	d2800001 	mov	x1, #0x0                   	// #0
+   1dbcc:	54000200 	b.eq	1dc0c <_ZN31PtptMultiSessionCallBackWrapper10OnWriteCmpEPviiS0_@@Base+0xcc>  // b.none
+   1dbd0:	97ffc04c 	bl	dd00 <__stack_chk_fail@plt>
+   1dbd4:	52800003 	mov	w3, #0x0                   	// #0
+   1dbd8:	17fffff2 	b	1dba0 <_ZN31PtptMultiSessionCallBackWrapper10OnWriteCmpEPviiS0_@@Base+0x60>
+   1dbdc:	f9400404 	ldr	x4, [x0, #8]
+   1dbe0:	b4fffe84 	cbz	x4, 1dbb0 <_ZN31PtptMultiSessionCallBackWrapper10OnWriteCmpEPviiS0_@@Base+0x70>
+   1dbe4:	2a1803e2 	mov	w2, w24
+   1dbe8:	2a1703e1 	mov	w1, w23
+   1dbec:	aa1603e0 	mov	x0, x22
+   1dbf0:	d63f0080 	blr	x4
+   1dbf4:	17ffffef 	b	1dbb0 <_ZN31PtptMultiSessionCallBackWrapper10OnWriteCmpEPviiS0_@@Base+0x70>
+   1dbf8:	aa0003f3 	mov	x19, x0
+   1dbfc:	aa1403e0 	mov	x0, x20
+   1dc00:	97ffc1b8 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1dc04:	aa1303e0 	mov	x0, x19
+   1dc08:	97ffc4f2 	bl	efd0 <_Unwind_Resume@plt>
+   1dc0c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1dc10:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1dc14:	a94363f7 	ldp	x23, x24, [sp, #48]
+   1dc18:	a8c67bfd 	ldp	x29, x30, [sp], #96
+   1dc1c:	d65f03c0 	ret
+
+000000000001dc20 <_ZN31PtptMultiSessionCallBackWrapper8OnCancelEPv@@Base>:
+   1dc20:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1dc24:	f00000c2 	adrp	x2, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1dc28:	910003fd 	mov	x29, sp
+   1dc2c:	a90153f3 	stp	x19, x20, [sp, #16]
+   1dc30:	f00000d3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1dc34:	aa0103f4 	mov	x20, x1
+   1dc38:	f947b442 	ldr	x2, [x2, #3944]
+   1dc3c:	f90013f5 	str	x21, [sp, #32]
+   1dc40:	aa0003f5 	mov	x21, x0
+   1dc44:	f947b260 	ldr	x0, [x19, #3936]
+   1dc48:	91004042 	add	x2, x2, #0x10
+   1dc4c:	f9001fe2 	str	x2, [sp, #56]
+   1dc50:	f9400001 	ldr	x1, [x0]
+   1dc54:	f90027e1 	str	x1, [sp, #72]
+   1dc58:	d2800001 	mov	x1, #0x0                   	// #0
+   1dc5c:	b00000e1 	adrp	x1, 3a000 <__bss_start@@Base+0x1c0>
+   1dc60:	9103c020 	add	x0, x1, #0xf0
+   1dc64:	f90023e0 	str	x0, [sp, #64]
+   1dc68:	97ffbffa 	bl	dc50 <pthread_mutex_lock@plt>
+   1dc6c:	b40001d4 	cbz	x20, 1dca4 <_ZN31PtptMultiSessionCallBackWrapper8OnCancelEPv@@Base+0x84>
+   1dc70:	b9400280 	ldr	w0, [x20]
+   1dc74:	f94006a1 	ldr	x1, [x21, #8]
+   1dc78:	9100e3f4 	add	x20, sp, #0x38
+   1dc7c:	b5000181 	cbnz	x1, 1dcac <_ZN31PtptMultiSessionCallBackWrapper8OnCancelEPv@@Base+0x8c>
+   1dc80:	aa1403e0 	mov	x0, x20
+   1dc84:	97ffc197 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1dc88:	f947b273 	ldr	x19, [x19, #3936]
+   1dc8c:	f94027e0 	ldr	x0, [sp, #72]
+   1dc90:	f9400261 	ldr	x1, [x19]
+   1dc94:	eb010000 	subs	x0, x0, x1
+   1dc98:	d2800001 	mov	x1, #0x0                   	// #0
+   1dc9c:	540001a0 	b.eq	1dcd0 <_ZN31PtptMultiSessionCallBackWrapper8OnCancelEPv@@Base+0xb0>  // b.none
+   1dca0:	97ffc018 	bl	dd00 <__stack_chk_fail@plt>
+   1dca4:	52800000 	mov	w0, #0x0                   	// #0
+   1dca8:	17fffff3 	b	1dc74 <_ZN31PtptMultiSessionCallBackWrapper8OnCancelEPv@@Base+0x54>
+   1dcac:	f9400821 	ldr	x1, [x1, #16]
+   1dcb0:	b4fffe81 	cbz	x1, 1dc80 <_ZN31PtptMultiSessionCallBackWrapper8OnCancelEPv@@Base+0x60>
+   1dcb4:	d63f0020 	blr	x1
+   1dcb8:	17fffff2 	b	1dc80 <_ZN31PtptMultiSessionCallBackWrapper8OnCancelEPv@@Base+0x60>
+   1dcbc:	aa0003f3 	mov	x19, x0
+   1dcc0:	aa1403e0 	mov	x0, x20
+   1dcc4:	97ffc187 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1dcc8:	aa1303e0 	mov	x0, x19
+   1dccc:	97ffc4c1 	bl	efd0 <_Unwind_Resume@plt>
+   1dcd0:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1dcd4:	f94013f5 	ldr	x21, [sp, #32]
+   1dcd8:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1dcdc:	d65f03c0 	ret
+
+000000000001dce0 <_ZN31PtptMultiSessionCallBackWrapper17OnConnectedSocketEPv@@Base>:
+   1dce0:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1dce4:	f00000c2 	adrp	x2, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1dce8:	910003fd 	mov	x29, sp
+   1dcec:	a90153f3 	stp	x19, x20, [sp, #16]
+   1dcf0:	f00000d3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1dcf4:	aa0103f4 	mov	x20, x1
+   1dcf8:	f947b442 	ldr	x2, [x2, #3944]
+   1dcfc:	f90013f5 	str	x21, [sp, #32]
+   1dd00:	aa0003f5 	mov	x21, x0
+   1dd04:	f947b260 	ldr	x0, [x19, #3936]
+   1dd08:	91004042 	add	x2, x2, #0x10
+   1dd0c:	f9001fe2 	str	x2, [sp, #56]
+   1dd10:	f9400001 	ldr	x1, [x0]
+   1dd14:	f90027e1 	str	x1, [sp, #72]
+   1dd18:	d2800001 	mov	x1, #0x0                   	// #0
+   1dd1c:	b00000e1 	adrp	x1, 3a000 <__bss_start@@Base+0x1c0>
+   1dd20:	9103c020 	add	x0, x1, #0xf0
+   1dd24:	f90023e0 	str	x0, [sp, #64]
+   1dd28:	97ffbfca 	bl	dc50 <pthread_mutex_lock@plt>
+   1dd2c:	b40001d4 	cbz	x20, 1dd64 <_ZN31PtptMultiSessionCallBackWrapper17OnConnectedSocketEPv@@Base+0x84>
+   1dd30:	b9400280 	ldr	w0, [x20]
+   1dd34:	f94006a1 	ldr	x1, [x21, #8]
+   1dd38:	9100e3f4 	add	x20, sp, #0x38
+   1dd3c:	b5000181 	cbnz	x1, 1dd6c <_ZN31PtptMultiSessionCallBackWrapper17OnConnectedSocketEPv@@Base+0x8c>
+   1dd40:	aa1403e0 	mov	x0, x20
+   1dd44:	97ffc167 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1dd48:	f947b273 	ldr	x19, [x19, #3936]
+   1dd4c:	f94027e0 	ldr	x0, [sp, #72]
+   1dd50:	f9400261 	ldr	x1, [x19]
+   1dd54:	eb010000 	subs	x0, x0, x1
+   1dd58:	d2800001 	mov	x1, #0x0                   	// #0
+   1dd5c:	540001a0 	b.eq	1dd90 <_ZN31PtptMultiSessionCallBackWrapper17OnConnectedSocketEPv@@Base+0xb0>  // b.none
+   1dd60:	97ffbfe8 	bl	dd00 <__stack_chk_fail@plt>
+   1dd64:	52800000 	mov	w0, #0x0                   	// #0
+   1dd68:	17fffff3 	b	1dd34 <_ZN31PtptMultiSessionCallBackWrapper17OnConnectedSocketEPv@@Base+0x54>
+   1dd6c:	f9400c21 	ldr	x1, [x1, #24]
+   1dd70:	b4fffe81 	cbz	x1, 1dd40 <_ZN31PtptMultiSessionCallBackWrapper17OnConnectedSocketEPv@@Base+0x60>
+   1dd74:	d63f0020 	blr	x1
+   1dd78:	17fffff2 	b	1dd40 <_ZN31PtptMultiSessionCallBackWrapper17OnConnectedSocketEPv@@Base+0x60>
+   1dd7c:	aa0003f3 	mov	x19, x0
+   1dd80:	aa1403e0 	mov	x0, x20
+   1dd84:	97ffc157 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1dd88:	aa1303e0 	mov	x0, x19
+   1dd8c:	97ffc491 	bl	efd0 <_Unwind_Resume@plt>
+   1dd90:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1dd94:	f94013f5 	ldr	x21, [sp, #32]
+   1dd98:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1dd9c:	d65f03c0 	ret
+
+000000000001dda0 <_ZN31PtptMultiSessionCallBackWrapper11OnConnectedEPv@@Base>:
+   1dda0:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1dda4:	f00000c2 	adrp	x2, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1dda8:	910003fd 	mov	x29, sp
+   1ddac:	a90153f3 	stp	x19, x20, [sp, #16]
+   1ddb0:	f00000d3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1ddb4:	aa0103f4 	mov	x20, x1
+   1ddb8:	f947b442 	ldr	x2, [x2, #3944]
+   1ddbc:	f90013f5 	str	x21, [sp, #32]
+   1ddc0:	aa0003f5 	mov	x21, x0
+   1ddc4:	f947b260 	ldr	x0, [x19, #3936]
+   1ddc8:	91004042 	add	x2, x2, #0x10
+   1ddcc:	f9001fe2 	str	x2, [sp, #56]
+   1ddd0:	f9400001 	ldr	x1, [x0]
+   1ddd4:	f90027e1 	str	x1, [sp, #72]
+   1ddd8:	d2800001 	mov	x1, #0x0                   	// #0
+   1dddc:	b00000e1 	adrp	x1, 3a000 <__bss_start@@Base+0x1c0>
+   1dde0:	9103c020 	add	x0, x1, #0xf0
+   1dde4:	f90023e0 	str	x0, [sp, #64]
+   1dde8:	97ffbf9a 	bl	dc50 <pthread_mutex_lock@plt>
+   1ddec:	b40001d4 	cbz	x20, 1de24 <_ZN31PtptMultiSessionCallBackWrapper11OnConnectedEPv@@Base+0x84>
+   1ddf0:	b9400280 	ldr	w0, [x20]
+   1ddf4:	f94006a1 	ldr	x1, [x21, #8]
+   1ddf8:	9100e3f4 	add	x20, sp, #0x38
+   1ddfc:	b5000181 	cbnz	x1, 1de2c <_ZN31PtptMultiSessionCallBackWrapper11OnConnectedEPv@@Base+0x8c>
+   1de00:	aa1403e0 	mov	x0, x20
+   1de04:	97ffc137 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1de08:	f947b273 	ldr	x19, [x19, #3936]
+   1de0c:	f94027e0 	ldr	x0, [sp, #72]
+   1de10:	f9400261 	ldr	x1, [x19]
+   1de14:	eb010000 	subs	x0, x0, x1
+   1de18:	d2800001 	mov	x1, #0x0                   	// #0
+   1de1c:	540001a0 	b.eq	1de50 <_ZN31PtptMultiSessionCallBackWrapper11OnConnectedEPv@@Base+0xb0>  // b.none
+   1de20:	97ffbfb8 	bl	dd00 <__stack_chk_fail@plt>
+   1de24:	52800000 	mov	w0, #0x0                   	// #0
+   1de28:	17fffff3 	b	1ddf4 <_ZN31PtptMultiSessionCallBackWrapper11OnConnectedEPv@@Base+0x54>
+   1de2c:	f9401021 	ldr	x1, [x1, #32]
+   1de30:	b4fffe81 	cbz	x1, 1de00 <_ZN31PtptMultiSessionCallBackWrapper11OnConnectedEPv@@Base+0x60>
+   1de34:	d63f0020 	blr	x1
+   1de38:	17fffff2 	b	1de00 <_ZN31PtptMultiSessionCallBackWrapper11OnConnectedEPv@@Base+0x60>
+   1de3c:	aa0003f3 	mov	x19, x0
+   1de40:	aa1403e0 	mov	x0, x20
+   1de44:	97ffc127 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1de48:	aa1303e0 	mov	x0, x19
+   1de4c:	97ffc461 	bl	efd0 <_Unwind_Resume@plt>
+   1de50:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1de54:	f94013f5 	ldr	x21, [sp, #32]
+   1de58:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1de5c:	d65f03c0 	ret
+
+000000000001de60 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base>:
+   1de60:	a9bb7bfd 	stp	x29, x30, [sp, #-80]!
+   1de64:	f00000c2 	adrp	x2, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1de68:	910003fd 	mov	x29, sp
+   1de6c:	a90153f3 	stp	x19, x20, [sp, #16]
+   1de70:	f00000d3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1de74:	aa0103f4 	mov	x20, x1
+   1de78:	f947b442 	ldr	x2, [x2, #3944]
+   1de7c:	f90013f5 	str	x21, [sp, #32]
+   1de80:	aa0003f5 	mov	x21, x0
+   1de84:	f947b260 	ldr	x0, [x19, #3936]
+   1de88:	91004042 	add	x2, x2, #0x10
+   1de8c:	f9001fe2 	str	x2, [sp, #56]
+   1de90:	f9400001 	ldr	x1, [x0]
+   1de94:	f90027e1 	str	x1, [sp, #72]
+   1de98:	d2800001 	mov	x1, #0x0                   	// #0
+   1de9c:	b00000e1 	adrp	x1, 3a000 <__bss_start@@Base+0x1c0>
+   1dea0:	9103c020 	add	x0, x1, #0xf0
+   1dea4:	f90023e0 	str	x0, [sp, #64]
+   1dea8:	97ffbf6a 	bl	dc50 <pthread_mutex_lock@plt>
+   1deac:	b40001d4 	cbz	x20, 1dee4 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x84>
+   1deb0:	b9400280 	ldr	w0, [x20]
+   1deb4:	f94006a1 	ldr	x1, [x21, #8]
+   1deb8:	9100e3f4 	add	x20, sp, #0x38
+   1debc:	b5000181 	cbnz	x1, 1deec <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x8c>
+   1dec0:	aa1403e0 	mov	x0, x20
+   1dec4:	97ffc107 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1dec8:	f947b273 	ldr	x19, [x19, #3936]
+   1decc:	f94027e0 	ldr	x0, [sp, #72]
+   1ded0:	f9400261 	ldr	x1, [x19]
+   1ded4:	eb010000 	subs	x0, x0, x1
+   1ded8:	d2800001 	mov	x1, #0x0                   	// #0
+   1dedc:	540001a0 	b.eq	1df10 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0xb0>  // b.none
+   1dee0:	97ffbf88 	bl	dd00 <__stack_chk_fail@plt>
+   1dee4:	52800000 	mov	w0, #0x0                   	// #0
+   1dee8:	17fffff3 	b	1deb4 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x54>
+   1deec:	f9401421 	ldr	x1, [x1, #40]
+   1def0:	b4fffe81 	cbz	x1, 1dec0 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x60>
+   1def4:	d63f0020 	blr	x1
+   1def8:	17fffff2 	b	1dec0 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x60>
+   1defc:	aa0003f3 	mov	x19, x0
+   1df00:	aa1403e0 	mov	x0, x20
+   1df04:	97ffc0f7 	bl	e2e0 <_ZN10ScopedLockD1Ev@plt>
+   1df08:	aa1303e0 	mov	x0, x19
+   1df0c:	97ffc431 	bl	efd0 <_Unwind_Resume@plt>
+   1df10:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1df14:	f94013f5 	ldr	x21, [sp, #32]
+   1df18:	a8c57bfd 	ldp	x29, x30, [sp], #80
+   1df1c:	d65f03c0 	ret
+   1df20:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+   1df24:	12001c00 	and	w0, w0, #0xff
+   1df28:	12003c21 	and	w1, w1, #0xffff
+   1df2c:	910003fd 	mov	x29, sp
+   1df30:	a9025bf5 	stp	x21, x22, [sp, #32]
+   1df34:	f00000d6 	adrp	x22, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1df38:	9100c3f5 	add	x21, sp, #0x30
+   1df3c:	f947b2c3 	ldr	x3, [x22, #3936]
+   1df40:	a90153f3 	stp	x19, x20, [sp, #16]
+   1df44:	d2800013 	mov	x19, #0x0                   	// #0
+   1df48:	f9400064 	ldr	x4, [x3]
+   1df4c:	f9001fe4 	str	x4, [sp, #56]
+   1df50:	d2800004 	mov	x4, #0x0                   	// #0
+   1df54:	d2800e83 	mov	x3, #0x74                  	// #116
+   1df58:	b3401c73 	bfxil	x19, x3, #0, #8
+   1df5c:	52800003 	mov	w3, #0x0                   	// #0
+   1df60:	b3781c13 	bfi	x19, x0, #8, #8
+   1df64:	52802740 	mov	w0, #0x13a                 	// #314
+   1df68:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1df6c:	b3703c33 	bfi	x19, x1, #16, #16
+   1df70:	aa1503e1 	mov	x1, x21
+   1df74:	b3607c53 	bfi	x19, x2, #32, #32
+   1df78:	52800502 	mov	w2, #0x28                  	// #40
+   1df7c:	97ffc0b1 	bl	e240 <osal_valloc_msg_wait@plt>
+   1df80:	340003a0 	cbz	w0, 1dff4 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x194>
+   1df84:	52806260 	mov	w0, #0x313                 	// #787
+   1df88:	aa1503e1 	mov	x1, x21
+   1df8c:	52800003 	mov	w3, #0x0                   	// #0
+   1df90:	52800402 	mov	w2, #0x20                  	// #32
+   1df94:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1df98:	97ffc0aa 	bl	e240 <osal_valloc_msg_wait@plt>
+   1df9c:	35000520 	cbnz	w0, 1e040 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x1e0>
+   1dfa0:	f9401be0 	ldr	x0, [sp, #48]
+   1dfa4:	d28001e1 	mov	x1, #0xf                   	// #15
+   1dfa8:	f2a01941 	movk	x1, #0xca, lsl #16
+   1dfac:	f2c00021 	movk	x1, #0x1, lsl #32
+   1dfb0:	91004000 	add	x0, x0, #0x10
+   1dfb4:	f81f0001 	stur	x1, [x0, #-16]
+   1dfb8:	b81f801f 	stur	wzr, [x0, #-8]
+   1dfbc:	97fffe82 	bl	1d9c4 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0x18c>
+   1dfc0:	f9401be0 	ldr	x0, [sp, #48]
+   1dfc4:	52802741 	mov	w1, #0x13a                 	// #314
+   1dfc8:	72a011e1 	movk	w1, #0x8f, lsl #16
+   1dfcc:	97ffbee9 	bl	db70 <osal_set_msg_src@plt>
+   1dfd0:	f9401be1 	ldr	x1, [sp, #48]
+   1dfd4:	52806260 	mov	w0, #0x313                 	// #787
+   1dfd8:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1dfdc:	97ffc3f1 	bl	efa0 <osal_snd_sync_msg@plt>
+   1dfe0:	f9401be1 	ldr	x1, [sp, #48]
+   1dfe4:	52806260 	mov	w0, #0x313                 	// #787
+   1dfe8:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1dfec:	97ffc481 	bl	f1f0 <osal_free_msg@plt>
+   1dff0:	14000014 	b	1e040 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x1e0>
+   1dff4:	f9401bf4 	ldr	x20, [sp, #48]
+   1dff8:	d2800040 	mov	x0, #0x2                   	// #2
+   1dffc:	f2a01940 	movk	x0, #0xca, lsl #16
+   1e000:	f2c00020 	movk	x0, #0x1, lsl #32
+   1e004:	f9000280 	str	x0, [x20]
+   1e008:	52800100 	mov	w0, #0x8                   	// #8
+   1e00c:	b9000a80 	str	w0, [x20, #8]
+   1e010:	91004280 	add	x0, x20, #0x10
+   1e014:	97fffe6c 	bl	1d9c4 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0x18c>
+   1e018:	f9000e93 	str	x19, [x20, #24]
+   1e01c:	f9401be0 	ldr	x0, [sp, #48]
+   1e020:	52802741 	mov	w1, #0x13a                 	// #314
+   1e024:	72a011e1 	movk	w1, #0x8f, lsl #16
+   1e028:	97ffbed2 	bl	db70 <osal_set_msg_src@plt>
+   1e02c:	f9401be1 	ldr	x1, [sp, #48]
+   1e030:	52802740 	mov	w0, #0x13a                 	// #314
+   1e034:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1e038:	97ffbfe2 	bl	dfc0 <osal_snd_msg@plt>
+   1e03c:	35fffa40 	cbnz	w0, 1df84 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x124>
+   1e040:	f947b2c0 	ldr	x0, [x22, #3936]
+   1e044:	f9401fe1 	ldr	x1, [sp, #56]
+   1e048:	f9400002 	ldr	x2, [x0]
+   1e04c:	eb020021 	subs	x1, x1, x2
+   1e050:	d2800002 	mov	x2, #0x0                   	// #0
+   1e054:	54000040 	b.eq	1e05c <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x1fc>  // b.none
+   1e058:	97ffbf2a 	bl	dd00 <__stack_chk_fail@plt>
+   1e05c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1e060:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   1e064:	a8c47bfd 	ldp	x29, x30, [sp], #64
+   1e068:	d65f03c0 	ret
+   1e06c:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1e070:	910003fd 	mov	x29, sp
+   1e074:	a90153f3 	stp	x19, x20, [sp, #16]
+   1e078:	2a0003f4 	mov	w20, w0
+   1e07c:	97ffc459 	bl	f1e0 <osal_sig_sem@plt>
+   1e080:	34000180 	cbz	w0, 1e0b0 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x250>
+   1e084:	2a0003f3 	mov	w19, w0
+   1e088:	52800f82 	mov	w2, #0x7c                  	// #124
+   1e08c:	52800261 	mov	w1, #0x13                  	// #19
+   1e090:	52800040 	mov	w0, #0x2                   	// #2
+   1e094:	97ffffa3 	bl	1df20 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0xc0>
+   1e098:	2a1403e2 	mov	w2, w20
+   1e09c:	2a1303e1 	mov	w1, w19
+   1e0a0:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1e0a4:	52800060 	mov	w0, #0x3                   	// #3
+   1e0a8:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1e0ac:	17ffff9d 	b	1df20 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0xc0>
+   1e0b0:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1e0b4:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1e0b8:	d65f03c0 	ret
+   1e0bc:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1e0c0:	12800001 	mov	w1, #0xffffffff            	// #-1
+   1e0c4:	910003fd 	mov	x29, sp
+   1e0c8:	a90153f3 	stp	x19, x20, [sp, #16]
+   1e0cc:	2a0003f4 	mov	w20, w0
+   1e0d0:	97ffbe88 	bl	daf0 <osal_wai_sem_tmo@plt>
+   1e0d4:	34000180 	cbz	w0, 1e104 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x2a4>
+   1e0d8:	2a0003f3 	mov	w19, w0
+   1e0dc:	52800e62 	mov	w2, #0x73                  	// #115
+   1e0e0:	52800261 	mov	w1, #0x13                  	// #19
+   1e0e4:	52800040 	mov	w0, #0x2                   	// #2
+   1e0e8:	97ffff8e 	bl	1df20 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0xc0>
+   1e0ec:	2a1403e2 	mov	w2, w20
+   1e0f0:	2a1303e1 	mov	w1, w19
+   1e0f4:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1e0f8:	52800060 	mov	w0, #0x3                   	// #3
+   1e0fc:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1e100:	17ffff88 	b	1df20 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0xc0>
+   1e104:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1e108:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1e10c:	d65f03c0 	ret
+   1e110:	a9ab7bfd 	stp	x29, x30, [sp, #-336]!
+   1e114:	52800003 	mov	w3, #0x0                   	// #0
+   1e118:	52801342 	mov	w2, #0x9a                  	// #154
+   1e11c:	910003fd 	mov	x29, sp
+   1e120:	a90153f3 	stp	x19, x20, [sp, #16]
+   1e124:	d00000d4 	adrp	x20, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1e128:	f947b280 	ldr	x0, [x20, #3936]
+   1e12c:	3d802fe0 	str	q0, [sp, #176]
+   1e130:	3d8033e1 	str	q1, [sp, #192]
+   1e134:	3d8037e2 	str	q2, [sp, #208]
+   1e138:	3d803be3 	str	q3, [sp, #224]
+   1e13c:	3d803fe4 	str	q4, [sp, #240]
+   1e140:	3d8043e5 	str	q5, [sp, #256]
+   1e144:	3d8047e6 	str	q6, [sp, #272]
+   1e148:	3d804be7 	str	q7, [sp, #288]
+   1e14c:	a91317e4 	stp	x4, x5, [sp, #304]
+   1e150:	a9141fe6 	stp	x6, x7, [sp, #320]
+   1e154:	f9400001 	ldr	x1, [x0]
+   1e158:	f90057e1 	str	x1, [sp, #168]
+   1e15c:	d2800001 	mov	x1, #0x0                   	// #0
+   1e160:	910543e0 	add	x0, sp, #0x150
+   1e164:	a90483e0 	stp	x0, x0, [sp, #72]
+   1e168:	9104c3e0 	add	x0, sp, #0x130
+   1e16c:	f9002fe0 	str	x0, [sp, #88]
+   1e170:	128003e0 	mov	w0, #0xffffffe0            	// #-32
+   1e174:	b90063e0 	str	w0, [sp, #96]
+   1e178:	12800fe0 	mov	w0, #0xffffff80            	// #-128
+   1e17c:	b90067e0 	str	w0, [sp, #100]
+   1e180:	a94487e0 	ldp	x0, x1, [sp, #72]
+   1e184:	a90687e0 	stp	x0, x1, [sp, #104]
+   1e188:	a94587e0 	ldp	x0, x1, [sp, #88]
+   1e18c:	a90787e0 	stp	x0, x1, [sp, #120]
+   1e190:	910103e1 	add	x1, sp, #0x40
+   1e194:	52802720 	mov	w0, #0x139                 	// #313
+   1e198:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1e19c:	97ffc029 	bl	e240 <osal_valloc_msg_wait@plt>
+   1e1a0:	35000380 	cbnz	w0, 1e210 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x3b0>
+   1e1a4:	f94023f3 	ldr	x19, [sp, #64]
+   1e1a8:	d2800020 	mov	x0, #0x1                   	// #1
+   1e1ac:	f2a02d40 	movk	x0, #0x16a, lsl #16
+   1e1b0:	f9000260 	str	x0, [x19]
+   1e1b4:	52800040 	mov	w0, #0x2                   	// #2
+   1e1b8:	79002260 	strh	w0, [x19, #16]
+   1e1bc:	91002260 	add	x0, x19, #0x8
+   1e1c0:	97fffe01 	bl	1d9c4 <_ZN17PtptConnMgrThread17procWaitInitEventEv@@Base+0x18c>
+   1e1c4:	a94697e4 	ldp	x4, x5, [sp, #104]
+   1e1c8:	91005260 	add	x0, x19, #0x14
+   1e1cc:	a9478fe2 	ldp	x2, x3, [sp, #120]
+   1e1d0:	d2801021 	mov	x1, #0x81                  	// #129
+   1e1d4:	a90217e4 	stp	x4, x5, [sp, #32]
+   1e1d8:	a9030fe2 	stp	x2, x3, [sp, #48]
+   1e1dc:	a90897e4 	stp	x4, x5, [sp, #136]
+   1e1e0:	90000024 	adrp	x4, 22000 <_ZN17PtptThreadControl10ProcOpenIfEPcjbj@@Base+0x150>
+   1e1e4:	910083e5 	add	x5, sp, #0x20
+   1e1e8:	91219484 	add	x4, x4, #0x865
+   1e1ec:	a9098fe2 	stp	x2, x3, [sp, #152]
+   1e1f0:	92800003 	mov	x3, #0xffffffffffffffff    	// #-1
+   1e1f4:	52800022 	mov	w2, #0x1                   	// #1
+   1e1f8:	97ffc166 	bl	e790 <__vsnprintf_chk@plt>
+   1e1fc:	36f80180 	tbz	w0, #31, 1e22c <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x3cc>
+   1e200:	f94023e1 	ldr	x1, [sp, #64]
+   1e204:	52802720 	mov	w0, #0x139                 	// #313
+   1e208:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1e20c:	97ffc3f9 	bl	f1f0 <osal_free_msg@plt>
+   1e210:	f947b280 	ldr	x0, [x20, #3936]
+   1e214:	f94057e1 	ldr	x1, [sp, #168]
+   1e218:	f9400002 	ldr	x2, [x0]
+   1e21c:	eb020021 	subs	x1, x1, x2
+   1e220:	d2800002 	mov	x2, #0x0                   	// #0
+   1e224:	540002a0 	b.eq	1e278 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x418>  // b.none
+   1e228:	97ffbeb6 	bl	dd00 <__stack_chk_fail@plt>
+   1e22c:	7102001f 	cmp	w0, #0x80
+   1e230:	52801001 	mov	w1, #0x80                  	// #128
+   1e234:	1a81d000 	csel	w0, w0, w1, le
+   1e238:	52800142 	mov	w2, #0xa                   	// #10
+   1e23c:	8b20c261 	add	x1, x19, w0, sxtw
+   1e240:	11000400 	add	w0, w0, #0x1
+   1e244:	39005022 	strb	w2, [x1, #20]
+   1e248:	8b20c261 	add	x1, x19, w0, sxtw
+   1e24c:	3900503f 	strb	wzr, [x1, #20]
+   1e250:	52802721 	mov	w1, #0x139                 	// #313
+   1e254:	79002660 	strh	w0, [x19, #18]
+   1e258:	72a011e1 	movk	w1, #0x8f, lsl #16
+   1e25c:	f94023e0 	ldr	x0, [sp, #64]
+   1e260:	97ffbe44 	bl	db70 <osal_set_msg_src@plt>
+   1e264:	f94023e1 	ldr	x1, [sp, #64]
+   1e268:	52802720 	mov	w0, #0x139                 	// #313
+   1e26c:	72a011e0 	movk	w0, #0x8f, lsl #16
+   1e270:	97ffbf54 	bl	dfc0 <osal_snd_msg@plt>
+   1e274:	17ffffe7 	b	1e210 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0x3b0>
+   1e278:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1e27c:	a8d57bfd 	ldp	x29, x30, [sp], #336
+   1e280:	d65f03c0 	ret
+
+000000000001e284 <_ZN31PtptMultiSessionCallBackWrapperD1Ev@@Base>:
+   1e284:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1e288:	52800001 	mov	w1, #0x0                   	// #0
+   1e28c:	910003fd 	mov	x29, sp
+   1e290:	f9000bf3 	str	x19, [sp, #16]
+   1e294:	aa0003f3 	mov	x19, x0
+   1e298:	d00000c0 	adrp	x0, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1e29c:	f947bc00 	ldr	x0, [x0, #3960]
+   1e2a0:	b9405662 	ldr	w2, [x19, #84]
+   1e2a4:	91004000 	add	x0, x0, #0x10
+   1e2a8:	f9000260 	str	x0, [x19]
+   1e2ac:	52800a20 	mov	w0, #0x51                  	// #81
+   1e2b0:	97ffc100 	bl	e6b0 <osal_dynamic_id@plt>
+   1e2b4:	340000a0 	cbz	w0, 1e2c8 <_ZN31PtptMultiSessionCallBackWrapperD1Ev@@Base+0x44>
+   1e2b8:	528007a2 	mov	w2, #0x3d                  	// #61
+   1e2bc:	52800261 	mov	w1, #0x13                  	// #19
+   1e2c0:	52800040 	mov	w0, #0x2                   	// #2
+   1e2c4:	97ffff17 	bl	1df20 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0xc0>
+   1e2c8:	f9400e60 	ldr	x0, [x19, #24]
+   1e2cc:	3901427f 	strb	wzr, [x19, #80]
+   1e2d0:	b900567f 	str	wzr, [x19, #84]
+   1e2d4:	b4000040 	cbz	x0, 1e2dc <_ZN31PtptMultiSessionCallBackWrapperD1Ev@@Base+0x58>
+   1e2d8:	97ffc07e 	bl	e4d0 <_ZdlPv@plt>
+   1e2dc:	aa1303e0 	mov	x0, x19
+   1e2e0:	f9400bf3 	ldr	x19, [sp, #16]
+   1e2e4:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1e2e8:	17ffc38e 	b	f120 <_ZN19PtptCallBackWrapperD2Ev@plt>
+
+000000000001e2ec <_ZN31PtptMultiSessionCallBackWrapperD0Ev@@Base>:
+   1e2ec:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1e2f0:	910003fd 	mov	x29, sp
+   1e2f4:	f9000bf3 	str	x19, [sp, #16]
+   1e2f8:	aa0003f3 	mov	x19, x0
+   1e2fc:	97ffc339 	bl	efe0 <_ZN31PtptMultiSessionCallBackWrapperD1Ev@plt>
+   1e300:	aa1303e0 	mov	x0, x19
+   1e304:	d2800b01 	mov	x1, #0x58                  	// #88
+   1e308:	f9400bf3 	ldr	x19, [sp, #16]
+   1e30c:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1e310:	17ffc0b4 	b	e5e0 <_ZdlPvm@plt>
+
+000000000001e314 <_ZN17PtptThreadControl9ScopedSemC1Ej@@Base>:
+   1e314:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1e318:	910003fd 	mov	x29, sp
+   1e31c:	a90153f3 	stp	x19, x20, [sp, #16]
+   1e320:	aa0003f3 	mov	x19, x0
+   1e324:	2a0103e0 	mov	w0, w1
+   1e328:	b9000261 	str	w1, [x19]
+   1e32c:	12800001 	mov	w1, #0xffffffff            	// #-1
+   1e330:	3900127f 	strb	wzr, [x19, #4]
+   1e334:	97ffbdef 	bl	daf0 <osal_wai_sem_tmo@plt>
+   1e338:	350000c0 	cbnz	w0, 1e350 <_ZN17PtptThreadControl9ScopedSemC1Ej@@Base+0x3c>
+   1e33c:	52800020 	mov	w0, #0x1                   	// #1
+   1e340:	39001260 	strb	w0, [x19, #4]
+   1e344:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1e348:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1e34c:	d65f03c0 	ret
+   1e350:	2a0003f4 	mov	w20, w0
+   1e354:	52800dc2 	mov	w2, #0x6e                  	// #110
+   1e358:	52800201 	mov	w1, #0x10                  	// #16
+   1e35c:	52800040 	mov	w0, #0x2                   	// #2
+   1e360:	97fffef0 	bl	1df20 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0xc0>
+   1e364:	79400261 	ldrh	w1, [x19]
+   1e368:	2a1403e2 	mov	w2, w20
+   1e36c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1e370:	528000a0 	mov	w0, #0x5                   	// #5
+   1e374:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1e378:	17fffeea 	b	1df20 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0xc0>
+
+000000000001e37c <_ZN17PtptThreadControl9ScopedSemD1Ev@@Base>:
+   1e37c:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   1e380:	910003fd 	mov	x29, sp
+   1e384:	a90153f3 	stp	x19, x20, [sp, #16]
+   1e388:	aa0003f3 	mov	x19, x0
+   1e38c:	39401000 	ldrb	w0, [x0, #4]
+   1e390:	340001a0 	cbz	w0, 1e3c4 <_ZN17PtptThreadControl9ScopedSemD1Ev@@Base+0x48>
+   1e394:	b9400260 	ldr	w0, [x19]
+   1e398:	97ffc392 	bl	f1e0 <osal_sig_sem@plt>
+   1e39c:	2a0003f4 	mov	w20, w0
+   1e3a0:	34000120 	cbz	w0, 1e3c4 <_ZN17PtptThreadControl9ScopedSemD1Ev@@Base+0x48>
+   1e3a4:	52800ec2 	mov	w2, #0x76                  	// #118
+   1e3a8:	52800201 	mov	w1, #0x10                  	// #16
+   1e3ac:	52800040 	mov	w0, #0x2                   	// #2
+   1e3b0:	97fffedc 	bl	1df20 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0xc0>
+   1e3b4:	79400261 	ldrh	w1, [x19]
+   1e3b8:	2a1403e2 	mov	w2, w20
+   1e3bc:	528000a0 	mov	w0, #0x5                   	// #5
+   1e3c0:	97fffed8 	bl	1df20 <_ZN31PtptMultiSessionCallBackWrapper16OnTransportErrorEPv@@Base+0xc0>
+   1e3c4:	a94153f3 	ldp	x19, x20, [sp, #16]
+   1e3c8:	a8c27bfd 	ldp	x29, x30, [sp], #32
+   1e3cc:	d65f03c0 	ret
+
+000000000001e3d0 <_ZN31PtptMultiSessionCallBackWrapper16RequestedMessageEv@@Base>:
+   1e3d0:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+   1e3d4:	d00000c1 	adrp	x1, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1e3d8:	910003fd 	mov	x29, sp
+   1e3dc:	f947b421 	ldr	x1, [x1, #3944]
+   1e3e0:	a90153f3 	stp	x19, x20, [sp, #16]
+   1e3e4:	d00000d3 	adrp	x19, 38000 <_ZTS31PtptMultiSessionCallBackWrapper@@Base+0x15754>
+   1e3e8:	91004021 	add	x1, x1, #0x10
+   1e3ec:	aa0003f4 	mov	x20, x0
+   1e3f0:	f947b273 	ldr	x19, [x19, #3936]
+   1e3f4:	f90017e1 	str	x1, [sp, #40]
+   1e3f8:	900000e1 	adrp	x1, 3a000 <__bss_start@@Base+0x1c0>
+   1e3fc:	f9400260 	ldr	x0, [x19]

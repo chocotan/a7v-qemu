@@ -199,6 +199,10 @@ def dts_text(cmdline, size, app=False):
     #address-cells = <2>;
     #size-cells = <2>;
     interrupt-parent = <1>;
+    emmc0 {
+        compatible = "f_sdh30,sdhci";
+        status = "okay";
+    };
     sony-iomem {
         device_type = "iomap";
         physaddr = <0 0xf0000000>;

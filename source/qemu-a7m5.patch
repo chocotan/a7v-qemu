@@ -66,7 +66,7 @@
      if (nb_redist_regions == 2) {
          sysbus_mmio_map(gicbusdev, 2, vms->memmap[VIRT_HIGH_GIC_REDIST2].base);
      }
-@@ -1500,7 +1515,462 @@
+@@ -1500,7 +1515,476 @@
      }
  }
  
@@ -257,8 +257,12 @@
 +    uint64_t value = 0;
 +    unsigned i;
 +
-+    if (addr == A7M5_EMMC_VENDOR_READY_OFF || addr == A7M5_SD_IK_READY_OFF) {
-+        /* IK waits for bit1; SDH30 then waits for bit0. */
++    qemu_log_mask(LOG_GUEST_ERROR, "a7m5-vendor-dispatch addr=0x%" HWADDR_PRIx "\n", addr);
++
++    if (addr == A7M5_EMMC_VENDOR_READY_OFF || addr == A7M5_SD_IK_READY_OFF
++        || addr == 0x110) {
++        /* IK waits for bit1; SDH30 then waits for bit0.
++         * Report all completion bits so the microcode-load wait finishes. */
 +        value = 0x3;
 +    }
 +    for (i = 0; i < a7m5_vendor_stub_n; i++) {
@@ -267,6 +271,10 @@
 +            break;
 +        }
 +    }
++    /* f_sdh30 vendor capability registers: report no SDR104/DDR50 support so
++     * the driver stays in SDR50 mode that the virtual card can handle.
++     * Preserve the ready registers (0x110/0x114) that the driver polls. */
++    if (addr >= 0x104 && addr <= 0x140 && addr != 0x110 && addr != 0x114) value = 0;
 +    qemu_log_mask(LOG_GUEST_ERROR,
 +                  "a7m5-sdh-vendor-read off=0x%" HWADDR_PRIx
 +                  " size=%u value=0x%" PRIx64 "\n", addr, size, value);
@@ -406,21 +414,18 @@
 +    memory_region_init_alias(alias, OBJECT(vms), "a7m5-sd-alias-0xf1000000",
 +                             window, 0, 0x4000);
 +    memory_region_add_subregion(get_system_memory(), 0xf1000000, alias);
-+    /* mmc_ss0: SD subsystem registers at 0xf1208000 (module .rodata slot table).
-+     * The driver writes an unlock sequence (0xc8e006e5) then polls status.
-+     * Provide a stub window: reads return 0, writes are ignored (logged). */
-+    {
-+        MemoryRegion *ss0 = g_new(MemoryRegion, 1);
-+        memory_region_init_io(ss0, OBJECT(vms), &a7m5_sd_unknown_ops, NULL,
-+                              "a7m5-sd-ss0", 0x4000);
-+        memory_region_add_subregion(get_system_memory(), 0xf1208000, ss0);
-+    }
 +    sysbus_connect_irq(bus, 0, qdev_get_gpio_in(vms->gic, 243 - 32));
 +    card = qdev_new(TYPE_SD_CARD);
 +    qdev_prop_set_drive_err(card, "drive", blk_by_legacy_dinfo(dinfo),
 +                            &error_fatal);
 +    qdev_realize_and_unref(card, qdev_get_child_bus(dev, "sd-bus"),
 +                           &error_fatal);
++    /* The virtual card is statically present; pulse the SDHCI interrupt line
++     * once so the driver's hotplug state machine starts. */
++    {
++        qemu_irq irq = qdev_get_gpio_in(vms->gic, 243 - 32);
++        qemu_irq_pulse(irq);
++    }
 +    a7m5_vendor_stub_parse();
 +    unknown = g_new(MemoryRegion, 1);
 +    memory_region_init_io(unknown, OBJECT(vms), &a7m5_sd_unknown_ops, NULL,

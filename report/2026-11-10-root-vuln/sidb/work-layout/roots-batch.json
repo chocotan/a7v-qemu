@@ -1,0 +1,102 @@
+[
+  {
+    "run": "ap-batch-v79-20261110-132842",
+    "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+    "app_base": "0x7fc42e8000",
+    "roots": [
+      "0x27e19a000"
+    ],
+    "task": {
+      "task": "0xffffff800ac1bc00",
+      "pid": 440,
+      "mm": "0xffffff80099e3000",
+      "root": "0x27e19a000"
+    },
+    "kernel_stopped_PC_exact": true,
+    "kernel_stopped_PC_original_jump_label_offsets": [],
+    "page_tables_read": 598,
+    "guest_memory_written": false
+  },
+  {
+    "run": "ap-batch-v79-20261110-124125",
+    "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+    "app_base": "0x7fc42e8000",
+    "roots": [
+      "0x2cffdf000"
+    ],
+    "task": {
+      "task": "0xffffff8002a65400",
+      "pid": 440,
+      "mm": "0xffffff8002963400",
+      "root": "0x2cffdf000"
+    },
+    "kernel_stopped_PC_exact": true,
+    "kernel_stopped_PC_original_jump_label_offsets": [],
+    "page_tables_read": 599,
+    "guest_memory_written": false
+  },
+  {
+    "run": "ap-batch-v79-20261110-020458",
+    "recover_failed": "AssertionError: ('owner marker', set())"
+  },
+  {
+    "run": "ap-batch-v79-20261110-121038",
+    "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+    "app_base": "0x7fc42e8000",
+    "roots": [
+      "0x202ab3000"
+    ],
+    "task": {
+      "task": "0xffffff8002cb0c00",
+      "pid": 440,
+      "mm": "0xffffff80090c5000",
+      "root": "0x202ab3000"
+    },
+    "kernel_stopped_PC_exact": false,
+    "kernel_stopped_PC_original_jump_label_offsets": [
+      "0x7caf30"
+    ],
+    "page_tables_read": 598,
+    "guest_memory_written": false
+  },
+  {
+    "run": "ap-batch-v79-20261110-084331",
+    "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+    "app_base": "0x7fc3fea000",
+    "roots": [
+      "0x27e1e7000"
+    ],
+    "task": {
+      "task": "0xffffff8008c20000",
+      "pid": 439,
+      "mm": "0xffffff8008cd7800",
+      "root": "0x27e1e7000"
+    },
+    "kernel_stopped_PC_exact": false,
+    "kernel_stopped_PC_original_jump_label_offsets": [
+      "0x7caf30"
+    ],
+    "page_tables_read": 596,
+    "guest_memory_written": false
+  },
+  {
+    "run": "ap-batch-v79-20261110-065839",
+    "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+    "app_base": "0x7fc52ed000",
+    "roots": [
+      "0x202c23000"
+    ],
+    "task": {
+      "task": "0xffffff80029e6000",
+      "pid": 440,
+      "mm": "0xffffff8002963000",
+      "root": "0x202c23000"
+    },
+    "kernel_stopped_PC_exact": false,
+    "kernel_stopped_PC_original_jump_label_offsets": [
+      "0x7caf30"
+    ],
+    "page_tables_read": 587,
+    "guest_memory_written": false
+  }
+]

@@ -1,0 +1,251 @@
+
+../../../../../a7m5-qemu/runtime/original-usr/lib/libmpr.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000297250 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f388>:
+  297250:	a9b97bfd 	stp	x29, x30, [sp, #-112]!
+  297254:	910003fd 	mov	x29, sp
+  297258:	a90363f7 	stp	x23, x24, [sp, #48]
+  29725c:	90000c97 	adrp	x23, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  297260:	aa0003f8 	mov	x24, x0
+  297264:	f942f6e0 	ldr	x0, [x23, #1512]
+  297268:	a9046bf9 	stp	x25, x26, [sp, #64]
+  29726c:	aa0103f9 	mov	x25, x1
+  297270:	f9400001 	ldr	x1, [x0]
+  297274:	f90037e1 	str	x1, [sp, #104]
+  297278:	d2800001 	mov	x1, #0x0                   	// #0
+  29727c:	528000e0 	mov	w0, #0x7                   	// #7
+  297280:	a90153f3 	stp	x19, x20, [sp, #16]
+  297284:	f100031f 	cmp	x24, #0x0
+  297288:	fa401b24 	ccmp	x25, #0x0, #0x4, ne	// ne = any
+  29728c:	a9025bf5 	stp	x21, x22, [sp, #32]
+  297290:	f9002bfb 	str	x27, [sp, #80]
+  297294:	b90063e0 	str	w0, [sp, #96]
+  297298:	54000b00 	b.eq	2973f8 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f530>  // b.none
+  29729c:	f100005f 	cmp	x2, #0x0
+  2972a0:	aa0203f6 	mov	x22, x2
+  2972a4:	2a0303f5 	mov	w21, w3
+  2972a8:	7a401864 	ccmp	w3, #0x0, #0x4, ne	// ne = any
+  2972ac:	54000a60 	b.eq	2973f8 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f530>  // b.none
+  2972b0:	aa0403f4 	mov	x20, x4
+  2972b4:	b4000a24 	cbz	x4, 2973f8 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f530>
+  2972b8:	b9416a81 	ldr	w1, [x20, #360]
+  2972bc:	2a0303e0 	mov	w0, w3
+  2972c0:	b9416e82 	ldr	w2, [x20, #364]
+  2972c4:	910183e4 	add	x4, sp, #0x60
+  2972c8:	b9415283 	ldr	w3, [x20, #336]
+  2972cc:	11000463 	add	w3, w3, #0x1
+  2972d0:	97fff622 	bl	294b58 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1cc90>
+  2972d4:	2a0003f3 	mov	w19, w0
+  2972d8:	35000240 	cbnz	w0, 297320 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f458>
+  2972dc:	b94063e4 	ldr	w4, [sp, #96]
+  2972e0:	51000481 	sub	w1, w4, #0x1
+  2972e4:	7100143f 	cmp	w1, #0x5
+  2972e8:	540007a8 	b.hi	2973dc <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f514>  // b.pmore
+  2972ec:	90000720 	adrp	x0, 37b000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x18e6>
+  2972f0:	910de000 	add	x0, x0, #0x378
+  2972f4:	38614800 	ldrb	w0, [x0, w1, uxtw]
+  2972f8:	10000061 	adr	x1, 297304 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f43c>
+  2972fc:	8b208820 	add	x0, x1, w0, sxtb #2
+  297300:	d61f0000 	br	x0
+  297304:	91050285 	add	x5, x20, #0x140
+  297308:	2a1503e3 	mov	w3, w21
+  29730c:	aa1603e2 	mov	x2, x22
+  297310:	aa1903e1 	mov	x1, x25
+  297314:	aa1803e0 	mov	x0, x24
+  297318:	97ffff77 	bl	2970f4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f22c>
+  29731c:	2a0003f3 	mov	w19, w0
+  297320:	7140067f 	cmp	w19, #0x1, lsl #12
+  297324:	540005c1 	b.ne	2973dc <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f514>  // b.any
+  297328:	aa1403e0 	mov	x0, x20
+  29732c:	97ffffc4 	bl	29723c <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f374>
+  297330:	1400002b 	b	2973dc <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f514>
+  297334:	b90067ff 	str	wzr, [sp, #100]
+  297338:	7100089f 	cmp	w4, #0x2
+  29733c:	91050296 	add	x22, x20, #0x140
+  297340:	54000381 	b.ne	2973b0 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f4e8>  // b.any
+  297344:	b9402adb 	ldr	w27, [x22, #40]
+  297348:	5100077b 	sub	w27, w27, #0x1
+  29734c:	910193fa 	add	x26, sp, #0x64
+  297350:	aa1a03e2 	mov	x2, x26
+  297354:	2a1b03e1 	mov	w1, w27
+  297358:	aa1603e0 	mov	x0, x22
+  29735c:	97fff754 	bl	2950ac <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1d1e4>
+  297360:	2a0003f3 	mov	w19, w0
+  297364:	35fffde0 	cbnz	w0, 297320 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f458>
+  297368:	b94067e2 	ldr	w2, [sp, #100]
+  29736c:	aa1603e3 	mov	x3, x22
+  297370:	aa1903e1 	mov	x1, x25
+  297374:	aa1803e0 	mov	x0, x24
+  297378:	97fff6cd 	bl	294eac <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1cfe4>
+  29737c:	2a0003f3 	mov	w19, w0
+  297380:	35fffd00 	cbnz	w0, 297320 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f458>
+  297384:	b9402ac0 	ldr	w0, [x22, #40]
+  297388:	6b0002bf 	cmp	w21, w0
+  29738c:	54000083 	b.cc	29739c <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f4d4>  // b.lo, b.ul, b.last
+  297390:	b9402ec1 	ldr	w1, [x22, #44]
+  297394:	6b0102bf 	cmp	w21, w1
+  297398:	54000223 	b.cc	2973dc <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f514>  // b.lo, b.ul, b.last
+  29739c:	b94067e1 	ldr	w1, [sp, #100]
+  2973a0:	6b01037f 	cmp	w27, w1
+  2973a4:	54000109 	b.ls	2973c4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f4fc>  // b.plast
+  2973a8:	4b01037b 	sub	w27, w27, w1
+  2973ac:	17ffffe9 	b	297350 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f488>
+  2973b0:	91080280 	add	x0, x20, #0x200
+  2973b4:	f817401f 	stur	xzr, [x0, #-140]
+  2973b8:	f900b69f 	str	xzr, [x20, #360]
+  2973bc:	b94012db 	ldr	w27, [x22, #16]
+  2973c0:	17ffffe3 	b	29734c <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f484>
+  2973c4:	6b0002bf 	cmp	w21, w0
+  2973c8:	54000083 	b.cc	2973d8 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f510>  // b.lo, b.ul, b.last
+  2973cc:	b9402ec0 	ldr	w0, [x22, #44]
+  2973d0:	6b0002bf 	cmp	w21, w0
+  2973d4:	54000043 	b.cc	2973dc <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f514>  // b.lo, b.ul, b.last
+  2973d8:	52804013 	mov	w19, #0x200                 	// #512
+  2973dc:	f942f6f7 	ldr	x23, [x23, #1512]
+  2973e0:	f94037e0 	ldr	x0, [sp, #104]
+  2973e4:	f94002e1 	ldr	x1, [x23]
+  2973e8:	eb010000 	subs	x0, x0, x1
+  2973ec:	d2800001 	mov	x1, #0x0                   	// #0
+  2973f0:	54000080 	b.eq	297400 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f538>  // b.none
+  2973f4:	97f7da6f 	bl	8ddb0 <__stack_chk_fail@plt>
+  2973f8:	52800033 	mov	w19, #0x1                   	// #1
+  2973fc:	17fffff8 	b	2973dc <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f514>
+  297400:	2a1303e0 	mov	w0, w19
+  297404:	a94153f3 	ldp	x19, x20, [sp, #16]
+  297408:	a9425bf5 	ldp	x21, x22, [sp, #32]
+  29740c:	a94363f7 	ldp	x23, x24, [sp, #48]
+  297410:	a9446bf9 	ldp	x25, x26, [sp, #64]
+  297414:	f9402bfb 	ldr	x27, [sp, #80]
+  297418:	a8c77bfd 	ldp	x29, x30, [sp], #112
+  29741c:	d65f03c0 	ret
+  297420:	f100001f 	cmp	x0, #0x0
+  297424:	fa401844 	ccmp	x2, #0x0, #0x4, ne	// ne = any
+  297428:	540001c0 	b.eq	297460 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f598>  // b.none
+  29742c:	7100007f 	cmp	w3, #0x0
+  297430:	fa401884 	ccmp	x4, #0x0, #0x4, ne	// ne = any
+  297434:	54000160 	b.eq	297460 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f598>  // b.none
+  297438:	d2800000 	mov	x0, #0x0                   	// #0
+  29743c:	6b00007f 	cmp	w3, w0
+  297440:	54000068 	b.hi	29744c <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f584>  // b.pmore
+  297444:	52800000 	mov	w0, #0x0                   	// #0
+  297448:	d65f03c0 	ret
+  29744c:	b8607841 	ldr	w1, [x2, x0, lsl #2]
+  297450:	5ac00821 	rev	w1, w1
+  297454:	b8207881 	str	w1, [x4, x0, lsl #2]
+  297458:	91000400 	add	x0, x0, #0x1
+  29745c:	17fffff8 	b	29743c <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f574>
+  297460:	52800020 	mov	w0, #0x1                   	// #1
+  297464:	17fffff9 	b	297448 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f580>
+  297468:	a9b87bfd 	stp	x29, x30, [sp, #-128]!
+  29746c:	f100001f 	cmp	x0, #0x0
+  297470:	fa401824 	ccmp	x1, #0x0, #0x4, ne	// ne = any
+  297474:	910003fd 	mov	x29, sp
+  297478:	a90153f3 	stp	x19, x20, [sp, #16]
+  29747c:	90000c94 	adrp	x20, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  297480:	a9025bf5 	stp	x21, x22, [sp, #32]
+  297484:	2a0403f6 	mov	w22, w4
+  297488:	f942f684 	ldr	x4, [x20, #1512]
+  29748c:	a9046bf9 	stp	x25, x26, [sp, #64]
+  297490:	aa0503fa 	mov	x26, x5
+  297494:	f9400085 	ldr	x5, [x4]
+  297498:	f9003fe5 	str	x5, [sp, #120]
+  29749c:	d2800005 	mov	x5, #0x0                   	// #0
+  2974a0:	a90363f7 	stp	x23, x24, [sp, #48]
+  2974a4:	a90573fb 	stp	x27, x28, [sp, #80]
+  2974a8:	a906fff4 	stp	x20, xzr, [sp, #104]
+  2974ac:	54000a00 	b.eq	2975ec <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f724>  // b.none
+  2974b0:	f100005f 	cmp	x2, #0x0
+  2974b4:	aa0203fc 	mov	x28, x2
+  2974b8:	2a0303f5 	mov	w21, w3
+  2974bc:	7a401864 	ccmp	w3, #0x0, #0x4, ne	// ne = any
+  2974c0:	54000960 	b.eq	2975ec <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f724>  // b.none
+  2974c4:	710002df 	cmp	w22, #0x0
+  2974c8:	fa401b44 	ccmp	x26, #0x0, #0x4, ne	// ne = any
+  2974cc:	54000900 	b.eq	2975ec <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f724>  // b.none
+  2974d0:	aa0603f9 	mov	x25, x6
+  2974d4:	b40008c6 	cbz	x6, 2975ec <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f724>
+  2974d8:	f9408044 	ldr	x4, [x2, #256]
+  2974dc:	b4000904 	cbz	x4, 2975fc <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f734>
+  2974e0:	b9411845 	ldr	w5, [x2, #280]
+  2974e4:	34000885 	cbz	w5, 2975f4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f72c>
+  2974e8:	510006c4 	sub	w4, w22, #0x1
+  2974ec:	0b030084 	add	w4, w4, w3
+  2974f0:	6b0400bf 	cmp	w5, w4
+  2974f4:	54000843 	b.cc	2975fc <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f734>  // b.lo, b.ul, b.last
+  2974f8:	b9411053 	ldr	w19, [x2, #272]
+  2974fc:	340000b3 	cbz	w19, 297510 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f648>
+  297500:	9bb67e7a 	umull	x26, w19, w22
+  297504:	52800000 	mov	w0, #0x0                   	// #0
+  297508:	f900033a 	str	x26, [x25]
+  29750c:	1400002e 	b	2975c4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6fc>
+  297510:	b940f845 	ldr	w5, [x2, #248]
+  297514:	528e6f44 	mov	w4, #0x737a                	// #29562
+  297518:	72ae6e84 	movk	w4, #0x7374, lsl #16
+  29751c:	aa0003f7 	mov	x23, x0
+  297520:	6b0400bf 	cmp	w5, w4
+  297524:	aa0103f8 	mov	x24, x1
+  297528:	aa1a03e4 	mov	x4, x26
+  29752c:	540001e1 	b.ne	297568 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6a0>  // b.any
+  297530:	97ffff48 	bl	297250 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f388>
+  297534:	35000480 	cbnz	w0, 2975c4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6fc>
+  297538:	9101c3fb 	add	x27, sp, #0x70
+  29753c:	91050354 	add	x20, x26, #0x140
+  297540:	d280001a 	mov	x26, #0x0                   	// #0
+  297544:	aa1b03e2 	mov	x2, x27
+  297548:	0b150261 	add	w1, w19, w21
+  29754c:	aa1403e0 	mov	x0, x20
+  297550:	97fff6e6 	bl	2950e8 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1d220>
+  297554:	35000380 	cbnz	w0, 2975c4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6fc>
+  297558:	f9403be0 	ldr	x0, [sp, #112]
+  29755c:	b5000100 	cbnz	x0, 29757c <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6b4>
+  297560:	52a20000 	mov	w0, #0x10000000            	// #268435456
+  297564:	14000018 	b	2975c4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6fc>
+  297568:	94000574 	bl	298b38 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x20c70>
+  29756c:	17fffff2 	b	297534 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f66c>
+  297570:	b8404401 	ldr	w1, [x0], #4
+  297574:	11000673 	add	w19, w19, #0x1
+  297578:	8b01035a 	add	x26, x26, x1
+  29757c:	6b16027f 	cmp	w19, w22
+  297580:	54fffc22 	b.cs	297504 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f63c>  // b.hs, b.nlast
+  297584:	b9402e81 	ldr	w1, [x20, #44]
+  297588:	0b150263 	add	w3, w19, w21
+  29758c:	6b03003f 	cmp	w1, w3
+  297590:	54ffff08 	b.hi	297570 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6a8>  // b.pmore
+  297594:	b940fb80 	ldr	w0, [x28, #248]
+  297598:	528e6f41 	mov	w1, #0x737a                	// #29562
+  29759c:	72ae6e81 	movk	w1, #0x7374, lsl #16
+  2975a0:	aa1403e5 	mov	x5, x20
+  2975a4:	6b01001f 	cmp	w0, w1
+  2975a8:	aa1c03e2 	mov	x2, x28
+  2975ac:	aa1803e1 	mov	x1, x24
+  2975b0:	aa1703e0 	mov	x0, x23
+  2975b4:	528000a4 	mov	w4, #0x5                   	// #5
+  2975b8:	54000161 	b.ne	2975e4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f71c>  // b.any
+  2975bc:	97fffece 	bl	2970f4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f22c>
+  2975c0:	34fffc20 	cbz	w0, 297544 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f67c>
+  2975c4:	f94037e1 	ldr	x1, [sp, #104]
+  2975c8:	f942f434 	ldr	x20, [x1, #1512]
+  2975cc:	f9403fe1 	ldr	x1, [sp, #120]
+  2975d0:	f9400282 	ldr	x2, [x20]
+  2975d4:	eb020021 	subs	x1, x1, x2
+  2975d8:	d2800002 	mov	x2, #0x0                   	// #0
+  2975dc:	54000140 	b.eq	297604 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f73c>  // b.none
+  2975e0:	97f7d9f4 	bl	8ddb0 <__stack_chk_fail@plt>
+  2975e4:	940004b5 	bl	2988b8 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x209f0>
+  2975e8:	17fffff6 	b	2975c0 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6f8>
+  2975ec:	52800020 	mov	w0, #0x1                   	// #1
+  2975f0:	17fffff5 	b	2975c4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6fc>
+  2975f4:	52804000 	mov	w0, #0x200                 	// #512
+  2975f8:	17fffff3 	b	2975c4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6fc>
+  2975fc:	52820000 	mov	w0, #0x1000                	// #4096
+  297600:	17fffff1 	b	2975c4 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x1f6fc>
+  297604:	a94153f3 	ldp	x19, x20, [sp, #16]
+  297608:	a9425bf5 	ldp	x21, x22, [sp, #32]
+  29760c:	a94363f7 	ldp	x23, x24, [sp, #48]
+  297610:	a9446bf9 	ldp	x25, x26, [sp, #64]
+  297614:	a94573fb 	ldp	x27, x28, [sp, #80]
+  297618:	a8c87bfd 	ldp	x29, x30, [sp], #128
+  29761c:	d65f03c0 	ret

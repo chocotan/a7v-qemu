@@ -1,0 +1,327 @@
+{
+ "base": "0x7f2a3b4c0000",
+ "pool": "0x7f29d96d8000",
+ "slot": "0x7f2a3b8ed4b0",
+ "target": "0x7f2a3b8ed48e",
+ "recsize": "0x482f9",
+ "idx": "0x4e7e",
+ "select": {
+  "entry": "0x7f2a3b6af6f0",
+  "w0": 0,
+  "pc": "0x6fff0000",
+  "normal": true,
+  "err": null
+ },
+ "select_info": {
+  "field0": 4,
+  "uniq": "0x45020001",
+  "d8": "453a414141414141414141414141414141414141414141414141982565f77f",
+  "71c": 1,
+  "722": 1
+ },
+ "update": {
+  "entry": "0x7f2a3b6d0f00",
+  "w0": 0,
+  "pc": "0x6fff0000",
+  "normal": true,
+  "err": null
+ },
+ "hits": [
+  "0x7f2a3b6af6f0",
+  "0x7f2a3b6d0f00",
+  "0x7f2a3b6cf900",
+  "0x7f2a3b6b25f0",
+  "0x7f2a3b6b2248",
+  "0x7f2a3b6b23d0",
+  "0x7f2a3b6b2408"
+ ],
+ "writes": [
+  {
+   "offset": "0x0",
+   "size": 1,
+   "value": "0x1",
+   "pc": "0x7f2a3b6b23e0"
+  },
+  {
+   "offset": "0xa",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0xb",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0xc",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0xd",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0xe",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0xf",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x10",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x11",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x12",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x13",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x14",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x15",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x16",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x17",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x18",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x19",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x1a",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x1b",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x1c",
+   "size": 1,
+   "value": "0x2a",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x1d",
+   "size": 1,
+   "value": "0x2a",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x1e",
+   "size": 1,
+   "value": "0x2a",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x1f",
+   "size": 1,
+   "value": "0x2a",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x20",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x21",
+   "size": 1,
+   "value": "0x41",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x22",
+   "size": 1,
+   "value": "0x98",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x23",
+   "size": 1,
+   "value": "0x25",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x24",
+   "size": 1,
+   "value": "0x65",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x25",
+   "size": 1,
+   "value": "0xf7",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x26",
+   "size": 1,
+   "value": "0x7f",
+   "pc": "0x60000144"
+  },
+  {
+   "offset": "0x27",
+   "size": 1,
+   "value": "0x0",
+   "pc": "0x7f2a3b6b2408"
+  },
+  {
+   "offset": "0x8",
+   "size": 2,
+   "value": "0x3b",
+   "pc": "0x7f2a3b6b2414"
+  },
+  {
+   "offset": "0x4",
+   "size": 4,
+   "value": "0xffffffff",
+   "pc": "0x7f2a3b6b243c"
+  },
+  {
+   "offset": "0x90",
+   "size": 2,
+   "value": "0x1faa",
+   "pc": "0x7f2a3b6b2474"
+  }
+ ],
+ "target64": "01008c46ffffffff3b004141414141414141414141414141414141412a2a2a2a4141982565f77f000000c0020060000000009479803b2a7f0000c00200600000",
+ "slot8": "982565f77f000000",
+ "slot_equals_target": true,
+ "landed_before_trigger": [],
+ "landed": [
+  [
+   "0x7ff7652598",
+   "0x63040000",
+   "69640000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  [
+   "0x7ff765259c",
+   "0x63040000",
+   "69640000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  ]
+ ],
+ "faults": [
+  {
+   "pc": "0x7ff76d4990",
+   "addr": "0x18",
+   "size": 8,
+   "x19": "0x700007fea8",
+   "x21": "0x700007fcf0",
+   "x27": "0x7ff773b098",
+   "x28": "0x0"
+  }
+ ],
+ "ints": [
+  [
+   2,
+   "0x7ff7645e98",
+   "0x86"
+  ],
+  [
+   2,
+   "0x7ff7645e98",
+   "0x86"
+  ],
+  [
+   2,
+   "0x7ff764600c",
+   "0x87"
+  ]
+ ],
+ "libc_undef": {
+  "549612682608": "__libpthread_freeres",
+  "549612682632": "_rtld_global",
+  "549612682688": "__libc_enable_secure",
+  "549612682752": "_rtld_global_ro",
+  "549612682760": "__pointer_chk_guard",
+  "549612682968": "__stack_chk_guard",
+  "549612683040": "_dl_starting_up",
+  "549612683120": "__libdl_freeres",
+  "549612683224": "_dl_argv",
+  "549612683272": "__libpthread_freeres",
+  "549612683296": "_dl_exception_create",
+  "549612683304": "__tunable_get_val",
+  "549612683312": "_dl_find_dso_for_object",
+  "549612683328": "__libdl_freeres",
+  "549612683344": "__tls_get_addr"
+ },
+ "libc_bound": {
+  "__libpthread_freeres": "0x7ff7780008",
+  "_rtld_global": "0x7ff777fd88",
+  "__libc_enable_secure": "0x7ff777fdc0",
+  "_rtld_global_ro": "0x7ff777fe00",
+  "__pointer_chk_guard": "0x7ff777fe08",
+  "__stack_chk_guard": "0x7ff777fed8",
+  "_dl_starting_up": "0x7ff777ff20",
+  "__libdl_freeres": "0x7ff7780040",
+  "_dl_argv": "0x7ff777ffd8",
+  "_dl_exception_create": "0x7ff7780020",
+  "__tunable_get_val": "0x7ff7780028",
+  "_dl_find_dso_for_object": "0x7ff7780030",
+  "__tls_get_addr": "0x7ff7780050"
+ },
+ "plt_trigger": {
+  "plt": "0x7f2a3b5551c0",
+  "pc": "0x7ff76d4990",
+  "err": "Invalid memory read (UC_ERR_READ_UNMAPPED)"
+ },
+ "library": "/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/original-usr/lib/libmpr.so",
+ "db_sha256": "43811f85f608df389b5d03aed2750b8c3a83b6c7a2bded64f70f294b713c3a76"
+}

@@ -1,0 +1,1080 @@
+{
+ "primitive": "strncpy_chk to gp_db[1]+0x10000+(u32)(idx*recsize)+10, then NUL at +L",
+ "banned_content_bytes": [
+  "00",
+  "2f",
+  "3a"
+ ],
+ "libc_system_offset": "0x40598",
+ "libc_popen_offset": "0x658a0",
+ "libc_bases_seen": [
+  549611184128,
+  549611188224
+ ],
+ "ld_bases_seen": [
+  549621383168
+ ],
+ "value_variants": [
+  {
+   "fn": "system",
+   "libc_base": "0x7ff7612000",
+   "addr": "0x7ff7652598",
+   "content_hex": "2f982565f77f",
+   "banned_hits": [],
+   "slot_value_after": "0x7ff7652598",
+   "ok": true
+  },
+  {
+   "fn": "popen",
+   "libc_base": "0x7ff7612000",
+   "addr": "0x7ff76778a0",
+   "content_hex": "2fa07867f77f",
+   "banned_hits": [],
+   "slot_value_after": "0x7ff76778a0",
+   "ok": true
+  },
+  {
+   "fn": "system",
+   "libc_base": "0x7ff7613000",
+   "addr": "0x7ff7653598",
+   "content_hex": "2f983565f77f",
+   "banned_hits": [],
+   "slot_value_after": "0x7ff7653598",
+   "ok": true
+  },
+  {
+   "fn": "popen",
+   "libc_base": "0x7ff7613000",
+   "addr": "0x7ff76788a0",
+   "content_hex": "2fa08867f77f",
+   "banned_hits": [],
+   "slot_value_after": "0x7ff76788a0",
+   "ok": true
+  }
+ ],
+ "samples": [
+  {
+   "run": "ap-batch-v79-20261110-065839",
+   "libmpr": "0x7fd1680000",
+   "gp_db1": "0x7f7039d000",
+   "delta": "0x612e3000",
+   "modal": false,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd1aa9170",
+     "runtime_value": "0x7ff7697e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x616fc165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd1aa98e0",
+     "runtime_value": "0x7ff76996c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x616fc8d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd1aaa2a0",
+     "runtime_value": "0x7ff768ca18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x616fd295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd1aab538",
+     "runtime_value": "0x7ff768dd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x616fe52d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd1aabe70",
+     "runtime_value": "0x7ff76f1888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x616fee65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd1aac8e8",
+     "runtime_value": "0x7ff768c430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x616ff8dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd1aad4b0",
+     "runtime_value": "0x7ff76909a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x617004a5",
+     "off_fits_u32": true
+    }
+   }
+  },
+  {
+   "run": "ap-batch-v79-20261110-084331",
+   "libmpr": "0x7fd067d000",
+   "gp_db1": "0x7f6e895000",
+   "delta": "0x61de8000",
+   "modal": true,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd0aa6170",
+     "runtime_value": "0x7ff7697e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x62201165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd0aa68e0",
+     "runtime_value": "0x7ff76996c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x622018d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd0aa72a0",
+     "runtime_value": "0x7ff768ca18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x62202295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd0aa8538",
+     "runtime_value": "0x7ff768dd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x6220352d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd0aa8e70",
+     "runtime_value": "0x7ff76f1888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x62203e65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd0aa98e8",
+     "runtime_value": "0x7ff768c430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x622048dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd0aaa4b0",
+     "runtime_value": "0x7ff76909a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x622054a5",
+     "off_fits_u32": true
+    }
+   }
+  },
+  {
+   "run": "ap-batch-v79-20261110-085609",
+   "libmpr": "0x7fd067d000",
+   "gp_db1": "0x7f6e895000",
+   "delta": "0x61de8000",
+   "modal": true,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd0aa6170",
+     "runtime_value": "0x7ff7697e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x62201165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd0aa68e0",
+     "runtime_value": "0x7ff76996c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x622018d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd0aa72a0",
+     "runtime_value": "0x7ff768ca18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x62202295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd0aa8538",
+     "runtime_value": "0x7ff768dd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x6220352d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd0aa8e70",
+     "runtime_value": "0x7ff76f1888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x62203e65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd0aa98e8",
+     "runtime_value": "0x7ff768c430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x622048dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd0aaa4b0",
+     "runtime_value": "0x7ff76909a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x622054a5",
+     "off_fits_u32": true
+    }
+   }
+  },
+  {
+   "run": "ap-batch-v79-20261110-111833",
+   "libmpr": "0x7fd067b000",
+   "gp_db1": "0x7f6e893000",
+   "delta": "0x61de8000",
+   "modal": true,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd0aa4170",
+     "runtime_value": "0x7ff7696e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x62201165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd0aa48e0",
+     "runtime_value": "0x7ff76986c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x622018d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd0aa52a0",
+     "runtime_value": "0x7ff768ba18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x62202295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd0aa6538",
+     "runtime_value": "0x7ff768cd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x6220352d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd0aa6e70",
+     "runtime_value": "0x7ff76f0888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x62203e65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd0aa78e8",
+     "runtime_value": "0x7ff768b430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x622048dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd0aa84b0",
+     "runtime_value": "0x7ff768f9a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x622054a5",
+     "off_fits_u32": true
+    }
+   }
+  },
+  {
+   "run": "ap-batch-v79-20261110-113809",
+   "libmpr": "0x7fd067b000",
+   "gp_db1": "0x7f6e893000",
+   "delta": "0x61de8000",
+   "modal": true,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd0aa4170",
+     "runtime_value": "0x7ff7696e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x62201165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd0aa48e0",
+     "runtime_value": "0x7ff76986c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x622018d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd0aa52a0",
+     "runtime_value": "0x7ff768ba18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x62202295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd0aa6538",
+     "runtime_value": "0x7ff768cd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x6220352d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd0aa6e70",
+     "runtime_value": "0x7ff76f0888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x62203e65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd0aa78e8",
+     "runtime_value": "0x7ff768b430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x622048dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd0aa84b0",
+     "runtime_value": "0x7ff768f9a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x622054a5",
+     "off_fits_u32": true
+    }
+   }
+  },
+  {
+   "run": "ap-batch-v79-20261110-121038",
+   "libmpr": "0x7fd067b000",
+   "gp_db1": "0x7f6e893000",
+   "delta": "0x61de8000",
+   "modal": true,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd0aa4170",
+     "runtime_value": "0x7ff7696e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x62201165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd0aa48e0",
+     "runtime_value": "0x7ff76986c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x622018d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd0aa52a0",
+     "runtime_value": "0x7ff768ba18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x62202295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd0aa6538",
+     "runtime_value": "0x7ff768cd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x6220352d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd0aa6e70",
+     "runtime_value": "0x7ff76f0888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x62203e65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd0aa78e8",
+     "runtime_value": "0x7ff768b430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x622048dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd0aa84b0",
+     "runtime_value": "0x7ff768f9a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x622054a5",
+     "off_fits_u32": true
+    }
+   }
+  },
+  {
+   "run": "ap-batch-v79-20261110-123041",
+   "libmpr": "0x7fd067b000",
+   "gp_db1": "0x7f6e893000",
+   "delta": "0x61de8000",
+   "modal": true,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd0aa4170",
+     "runtime_value": "0x7ff7696e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x62201165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd0aa48e0",
+     "runtime_value": "0x7ff76986c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x622018d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd0aa52a0",
+     "runtime_value": "0x7ff768ba18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x62202295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd0aa6538",
+     "runtime_value": "0x7ff768cd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x6220352d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd0aa6e70",
+     "runtime_value": "0x7ff76f0888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x62203e65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd0aa78e8",
+     "runtime_value": "0x7ff768b430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x622048dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd0aa84b0",
+     "runtime_value": "0x7ff768f9a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x622054a5",
+     "off_fits_u32": true
+    }
+   }
+  },
+  {
+   "run": "ap-batch-v79-20261110-124125",
+   "libmpr": "0x7fd067b000",
+   "gp_db1": "0x7f6e893000",
+   "delta": "0x61de8000",
+   "modal": true,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd0aa4170",
+     "runtime_value": "0x7ff7696e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x62201165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd0aa48e0",
+     "runtime_value": "0x7ff76986c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x622018d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd0aa52a0",
+     "runtime_value": "0x7ff768ba18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x62202295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd0aa6538",
+     "runtime_value": "0x7ff768cd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x6220352d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd0aa6e70",
+     "runtime_value": "0x7ff76f0888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x62203e65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd0aa78e8",
+     "runtime_value": "0x7ff768b430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x622048dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd0aa84b0",
+     "runtime_value": "0x7ff768f9a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x622054a5",
+     "off_fits_u32": true
+    }
+   }
+  },
+  {
+   "run": "ap-batch-v79-20261110-125010",
+   "libmpr": "0x7fd067b000",
+   "gp_db1": "0x7f6e893000",
+   "delta": "0x61de8000",
+   "modal": true,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd0aa4170",
+     "runtime_value": "0x7ff7696e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x62201165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd0aa48e0",
+     "runtime_value": "0x7ff76986c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x622018d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd0aa52a0",
+     "runtime_value": "0x7ff768ba18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x62202295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd0aa6538",
+     "runtime_value": "0x7ff768cd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x6220352d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd0aa6e70",
+     "runtime_value": "0x7ff76f0888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x62203e65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd0aa78e8",
+     "runtime_value": "0x7ff768b430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x622048dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd0aa84b0",
+     "runtime_value": "0x7ff768f9a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x622054a5",
+     "off_fits_u32": true
+    }
+   }
+  },
+  {
+   "run": "ap-batch-v79-20261110-131601",
+   "libmpr": "0x7fd2381000",
+   "gp_db1": "0x7f6e893000",
+   "delta": "0x63aee000",
+   "modal": false,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd27aa170",
+     "runtime_value": "0x7ff7696e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x63f07165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd27aa8e0",
+     "runtime_value": "0x7ff76986c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x63f078d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd27ab2a0",
+     "runtime_value": "0x7ff768ba18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x63f08295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd27ac538",
+     "runtime_value": "0x7ff768cd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x63f0952d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd27ace70",
+     "runtime_value": "0x7ff76f0888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x63f09e65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd27ad8e8",
+     "runtime_value": "0x7ff768b430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x63f0a8dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd27ae4b0",
+     "runtime_value": "0x7ff768f9a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x63f0b4a5",
+     "off_fits_u32": true
+    }
+   }
+  },
+  {
+   "run": "ap-batch-v79-20261110-132842",
+   "libmpr": "0x7fd067b000",
+   "gp_db1": "0x7f6e893000",
+   "delta": "0x61de8000",
+   "modal": true,
+   "slots": {
+    "memcpy": {
+     "slot": 49,
+     "slot_off_in_libmpr": "0x429170",
+     "slot_addr": "0x7fd0aa4170",
+     "runtime_value": "0x7ff7696e10",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 544272
+     },
+     "u32_off_for_minus1": "0x62201165",
+     "off_fits_u32": true
+    },
+    "strlen": {
+     "slot": 287,
+     "slot_off_in_libmpr": "0x4298e0",
+     "slot_addr": "0x7fd0aa48e0",
+     "runtime_value": "0x7ff76986c0",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 550592
+     },
+     "u32_off_for_minus1": "0x622018d5",
+     "off_fits_u32": true
+    },
+    "free": {
+     "slot": 599,
+     "slot_off_in_libmpr": "0x42a2a0",
+     "slot_addr": "0x7fd0aa52a0",
+     "runtime_value": "0x7ff768ba18",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 498200
+     },
+     "u32_off_for_minus1": "0x62202295",
+     "off_fits_u32": true
+    },
+    "posix_memalign": {
+     "slot": 1194,
+     "slot_off_in_libmpr": "0x42b538",
+     "slot_addr": "0x7fd0aa6538",
+     "runtime_value": "0x7ff768cd88",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 503176
+     },
+     "u32_off_for_minus1": "0x6220352d",
+     "off_fits_u32": true
+    },
+    "__strncpy_chk": {
+     "slot": 1489,
+     "slot_off_in_libmpr": "0x42be70",
+     "slot_addr": "0x7fd0aa6e70",
+     "runtime_value": "0x7ff76f0888",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 911496
+     },
+     "u32_off_for_minus1": "0x62203e65",
+     "off_fits_u32": true
+    },
+    "malloc": {
+     "slot": 1824,
+     "slot_off_in_libmpr": "0x42c8e8",
+     "slot_addr": "0x7fd0aa78e8",
+     "runtime_value": "0x7ff768b430",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 496688
+     },
+     "u32_off_for_minus1": "0x622048dd",
+     "off_fits_u32": true
+    },
+    "strnlen": {
+     "slot": 2201,
+     "slot_off_in_libmpr": "0x42d4b0",
+     "slot_addr": "0x7fd0aa84b0",
+     "runtime_value": "0x7ff768f9a4",
+     "orig_class": {
+      "module": "runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so",
+      "off": 514468
+     },
+     "u32_off_for_minus1": "0x622054a5",
+     "off_fits_u32": true
+    }
+   }
+  }
+ ]
+}

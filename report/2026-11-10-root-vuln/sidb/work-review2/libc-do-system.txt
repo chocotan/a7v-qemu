@@ -1,0 +1,397 @@
+
+/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000003ff80 <__strtold_nan@@GLIBC_PRIVATE+0x80>:
+   3ff80:	f9476e94 	ldr	x20, [x20, #3800]
+   3ff84:	f9401fe0 	ldr	x0, [sp, #56]
+   3ff88:	f9400281 	ldr	x1, [x20]
+   3ff8c:	eb010000 	subs	x0, x0, x1
+   3ff90:	d2800001 	mov	x1, #0x0                   	// #0
+   3ff94:	54000301 	b.ne	3fff4 <__strtold_nan@@GLIBC_PRIVATE+0xf4>  // b.any
+   3ff98:	a94153f3 	ldp	x19, x20, [sp, #16]
+   3ff9c:	f94013f5 	ldr	x21, [sp, #32]
+   3ffa0:	a8c47bfd 	ldp	x29, x30, [sp], #64
+   3ffa4:	d65f03c0 	ret
+   3ffa8:	9100c3e1 	add	x1, sp, #0x30
+   3ffac:	d0000964 	adrp	x4, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   3ffb0:	52800003 	mov	w3, #0x0                   	// #0
+   3ffb4:	91254084 	add	x4, x4, #0x950
+   3ffb8:	52800002 	mov	w2, #0x0                   	// #0
+   3ffbc:	97ffe263 	bl	38948 <__strtol_l@@GLIBC_2.17+0x10>
+   3ffc0:	f9401be1 	ldr	x1, [sp, #48]
+   3ffc4:	eb13003f 	cmp	x1, x19
+   3ffc8:	54fffd21 	b.ne	3ff6c <__strtold_nan@@GLIBC_PRIVATE+0x6c>  // b.any
+   3ffcc:	b2513fe3 	mov	x3, #0x7fff800000000000    	// #9223231299366420480
+   3ffd0:	d360fc04 	lsr	x4, x0, #32
+   3ffd4:	d360bc61 	ubfx	x1, x3, #32, #16
+   3ffd8:	aa0003e2 	mov	x2, x0
+   3ffdc:	2a000020 	orr	w0, w1, w0
+   3ffe0:	2a040000 	orr	w0, w0, w4
+   3ffe4:	34fffc40 	cbz	w0, 3ff6c <__strtold_nan@@GLIBC_PRIVATE+0x6c>
+   3ffe8:	9e670040 	fmov	d0, x2
+   3ffec:	9eaf0060 	fmov	v0.d[1], x3
+   3fff0:	17ffffe2 	b	3ff78 <__strtold_nan@@GLIBC_PRIVATE+0x78>
+   3fff4:	94028199 	bl	e0658 <__stack_chk_fail@@GLIBC_2.17>
+   3fff8:	d10e43ff 	sub	sp, sp, #0x390
+   3fffc:	12800002 	mov	w2, #0xffffffff            	// #-1
+   40000:	a9015bf5 	stp	x21, x22, [sp, #16]
+   40004:	b0000976 	adrp	x22, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   40008:	f9476ec3 	ldr	x3, [x22, #3800]
+   4000c:	a90053f3 	stp	x19, x20, [sp]
+   40010:	910683f3 	add	x19, sp, #0x1a0
+   40014:	91020261 	add	x1, x19, #0x80
+   40018:	f9400064 	ldr	x4, [x3]
+   4001c:	f901c7e4 	str	x4, [sp, #904]
+   40020:	d2800004 	mov	x4, #0x0                   	// #0
+   40024:	a90263f7 	stp	x23, x24, [sp, #32]
+   40028:	aa0003f8 	mov	x24, x0
+   4002c:	d2800020 	mov	x0, #0x1                   	// #1
+   40030:	f9001ffe 	str	x30, [sp, #56]
+   40034:	b90043e2 	str	w2, [sp, #64]
+   40038:	f900d3e0 	str	x0, [sp, #416]
+   4003c:	b9022bff 	str	wzr, [sp, #552]
+   40040:	f81f843f 	str	xzr, [x1], #-8
+   40044:	eb13003f 	cmp	x1, x19
+   40048:	54ffffc1 	b.ne	40040 <__strtold_nan@@GLIBC_PRIVATE+0x140>  // b.any
+   4004c:	90000995 	adrp	x21, 170000 <__abort_msg@@GLIBC_PRIVATE+0x528>
+   40050:	910d22b4 	add	x20, x21, #0x348
+   40054:	aa1403e2 	mov	x2, x20
+   40058:	52800021 	mov	w1, #0x1                   	// #1
+   4005c:	52800000 	mov	w0, #0x0                   	// #0
+   40060:	94033444 	bl	10d170 <__nss_database_lookup@GLIBC_2.17+0x18>
+   40064:	35001c00 	cbnz	w0, 403e4 <__strtold_nan@@GLIBC_PRIVATE+0x4e4>
+   40068:	910d22b4 	add	x20, x21, #0x348
+   4006c:	b9400680 	ldr	w0, [x20, #4]
+   40070:	11000401 	add	w1, w0, #0x1
+   40074:	b9000681 	str	w1, [x20, #4]
+   40078:	340013a0 	cbz	w0, 402ec <__strtold_nan@@GLIBC_PRIVATE+0x3ec>
+   4007c:	910d22b4 	add	x20, x21, #0x348
+   40080:	52800000 	mov	w0, #0x0                   	// #0
+   40084:	aa1403e1 	mov	x1, x20
+   40088:	940334a6 	bl	10d320 <__nss_database_lookup@GLIBC_2.17+0x1c8>
+   4008c:	7100041f 	cmp	w0, #0x1
+   40090:	540014ac 	b.gt	40324 <__strtold_nan@@GLIBC_PRIVATE+0x424>
+   40094:	f940d7e3 	ldr	x3, [sp, #424]
+   40098:	910283f7 	add	x23, sp, #0xa0
+   4009c:	91002261 	add	x1, x19, #0x8
+   400a0:	910483f4 	add	x20, sp, #0x120
+   400a4:	b2700063 	orr	x3, x3, #0x10000
+   400a8:	aa1703e2 	mov	x2, x23
+   400ac:	52800000 	mov	w0, #0x0                   	// #0
+   400b0:	f900d7e3 	str	x3, [sp, #424]
+   400b4:	97ffcfc5 	bl	33fc8 <sigprocmask@@GLIBC_2.17>
+   400b8:	9101e281 	add	x1, x20, #0x78
+   400bc:	d503201f 	nop
+   400c0:	f900003f 	str	xzr, [x1]
+   400c4:	eb14003f 	cmp	x1, x20
+   400c8:	d1002021 	sub	x1, x1, #0x8
+   400cc:	54ffffa1 	b.ne	400c0 <__strtold_nan@@GLIBC_PRIVATE+0x1c0>  // b.any
+   400d0:	910d22a0 	add	x0, x21, #0x348
+   400d4:	f9400400 	ldr	x0, [x0, #8]
+   400d8:	f100041f 	cmp	x0, #0x1
+   400dc:	54000080 	b.eq	400ec <__strtold_nan@@GLIBC_PRIVATE+0x1ec>  // b.none
+   400e0:	f94093e0 	ldr	x0, [sp, #288]
+   400e4:	b27f0000 	orr	x0, x0, #0x2
+   400e8:	f90093e0 	str	x0, [sp, #288]
+   400ec:	910d22a0 	add	x0, x21, #0x348
+   400f0:	f9405000 	ldr	x0, [x0, #160]
+   400f4:	f100041f 	cmp	x0, #0x1
+   400f8:	54000080 	b.eq	40108 <__strtold_nan@@GLIBC_PRIVATE+0x208>  // b.none
+   400fc:	f94093e0 	ldr	x0, [sp, #288]
+   40100:	b27e0000 	orr	x0, x0, #0x4
+   40104:	f90093e0 	str	x0, [sp, #288]
+   40108:	9108e3f3 	add	x19, sp, #0x238
+   4010c:	aa1303e0 	mov	x0, x19
+   40110:	940209ac 	bl	c27c0 <posix_spawnattr_init@@GLIBC_2.17>
+   40114:	aa1703e1 	mov	x1, x23
+   40118:	aa1303e0 	mov	x0, x19
+   4011c:	94020ba9 	bl	c2fc0 <posix_spawnattr_setsigmask@@GLIBC_2.17>
+   40120:	aa1403e1 	mov	x1, x20
+   40124:	aa1303e0 	mov	x0, x19
+   40128:	940209c4 	bl	c2838 <posix_spawnattr_setsigdefault@@GLIBC_2.17>
+   4012c:	52800181 	mov	w1, #0xc                   	// #12
+   40130:	aa1303e0 	mov	x0, x19
+   40134:	940209db 	bl	c28a0 <posix_spawnattr_setflags@@GLIBC_2.17>
+   40138:	a9097ff8 	stp	x24, xzr, [sp, #144]
+   4013c:	b0000960 	adrp	x0, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   40140:	b0000747 	adrp	x7, 129000 <_nl_default_dirname@@GLIBC_2.17+0x640>
+   40144:	b0000746 	adrp	x6, 129000 <_nl_default_dirname@@GLIBC_2.17+0x640>
+   40148:	f9472c00 	ldr	x0, [x0, #3672]
+   4014c:	910220e7 	add	x7, x7, #0x88
+   40150:	910240c6 	add	x6, x6, #0x90
+   40154:	aa1303e3 	mov	x3, x19
+   40158:	910203e4 	add	x4, sp, #0x80
+   4015c:	b0000741 	adrp	x1, 129000 <_nl_default_dirname@@GLIBC_2.17+0x640>
+   40160:	f9400005 	ldr	x5, [x0]
+   40164:	91026021 	add	x1, x1, #0x98
+   40168:	d2800002 	mov	x2, #0x0                   	// #0
+   4016c:	910113e0 	add	x0, sp, #0x44
+   40170:	a9081be7 	stp	x7, x6, [sp, #128]
+   40174:	940209dd 	bl	c28e8 <posix_spawn@@GLIBC_2.17>
+   40178:	2a0003f4 	mov	w20, w0
+   4017c:	aa1303e0 	mov	x0, x19
+   40180:	94020998 	bl	c27e0 <posix_spawnattr_destroy@@GLIBC_2.17>
+   40184:	350006d4 	cbnz	w20, 4025c <__strtold_nan@@GLIBC_PRIVATE+0x35c>
+   40188:	d0000983 	adrp	x3, 172000 <loc1@GLIBC_2.17+0xa40>
+   4018c:	910d22a1 	add	x1, x21, #0x348
+   40190:	b94047e0 	ldr	w0, [sp, #68]
+   40194:	91028022 	add	x2, x1, #0xa0
+   40198:	b94e3878 	ldr	w24, [x3, #3640]
+   4019c:	91002021 	add	x1, x1, #0x8
+   401a0:	f9001bf9 	str	x25, [sp, #48]
+   401a4:	a90487e2 	stp	x2, x1, [sp, #72]
+   401a8:	b9005be0 	str	w0, [sp, #88]
+   401ac:	34001138 	cbz	w24, 403d0 <__strtold_nan@@GLIBC_PRIVATE+0x4d0>
+   401b0:	b0000964 	adrp	x4, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   401b4:	d0000980 	adrp	x0, 172000 <loc1@GLIBC_2.17+0xa40>
+   401b8:	910123e2 	add	x2, sp, #0x48
+   401bc:	90000001 	adrp	x1, 40000 <__strtold_nan@@GLIBC_PRIVATE+0x100>
+   401c0:	f9470484 	ldr	x4, [x4, #3592]
+   401c4:	910fe021 	add	x1, x1, #0x3f8
+   401c8:	f9470003 	ldr	x3, [x0, #3584]
+   401cc:	910183e0 	add	x0, sp, #0x60
+   401d0:	f9400084 	ldr	x4, [x4]
+   401d4:	ca040063 	eor	x3, x3, x4
+   401d8:	d63f0060 	blr	x3
+   401dc:	b94047e0 	ldr	w0, [sp, #68]
+   401e0:	b0000961 	adrp	x1, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   401e4:	f9470821 	ldr	x1, [x1, #3600]
+   401e8:	d53bd053 	mrs	x19, tpidr_el0
+   401ec:	910103f9 	add	x25, sp, #0x40
+   401f0:	8b010273 	add	x19, x19, x1
+   401f4:	14000004 	b	40204 <__strtold_nan@@GLIBC_PRIVATE+0x304>
+   401f8:	b9400263 	ldr	w3, [x19]
+   401fc:	7100107f 	cmp	w3, #0x4
+   40200:	54000101 	b.ne	40220 <__strtold_nan@@GLIBC_PRIVATE+0x320>  // b.any
+   40204:	52800002 	mov	w2, #0x0                   	// #0
+   40208:	aa1903e1 	mov	x1, x25
+   4020c:	94018e69 	bl	a3bb0 <__waitpid@@GLIBC_2.17>
+   40210:	2a0003e2 	mov	w2, w0
+   40214:	3100041f 	cmn	w0, #0x1
+   40218:	b94047e0 	ldr	w0, [sp, #68]
+   4021c:	54fffee0 	b.eq	401f8 <__strtold_nan@@GLIBC_PRIVATE+0x2f8>  // b.none
+   40220:	6b00005f 	cmp	w2, w0
+   40224:	54000060 	b.eq	40230 <__strtold_nan@@GLIBC_PRIVATE+0x330>  // b.none
+   40228:	12800000 	mov	w0, #0xffffffff            	// #-1
+   4022c:	b90043e0 	str	w0, [sp, #64]
+   40230:	34000bd8 	cbz	w24, 403a8 <__strtold_nan@@GLIBC_PRIVATE+0x4a8>
+   40234:	b0000963 	adrp	x3, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   40238:	d0000982 	adrp	x2, 172000 <loc1@GLIBC_2.17+0xa40>
+   4023c:	910183e0 	add	x0, sp, #0x60
+   40240:	52800001 	mov	w1, #0x0                   	// #0
+   40244:	f9470463 	ldr	x3, [x3, #3592]
+   40248:	f9470442 	ldr	x2, [x2, #3592]
+   4024c:	f9400063 	ldr	x3, [x3]
+   40250:	ca030042 	eor	x2, x2, x3
+   40254:	d63f0040 	blr	x2
+   40258:	f9401bf9 	ldr	x25, [sp, #48]
+   4025c:	910d22b3 	add	x19, x21, #0x348
+   40260:	aa1303e2 	mov	x2, x19
+   40264:	52800021 	mov	w1, #0x1                   	// #1
+   40268:	52800000 	mov	w0, #0x0                   	// #0
+   4026c:	940333c1 	bl	10d170 <__nss_database_lookup@GLIBC_2.17+0x18>
+   40270:	35000aa0 	cbnz	w0, 403c4 <__strtold_nan@@GLIBC_PRIVATE+0x4c4>
+   40274:	910d22b3 	add	x19, x21, #0x348
+   40278:	b9400660 	ldr	w0, [x19, #4]
+   4027c:	51000400 	sub	w0, w0, #0x1
+   40280:	b9000660 	str	w0, [x19, #4]
+   40284:	340005e0 	cbz	w0, 40340 <__strtold_nan@@GLIBC_PRIVATE+0x440>
+   40288:	910d22b5 	add	x21, x21, #0x348
+   4028c:	52800000 	mov	w0, #0x0                   	// #0
+   40290:	aa1503e1 	mov	x1, x21
+   40294:	94033423 	bl	10d320 <__nss_database_lookup@GLIBC_2.17+0x1c8>
+   40298:	7100041f 	cmp	w0, #0x1
+   4029c:	5400076c 	b.gt	40388 <__strtold_nan@@GLIBC_PRIVATE+0x488>
+   402a0:	350001d4 	cbnz	w20, 402d8 <__strtold_nan@@GLIBC_PRIVATE+0x3d8>
+   402a4:	f9476ed6 	ldr	x22, [x22, #3800]
+   402a8:	b94043e0 	ldr	w0, [sp, #64]
+   402ac:	f941c7e1 	ldr	x1, [sp, #904]
+   402b0:	f94002c2 	ldr	x2, [x22]
+   402b4:	eb020021 	subs	x1, x1, x2
+   402b8:	d2800002 	mov	x2, #0x0                   	// #0
+   402bc:	540009a1 	b.ne	403f0 <__strtold_nan@@GLIBC_PRIVATE+0x4f0>  // b.any
+   402c0:	a94053f3 	ldp	x19, x20, [sp]
+   402c4:	a9415bf5 	ldp	x21, x22, [sp, #16]
+   402c8:	a94263f7 	ldp	x23, x24, [sp, #32]
+   402cc:	f9401ffe 	ldr	x30, [sp, #56]
+   402d0:	910e43ff 	add	sp, sp, #0x390
+   402d4:	d65f03c0 	ret
+   402d8:	b0000960 	adrp	x0, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   402dc:	f9470800 	ldr	x0, [x0, #3600]
+   402e0:	d53bd041 	mrs	x1, tpidr_el0
+   402e4:	b8206834 	str	w20, [x1, x0]
+   402e8:	17ffffef 	b	402a4 <__strtold_nan@@GLIBC_PRIVATE+0x3a4>
+   402ec:	91002282 	add	x2, x20, #0x8
+   402f0:	aa1303e1 	mov	x1, x19
+   402f4:	52800040 	mov	w0, #0x2                   	// #2
+   402f8:	97ffcf26 	bl	33f90 <__sigaction@@GLIBC_2.17>
+   402fc:	91028282 	add	x2, x20, #0xa0
+   40300:	aa1303e1 	mov	x1, x19
+   40304:	910d22b4 	add	x20, x21, #0x348
+   40308:	52800060 	mov	w0, #0x3                   	// #3
+   4030c:	97ffcf21 	bl	33f90 <__sigaction@@GLIBC_2.17>
+   40310:	aa1403e1 	mov	x1, x20
+   40314:	52800000 	mov	w0, #0x0                   	// #0
+   40318:	94033402 	bl	10d320 <__nss_database_lookup@GLIBC_2.17+0x1c8>
+   4031c:	7100041f 	cmp	w0, #0x1
+   40320:	54ffebad 	b.le	40094 <__strtold_nan@@GLIBC_PRIVATE+0x194>
+   40324:	aa1403e0 	mov	x0, x20
+   40328:	d2801021 	mov	x1, #0x81                  	// #129
+   4032c:	d2800022 	mov	x2, #0x1                   	// #1
+   40330:	d2800003 	mov	x3, #0x0                   	// #0
+   40334:	d2800c48 	mov	x8, #0x62                  	// #98
+   40338:	d4000001 	svc	#0x0
+   4033c:	17ffff56 	b	40094 <__strtold_nan@@GLIBC_PRIVATE+0x194>
+   40340:	91002261 	add	x1, x19, #0x8
+   40344:	d2800002 	mov	x2, #0x0                   	// #0
+   40348:	52800040 	mov	w0, #0x2                   	// #2
+   4034c:	97ffcf11 	bl	33f90 <__sigaction@@GLIBC_2.17>
+   40350:	91028261 	add	x1, x19, #0xa0
+   40354:	d2800002 	mov	x2, #0x0                   	// #0
+   40358:	52800060 	mov	w0, #0x3                   	// #3
+   4035c:	97ffcf0d 	bl	33f90 <__sigaction@@GLIBC_2.17>
+   40360:	d2800002 	mov	x2, #0x0                   	// #0
+   40364:	aa1703e1 	mov	x1, x23
+   40368:	910d22b5 	add	x21, x21, #0x348
+   4036c:	52800040 	mov	w0, #0x2                   	// #2
+   40370:	97ffcf16 	bl	33fc8 <sigprocmask@@GLIBC_2.17>
+   40374:	aa1503e1 	mov	x1, x21
+   40378:	52800000 	mov	w0, #0x0                   	// #0
+   4037c:	940333e9 	bl	10d320 <__nss_database_lookup@GLIBC_2.17+0x1c8>
+   40380:	7100041f 	cmp	w0, #0x1
+   40384:	54fff8ed 	b.le	402a0 <__strtold_nan@@GLIBC_PRIVATE+0x3a0>
+   40388:	aa1503e0 	mov	x0, x21
+   4038c:	d2801021 	mov	x1, #0x81                  	// #129
+   40390:	d2800022 	mov	x2, #0x1                   	// #1
+   40394:	d2800003 	mov	x3, #0x0                   	// #0
+   40398:	d2800c48 	mov	x8, #0x62                  	// #98
+   4039c:	d4000001 	svc	#0x0
+   403a0:	34fff834 	cbz	w20, 402a4 <__strtold_nan@@GLIBC_PRIVATE+0x3a4>
+   403a4:	17ffffcd 	b	402d8 <__strtold_nan@@GLIBC_PRIVATE+0x3d8>
+   403a8:	910d22b3 	add	x19, x21, #0x348
+   403ac:	52800021 	mov	w1, #0x1                   	// #1
+   403b0:	aa1303e2 	mov	x2, x19
+   403b4:	52800000 	mov	w0, #0x0                   	// #0
+   403b8:	f9401bf9 	ldr	x25, [sp, #48]
+   403bc:	9403336d 	bl	10d170 <__nss_database_lookup@GLIBC_2.17+0x18>
+   403c0:	34fff5a0 	cbz	w0, 40274 <__strtold_nan@@GLIBC_PRIVATE+0x374>
+   403c4:	aa1303e0 	mov	x0, x19
+   403c8:	9400cffa 	bl	743b0 <pthread_setcanceltype@@GLIBC_2.17+0x38>
+   403cc:	17ffffaa 	b	40274 <__strtold_nan@@GLIBC_PRIVATE+0x374>
+   403d0:	910123e1 	add	x1, sp, #0x48
+   403d4:	90000002 	adrp	x2, 40000 <__strtold_nan@@GLIBC_PRIVATE+0x100>
+   403d8:	910fe042 	add	x2, x2, #0x3f8
+   403dc:	a90607e2 	stp	x2, x1, [sp, #96]
+   403e0:	17ffff80 	b	401e0 <__strtold_nan@@GLIBC_PRIVATE+0x2e0>
+   403e4:	aa1403e0 	mov	x0, x20
+   403e8:	9400cff2 	bl	743b0 <pthread_setcanceltype@@GLIBC_2.17+0x38>
+   403ec:	17ffff1f 	b	40068 <__strtold_nan@@GLIBC_PRIVATE+0x168>
+   403f0:	f9001bf9 	str	x25, [sp, #48]
+   403f4:	94028099 	bl	e0658 <__stack_chk_fail@@GLIBC_2.17>
+   403f8:	a9bc53f3 	stp	x19, x20, [sp, #-64]!
+   403fc:	d2800121 	mov	x1, #0x9                   	// #9
+   40400:	aa0003f3 	mov	x19, x0
+   40404:	a9015bf5 	stp	x21, x22, [sp, #16]
+   40408:	b0000975 	adrp	x21, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   4040c:	b9801000 	ldrsw	x0, [x0, #16]
+   40410:	f9476ea2 	ldr	x2, [x21, #3800]
+   40414:	d2801028 	mov	x8, #0x81                  	// #129
+   40418:	f9400043 	ldr	x3, [x2]
+   4041c:	f9001fe3 	str	x3, [sp, #56]
+   40420:	d2800003 	mov	x3, #0x0                   	// #0
+   40424:	f90013fe 	str	x30, [sp, #32]
+   40428:	d4000001 	svc	#0x0
+   4042c:	d0000996 	adrp	x22, 172000 <loc1@GLIBC_2.17+0xa40>
+   40430:	b94e3ac0 	ldr	w0, [x22, #3640]
+   40434:	34000140 	cbz	w0, 4045c <__strtold_nan@@GLIBC_PRIVATE+0x55c>
+   40438:	b0000963 	adrp	x3, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   4043c:	d0000982 	adrp	x2, 172000 <loc1@GLIBC_2.17+0xa40>
+   40440:	9100d3e1 	add	x1, sp, #0x34
+   40444:	52800020 	mov	w0, #0x1                   	// #1
+   40448:	f9470463 	ldr	x3, [x3, #3592]
+   4044c:	f946d842 	ldr	x2, [x2, #3504]
+   40450:	f9400063 	ldr	x3, [x3]
+   40454:	ca030042 	eor	x2, x2, x3
+   40458:	d63f0040 	blr	x2
+   4045c:	b0000974 	adrp	x20, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   40460:	f9470a94 	ldr	x20, [x20, #3600]
+   40464:	d53bd040 	mrs	x0, tpidr_el0
+   40468:	8b140014 	add	x20, x0, x20
+   4046c:	14000004 	b	4047c <__strtold_nan@@GLIBC_PRIVATE+0x57c>
+   40470:	b9400281 	ldr	w1, [x20]
+   40474:	7100103f 	cmp	w1, #0x4
+   40478:	540000e1 	b.ne	40494 <__strtold_nan@@GLIBC_PRIVATE+0x594>  // b.any
+   4047c:	b9401260 	ldr	w0, [x19, #16]
+   40480:	52800002 	mov	w2, #0x0                   	// #0
+   40484:	d2800001 	mov	x1, #0x0                   	// #0
+   40488:	94018dca 	bl	a3bb0 <__waitpid@@GLIBC_2.17>
+   4048c:	3100041f 	cmn	w0, #0x1
+   40490:	54ffff00 	b.eq	40470 <__strtold_nan@@GLIBC_PRIVATE+0x570>  // b.none
+   40494:	b94e3ac0 	ldr	w0, [x22, #3640]
+   40498:	34000140 	cbz	w0, 404c0 <__strtold_nan@@GLIBC_PRIVATE+0x5c0>
+   4049c:	b0000963 	adrp	x3, 16d000 <sys_sigabbrev@@GLIBC_2.17+0x170>
+   404a0:	d0000982 	adrp	x2, 172000 <loc1@GLIBC_2.17+0xa40>
+   404a4:	b94037e0 	ldr	w0, [sp, #52]
+   404a8:	d2800001 	mov	x1, #0x0                   	// #0
+   404ac:	f9470463 	ldr	x3, [x3, #3592]
+   404b0:	f946d842 	ldr	x2, [x2, #3504]
+   404b4:	f9400063 	ldr	x3, [x3]
+   404b8:	ca030042 	eor	x2, x2, x3
+   404bc:	d63f0040 	blr	x2
+   404c0:	90000994 	adrp	x20, 170000 <__abort_msg@@GLIBC_PRIVATE+0x528>
+   404c4:	910d2296 	add	x22, x20, #0x348
+   404c8:	aa1603e2 	mov	x2, x22
+   404cc:	52800021 	mov	w1, #0x1                   	// #1
+   404d0:	52800000 	mov	w0, #0x0                   	// #0
+   404d4:	94033327 	bl	10d170 <__nss_database_lookup@GLIBC_2.17+0x18>
+   404d8:	35000560 	cbnz	w0, 40584 <__strtold_nan@@GLIBC_PRIVATE+0x684>
+   404dc:	910d2281 	add	x1, x20, #0x348
+   404e0:	b9400420 	ldr	w0, [x1, #4]
+   404e4:	51000400 	sub	w0, w0, #0x1
+   404e8:	b9000420 	str	w0, [x1, #4]
+   404ec:	34000220 	cbz	w0, 40530 <__strtold_nan@@GLIBC_PRIVATE+0x630>
+   404f0:	910d2294 	add	x20, x20, #0x348
+   404f4:	52800000 	mov	w0, #0x0                   	// #0
+   404f8:	aa1403e1 	mov	x1, x20
+   404fc:	94033389 	bl	10d320 <__nss_database_lookup@GLIBC_2.17+0x1c8>
+   40500:	7100041f 	cmp	w0, #0x1
+   40504:	5400032c 	b.gt	40568 <__strtold_nan@@GLIBC_PRIVATE+0x668>
+   40508:	f9476eb5 	ldr	x21, [x21, #3800]
+   4050c:	f9401fe0 	ldr	x0, [sp, #56]
+   40510:	f94002a1 	ldr	x1, [x21]
+   40514:	eb010000 	subs	x0, x0, x1
+   40518:	d2800001 	mov	x1, #0x0                   	// #0
+   4051c:	540003a1 	b.ne	40590 <__strtold_nan@@GLIBC_PRIVATE+0x690>  // b.any
+   40520:	a9415bf5 	ldp	x21, x22, [sp, #16]
+   40524:	f94013fe 	ldr	x30, [sp, #32]
+   40528:	a8c453f3 	ldp	x19, x20, [sp], #64
+   4052c:	d65f03c0 	ret
+   40530:	f9400261 	ldr	x1, [x19]
+   40534:	d2800002 	mov	x2, #0x0                   	// #0
+   40538:	52800060 	mov	w0, #0x3                   	// #3
+   4053c:	910d2294 	add	x20, x20, #0x348
+   40540:	97ffce94 	bl	33f90 <__sigaction@@GLIBC_2.17>
+   40544:	f9400661 	ldr	x1, [x19, #8]
+   40548:	d2800002 	mov	x2, #0x0                   	// #0
+   4054c:	52800040 	mov	w0, #0x2                   	// #2
+   40550:	97ffce90 	bl	33f90 <__sigaction@@GLIBC_2.17>
+   40554:	aa1403e1 	mov	x1, x20
+   40558:	52800000 	mov	w0, #0x0                   	// #0
+   4055c:	94033371 	bl	10d320 <__nss_database_lookup@GLIBC_2.17+0x1c8>
+   40560:	7100041f 	cmp	w0, #0x1
+   40564:	54fffd2d 	b.le	40508 <__strtold_nan@@GLIBC_PRIVATE+0x608>
+   40568:	aa1403e0 	mov	x0, x20
+   4056c:	d2801021 	mov	x1, #0x81                  	// #129
+   40570:	d2800022 	mov	x2, #0x1                   	// #1
+   40574:	d2800003 	mov	x3, #0x0                   	// #0
+   40578:	d2800c48 	mov	x8, #0x62                  	// #98
+   4057c:	d4000001 	svc	#0x0
+   40580:	17ffffe2 	b	40508 <__strtold_nan@@GLIBC_PRIVATE+0x608>
+   40584:	aa1603e0 	mov	x0, x22
+   40588:	9400cf8a 	bl	743b0 <pthread_setcanceltype@@GLIBC_2.17+0x38>
+   4058c:	17ffffd4 	b	404dc <__strtold_nan@@GLIBC_PRIVATE+0x5dc>
+   40590:	94028032 	bl	e0658 <__stack_chk_fail@@GLIBC_2.17>
+   40594:	d503201f 	nop

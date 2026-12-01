@@ -1,0 +1,77 @@
+/bin/sh <<'A7M5_SCRIPT_30973c4f4d47762b1df56339'
+> chmod 755 /a7m5-ui/guest_fsys_load && A7M5_MEDIA_DRIVER=0 A7M5_SD_MMC_CONFIG=1
+ LD_PRELOAD=/a7m5-ui/sd-ap-observe-mmc.so /a7m5-ui/guest_fsys_load; echo PROBE_R
+C=$?
+> A7M5_SCRIPT_30973c4f4d47762b1df56339
+GUEST_LOAD_BEGIN
+PRE /usr/lib/libosal_uipc.so OK
+PRE /usr/lib/libosal_utm.so OK
+PRE /usr/lib/libbackup.so OK
+PRE /usr/lib/libSysDef.so OK
+PRE /usr/lib/libMWF.so OK
+PRE /usr/lib/libInfraMediaCommon.so OK
+PRE /usr/lib/libInfraFsys.so OK
+PRE /usr/lib/libsecvlt.so OK
+BASE=0x7ff65d4000 SYSTEM=0x7ff7e78598
+MCMN=2 FSYS_INIT=0 MOUNT=0 drive=A
+LOAD_RET=0
+DB_PATCHED
+SELECT_RET=0
+[   29.110528] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+UPDATE_RET=0
+GOT64=0000007ff7e78598
+Name:	busybox
+Umask:	0022
+State:	R (running)
+Tgid:	1394
+Ngid:	0
+Pid:	1394
+PPid:	1385
+TracerPid:	0
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+FDSize:	64
+Groups:	 
+VmPeak:	    2636 kB
+VmSize:	    2636 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	     328 kB
+VmRSS:	     328 kB
+RssAnon:	      56 kB
+RssFile:	     272 kB
+RssShmem:	       0 kB
+VmData:	      88 kB
+VmStk:	     132 kB
+VmExe:	     412 kB
+VmLib:	    1716 kB
+VmPTE:	      24 kB
+VmSwap:	       0 kB
+CoreDumping:	0
+THP_enabled:	0
+Threads:	1
+SigQ:	0/10582
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000180000004
+SigCgt:	0000000000000000
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Speculation_Store_Bypass:	not vulnerable
+SpeculationIndirectBranch:	unknown
+Cpus_allowed:	3
+Cpus_allowed_list:	0-1
+voluntary_ctxt_switches:	0
+nonvoluntary_ctxt_switches:	5
+FN_RET=1031 a=0 b=0
+GUEST_LOAD_END
+PROBE_RC=0
+~ # rc=$?; echo; echo 'A7M5_DONE_3ad2ef3adc91cc4548a92ae6':$rc
+
+A7M5_DONE_3ad2ef3adc91cc4548a92ae6:0
+~ # 

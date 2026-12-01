@@ -1,0 +1,18 @@
+--- a/source/services/backup-memory/core.c
++++ b/source/services/backup-memory/core.c
+@@ -312,13 +312,13 @@
+     for (i = 0; i < ARRAY_SIZE(ids); i++) {
+         unsigned char *data = kzalloc(4, GFP_KERNEL);
+         if (!data) continue;
+-        *(u32 *)data = 1;
++        *(u32 *)data = 0xffffffffu;
+         records[record_count].id = ids[i];
+         records[record_count].bytes = 4;
+         records[record_count].data = data;
+         record_count++;
+     }
+-    pr_info("A7M5 backup memory: seeded media-insert words f9000855=1 f9000856=1 (explicit virtual)\n");
++    pr_info("A7M5 backup memory: seeded media-insert words f9000855=0xffffffff f9000856=0xffffffff (explicit virtual)\n");
+ }
+ 
+ extern int osal_reg_sync_msg_queue_cb(u32, void **, void (*)(void *, void *), void *);

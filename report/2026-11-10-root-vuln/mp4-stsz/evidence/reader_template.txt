@@ -1,0 +1,7 @@
+0 esize=8 stride=0x18 count=0 cap=0 cb=0x29867c
+1 esize=8 stride=0xc count=0 cap=0 cb=0x295658
+2 esize=4 stride=0x4 count=0 cap=0 cb=0x297420
+3 esize=12 stride=0x10 count=0 cap=0 cb=0x2965bc
+4 esize=4 stride=0x8 count=0 cap=0 cb=0x294ac8
+5 esize=4 stride=0x4 count=0 cap=0 cb=0x2970ac
+6 esize=1 stride=0x1 count=0 cap=0 cb=0x295f78

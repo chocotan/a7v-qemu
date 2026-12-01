@@ -1,0 +1,2991 @@
+# SIDB 关键函数反汇编（objdump -d, 窗口）
+
+===== Load  0x20e65c-0x20f120 =====
+  20e65c:	mov	x12, #0x2de0                	// #11744
+  20e660:	sub	sp, sp, x12
+  20e664:	stp	x29, x30, [sp]
+  20e668:	mov	x29, sp
+  20e66c:	stp	x21, x22, [sp, #32]
+  20e670:	adrp	x22, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20e674:	stp	x19, x20, [sp, #16]
+  20e678:	mov	w20, w0
+  20e67c:	and	w0, w5, #0xff
+  20e680:	str	w0, [sp, #104]
+  20e684:	adrp	x19, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  20e688:	ldr	x0, [x22, #1512]
+  20e68c:	stp	x27, x28, [sp, #80]
+  20e690:	and	w27, w1, #0xff
+  20e694:	ldr	x1, [x0]
+  20e698:	str	x1, [sp, #11736]
+  20e69c:	mov	x1, #0x0                   	// #0
+  20e6a0:	mov	x0, #0x2470                	// #9328
+  20e6a4:	movk	x0, #0x50, lsl #16
+  20e6a8:	stp	x25, x26, [sp, #64]
+  20e6ac:	movk	x0, #0x1, lsl #32
+  20e6b0:	mov	x26, x3
+  20e6b4:	str	x0, [sp, #224]
+  20e6b8:	ldr	w0, [sp, #104]
+  20e6bc:	add	x25, sp, #0x198
+  20e6c0:	stp	x23, x24, [sp, #48]
+  20e6c4:	add	x23, sp, #0xe0
+  20e6c8:	and	w24, w4, #0xff
+  20e6cc:	mov	x1, x23
+  20e6d0:	str	x2, [sp, #120]
+  20e6d4:	mov	w2, #0x18                  	// #24
+  20e6d8:	stp	w20, w24, [sp, #232]
+  20e6dc:	str	w0, [sp, #240]
+  20e6e0:	mov	w0, #0x0                   	// #0
+  20e6e4:	str	wzr, [sp, #244]
+  20e6e8:	bl	1e8a70 <_ZN3mpr5Codec17CallbackFromAvbbcEPvS1_@@Base+0x394>
+  20e6ec:	ldr	x3, [x26]
+  20e6f0:	add	x0, sp, #0xe60
+  20e6f4:	ldr	x19, [x19, #3480]
+  20e6f8:	add	x4, sp, #0xdc0
+  20e6fc:	mov	w2, w27
+  20e700:	mov	w1, w20
+  20e704:	stp	xzr, xzr, [x0, #-160]
+  20e708:	mov	x0, x19
+  20e70c:	str	wzr, [sp, #3536]
+  20e710:	strb	wzr, [sp, #3540]
+  20e714:	bl	8e860 <_ZN3mpr8msidconv3SetEjcPKcS2_@plt>
+  20e718:	mov	w1, w20
+  20e71c:	mov	x0, x19
+  20e720:	bl	952f0 <_ZN3mpr8msidconv9GetSlotIDEj@plt>
+  20e724:	mov	w21, w0
+  20e728:	add	x0, sp, #0xc8
+  20e72c:	str	x0, [sp, #128]
+  20e730:	bl	931d0 <_ZN4sidb21evtRecordChangedParamC1Ev@plt>
+  20e734:	bl	8ee10 <osal_thread_id@plt>
+  20e738:	mov	w1, #0x0                   	// #0
+  20e73c:	mov	x0, x25
+  20e740:	mov	x2, #0xc28                 	// #3112
+  20e744:	bl	8ee30 <memset@plt>
+  20e748:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20e74c:	str	x0, [sp, #136]
+  20e750:	str	x22, [sp, #160]
+  20e754:	ldr	x1, [x0, #3392]
+  20e758:	ldr	w1, [x1]
+  20e75c:	cmp	w1, w20
+  20e760:	b.eq	20f054 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x9f8>  // b.none
+  20e764:	cmn	w21, #0x1
+  20e768:	b.eq	20f05c <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0xa00>  // b.none
+  20e76c:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20e770:	mov	w22, w21
+  20e774:	add	x3, sp, #0xf8
+  20e778:	mov	x6, #0x1dd8                	// #7640
+  20e77c:	ldr	x0, [x0, #1504]
+  20e780:	add	x28, sp, #0xdd8
+  20e784:	mov	x1, x28
+  20e788:	mov	x2, #0x1                   	// #1
+  20e78c:	strb	w27, [sp, #3544]
+  20e790:	add	x27, sp, x6
+  20e794:	ldr	x19, [x0, x22, lsl #3]
+  20e798:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20e79c:	ldr	x0, [x0, #3808]
+  20e7a0:	str	x0, [sp, #112]
+  20e7a4:	add	x5, x0, x22, lsl #5
+  20e7a8:	mov	x0, x3
+  20e7ac:	stp	x3, x5, [sp, #176]
+  20e7b0:	bl	20e648 <_ZN4sidb10GetRootSetEjNS_13ROOT_SET_TYPEEbbPNS_3setE@@Base+0x19c>
+  20e7b4:	mov	x7, #0x1060                	// #4192
+  20e7b8:	add	x4, sp, #0x118
+  20e7bc:	add	x1, sp, x7
+  20e7c0:	mov	w0, #0x3a                  	// #58
+  20e7c4:	mov	x2, #0x1                   	// #1
+  20e7c8:	str	x4, [sp, #152]
+  20e7cc:	strb	w0, [x1, #3448]
+  20e7d0:	mov	x0, x4
+  20e7d4:	mov	x1, x27
+  20e7d8:	bl	20e648 <_ZN4sidb10GetRootSetEjNS_13ROOT_SET_TYPEEbbPNS_3setE@@Base+0x19c>
+  20e7dc:	ldr	x4, [sp, #152]
+  20e7e0:	add	x8, sp, #0x138
+  20e7e4:	ldr	x3, [sp, #176]
+  20e7e8:	mov	x1, x4
+  20e7ec:	stp	x8, x3, [sp, #144]
+  20e7f0:	mov	x0, x3
+  20e7f4:	str	x4, [sp, #168]
+  20e7f8:	bl	c5160 <_ZN3mpr22UnsetReadOnlyAttributeEPKcRb@@Base+0x2b0>
+  20e7fc:	ldr	x1, [sp, #120]
+  20e800:	ldr	x8, [sp, #144]
+  20e804:	mov	x0, x8
+  20e808:	bl	95b20 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendERKS4_@plt>
+  20e80c:	mov	x1, x0
+  20e810:	add	x2, sp, #0x158
+  20e814:	str	x2, [sp, #120]
+  20e818:	mov	x0, x2
+  20e81c:	bl	8f1c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_@plt>
+  20e820:	ldr	x2, [sp, #120]
+  20e824:	mov	x1, x26
+  20e828:	add	x26, sp, #0x178
+  20e82c:	mov	x0, x2
+  20e830:	bl	95b20 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendERKS4_@plt>
+  20e834:	mov	x1, x0
+  20e838:	mov	x0, x26
+  20e83c:	bl	8f1c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_@plt>
+  20e840:	ldr	x5, [sp, #184]
+  20e844:	mov	x1, x26
+  20e848:	mov	x0, x5
+  20e84c:	bl	92250 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_@plt>
+  20e850:	mov	x0, x26
+  20e854:	bl	92320 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt>
+  20e858:	ldr	x2, [sp, #120]
+  20e85c:	mov	x0, x2
+  20e860:	bl	92320 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt>
+  20e864:	ldr	x8, [sp, #144]
+  20e868:	mov	x0, x8
+  20e86c:	bl	92320 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt>
+  20e870:	ldr	x4, [sp, #168]
+  20e874:	mov	x0, x4
+  20e878:	bl	92320 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt>
+  20e87c:	ldr	x3, [sp, #152]
+  20e880:	mov	x0, x3
+  20e884:	bl	92320 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt>
+  20e888:	adrp	x0, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  20e88c:	ldr	x0, [x0, #656]
+  20e890:	bl	909f0 <_ZN3mpr6thread6rwLock6wrlockEv@plt>
+  20e894:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20e898:	ldrb	w1, [sp, #104]
+  20e89c:	adrp	x3, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20e8a0:	ldr	x0, [x0, #3184]
+  20e8a4:	strb	w1, [x0, x22]
+  20e8a8:	adrp	x1, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  20e8ac:	str	x1, [sp, #120]
+  20e8b0:	ldr	x26, [x1, #2336]
+  20e8b4:	ldr	w0, [x26, x22, lsl #2]
+  20e8b8:	cmp	w0, #0x2
+  20e8bc:	b.ne	20ea90 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x434>  // b.any
+  20e8c0:	cbnz	w24, 20eb14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x4b8>
+  20e8c4:	ldr	x24, [x3, #1104]
+  20e8c8:	mov	w2, #0x0                   	// #0
+  20e8cc:	ldr	w25, [x19, #44]
+  20e8d0:	mov	x3, #0x0                   	// #0
+  20e8d4:	mov	x1, #0x10000               	// #65536
+  20e8d8:	ldr	x0, [x24, x22, lsl #3]
+  20e8dc:	bl	91680 <Fsys_Seek@plt>
+  20e8e0:	cbz	w0, 20e914 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x2b8>
+  20e8e4:	mov	x1, #0x2470                	// #9328
+  20e8e8:	movk	x1, #0x53, lsl #16
+  20e8ec:	movk	x1, #0x2, lsl #32
+  20e8f0:	str	x1, [sp, #224]
+  20e8f4:	stp	w20, w0, [sp, #232]
+  20e8f8:	mov	w25, #0x1                   	// #1
+  20e8fc:	mov	x1, x23
+  20e900:	mov	w2, #0x10                  	// #16
+  20e904:	mov	w0, #0x0                   	// #0
+  20e908:	bl	1e8a70 <_ZN3mpr5Codec17CallbackFromAvbbcEPvS1_@@Base+0x394>
+  20e90c:	mov	w19, #0x401                 	// #1025
+  20e910:	b	20e960 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x304>
+  20e914:	ldr	x0, [x24, x22, lsl #3]
+  20e918:	sub	w25, w25, #0x10, lsl #12
+  20e91c:	add	x1, x19, #0x10, lsl #12
+  20e920:	mov	w2, w25
+  20e924:	bl	90ad0 <Fsys_Read@plt>
+  20e928:	sxtw	x1, w0
+  20e92c:	cmp	x1, w25, uxtw
+  20e930:	b.eq	20e9cc <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x370>  // b.none
+  20e934:	mov	x1, #0x2470                	// #9328
+  20e938:	mov	w2, #0x10                  	// #16
+  20e93c:	movk	x1, #0x54, lsl #16
+  20e940:	mov	w25, #0x1                   	// #1
+  20e944:	movk	x1, #0x2, lsl #32
+  20e948:	mov	w19, #0x404                 	// #1028
+  20e94c:	str	x1, [sp, #224]
+  20e950:	mov	x1, x23
+  20e954:	stp	w20, w0, [sp, #232]
+  20e958:	mov	w0, #0x0                   	// #0
+  20e95c:	bl	1e8a70 <_ZN3mpr5Codec17CallbackFromAvbbcEPvS1_@@Base+0x394>
+  20e960:	adrp	x20, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  20e964:	ldr	x20, [x20, #2336]
+  20e968:	ldr	w0, [x20, x21, lsl #2]
+  20e96c:	cbz	w0, 20e984 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x328>
+  20e970:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20e974:	ldr	x0, [x0, #1104]
+  20e978:	ldr	x0, [x0, x21, lsl #3]
+  20e97c:	bl	8ff60 <Fsys_Close@plt>
+  20e980:	str	wzr, [x20, x21, lsl #2]
+  20e984:	cbnz	w25, 20eed8 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x87c>
+  20e988:	mov	x0, #0x2470                	// #9328
+  20e98c:	mov	x1, x23
+  20e990:	movk	x0, #0x5f, lsl #16
+  20e994:	mov	w2, #0xc                   	// #12
+  20e998:	movk	x0, #0x3, lsl #32
+  20e99c:	str	x0, [sp, #224]
+  20e9a0:	mov	w0, #0x0                   	// #0
+  20e9a4:	str	w19, [sp, #232]
+  20e9a8:	bl	1e8a70 <_ZN3mpr5Codec17CallbackFromAvbbcEPvS1_@@Base+0x394>
+  20e9ac:	ldr	x0, [sp, #160]
+  20e9b0:	ldr	x0, [x0, #1512]
+  20e9b4:	ldr	x1, [sp, #11736]
+  20e9b8:	ldr	x2, [x0]
+  20e9bc:	subs	x1, x1, x2
+  20e9c0:	mov	x2, #0x0                   	// #0
+  20e9c4:	b.eq	20f064 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0xa08>  // b.none
+  20e9c8:	bl	8ddb0 <__stack_chk_fail@plt>
+  20e9cc:	mov	w0, #0x3                   	// #3
+  20e9d0:	str	w0, [x26, x22, lsl #2]
+  20e9d4:	adrp	x1, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20e9d8:	mov	w0, #0x1fe8                	// #8168
+  20e9dc:	mov	w22, #0x0                   	// #0
+  20e9e0:	mov	w24, #0x0                   	// #0
+  20e9e4:	ldr	x1, [x1, #2792]
+  20e9e8:	umull	x0, w21, w0
+  20e9ec:	mov	w25, #0x0                   	// #0
+  20e9f0:	mov	w26, #0x0                   	// #0
+  20e9f4:	add	x1, x0, x1
+  20e9f8:	str	x1, [sp, #152]
+  20e9fc:	adrp	x1, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  20ea00:	str	wzr, [sp, #104]
+  20ea04:	ldr	x1, [x1, #3176]
+  20ea08:	add	x1, x0, x1
+  20ea0c:	str	x1, [sp, #144]
+  20ea10:	adrp	x1, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20ea14:	ldr	x1, [x1, #2568]
+  20ea18:	add	x0, x0, x1
+  20ea1c:	str	x0, [sp, #136]
+  20ea20:	add	x0, x19, #0x10, lsl #12
+  20ea24:	str	x0, [sp, #112]
+  20ea28:	adrp	x0, 377000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x57e4>
+  20ea2c:	add	x0, x0, #0x1bc
+  20ea30:	str	x0, [sp, #168]
+  20ea34:	add	x0, sp, #0xc4
+  20ea38:	str	x0, [sp, #120]
+  20ea3c:	ldr	w0, [x19, #68]
+  20ea40:	cmp	w0, w22
+  20ea44:	b.ls	20ee3c <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x7e0>  // b.plast
+  20ea48:	lsr	w0, w22, #6
+  20ea4c:	add	x0, x0, #0x800
+  20ea50:	ldr	x0, [x19, x0, lsl #3]
+  20ea54:	lsr	x0, x0, x22
+  20ea58:	tbz	w0, #0, 20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>
+  20ea5c:	ldr	w0, [x19, #48]
+  20ea60:	ldr	x1, [sp, #112]
+  20ea64:	mul	w0, w22, w0
+  20ea68:	add	x6, x0, x1
+  20ea6c:	ldrb	w0, [x0, x1]
+  20ea70:	and	w0, w0, #0xf
+  20ea74:	cmp	w0, #0x3
+  20ea78:	b.hi	20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>  // b.pmore
+  20ea7c:	ldr	x1, [sp, #168]
+  20ea80:	ldrh	w0, [x1, w0, uxtw #1]
+  20ea84:	adr	x1, 20ea90 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x434>
+  20ea88:	add	x0, x1, w0, sxth #2
+  20ea8c:	br	x0
+  20ea90:	cmp	w24, #0x0
+  20ea94:	mov	x1, #0x10000               	// #65536
+  20ea98:	mov	x26, #0xa00000              	// #10485760
+  20ea9c:	csel	x26, x1, x26, ne	// ne = any
+  20eaa0:	cbz	w0, 20eabc <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x460>
+  20eaa4:	ldr	x0, [x3, #1104]
+  20eaa8:	ldr	x0, [x0, x22, lsl #3]
+  20eaac:	bl	8ff60 <Fsys_Close@plt>
+  20eab0:	ldr	x0, [sp, #120]
+  20eab4:	ldr	x0, [x0, #2336]
+  20eab8:	str	wzr, [x0, x22, lsl #2]
+  20eabc:	ldr	x0, [sp, #112]
+  20eac0:	lsl	x3, x22, #5
+  20eac4:	mov	x2, x25
+  20eac8:	mov	w1, #0xffffff80            	// #-128
+  20eacc:	ldr	x0, [x3, x0]
+  20ead0:	bl	90f90 <Fsys_FindFirst@plt>
+  20ead4:	adrp	x3, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20ead8:	cbnz	w0, 20eb1c <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x4c0>
+  20eadc:	ldr	w0, [sp, #104]
+  20eae0:	mov	w2, #0x3                   	// #3
+  20eae4:	cmp	w0, #0x0
+  20eae8:	csinc	w2, w2, wzr, eq	// eq = none
+  20eaec:	ldr	x0, [sp, #112]
+  20eaf0:	ldr	x25, [x3, #1104]
+  20eaf4:	lsl	x3, x22, #5
+  20eaf8:	ldr	x0, [x3, x0]
+  20eafc:	add	x1, x25, x22, lsl #3
+  20eb00:	bl	8e8d0 <Fsys_Open@plt>
+  20eb04:	cbz	w0, 20eb24 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x4c8>
+  20eb08:	mov	x1, #0x2470                	// #9328
+  20eb0c:	movk	x1, #0x55, lsl #16
+  20eb10:	b	20e8ec <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x290>
+  20eb14:	mov	x26, #0x10000               	// #65536
+  20eb18:	b	20eaa4 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x448>
+  20eb1c:	mov	w2, #0x7                   	// #7
+  20eb20:	b	20eaec <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x490>
+  20eb24:	ldr	x0, [sp, #120]
+  20eb28:	mov	w1, #0x1                   	// #1
+  20eb2c:	mov	x3, #0x0                   	// #0
+  20eb30:	ldr	x0, [x0, #2336]
+  20eb34:	str	w1, [x0, x22, lsl #2]
+  20eb38:	ldr	x0, [x25, x22, lsl #3]
+  20eb3c:	mov	x1, x19
+  20eb40:	mov	w2, w26
+  20eb44:	str	x3, [sp, #104]
+  20eb48:	bl	90ad0 <Fsys_Read@plt>
+  20eb4c:	mov	w1, w0
+  20eb50:	cmp	w0, #0x0
+  20eb54:	ldr	x3, [sp, #104]
+  20eb58:	b.le	20eba4 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x548>
+  20eb5c:	add	x3, x3, w0, sxtw
+  20eb60:	cmp	x3, x26
+  20eb64:	b.lt	20eb38 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x4dc>  // b.tstop
+  20eb68:	cmp	x3, #0x10, lsl #12
+  20eb6c:	cset	w25, ne	// ne = any
+  20eb70:	ands	w25, w24, w25
+  20eb74:	b.eq	20ebfc <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x5a0>  // b.none
+  20eb78:	mov	x0, #0x2470                	// #9328
+  20eb7c:	mov	w2, #0x18                  	// #24
+  20eb80:	movk	x0, #0x58, lsl #16
+  20eb84:	stp	w20, w1, [sp, #232]
+  20eb88:	movk	x0, #0x1, lsl #32
+  20eb8c:	mov	x1, x23
+  20eb90:	str	x0, [sp, #224]
+  20eb94:	mov	w0, #0x0                   	// #0
+  20eb98:	stp	w3, wzr, [sp, #240]
+  20eb9c:	bl	1e8a70 <_ZN3mpr5Codec17CallbackFromAvbbcEPvS1_@@Base+0x394>
+  20eba0:	b	20e90c <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x2b0>
+  20eba4:	b.eq	20ebc0 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x564>  // b.none
+  20eba8:	mov	x0, #0x2470                	// #9328
+  20ebac:	stp	w20, w1, [sp, #232]
+  20ebb0:	movk	x0, #0x56, lsl #16
+  20ebb4:	movk	x0, #0x2, lsl #32
+  20ebb8:	str	x0, [sp, #224]
+  20ebbc:	b	20e8f8 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x29c>
+  20ebc0:	mov	x2, #0xffff                	// #65535
+  20ebc4:	cmp	x3, x2
+  20ebc8:	b.gt	20eb68 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x50c>
+  20ebcc:	mov	x1, #0x2470                	// #9328
+  20ebd0:	mov	w2, #0x18                  	// #24
+  20ebd4:	movk	x1, #0x57, lsl #16
+  20ebd8:	stp	w20, wzr, [sp, #232]
+  20ebdc:	movk	x1, #0x1, lsl #32
+  20ebe0:	str	x1, [sp, #224]
+  20ebe4:	mov	x1, x23
+  20ebe8:	stp	w3, wzr, [sp, #240]
+  20ebec:	bl	1e8a70 <_ZN3mpr5Codec17CallbackFromAvbbcEPvS1_@@Base+0x394>
+  20ebf0:	mov	w25, #0x1                   	// #1
+  20ebf4:	mov	w19, #0x406                 	// #1030
+  20ebf8:	b	20e960 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x304>
+  20ebfc:	cbnz	w24, 20ec34 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x5d8>
+  20ec00:	ldrsw	x0, [x19, #44]
+  20ec04:	cmp	x0, x3
+  20ec08:	b.eq	20ec34 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x5d8>  // b.none
+  20ec0c:	mov	x0, #0x2470                	// #9328
+  20ec10:	mov	w2, #0x18                  	// #24
+  20ec14:	movk	x0, #0x59, lsl #16
+  20ec18:	stp	w20, w1, [sp, #232]
+  20ec1c:	movk	x0, #0x1, lsl #32
+  20ec20:	mov	x1, x23
+  20ec24:	str	x0, [sp, #224]
+  20ec28:	mov	w0, #0x0                   	// #0
+  20ec2c:	stp	w3, wzr, [sp, #240]
+  20ec30:	b	20ebec <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x590>
+  20ec34:	ldr	x0, [sp, #120]
+  20ec38:	cmp	x26, #0x10, lsl #12
+  20ec3c:	cset	w1, ne	// ne = any
+  20ec40:	ldrh	w25, [x19, #40]
+  20ec44:	add	w1, w1, #0x2
+  20ec48:	ldr	x0, [x0, #2336]
+  20ec4c:	cmp	w25, #0x1
+  20ec50:	str	w1, [x0, x22, lsl #2]
+  20ec54:	b.ne	20f03c <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x9e0>  // b.any
+  20ec58:	adrp	x1, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  20ec5c:	mov	x0, x19
+  20ec60:	mov	x2, #0x10                  	// #16
+  20ec64:	ldr	x1, [x1, #3432]
+  20ec68:	bl	8e930 <memcmp@plt>
+  20ec6c:	cbnz	w0, 20ebf4 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x598>
+  20ec70:	mov	w1, #0x3ffc                	// #16380
+  20ec74:	mov	x0, x19
+  20ec78:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  20ec7c:	mov	x26, x0
+  20ec80:	mov	x5, #0x7c40                	// #31808
+  20ec84:	mov	w1, #0x3bc                 	// #956
+  20ec88:	add	x0, x19, x5
+  20ec8c:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  20ec90:	mov	x4, x0
+  20ec94:	add	x6, x19, #0x8, lsl #12
+  20ec98:	mov	w1, #0x3ffc                	// #16380
+  20ec9c:	mov	x0, x6
+  20eca0:	str	x6, [sp, #120]
+  20eca4:	str	x4, [sp, #144]
+  20eca8:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  20ecac:	mov	x3, x0
+  20ecb0:	add	x5, x19, #0xc, lsl #12
+  20ecb4:	mov	w1, #0x3ffc                	// #16380
+  20ecb8:	mov	x0, x5
+  20ecbc:	stp	x5, x3, [sp, #104]
+  20ecc0:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  20ecc4:	mov	x2, x0
+  20ecc8:	mov	w1, #0xfffffffb            	// #-5
+  20eccc:	udiv	x0, x26, x1
+  20ecd0:	msub	x26, x0, x1, x26
+  20ecd4:	ldr	w0, [x19, #16380]
+  20ecd8:	cmp	w0, w26
+  20ecdc:	b.ne	20ebf4 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x598>  // b.any
+  20ece0:	ldr	x4, [sp, #144]
+  20ece4:	add	x26, x19, #0x4, lsl #12
+  20ece8:	udiv	x0, x4, x1
+  20ecec:	msub	x4, x0, x1, x4
+  20ecf0:	ldr	w0, [x26, #16380]
+  20ecf4:	cmp	w0, w4
+  20ecf8:	b.ne	20ebf4 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x598>  // b.any
+  20ecfc:	ldp	x3, x6, [sp, #112]
+  20ed00:	udiv	x0, x3, x1
+  20ed04:	msub	x3, x0, x1, x3
+  20ed08:	ldr	w0, [x6, #16380]
+  20ed0c:	cmp	w0, w3
+  20ed10:	b.ne	20ebf4 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x598>  // b.any
+  20ed14:	udiv	x0, x2, x1
+  20ed18:	ldr	x5, [sp, #104]
+  20ed1c:	msub	x2, x0, x1, x2
+  20ed20:	ldr	w0, [x5, #16380]
+  20ed24:	cmp	w0, w2
+  20ed28:	b.ne	20ebf4 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x598>  // b.any
+  20ed2c:	mov	x4, #0x7c00                	// #31744
+  20ed30:	add	x2, x19, x4
+  20ed34:	mov	x3, x2
+  20ed38:	mov	x25, x1
+  20ed3c:	mov	w1, #0x400                 	// #1024
+  20ed40:	mov	x0, x26
+  20ed44:	stp	x3, x2, [sp, #104]
+  20ed48:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  20ed4c:	udiv	x1, x0, x25
+  20ed50:	ldr	x2, [sp, #112]
+  20ed54:	msub	x1, x1, x25, x0
+  20ed58:	ldr	w0, [x2]
+  20ed5c:	cmp	w0, w1
+  20ed60:	b.ne	20ebf0 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x594>  // b.any
+  20ed64:	ldr	x3, [sp, #104]
+  20ed68:	add	x26, x26, #0x400
+  20ed6c:	add	x2, x2, #0x4
+  20ed70:	cmp	x3, x26
+  20ed74:	b.ne	20ed3c <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x6e0>  // b.any
+  20ed78:	ldr	x0, [sp, #136]
+  20ed7c:	mov	x2, #0xaa00                	// #43520
+  20ed80:	movk	x2, #0x3, lsl #16
+  20ed84:	mov	w1, #0x0                   	// #0
+  20ed88:	ldr	x0, [x0, #3392]
+  20ed8c:	ldr	w0, [x0]
+  20ed90:	cmp	w20, w0
+  20ed94:	mov	x0, #0x320                 	// #800
+  20ed98:	csel	x2, x2, x0, ne	// ne = any
+  20ed9c:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20eda0:	ldr	x0, [x0, #2864]
+  20eda4:	ldr	x0, [x0, x22, lsl #3]
+  20eda8:	bl	8ee30 <memset@plt>
+  20edac:	adrp	x0, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  20edb0:	ldr	w3, [x19, #68]
+  20edb4:	mov	w1, #0x0                   	// #0
+  20edb8:	ldr	x0, [x0, #2976]
+  20edbc:	str	wzr, [x0, x22, lsl #2]
+  20edc0:	cmp	w3, w1
+  20edc4:	b.eq	20edf0 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x794>  // b.none
+  20edc8:	lsr	w2, w1, #6
+  20edcc:	add	x2, x2, #0x800
+  20edd0:	ldr	x2, [x19, x2, lsl #3]
+  20edd4:	lsr	x2, x2, x1
+  20edd8:	tbz	w2, #0, 20ede8 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x78c>
+  20eddc:	ldr	w2, [x0, x22, lsl #2]
+  20ede0:	add	w2, w2, #0x1
+  20ede4:	str	w2, [x0, x22, lsl #2]
+  20ede8:	add	w1, w1, #0x1
+  20edec:	b	20edc0 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x764>
+  20edf0:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20edf4:	mov	w22, #0x1fe8                	// #8168
+  20edf8:	ldr	x0, [x0, #2568]
+  20edfc:	umull	x22, w21, w22
+  20ee00:	add	x0, x0, x22
+  20ee04:	bl	924e0 <_ZN4sidb8sidbhash5clearEv@plt>
+  20ee08:	adrp	x0, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  20ee0c:	ldr	x0, [x0, #3176]
+  20ee10:	add	x0, x0, x22
+  20ee14:	bl	924e0 <_ZN4sidb8sidbhash5clearEv@plt>
+  20ee18:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20ee1c:	ldr	x0, [x0, #2792]
+  20ee20:	add	x0, x0, x22
+  20ee24:	bl	924e0 <_ZN4sidb8sidbhash5clearEv@plt>
+  20ee28:	cbz	w24, 20e9d4 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x378>
+  20ee2c:	mov	w24, #0x0                   	// #0
+  20ee30:	mov	w25, #0x0                   	// #0
+  20ee34:	mov	w26, #0x0                   	// #0
+  20ee38:	str	wzr, [sp, #104]
+  20ee3c:	add	x22, x19, #0x4, lsl #12
+  20ee40:	ldr	w0, [x22, #15488]
+  20ee44:	cmp	w0, w26
+  20ee48:	b.ne	20ee74 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x818>  // b.any
+  20ee4c:	ldr	w0, [x22, #15492]
+  20ee50:	cmp	w0, w25
+  20ee54:	b.ne	20ee74 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x818>  // b.any
+  20ee58:	ldr	w0, [x22, #15496]
+  20ee5c:	cmp	w0, w24
+  20ee60:	b.ne	20ee74 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x818>  // b.any
+  20ee64:	ldr	w0, [x22, #15500]
+  20ee68:	ldr	w1, [sp, #104]
+  20ee6c:	cmp	w0, w1
+  20ee70:	b.eq	20eea8 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x84c>  // b.none
+  20ee74:	ldr	w0, [sp, #104]
+  20ee78:	mov	x3, #0x7c40                	// #31808
+  20ee7c:	str	w26, [x22, #15488]
+  20ee80:	mov	w1, #0x3bc                 	// #956
+  20ee84:	str	w25, [x22, #15492]
+  20ee88:	str	w24, [x22, #15496]
+  20ee8c:	str	w0, [x22, #15500]
+  20ee90:	add	x0, x19, x3
+  20ee94:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  20ee98:	mov	w2, #0xfffffffb            	// #-5
+  20ee9c:	udiv	x1, x0, x2
+  20eea0:	msub	x1, x1, x2, x0
+  20eea4:	str	w1, [x22, #16380]
+  20eea8:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20eeac:	mov	w1, #0x30                  	// #48
+  20eeb0:	mov	w19, #0x0                   	// #0
+  20eeb4:	ldr	x0, [x0, #2336]
+  20eeb8:	umaddl	x0, w21, w1, x0
+  20eebc:	bl	1f3a68 <_ZN4sidb15SetCallbackFuncEPFvRNS_21evtRecordChangedParamEE@@Base+0xf8>
+  20eec0:	str	w20, [sp, #204]
+  20eec4:	mov	x0, #0xffffffffffff0004    	// #-65532
+  20eec8:	movk	x0, #0x0, lsl #16
+  20eecc:	str	x0, [sp, #208]
+  20eed0:	ldr	x0, [sp, #128]
+  20eed4:	bl	912b0 <_ZN4sidb26IssueCallbackRecordChangedERNS_21evtRecordChangedParamE@plt>
+  20eed8:	adrp	x0, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  20eedc:	ldr	x0, [x0, #656]
+  20eee0:	bl	953d0 <_ZN3mpr6thread6rwLock6unlockEv@plt>
+  20eee4:	b	20e988 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x32c>
+  20eee8:	ldrh	w0, [x6, #4]
+  20eeec:	tst	w0, #0xfffe
+  20eef0:	b.eq	20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>  // b.none
+  20eef4:	ldrb	w0, [x6, #7]
+  20eef8:	add	w26, w26, #0x1
+  20eefc:	and	w0, w0, #0xf
+  20ef00:	cmp	w0, #0x3
+  20ef04:	b.hi	20ef1c <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8c0>  // b.pmore
+  20ef08:	cmp	w0, #0x1
+  20ef0c:	b.hi	20ef30 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8d4>  // b.pmore
+  20ef10:	cinc	w25, w25, eq	// eq = none
+  20ef14:	add	w22, w22, #0x1
+  20ef18:	b	20ea3c <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x3e0>
+  20ef1c:	cmp	w0, #0x4
+  20ef20:	ldr	w0, [sp, #104]
+  20ef24:	cinc	w0, w0, eq	// eq = none
+  20ef28:	str	w0, [sp, #104]
+  20ef2c:	b	20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>
+  20ef30:	add	w24, w24, #0x1
+  20ef34:	b	20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>
+  20ef38:	ldrb	w0, [x6, #8]
+  20ef3c:	tbz	w0, #0, 20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>
+  20ef40:	mov	x3, x28
+  20ef44:	mov	w2, w22
+  20ef48:	mov	x0, x19
+  20ef4c:	mov	w4, #0x1000                	// #4096
+  20ef50:	mov	w1, #0x0                   	// #0
+  20ef54:	bl	8dc00 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@plt>
+  20ef58:	cbnz	w0, 20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>
+  20ef5c:	mov	x1, #0x106                 	// #262
+  20ef60:	mov	x0, x28
+  20ef64:	bl	951c0 <strnlen@plt>
+  20ef68:	mov	w1, w0
+  20ef6c:	mov	x0, x28
+  20ef70:	bl	95cf0 <_ZN4sidb8sidbhash11string_hashEPKcj@plt>
+  20ef74:	mov	w1, w0
+  20ef78:	mov	w2, w22
+  20ef7c:	ldr	x0, [sp, #136]
+  20ef80:	bl	94fe0 <_ZN4sidb8sidbhash6registEtj@plt>
+  20ef84:	b	20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>
+  20ef88:	ldrb	w0, [x6, #8]
+  20ef8c:	tbz	w0, #0, 20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>
+  20ef90:	ldr	x4, [sp, #120]
+  20ef94:	mov	x2, x27
+  20ef98:	mov	w1, w22
+  20ef9c:	mov	x0, x19
+  20efa0:	mov	w3, #0x1000                	// #4096
+  20efa4:	bl	94620 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@plt>
+  20efa8:	cbnz	w0, 20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>
+  20efac:	ldr	w1, [sp, #196]
+  20efb0:	mov	x0, x27
+  20efb4:	bl	95af0 <_ZN4sidb8sidbhash11binary_hashEPKhj@plt>
+  20efb8:	mov	w1, w0
+  20efbc:	mov	w2, w22
+  20efc0:	ldr	x0, [sp, #144]
+  20efc4:	b	20ef80 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x924>
+  20efc8:	mov	w5, #0x0                   	// #0
+  20efcc:	ldrh	w0, [x6, #6]
+  20efd0:	asr	w0, w0, w5
+  20efd4:	tbz	w0, #0, 20f02c <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x9d0>
+  20efd8:	ldr	x4, [sp, #120]
+  20efdc:	mov	w2, w5
+  20efe0:	mov	x3, x27
+  20efe4:	mov	w1, w22
+  20efe8:	mov	x0, x19
+  20efec:	str	w5, [sp, #176]
+  20eff0:	str	x6, [sp, #184]
+  20eff4:	bl	8f260 <_ZN4sidb33RestorateArrayBinaryRecordForLoadEPKNS_13fileStructureEjjPhPj@plt>
+  20eff8:	ldr	w5, [sp, #176]
+  20effc:	ldr	x6, [sp, #184]
+  20f000:	cbnz	w0, 20f02c <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x9d0>
+  20f004:	ldr	w1, [sp, #196]
+  20f008:	mov	x0, x27
+  20f00c:	str	w5, [sp, #176]
+  20f010:	bl	95af0 <_ZN4sidb8sidbhash11binary_hashEPKhj@plt>
+  20f014:	mov	w1, w0
+  20f018:	ldr	x0, [sp, #152]
+  20f01c:	mov	w2, w22
+  20f020:	bl	94fe0 <_ZN4sidb8sidbhash6registEtj@plt>
+  20f024:	ldr	w5, [sp, #176]
+  20f028:	ldr	x6, [sp, #184]
+  20f02c:	add	w5, w5, #0x1
+  20f030:	cmp	w5, #0x10
+  20f034:	b.ne	20efcc <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x970>  // b.any
+  20f038:	b	20ef14 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x8b8>
+  20f03c:	mov	w25, #0x1                   	// #1
+  20f040:	mov	w19, #0x405                 	// #1029
+  20f044:	b	20e960 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x304>
+  20f048:	mov	w25, #0x0                   	// #0
+  20f04c:	mov	w19, #0x403                 	// #1027
+  20f050:	b	20e960 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x304>
+  20f054:	cmn	w21, #0x1
+  20f058:	b.ne	20f048 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x9ec>  // b.any
+  20f05c:	mov	w19, #0x403                 	// #1027
+  20f060:	b	20e988 <_ZN4sidb4LoadEjcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_bb@@Base+0x32c>
+  20f064:	mov	w0, w19
+  20f068:	mov	x12, #0x2de0                	// #11744
+  20f06c:	ldp	x29, x30, [sp]
+  20f070:	ldp	x19, x20, [sp, #16]
+  20f074:	ldp	x21, x22, [sp, #32]
+  20f078:	ldp	x23, x24, [sp, #48]
+  20f07c:	ldp	x25, x26, [sp, #64]
+  20f080:	ldp	x27, x28, [sp, #80]
+  20f084:	add	sp, sp, x12
+  20f088:	ret
+  20f08c:	sub	sp, sp, #0xe70
+  20f090:	stp	x29, x30, [sp]
+  20f094:	mov	x29, sp
+  20f098:	stp	x21, x22, [sp, #32]
+  20f09c:	adrp	x21, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  20f0a0:	stp	x19, x20, [sp, #16]
+  20f0a4:	mov	w20, w0
+  20f0a8:	and	w0, w1, #0xff
+  20f0ac:	str	w0, [sp, #112]
+  20f0b0:	adrp	x19, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  20f0b4:	ldr	x0, [x21, #1512]
+  20f0b8:	stp	x23, x24, [sp, #48]
+  20f0bc:	add	x24, sp, #0xe0
+  20f0c0:	ldr	x1, [x0]
+  20f0c4:	str	x1, [sp, #3688]
+  20f0c8:	mov	x1, #0x0                   	// #0
+  20f0cc:	mov	x0, #0x2470                	// #9328
+  20f0d0:	movk	x0, #0x40, lsl #16
+  20f0d4:	mov	x23, x4
+  20f0d8:	movk	x0, #0x3, lsl #32
+  20f0dc:	mov	x1, x24
+  20f0e0:	stp	x25, x26, [sp, #64]
+  20f0e4:	stp	x27, x28, [sp, #80]
+  20f0e8:	add	x27, sp, #0x1b0
+  20f0ec:	stp	x2, x3, [sp, #120]
+  20f0f0:	mov	w2, #0xc                   	// #12
+  20f0f4:	str	x0, [sp, #224]
+  20f0f8:	mov	w0, #0x0                   	// #0
+  20f0fc:	str	w20, [sp, #232]
+  20f100:	bl	1e8a70 <_ZN3mpr5Codec17CallbackFromAvbbcEPvS1_@@Base+0x394>
+  20f104:	ldrb	w2, [sp, #112]
+  20f108:	add	x0, sp, #0xe60
+  20f10c:	ldr	x19, [x19, #3480]
+  20f110:	add	x4, sp, #0xde8
+  20f114:	add	x3, sp, #0xe00
+  20f118:	mov	w1, w20
+  20f11c:	stp	xzr, xzr, [x0, #-120]
+  20f120:	stp	xzr, xzr, [x0, #-96]
+
+===== RestorateFilePath+pathbuilders  0x1edae0-0x1ee21c =====
+  1edae0:	cbz	x3, 1edc2c <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x14c>
+  1edae4:	stp	x29, x30, [sp, #-96]!
+  1edae8:	mov	x29, sp
+  1edaec:	stp	x23, x24, [sp, #48]
+  1edaf0:	mov	x24, x0
+  1edaf4:	lsr	w0, w2, #6
+  1edaf8:	add	x0, x0, #0x800
+  1edafc:	stp	x19, x20, [sp, #16]
+  1edb00:	stp	x21, x22, [sp, #32]
+  1edb04:	stp	x25, x26, [sp, #64]
+  1edb08:	str	x27, [sp, #80]
+  1edb0c:	ldr	x0, [x24, x0, lsl #3]
+  1edb10:	lsr	x0, x0, x2
+  1edb14:	tbnz	w0, #0, 1edb38 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x58>
+  1edb18:	mov	w0, #0x406                 	// #1030
+  1edb1c:	ldp	x19, x20, [sp, #16]
+  1edb20:	ldp	x21, x22, [sp, #32]
+  1edb24:	ldp	x23, x24, [sp, #48]
+  1edb28:	ldp	x25, x26, [sp, #64]
+  1edb2c:	ldr	x27, [sp, #80]
+  1edb30:	ldp	x29, x30, [sp], #96
+  1edb34:	ret
+  1edb38:	ldr	w5, [x24, #48]
+  1edb3c:	add	x25, x24, #0x10, lsl #12
+  1edb40:	mul	w5, w2, w5
+  1edb44:	add	x19, x5, x25
+  1edb48:	ldrb	w0, [x5, x25]
+  1edb4c:	and	w0, w0, #0xf
+  1edb50:	cmp	w0, #0x1
+  1edb54:	b.ne	1edb18 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x38>  // b.any
+  1edb58:	and	w1, w1, #0xff
+  1edb5c:	mov	x23, x3
+  1edb60:	mov	w21, w4
+  1edb64:	cbz	w1, 1edbc4 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0xe4>
+  1edb68:	mov	w0, #0x3a                  	// #58
+  1edb6c:	mov	w20, #0x2                   	// #2
+  1edb70:	strb	w1, [x3]
+  1edb74:	strb	w0, [x3, #1]
+  1edb78:	mov	x22, #0xfff1                	// #65521
+  1edb7c:	cmn	w2, #0x1
+  1edb80:	b.eq	1edc20 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x140>  // b.none
+  1edb84:	lsr	w0, w2, #6
+  1edb88:	add	x0, x0, #0x800
+  1edb8c:	ldr	x0, [x24, x0, lsl #3]
+  1edb90:	lsr	x2, x0, x2
+  1edb94:	tbz	w2, #0, 1edb18 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x38>
+  1edb98:	ldrb	w0, [x19]
+  1edb9c:	and	w0, w0, #0xf
+  1edba0:	cmp	w0, #0x1
+  1edba4:	b.ne	1edb18 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x38>  // b.any
+  1edba8:	ldrh	w1, [x19, #8]
+  1edbac:	ubfx	x27, x1, #1, #15
+  1edbb0:	add	w1, w27, w20
+  1edbb4:	cmp	w1, w21
+  1edbb8:	b.cc	1edbcc <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0xec>  // b.lo, b.ul, b.last
+  1edbbc:	strb	wzr, [x23]
+  1edbc0:	b	1edb18 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x38>
+  1edbc4:	mov	w20, #0x0                   	// #0
+  1edbc8:	b	1edb78 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x98>
+  1edbcc:	ldr	w26, [x24, #52]
+  1edbd0:	mov	x0, x19
+  1edbd4:	mov	w1, w26
+  1edbd8:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  1edbdc:	udiv	x3, x0, x22
+  1edbe0:	msub	x3, x3, x22, x0
+  1edbe4:	ldrh	w0, [x19, w26, uxtw]
+  1edbe8:	cmp	w0, w3, uxth
+  1edbec:	b.ne	1edb18 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x38>  // b.any
+  1edbf0:	and	x2, x27, #0x7fff
+  1edbf4:	add	x1, x19, #0xa
+  1edbf8:	add	x0, x23, w20, uxtw
+  1edbfc:	bl	912c0 <strncpy@plt>
+  1edc00:	ldrh	w0, [x19, #8]
+  1edc04:	ldr	w2, [x19, #4]
+  1edc08:	ldr	w19, [x24, #48]
+  1edc0c:	ubfx	x0, x0, #1, #15
+  1edc10:	add	w20, w20, w0
+  1edc14:	mul	w19, w2, w19
+  1edc18:	add	x19, x19, x25
+  1edc1c:	b	1edb7c <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x9c>
+  1edc20:	mov	w0, #0x0                   	// #0
+  1edc24:	strb	wzr, [x23, w20, uxtw]
+  1edc28:	b	1edb1c <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x3c>
+  1edc2c:	mov	w0, #0x407                 	// #1031
+  1edc30:	ret
+  1edc34:	stp	x29, x30, [sp, #-112]!
+  1edc38:	mov	x29, sp
+  1edc3c:	stp	x19, x20, [sp, #16]
+  1edc40:	adrp	x20, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1edc44:	mov	x19, x5
+  1edc48:	stp	x23, x24, [sp, #48]
+  1edc4c:	and	w24, w3, #0xffff
+  1edc50:	and	w23, w4, #0xffff
+  1edc54:	ldr	x3, [x20, #1512]
+  1edc58:	stp	x21, x22, [sp, #32]
+  1edc5c:	ldr	x4, [x3]
+  1edc60:	str	x4, [sp, #104]
+  1edc64:	mov	x4, #0x0                   	// #0
+  1edc68:	mov	x3, x5
+  1edc6c:	mov	w4, #0x106                 	// #262
+  1edc70:	bl	8dc00 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@plt>
+  1edc74:	mov	w22, w0
+  1edc78:	cbnz	w0, 1edcf4 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x214>
+  1edc7c:	mov	x0, x19
+  1edc80:	mov	x1, #0x106                 	// #262
+  1edc84:	bl	951c0 <strnlen@plt>
+  1edc88:	mov	x21, x0
+  1edc8c:	mov	x3, #0x10                  	// #16
+  1edc90:	mov	w5, w24
+  1edc94:	mov	x1, x3
+  1edc98:	mov	w2, #0x1                   	// #1
+  1edc9c:	add	x0, sp, #0x48
+  1edca0:	adrp	x4, 37b000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x18e6>
+  1edca4:	add	x4, x4, #0xfb1
+  1edca8:	bl	8f2e0 <__snprintf_chk@plt>
+  1edcac:	mov	w5, w23
+  1edcb0:	mov	x3, #0x10                  	// #16
+  1edcb4:	mov	w2, #0x1                   	// #1
+  1edcb8:	mov	x1, x3
+  1edcbc:	add	x0, sp, #0x58
+  1edcc0:	adrp	x4, 37b000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x18e6>
+  1edcc4:	add	x4, x4, #0xfcd
+  1edcc8:	bl	8f2e0 <__snprintf_chk@plt>
+  1edccc:	sxtw	x5, w21
+  1edcd0:	ldrh	w2, [sp, #72]
+  1edcd4:	sub	x0, x5, #0x15
+  1edcd8:	add	x1, x19, x0
+  1edcdc:	strh	w2, [x19, x0]
+  1edce0:	add	x19, x19, x5
+  1edce4:	ldrb	w0, [sp, #74]
+  1edce8:	strb	w0, [x1, #2]
+  1edcec:	ldr	w0, [sp, #88]
+  1edcf0:	stur	w0, [x19, #-8]
+  1edcf4:	ldr	x20, [x20, #1512]
+  1edcf8:	ldr	x0, [sp, #104]
+  1edcfc:	ldr	x1, [x20]
+  1edd00:	subs	x0, x0, x1
+  1edd04:	mov	x1, #0x0                   	// #0
+  1edd08:	b.eq	1edd10 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x230>  // b.none
+  1edd0c:	bl	8ddb0 <__stack_chk_fail@plt>
+  1edd10:	mov	w0, w22
+  1edd14:	ldp	x19, x20, [sp, #16]
+  1edd18:	ldp	x21, x22, [sp, #32]
+  1edd1c:	ldp	x23, x24, [sp, #48]
+  1edd20:	ldp	x29, x30, [sp], #112
+  1edd24:	ret
+  1edd28:	mov	x12, #0x1090                	// #4240
+  1edd2c:	sub	sp, sp, x12
+  1edd30:	stp	x29, x30, [sp]
+  1edd34:	mov	x29, sp
+  1edd38:	stp	x21, x22, [sp, #32]
+  1edd3c:	adrp	x22, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1edd40:	mov	x21, x5
+  1edd44:	stp	x25, x26, [sp, #64]
+  1edd48:	and	w26, w3, #0xffff
+  1edd4c:	ldr	x3, [x22, #1512]
+  1edd50:	stp	x19, x20, [sp, #16]
+  1edd54:	mov	w19, w4
+  1edd58:	add	x20, sp, #0x88
+  1edd5c:	ldr	x4, [x3]
+  1edd60:	str	x4, [sp, #4232]
+  1edd64:	mov	x4, #0x0                   	// #0
+  1edd68:	mov	w4, #0x106                 	// #262
+  1edd6c:	mov	x3, x20
+  1edd70:	stp	x23, x24, [sp, #48]
+  1edd74:	mov	x24, x6
+  1edd78:	bl	8dc00 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@plt>
+  1edd7c:	mov	w23, w0
+  1edd80:	cbnz	w0, 1edee0 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x400>
+  1edd84:	mov	x1, #0x1000                	// #4096
+  1edd88:	mov	x0, x20
+  1edd8c:	bl	951c0 <strnlen@plt>
+  1edd90:	mov	x25, x0
+  1edd94:	mov	w5, w26
+  1edd98:	add	w19, w19, w25
+  1edd9c:	adrp	x4, 37b000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x18e6>
+  1edda0:	add	x4, x4, #0xfcd
+  1edda4:	mov	x3, #0x10                  	// #16
+  1edda8:	mov	w2, #0x1                   	// #1
+  1eddac:	mov	x1, x3
+  1eddb0:	add	x0, sp, #0x58
+  1eddb4:	bl	8f2e0 <__snprintf_chk@plt>
+  1eddb8:	ldr	w0, [sp, #88]
+  1eddbc:	adrp	x1, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1eddc0:	add	x1, x1, #0xe5e
+  1eddc4:	str	w0, [x20, w19, sxtw]
+  1eddc8:	mov	x0, x20
+  1eddcc:	bl	8cdf0 <strstr@plt>
+  1eddd0:	mov	x19, x0
+  1eddd4:	cbz	x0, 1ede44 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x364>
+  1eddd8:	ldrsb	w7, [x21, #5]
+  1edddc:	mov	w25, #0x8                   	// #8
+  1edde0:	ldrsb	w6, [x21, #4]
+  1edde4:	mov	x3, #0x20                  	// #32
+  1edde8:	ldrsh	w5, [x21, #2]
+  1eddec:	mov	w21, #0xa                   	// #10
+  1eddf0:	mov	x1, x3
+  1eddf4:	add	x0, sp, #0x68
+  1eddf8:	adrp	x4, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1eddfc:	mov	w2, #0x1                   	// #1
+  1ede00:	add	x4, x4, #0xe69
+  1ede04:	bl	8f2e0 <__snprintf_chk@plt>
+  1ede08:	sub	w2, w19, w20
+  1ede0c:	mov	x1, x20
+  1ede10:	mov	x0, x24
+  1ede14:	bl	8ec60 <stpncpy@plt>
+  1ede18:	sub	x26, x19, x20
+  1ede1c:	mov	w2, w25
+  1ede20:	add	x1, sp, #0x68
+  1ede24:	bl	8ec60 <stpncpy@plt>
+  1ede28:	add	w1, w21, w26
+  1ede2c:	mov	w2, #0x106                 	// #262
+  1ede30:	sub	w2, w2, w25
+  1ede34:	add	x1, x20, x1
+  1ede38:	sub	w2, w2, w26
+  1ede3c:	bl	8ec60 <stpncpy@plt>
+  1ede40:	b	1edee0 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x400>
+  1ede44:	mov	x0, x20
+  1ede48:	adrp	x1, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1ede4c:	add	x1, x1, #0xe76
+  1ede50:	bl	8cdf0 <strstr@plt>
+  1ede54:	mov	x19, x0
+  1ede58:	cbz	x0, 1ede8c <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x3ac>
+  1ede5c:	ldrsb	w6, [x21, #4]
+  1ede60:	mov	x3, #0x20                  	// #32
+  1ede64:	ldrsh	w5, [x21, #2]
+  1ede68:	mov	x1, x3
+  1ede6c:	add	x0, sp, #0x68
+  1ede70:	adrp	x4, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1ede74:	mov	w2, #0x1                   	// #1
+  1ede78:	add	x4, x4, #0xe7f
+  1ede7c:	mov	w21, #0x8                   	// #8
+  1ede80:	mov	w25, #0x6                   	// #6
+  1ede84:	bl	8f2e0 <__snprintf_chk@plt>
+  1ede88:	b	1ede08 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x328>
+  1ede8c:	mov	x0, x20
+  1ede90:	adrp	x1, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1ede94:	add	x1, x1, #0xe88
+  1ede98:	bl	8cdf0 <strstr@plt>
+  1ede9c:	mov	x19, x0
+  1edea0:	cbz	x0, 1eded0 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x3f0>
+  1edea4:	ldrsh	w5, [x21, #2]
+  1edea8:	mov	x3, #0x20                  	// #32
+  1edeac:	add	x0, sp, #0x68
+  1edeb0:	mov	x1, x3
+  1edeb4:	adrp	x4, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1edeb8:	mov	w2, #0x1                   	// #1
+  1edebc:	add	x4, x4, #0xe8f
+  1edec0:	mov	w21, #0x6                   	// #6
+  1edec4:	mov	w25, #0x4                   	// #4
+  1edec8:	bl	8f2e0 <__snprintf_chk@plt>
+  1edecc:	b	1ede08 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x328>
+  1eded0:	mov	x1, x20
+  1eded4:	mov	x0, x24
+  1eded8:	mov	x2, #0x106                 	// #262
+  1ededc:	bl	912c0 <strncpy@plt>
+  1edee0:	ldr	x22, [x22, #1512]
+  1edee4:	ldr	x0, [sp, #4232]
+  1edee8:	ldr	x1, [x22]
+  1edeec:	subs	x0, x0, x1
+  1edef0:	mov	x1, #0x0                   	// #0
+  1edef4:	b.eq	1edefc <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x41c>  // b.none
+  1edef8:	bl	8ddb0 <__stack_chk_fail@plt>
+  1edefc:	mov	w0, w23
+  1edf00:	mov	x12, #0x1090                	// #4240
+  1edf04:	ldp	x29, x30, [sp]
+  1edf08:	ldp	x19, x20, [sp, #16]
+  1edf0c:	ldp	x21, x22, [sp, #32]
+  1edf10:	ldp	x23, x24, [sp, #48]
+  1edf14:	ldp	x25, x26, [sp, #64]
+  1edf18:	add	sp, sp, x12
+  1edf1c:	ret
+  1edf20:	mov	x12, #0x20c0                	// #8384
+  1edf24:	sub	sp, sp, x12
+  1edf28:	stp	x29, x30, [sp]
+  1edf2c:	mov	x29, sp
+  1edf30:	stp	x23, x24, [sp, #48]
+  1edf34:	adrp	x23, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1edf38:	stp	x19, x20, [sp, #16]
+  1edf3c:	and	w20, w3, #0xffff
+  1edf40:	and	w3, w5, #0xff
+  1edf44:	str	w3, [sp, #108]
+  1edf48:	ldr	x3, [x23, #1512]
+  1edf4c:	stp	x21, x22, [sp, #32]
+  1edf50:	add	x22, sp, #0xb8
+  1edf54:	stp	x27, x28, [sp, #80]
+  1edf58:	and	w27, w4, #0xffff
+  1edf5c:	ldr	x4, [x3]
+  1edf60:	str	x4, [sp, #8376]
+  1edf64:	mov	x4, #0x0                   	// #0
+  1edf68:	mov	w21, w7
+  1edf6c:	mov	x3, x22
+  1edf70:	mov	w4, #0x106                 	// #262
+  1edf74:	stp	x25, x26, [sp, #64]
+  1edf78:	mov	x25, x6
+  1edf7c:	ldr	x28, [sp, #8384]
+  1edf80:	ldr	x26, [sp, #8392]
+  1edf84:	bl	8dc00 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@plt>
+  1edf88:	mov	w24, w0
+  1edf8c:	cbnz	w0, 1ee114 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x634>
+  1edf90:	mov	x0, x22
+  1edf94:	adrp	x1, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1edf98:	add	x1, x1, #0xe94
+  1edf9c:	bl	8cdf0 <strstr@plt>
+  1edfa0:	str	x0, [sp, #112]
+  1edfa4:	mov	x3, #0x10b8                	// #4280
+  1edfa8:	add	x19, sp, x3
+  1edfac:	cbz	x0, 1ee130 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x650>
+  1edfb0:	ldrsh	w1, [x28, #2]
+  1edfb4:	mov	w0, #0x64                  	// #100
+  1edfb8:	ldrsb	w7, [x28, #5]
+  1edfbc:	add	x9, sp, #0x98
+  1edfc0:	ldrsb	w6, [x28, #4]
+  1edfc4:	mov	x3, #0x20                  	// #32
+  1edfc8:	mov	w2, #0x1                   	// #1
+  1edfcc:	adrp	x4, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1edfd0:	sdiv	w5, w1, w0
+  1edfd4:	add	x4, x4, #0xe9d
+  1edfd8:	str	x9, [sp, #120]
+  1edfdc:	msub	w5, w5, w0, w1
+  1edfe0:	mov	x1, x3
+  1edfe4:	mov	x0, x9
+  1edfe8:	sxth	w5, w5
+  1edfec:	bl	8f2e0 <__snprintf_chk@plt>
+  1edff0:	ldr	x8, [sp, #112]
+  1edff4:	mov	x1, x22
+  1edff8:	mov	x3, #0x1000                	// #4096
+  1edffc:	mov	x0, x19
+  1ee000:	sub	x4, x8, x22
+  1ee004:	sub	w2, w8, w22
+  1ee008:	str	x4, [sp, #112]
+  1ee00c:	bl	8cd50 <__stpncpy_chk@plt>
+  1ee010:	ldr	x9, [sp, #120]
+  1ee014:	mov	x2, #0x6                   	// #6
+  1ee018:	mov	x1, x9
+  1ee01c:	bl	8ec60 <stpncpy@plt>
+  1ee020:	ldr	x4, [sp, #112]
+  1ee024:	mov	w2, #0x100                 	// #256
+  1ee028:	add	w1, w4, #0x8
+  1ee02c:	sub	w2, w2, w4
+  1ee030:	add	x1, x22, x1
+  1ee034:	bl	8ec60 <stpncpy@plt>
+  1ee038:	mov	x1, #0x1000                	// #4096
+  1ee03c:	mov	x0, x19
+  1ee040:	bl	951c0 <strnlen@plt>
+  1ee044:	add	w21, w21, w0
+  1ee048:	mov	w5, w27
+  1ee04c:	mov	x3, #0x10                  	// #16
+  1ee050:	mov	w2, #0x1                   	// #1
+  1ee054:	mov	x1, x3
+  1ee058:	add	x0, sp, #0x88
+  1ee05c:	adrp	x4, 37b000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x18e6>
+  1ee060:	add	x4, x4, #0xfb1
+  1ee064:	bl	8f2e0 <__snprintf_chk@plt>
+  1ee068:	add	x0, x19, w21, uxtw
+  1ee06c:	ldrh	w1, [sp, #136]
+  1ee070:	strh	w1, [x19, w21, uxtw]
+  1ee074:	mov	w2, #0xffffd8ef            	// #-10001
+  1ee078:	ldrb	w1, [sp, #138]
+  1ee07c:	add	w27, w21, #0x4
+  1ee080:	strb	w1, [x0, #2]
+  1ee084:	add	w0, w21, #0x3
+  1ee088:	ldrb	w1, [sp, #108]
+  1ee08c:	add	x22, sp, #0x80
+  1ee090:	strb	w1, [x19, x0]
+  1ee094:	add	w0, w20, w2
+  1ee098:	mov	w1, #0x658e                	// #25998
+  1ee09c:	cmp	w1, w0, uxth
+  1ee0a0:	b.cc	1ee0e4 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x604>  // b.lo, b.ul, b.last
+  1ee0a4:	mov	w0, #0x3e8                 	// #1000
+  1ee0a8:	mov	w1, #0xffffd8f0            	// #-10000
+  1ee0ac:	add	w5, w20, w1
+  1ee0b0:	adrp	x4, 36e000 <_ZN3mpr3dbg8StillSet17StillRawTypeTableE@@Base+0x3c34>
+  1ee0b4:	udiv	w6, w20, w0
+  1ee0b8:	mov	x3, #0x5                   	// #5
+  1ee0bc:	add	x4, x4, #0x54a
+  1ee0c0:	mov	x1, x3
+  1ee0c4:	udiv	w5, w5, w0
+  1ee0c8:	mov	w2, #0x1                   	// #1
+  1ee0cc:	msub	w6, w6, w0, w20
+  1ee0d0:	mov	x0, x22
+  1ee0d4:	add	w5, w5, #0x41
+  1ee0d8:	and	w6, w6, #0xffff
+  1ee0dc:	and	w5, w5, #0xff
+  1ee0e0:	bl	8f2e0 <__snprintf_chk@plt>
+  1ee0e4:	add	x0, x19, w27, uxtw
+  1ee0e8:	ldurh	w1, [sp, #129]
+  1ee0ec:	add	w21, w21, #0xe
+  1ee0f0:	strh	w1, [x19, w27, uxtw]
+  1ee0f4:	ldrb	w1, [x22, #3]
+  1ee0f8:	mov	x2, #0x106                 	// #262
+  1ee0fc:	strb	w1, [x0, #2]
+  1ee100:	mov	x1, x19
+  1ee104:	ldrh	w0, [x25]
+  1ee108:	strh	w0, [x19, x21]
+  1ee10c:	mov	x0, x26
+  1ee110:	bl	912c0 <strncpy@plt>
+  1ee114:	ldr	x23, [x23, #1512]
+  1ee118:	ldr	x0, [sp, #8376]
+  1ee11c:	ldr	x1, [x23]
+  1ee120:	subs	x0, x0, x1
+  1ee124:	mov	x1, #0x0                   	// #0
+  1ee128:	b.eq	1ee144 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x664>  // b.none
+  1ee12c:	bl	8ddb0 <__stack_chk_fail@plt>
+  1ee130:	mov	x1, x22
+  1ee134:	mov	x0, x19
+  1ee138:	mov	x2, #0x106                 	// #262
+  1ee13c:	bl	912c0 <strncpy@plt>
+  1ee140:	b	1ee038 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x558>
+  1ee144:	mov	w0, w24
+  1ee148:	mov	x12, #0x20c0                	// #8384
+  1ee14c:	ldp	x29, x30, [sp]
+  1ee150:	ldp	x19, x20, [sp, #16]
+  1ee154:	ldp	x21, x22, [sp, #32]
+  1ee158:	ldp	x23, x24, [sp, #48]
+  1ee15c:	ldp	x25, x26, [sp, #64]
+  1ee160:	ldp	x27, x28, [sp, #80]
+  1ee164:	add	sp, sp, x12
+  1ee168:	ret
+  1ee16c:	mov	x12, #0x1040                	// #4160
+  1ee170:	sub	sp, sp, x12
+  1ee174:	stp	x29, x30, [sp]
+  1ee178:	mov	x29, sp
+  1ee17c:	stp	x19, x20, [sp, #16]
+  1ee180:	adrp	x19, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1ee184:	stp	x21, x22, [sp, #32]
+  1ee188:	mov	x21, x3
+  1ee18c:	add	x22, sp, #0x38
+  1ee190:	ldr	x3, [x19, #1512]
+  1ee194:	ldr	x4, [x3]
+  1ee198:	str	x4, [sp, #4152]
+  1ee19c:	mov	x4, #0x0                   	// #0
+  1ee1a0:	mov	x3, x22
+  1ee1a4:	mov	w4, #0x106                 	// #262
+  1ee1a8:	bl	8dc00 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@plt>
+  1ee1ac:	mov	w20, w0
+  1ee1b0:	cbnz	w0, 1ee1c4 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x6e4>
+  1ee1b4:	mov	x1, x22
+  1ee1b8:	mov	x0, x21
+  1ee1bc:	mov	x2, #0x106                 	// #262
+  1ee1c0:	bl	912c0 <strncpy@plt>
+  1ee1c4:	ldr	x19, [x19, #1512]
+  1ee1c8:	ldr	x0, [sp, #4152]
+  1ee1cc:	ldr	x1, [x19]
+  1ee1d0:	subs	x0, x0, x1
+  1ee1d4:	mov	x1, #0x0                   	// #0
+  1ee1d8:	b.eq	1ee1e0 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x700>  // b.none
+  1ee1dc:	bl	8ddb0 <__stack_chk_fail@plt>
+  1ee1e0:	mov	w0, w20
+  1ee1e4:	mov	x12, #0x1040                	// #4160
+  1ee1e8:	ldp	x29, x30, [sp]
+  1ee1ec:	ldp	x19, x20, [sp, #16]
+  1ee1f0:	ldp	x21, x22, [sp, #32]
+  1ee1f4:	add	sp, sp, x12
+  1ee1f8:	ret
+  1ee1fc:	cbz	x3, 1ee20c <_ZN4sidb18SearchBinaryRecordEjPKhjPj@@Base+0x10>
+  1ee200:	cmp	w2, #0x1, lsl #12
+  1ee204:	b.hi	1ee214 <_ZN4sidb18SearchBinaryRecordEjPKhjPj@@Base+0x18>  // b.pmore
+  1ee208:	b	1eae30 <_ZN4sidb12CalcChecksumEPKhj@@Base+0xc0>
+  1ee20c:	mov	w0, #0x407                 	// #1031
+  1ee210:	ret
+  1ee214:	mov	w0, #0x403                 	// #1027
+  1ee218:	b	1ee210 <_ZN4sidb18SearchBinaryRecordEjPKhjPj@@Base+0x14>
+  1ee21c:	stp	x29, x30, [sp, #-96]!
+
+===== RestorateBinaryRecord  0x1ee21c-0x1ee520 =====
+  1ee21c:	stp	x29, x30, [sp, #-96]!
+  1ee220:	mov	x29, sp
+  1ee224:	stp	x19, x20, [sp, #16]
+  1ee228:	stp	x21, x22, [sp, #32]
+  1ee22c:	stp	x23, x24, [sp, #48]
+  1ee230:	mov	x24, x0
+  1ee234:	stp	x25, x26, [sp, #64]
+  1ee238:	add	x26, x0, #0x10, lsl #12
+  1ee23c:	stp	x27, x28, [sp, #80]
+  1ee240:	ldr	w5, [x0, #48]
+  1ee244:	lsr	w0, w1, #6
+  1ee248:	add	x0, x0, #0x800
+  1ee24c:	ldr	x0, [x24, x0, lsl #3]
+  1ee250:	mul	w5, w1, w5
+  1ee254:	add	x19, x5, x26
+  1ee258:	lsr	x0, x0, x1
+  1ee25c:	tbnz	w0, #0, 1ee280 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@@Base+0x64>
+  1ee260:	mov	w0, #0x406                 	// #1030
+  1ee264:	ldp	x19, x20, [sp, #16]
+  1ee268:	ldp	x21, x22, [sp, #32]
+  1ee26c:	ldp	x23, x24, [sp, #48]
+  1ee270:	ldp	x25, x26, [sp, #64]
+  1ee274:	ldp	x27, x28, [sp, #80]
+  1ee278:	ldp	x29, x30, [sp], #96
+  1ee27c:	ret
+  1ee280:	ldrb	w0, [x5, x26]
+  1ee284:	and	w0, w0, #0xf
+  1ee288:	cmp	w0, #0x2
+  1ee28c:	b.ne	1ee260 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@@Base+0x44>  // b.any
+  1ee290:	mov	x22, x2
+  1ee294:	mov	w25, w3
+  1ee298:	mov	x21, x4
+  1ee29c:	mov	w20, #0x0                   	// #0
+  1ee2a0:	mov	x23, #0xfff1                	// #65521
+  1ee2a4:	cmn	w1, #0x1
+  1ee2a8:	b.eq	1ee338 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@@Base+0x11c>  // b.none
+  1ee2ac:	ldrh	w5, [x19, #8]
+  1ee2b0:	ubfx	x28, x5, #1, #15
+  1ee2b4:	cmp	w28, w25
+  1ee2b8:	b.hi	1ee338 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@@Base+0x11c>  // b.pmore
+  1ee2bc:	lsr	w0, w1, #6
+  1ee2c0:	add	x0, x0, #0x800
+  1ee2c4:	ldr	x0, [x24, x0, lsl #3]
+  1ee2c8:	lsr	x1, x0, x1
+  1ee2cc:	tbz	w1, #0, 1ee260 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@@Base+0x44>
+  1ee2d0:	ldrb	w0, [x19]
+  1ee2d4:	and	w0, w0, #0xf
+  1ee2d8:	cmp	w0, #0x2
+  1ee2dc:	b.ne	1ee260 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@@Base+0x44>  // b.any
+  1ee2e0:	ldr	w27, [x24, #52]
+  1ee2e4:	mov	x0, x19
+  1ee2e8:	mov	w1, w27
+  1ee2ec:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  1ee2f0:	udiv	x3, x0, x23
+  1ee2f4:	msub	x3, x3, x23, x0
+  1ee2f8:	ldrh	w0, [x19, w27, uxtw]
+  1ee2fc:	cmp	w0, w3, uxth
+  1ee300:	b.ne	1ee260 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@@Base+0x44>  // b.any
+  1ee304:	add	x1, x19, #0xa
+  1ee308:	add	x0, x22, w20, uxtw
+  1ee30c:	and	x2, x28, #0x7fff
+  1ee310:	bl	8cb40 <memcpy@plt>
+  1ee314:	ldrh	w1, [x19, #8]
+  1ee318:	ubfx	x1, x1, #1, #15
+  1ee31c:	sub	w25, w25, w1
+  1ee320:	add	w20, w20, w1
+  1ee324:	ldr	w1, [x19, #4]
+  1ee328:	ldr	w19, [x24, #48]
+  1ee32c:	mul	w19, w1, w19
+  1ee330:	add	x19, x19, x26
+  1ee334:	b	1ee2a4 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@@Base+0x88>
+  1ee338:	mov	w0, #0x0                   	// #0
+  1ee33c:	str	w20, [x21]
+  1ee340:	b	1ee264 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@@Base+0x48>
+  1ee344:	cbz	x4, 1ee47c <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x138>
+  1ee348:	stp	x29, x30, [sp, #-112]!
+  1ee34c:	mov	x29, sp
+  1ee350:	stp	x19, x20, [sp, #16]
+  1ee354:	stp	x21, x22, [sp, #32]
+  1ee358:	mov	x21, x5
+  1ee35c:	stp	x23, x24, [sp, #48]
+  1ee360:	stp	x25, x26, [sp, #64]
+  1ee364:	stp	x27, x28, [sp, #80]
+  1ee368:	cbz	x5, 1ee48c <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x148>
+  1ee36c:	mov	w23, w3
+  1ee370:	cmp	w3, #0x1, lsl #12
+  1ee374:	b.hi	1ee484 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x140>  // b.pmore
+  1ee378:	mov	w19, w0
+  1ee37c:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1ee380:	mov	w22, w1
+  1ee384:	mov	x24, x2
+  1ee388:	ldr	x0, [x0, #1504]
+  1ee38c:	mov	w1, w3
+  1ee390:	mov	x20, x4
+  1ee394:	ldr	x26, [x0, x19, lsl #3]
+  1ee398:	mov	x0, x2
+  1ee39c:	bl	95af0 <_ZN4sidb8sidbhash11binary_hashEPKhj@plt>
+  1ee3a0:	mov	x1, #0x3fd                 	// #1021
+  1ee3a4:	mul	x19, x19, x1
+  1ee3a8:	adrp	x1, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1ee3ac:	ldr	x1, [x1, #2792]
+  1ee3b0:	add	x19, x19, w0, uxth
+  1ee3b4:	ldr	x27, [x1, x19, lsl #3]
+  1ee3b8:	cbz	x27, 1ee48c <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x148>
+  1ee3bc:	add	x28, x26, #0x10, lsl #12
+  1ee3c0:	mov	w2, w23
+  1ee3c4:	mov	w25, #0x0                   	// #0
+  1ee3c8:	ldr	w0, [x27, w25, uxtw #2]
+  1ee3cc:	cmn	w0, #0x1
+  1ee3d0:	b.eq	1ee494 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x150>  // b.none
+  1ee3d4:	lsr	w3, w0, #21
+  1ee3d8:	ubfx	x5, x0, #15, #6
+  1ee3dc:	add	x3, x3, #0x800
+  1ee3e0:	lsr	w4, w0, #15
+  1ee3e4:	ldr	x1, [x26, x3, lsl #3]
+  1ee3e8:	lsr	x1, x1, x5
+  1ee3ec:	tbz	w1, #0, 1ee474 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x130>
+  1ee3f0:	ldr	w3, [x26, #48]
+  1ee3f4:	str	w4, [sp, #108]
+  1ee3f8:	mul	w3, w4, w3
+  1ee3fc:	add	x1, x3, x28
+  1ee400:	ldrb	w3, [x3, x28]
+  1ee404:	and	w3, w3, #0xf
+  1ee408:	cmp	w3, #0x3
+  1ee40c:	b.ne	1ee474 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x130>  // b.any
+  1ee410:	ldrb	w3, [x1, #4]
+  1ee414:	cmp	w3, w22
+  1ee418:	b.ne	1ee474 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x130>  // b.any
+  1ee41c:	ldrb	w3, [x1, #5]
+  1ee420:	cmp	w23, w3
+  1ee424:	b.ne	1ee474 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x130>  // b.any
+  1ee428:	and	w19, w0, #0x7fff
+  1ee42c:	add	x1, x1, #0xc
+  1ee430:	str	x2, [sp, #96]
+  1ee434:	mul	w0, w23, w19
+  1ee438:	add	x1, x1, x0
+  1ee43c:	mov	x0, x24
+  1ee440:	bl	8e930 <memcmp@plt>
+  1ee444:	ldr	w4, [sp, #108]
+  1ee448:	ldr	x2, [sp, #96]
+  1ee44c:	cbnz	w0, 1ee474 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x130>
+  1ee450:	str	w4, [x20]
+  1ee454:	str	w19, [x21]
+  1ee458:	ldp	x19, x20, [sp, #16]
+  1ee45c:	ldp	x21, x22, [sp, #32]
+  1ee460:	ldp	x23, x24, [sp, #48]
+  1ee464:	ldp	x25, x26, [sp, #64]
+  1ee468:	ldp	x27, x28, [sp, #80]
+  1ee46c:	ldp	x29, x30, [sp], #112
+  1ee470:	ret
+  1ee474:	add	w25, w25, #0x1
+  1ee478:	b	1ee3c8 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x84>
+  1ee47c:	mov	w0, #0x407                 	// #1031
+  1ee480:	ret
+  1ee484:	mov	w0, #0x403                 	// #1027
+  1ee488:	b	1ee458 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x114>
+  1ee48c:	mov	w0, #0x407                 	// #1031
+  1ee490:	b	1ee458 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x114>
+  1ee494:	mov	w0, #0x401                 	// #1025
+  1ee498:	b	1ee458 <_ZN4sidb23SearchArrayBinaryRecordEjNS_16BinaryRecordTypeEPKhjPjS3_@@Base+0x114>
+  1ee49c:	cbz	x3, 1ee504 <_ZN4sidb33RestorateArrayBinaryRecordForLoadEPKNS_13fileStructureEjjPhPj@@Base+0x68>
+  1ee4a0:	cbz	x4, 1ee504 <_ZN4sidb33RestorateArrayBinaryRecordForLoadEPKNS_13fileStructureEjjPhPj@@Base+0x68>
+  1ee4a4:	mov	x5, x0
+  1ee4a8:	mov	x0, x3
+  1ee4ac:	lsr	w3, w1, #6
+  1ee4b0:	add	x3, x3, #0x800
+  1ee4b4:	ldr	x3, [x5, x3, lsl #3]
+  1ee4b8:	lsr	x3, x3, x1
+  1ee4bc:	tbz	w3, #0, 1ee50c <_ZN4sidb33RestorateArrayBinaryRecordForLoadEPKNS_13fileStructureEjjPhPj@@Base+0x70>
+  1ee4c0:	stp	x29, x30, [sp, #-16]!
+  1ee4c4:	mov	x29, sp
+  1ee4c8:	ldr	w3, [x5, #48]
+  1ee4cc:	add	x5, x5, #0x10, lsl #12
+  1ee4d0:	mul	w1, w1, w3
+  1ee4d4:	add	x5, x1, x5
+  1ee4d8:	ldrb	w6, [x5, #5]
+  1ee4dc:	str	w6, [x4]
+  1ee4e0:	add	x4, x5, #0xc
+  1ee4e4:	ldrb	w3, [x5, #5]
+  1ee4e8:	mul	w1, w3, w2
+  1ee4ec:	and	x2, x6, #0xff
+  1ee4f0:	add	x1, x4, x1
+  1ee4f4:	bl	8cb40 <memcpy@plt>
+  1ee4f8:	mov	w0, #0x0                   	// #0
+  1ee4fc:	ldp	x29, x30, [sp], #16
+  1ee500:	ret
+  1ee504:	mov	w0, #0x407                 	// #1031
+  1ee508:	ret
+  1ee50c:	mov	w0, #0x406                 	// #1030
+  1ee510:	ret
+  1ee514:	cbz	x4, 1ee5ec <_ZN4sidb26RestorateArrayBinaryRecordEPKNS_13fileStructureENS_16BinaryRecordTypeEjjPhj@@Base+0xd8>
+  1ee518:	stp	x29, x30, [sp, #-80]!
+  1ee51c:	mov	x29, sp
+  1ee520:	str	x25, [sp, #64]
+
+===== ConvRecordStructure2RecordInfo  0x1ee6b4-0x1eef80 =====
+  1ee6b4:	sub	sp, sp, #0xc0
+  1ee6b8:	stp	x29, x30, [sp, #16]
+  1ee6bc:	add	x29, sp, #0x10
+  1ee6c0:	stp	x21, x22, [sp, #48]
+  1ee6c4:	adrp	x22, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1ee6c8:	mov	w21, w2
+  1ee6cc:	stp	x23, x24, [sp, #64]
+  1ee6d0:	mov	x23, x0
+  1ee6d4:	and	w24, w1, #0xff
+  1ee6d8:	ldr	x0, [x22, #1512]
+  1ee6dc:	stp	x19, x20, [sp, #32]
+  1ee6e0:	mov	x20, x3
+  1ee6e4:	ldr	x1, [x0]
+  1ee6e8:	str	x1, [sp, #184]
+  1ee6ec:	mov	x1, #0x0                   	// #0
+  1ee6f0:	mov	x19, x4
+  1ee6f4:	mov	x0, x4
+  1ee6f8:	stp	x25, x26, [sp, #80]
+  1ee6fc:	add	x25, x19, #0xc
+  1ee700:	stp	x27, x28, [sp, #96]
+  1ee704:	bl	949f0 <_ZN4sidb10recordInfo5clearEv@plt>
+  1ee708:	ldrb	w0, [x20, #7]
+  1ee70c:	and	w0, w0, #0xf
+  1ee710:	bl	94190 <_ZN4sidb31ContentTypeInternal2ContentTypeENS_19ContentTypeInternalE@plt>
+  1ee714:	str	w0, [x19]
+  1ee718:	ldrh	w0, [x20, #4]
+  1ee71c:	ubfx	x0, x0, #1, #15
+  1ee720:	orr	w2, w21, w0, lsl #17
+  1ee724:	str	w2, [x19, #4]
+  1ee728:	mov	x2, x25
+  1ee72c:	ldr	w0, [x20, #8]
+  1ee730:	lsr	w0, w0, #8
+  1ee734:	str	w0, [x19, #8]
+  1ee738:	ldp	w0, w3, [x20, #16]
+  1ee73c:	ldrb	w1, [x20, #16]
+  1ee740:	ubfx	x0, x0, #12, #12
+  1ee744:	sbfx	x1, x1, #1, #7
+  1ee748:	orr	x0, x3, x0, lsl #32
+  1ee74c:	bl	93c80 <_ZN4sidb33ConvSiDBUInt642DefStructLocalTimeEmaPN9DefStruct9LocalTimeE@plt>
+  1ee750:	ldp	w0, w3, [x20, #24]
+  1ee754:	add	x2, x19, #0x6ec
+  1ee758:	ldrb	w1, [x20, #24]
+  1ee75c:	ubfx	x0, x0, #12, #12
+  1ee760:	sbfx	x1, x1, #1, #7
+  1ee764:	orr	x0, x3, x0, lsl #32
+  1ee768:	bl	93c80 <_ZN4sidb33ConvSiDBUInt642DefStructLocalTimeEmaPN9DefStruct9LocalTimeE@plt>
+  1ee76c:	ldp	w0, w3, [x20, #24]
+  1ee770:	add	x2, x19, #0x6e0
+  1ee774:	ldrb	w1, [x20, #24]
+  1ee778:	ubfx	x0, x0, #12, #12
+  1ee77c:	sbfx	x1, x1, #1, #7
+  1ee780:	orr	x0, x3, x0, lsl #32
+  1ee784:	bl	93c80 <_ZN4sidb33ConvSiDBUInt642DefStructLocalTimeEmaPN9DefStruct9LocalTimeE@plt>
+  1ee788:	ldrb	w0, [x20, #6]
+  1ee78c:	str	x22, [sp, #120]
+  1ee790:	ubfx	x0, x0, #4, #1
+  1ee794:	strb	w0, [x19, #28]
+  1ee798:	ldrb	w0, [x20, #6]
+  1ee79c:	ubfx	x0, x0, #5, #3
+  1ee7a0:	str	w0, [x19, #32]
+  1ee7a4:	ldrb	w0, [x20, #4]
+  1ee7a8:	ubfx	x0, x0, #0, #1
+  1ee7ac:	strb	w0, [x19, #36]
+  1ee7b0:	ldrb	w0, [x20, #7]
+  1ee7b4:	sbfx	x0, x0, #4, #4
+  1ee7b8:	strb	w0, [x19, #37]
+  1ee7bc:	ldrb	w0, [x20, #6]
+  1ee7c0:	ubfx	x0, x0, #1, #1
+  1ee7c4:	strb	w0, [x19, #1784]
+  1ee7c8:	ldrb	w0, [x20, #6]
+  1ee7cc:	ubfx	x0, x0, #0, #1
+  1ee7d0:	strb	w0, [x19, #1785]
+  1ee7d4:	ldrb	w0, [x20, #16]
+  1ee7d8:	and	w0, w0, #0x1
+  1ee7dc:	strb	w0, [x19, #1786]
+  1ee7e0:	ldrb	w0, [x20, #6]
+  1ee7e4:	ubfx	x0, x0, #2, #1
+  1ee7e8:	strb	w0, [x19, #1825]
+  1ee7ec:	ldrb	w0, [x20, #6]
+  1ee7f0:	ubfx	x0, x0, #3, #1
+  1ee7f4:	strb	w0, [x19, #1826]
+  1ee7f8:	ldrb	w0, [x20, #7]
+  1ee7fc:	and	w0, w0, #0xf
+  1ee800:	cmp	w0, #0x3
+  1ee804:	b.hi	1ee81c <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x168>  // b.pmore
+  1ee808:	cmp	w0, #0x1
+  1ee80c:	b.hi	1ef034 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x980>  // b.pmore
+  1ee810:	b.eq	1eeba8 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x4f4>  // b.none
+  1ee814:	mov	w21, #0x406                 	// #1030
+  1ee818:	b	1eef74 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x8c0>
+  1ee81c:	cmp	w0, #0x4
+  1ee820:	b.ne	1ee814 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x160>  // b.any
+  1ee824:	ldrb	w0, [x20, #92]
+  1ee828:	add	x21, sp, #0x90
+  1ee82c:	ldrh	w1, [x20, #88]
+  1ee830:	add	x4, sp, #0x88
+  1ee834:	mov	x2, x21
+  1ee838:	mov	w3, #0x28                  	// #40
+  1ee83c:	ubfx	x0, x0, #4, #1
+  1ee840:	orr	w1, w1, w0, lsl #16
+  1ee844:	mov	x0, x23
+  1ee848:	bl	94620 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@plt>
+  1ee84c:	cbnz	w0, 1ee8f4 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x240>
+  1ee850:	ldr	w1, [sp, #136]
+  1ee854:	cmp	w1, #0x28
+  1ee858:	b.ne	1ee8f4 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x240>  // b.any
+  1ee85c:	ldrb	w1, [sp, #144]
+  1ee860:	tbz	w1, #0, 1ee888 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x1d4>
+  1ee864:	mov	w1, #0x1                   	// #1
+  1ee868:	strb	w1, [x19, #38]
+  1ee86c:	add	x2, x19, #0x28
+  1ee870:	mov	x1, x21
+  1ee874:	bl	939a0 <_ZN4sidb33ConvMovieParamInternal2VideoParamENS_11CONV_TARGETERKNS_18MovieParamInternalEPNS_10VideoParamE@plt>
+  1ee878:	ldr	w0, [x20, #64]
+  1ee87c:	str	w0, [x19, #72]
+  1ee880:	ldr	w0, [x20, #68]
+  1ee884:	str	w0, [x19, #76]
+  1ee888:	ldrb	w0, [sp, #144]
+  1ee88c:	tbz	w0, #1, 1ee8b8 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x204>
+  1ee890:	mov	w0, #0x1                   	// #1
+  1ee894:	strb	w0, [x19, #92]
+  1ee898:	add	x2, x19, #0x60
+  1ee89c:	mov	w0, #0x1                   	// #1
+  1ee8a0:	mov	x1, x21
+  1ee8a4:	bl	939a0 <_ZN4sidb33ConvMovieParamInternal2VideoParamENS_11CONV_TARGETERKNS_18MovieParamInternalEPNS_10VideoParamE@plt>
+  1ee8a8:	ldr	w0, [x20, #72]
+  1ee8ac:	str	w0, [x19, #128]
+  1ee8b0:	ldr	w0, [x20, #76]
+  1ee8b4:	str	w0, [x19, #132]
+  1ee8b8:	ldrb	w0, [sp, #144]
+  1ee8bc:	tbz	w0, #2, 1ee8d4 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x220>
+  1ee8c0:	mov	w0, #0x1                   	// #1
+  1ee8c4:	strb	w0, [x19, #148]
+  1ee8c8:	add	x1, x19, #0x98
+  1ee8cc:	mov	x0, x21
+  1ee8d0:	bl	1ea628 <_ZN4sidb32sidb2defStruct_AudioSamplingRateENS_17AudioSamplingRateE@@Base+0x20>
+  1ee8d4:	ldrb	w0, [sp, #144]
+  1ee8d8:	tbz	w0, #3, 1ee8f4 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x240>
+  1ee8dc:	mov	w0, #0x1                   	// #1
+  1ee8e0:	strb	w0, [x19, #168]
+  1ee8e4:	add	x2, x19, #0xac
+  1ee8e8:	mov	x1, x21
+  1ee8ec:	mov	w0, #0x3                   	// #3
+  1ee8f0:	bl	92e90 <_ZN4sidb33ConvMovieParamInternal2AudioParamENS_11CONV_TARGETERKNS_18MovieParamInternalEPNS_10AudioParamE@plt>
+  1ee8f4:	strh	wzr, [x19, #24]
+  1ee8f8:	ldrb	w0, [x20, #14]
+  1ee8fc:	ldrh	w1, [x20, #14]
+  1ee900:	ubfiz	w0, w0, #14, #2
+  1ee904:	ubfx	x1, x1, #2, #14
+  1ee908:	add	w0, w0, w1
+  1ee90c:	strh	w0, [x19, #26]
+  1ee910:	ldrb	w0, [x20, #92]
+  1ee914:	ldrh	w1, [x20, #80]
+  1ee918:	ldrh	w27, [x20, #86]
+  1ee91c:	ubfiz	w2, w0, #16, #1
+  1ee920:	ubfx	x26, x0, #1, #1
+  1ee924:	orr	w2, w2, w1
+  1ee928:	ldrh	w1, [x20, #82]
+  1ee92c:	ubfx	x25, x0, #2, #1
+  1ee930:	ubfx	x0, x0, #3, #1
+  1ee934:	cmp	w2, #0x0
+  1ee938:	orr	w26, w1, w26, lsl #16
+  1ee93c:	ldrh	w1, [x20, #84]
+  1ee940:	orr	w27, w27, w0, lsl #16
+  1ee944:	cset	w0, ne	// ne = any
+  1ee948:	cmp	w26, #0x0
+  1ee94c:	strb	w0, [x19, #208]
+  1ee950:	orr	w25, w1, w25, lsl #16
+  1ee954:	cset	w0, ne	// ne = any
+  1ee958:	cmp	w25, #0x0
+  1ee95c:	strb	w0, [x19, #471]
+  1ee960:	cset	w0, ne	// ne = any
+  1ee964:	cmp	w27, #0x0
+  1ee968:	strb	w0, [x19, #734]
+  1ee96c:	cset	w0, ne	// ne = any
+  1ee970:	strb	w0, [x19, #997]
+  1ee974:	cbnz	w2, 1ef6b0 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0xffc>
+  1ee978:	ldrb	w0, [x19, #997]
+  1ee97c:	cbz	w0, 1ee99c <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x2e8>
+  1ee980:	add	x3, x19, #0x3e6
+  1ee984:	mov	w2, w27
+  1ee988:	mov	w1, w24
+  1ee98c:	mov	x0, x23
+  1ee990:	bl	1ee16c <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x68c>
+  1ee994:	mov	w21, w0
+  1ee998:	cbnz	w0, 1eef74 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x8c0>
+  1ee99c:	ldrb	w0, [x19, #471]
+  1ee9a0:	cbz	w0, 1ee9c0 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x30c>
+  1ee9a4:	add	x3, x19, #0x1d8
+  1ee9a8:	mov	w2, w26
+  1ee9ac:	mov	w1, w24
+  1ee9b0:	mov	x0, x23
+  1ee9b4:	bl	1ee16c <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x68c>
+  1ee9b8:	mov	w21, w0
+  1ee9bc:	cbnz	w0, 1eef74 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x8c0>
+  1ee9c0:	ldrb	w0, [x19, #734]
+  1ee9c4:	cbz	w0, 1ee9e4 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x330>
+  1ee9c8:	add	x3, x19, #0x2df
+  1ee9cc:	mov	w2, w25
+  1ee9d0:	mov	w1, w24
+  1ee9d4:	mov	x0, x23
+  1ee9d8:	bl	1ee16c <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x68c>
+  1ee9dc:	mov	w21, w0
+  1ee9e0:	cbnz	w0, 1eef74 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x8c0>
+  1ee9e4:	ldrb	w0, [x20, #107]
+  1ee9e8:	and	w0, w0, #0x3
+  1ee9ec:	str	w0, [x19, #1416]
+  1ee9f0:	ldrb	w0, [x20, #107]
+  1ee9f4:	ubfx	x0, x0, #2, #2
+  1ee9f8:	str	w0, [x19, #1420]
+  1ee9fc:	ldrb	w0, [x20, #107]
+  1eea00:	ubfx	x0, x0, #4, #2
+  1eea04:	str	w0, [x19, #1424]
+  1eea08:	ldrb	w0, [x20, #107]
+  1eea0c:	ubfx	x0, x0, #6, #2
+  1eea10:	str	w0, [x19, #1428]
+  1eea14:	ldrb	w0, [x20, #108]
+  1eea18:	and	w0, w0, #0x3
+  1eea1c:	str	w0, [x19, #1432]
+  1eea20:	ldrb	w0, [x20, #108]
+  1eea24:	ubfx	x0, x0, #2, #2
+  1eea28:	str	w0, [x19, #1436]
+  1eea2c:	ldrb	w0, [x20, #108]
+  1eea30:	ubfx	x0, x0, #4, #2
+  1eea34:	str	w0, [x19, #1440]
+  1eea38:	ldrb	w0, [x20, #108]
+  1eea3c:	ubfx	x0, x0, #6, #2
+  1eea40:	str	w0, [x19, #1444]
+  1eea44:	ldrb	w0, [x20, #111]
+  1eea48:	ubfx	x0, x0, #2, #2
+  1eea4c:	str	w0, [x19, #1448]
+  1eea50:	ldrb	w0, [x20, #111]
+  1eea54:	ubfx	x0, x0, #4, #2
+  1eea58:	str	w0, [x19, #1452]
+  1eea5c:	ldrb	w0, [x20, #109]
+  1eea60:	and	w0, w0, #0x3
+  1eea64:	str	w0, [x19, #1456]
+  1eea68:	ldrb	w0, [x20, #109]
+  1eea6c:	ubfx	x0, x0, #2, #2
+  1eea70:	str	w0, [x19, #1460]
+  1eea74:	ldrb	w0, [x20, #109]
+  1eea78:	ubfx	x0, x0, #4, #2
+  1eea7c:	str	w0, [x19, #1464]
+  1eea80:	ldrb	w0, [x20, #109]
+  1eea84:	ubfx	x0, x0, #6, #2
+  1eea88:	str	w0, [x19, #1468]
+  1eea8c:	ldrb	w0, [x20, #92]
+  1eea90:	ubfx	x0, x0, #6, #2
+  1eea94:	str	w0, [x19, #1804]
+  1eea98:	ldrb	w0, [x20, #110]
+  1eea9c:	ubfx	x0, x0, #0, #1
+  1eeaa0:	strb	w0, [x19, #1808]
+  1eeaa4:	ldrb	w0, [x20, #110]
+  1eeaa8:	ubfx	x0, x0, #1, #1
+  1eeaac:	strb	w0, [x19, #1809]
+  1eeab0:	ldrb	w0, [x20, #110]
+  1eeab4:	ubfx	x0, x0, #2, #1
+  1eeab8:	strb	w0, [x19, #1810]
+  1eeabc:	ldrb	w0, [x20, #110]
+  1eeac0:	ubfx	x0, x0, #3, #1
+  1eeac4:	strb	w0, [x19, #1811]
+  1eeac8:	ldrb	w0, [x20, #110]
+  1eeacc:	ubfx	x0, x0, #4, #1
+  1eead0:	strb	w0, [x19, #1812]
+  1eead4:	ldrb	w0, [x20, #110]
+  1eead8:	ubfx	x0, x0, #5, #1
+  1eeadc:	strb	w0, [x19, #1813]
+  1eeae0:	ldrb	w0, [x20, #110]
+  1eeae4:	ubfx	x0, x0, #6, #1
+  1eeae8:	strb	w0, [x19, #1814]
+  1eeaec:	ldrb	w0, [x20, #110]
+  1eeaf0:	ubfx	x0, x0, #7, #1
+  1eeaf4:	strb	w0, [x19, #1815]
+  1eeaf8:	ldrb	w0, [x20, #111]
+  1eeafc:	ubfx	x0, x0, #0, #1
+  1eeb00:	strb	w0, [x19, #1816]
+  1eeb04:	ldrb	w0, [x20, #111]
+  1eeb08:	ubfx	x0, x0, #1, #1
+  1eeb0c:	strb	w0, [x19, #1817]
+  1eeb10:	ldrb	w0, [x20, #111]
+  1eeb14:	ubfx	x0, x0, #7, #1
+  1eeb18:	strb	w0, [x19, #1472]
+  1eeb1c:	ldrb	w0, [x20, #111]
+  1eeb20:	ubfx	x0, x0, #6, #1
+  1eeb24:	strb	w0, [x19, #1824]
+  1eeb28:	ldp	w0, w1, [x20, #112]
+  1eeb2c:	orr	x0, x1, x0, lsl #32
+  1eeb30:	str	x0, [x19, #1264]
+  1eeb34:	ldr	w0, [x20, #120]
+  1eeb38:	str	x0, [x19, #1280]
+  1eeb3c:	ldp	w0, w1, [x20, #124]
+  1eeb40:	orr	x0, x1, x0, lsl #32
+  1eeb44:	str	x0, [x19, #1272]
+  1eeb48:	ldrb	w21, [x20, #92]
+  1eeb4c:	ldrh	w2, [x20, #90]
+  1eeb50:	ubfx	x21, x21, #5, #1
+  1eeb54:	orr	w21, w2, w21, lsl #16
+  1eeb58:	cbz	w21, 1ef49c <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0xde8>
+  1eeb5c:	ldrb	w0, [x19, #208]
+  1eeb60:	cbz	w0, 1eeb84 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x4d0>
+  1eeb64:	ldrb	w3, [x20, #93]
+  1eeb68:	add	x4, x19, #0x508
+  1eeb6c:	mov	w2, w21
+  1eeb70:	mov	x0, x23
+  1eeb74:	mov	w5, #0x20                  	// #32
+  1eeb78:	mov	w1, #0x2                   	// #2
+  1eeb7c:	ubfx	x3, x3, #4, #4
+  1eeb80:	bl	8fa10 <_ZN4sidb26RestorateArrayBinaryRecordEPKNS_13fileStructureENS_16BinaryRecordTypeEjjPhj@plt>
+  1eeb84:	ldrb	w0, [x19, #997]
+  1eeb88:	cbz	w0, 1ef49c <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0xde8>
+  1eeb8c:	ldrb	w3, [x20, #93]
+  1eeb90:	add	x4, x19, #0x568
+  1eeb94:	mov	w2, w21
+  1eeb98:	mov	w5, #0x20                  	// #32
+  1eeb9c:	mov	w1, #0x2                   	// #2
+  1eeba0:	ubfx	x3, x3, #4, #4
+  1eeba4:	b	1eef48 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x894>
+  1eeba8:	ldrh	w0, [x20, #12]
+  1eebac:	ubfx	x0, x0, #6, #10
+  1eebb0:	strh	w0, [x19, #24]
+  1eebb4:	ldrb	w4, [x20, #14]
+  1eebb8:	ldrh	w0, [x20, #14]
+  1eebbc:	ubfiz	w4, w4, #14, #2
+  1eebc0:	ubfx	x0, x0, #2, #14
+  1eebc4:	add	w4, w4, w0
+  1eebc8:	and	w4, w4, #0xffff
+  1eebcc:	strh	w4, [x19, #26]
+  1eebd0:	ldrb	w26, [x20, #76]
+  1eebd4:	ldrh	w0, [x20, #64]
+  1eebd8:	ubfiz	w2, w26, #16, #1
+  1eebdc:	ubfx	x28, x26, #1, #1
+  1eebe0:	orr	w2, w2, w0
+  1eebe4:	ldrh	w0, [x20, #66]
+  1eebe8:	ubfx	x27, x26, #2, #1
+  1eebec:	ubfx	x26, x26, #3, #1
+  1eebf0:	cmp	w2, #0x0
+  1eebf4:	orr	w28, w0, w28, lsl #16
+  1eebf8:	ldrh	w0, [x20, #68]
+  1eebfc:	orr	w27, w0, w27, lsl #16
+  1eec00:	ldrh	w0, [x20, #70]
+  1eec04:	orr	w26, w0, w26, lsl #16
+  1eec08:	cset	w0, ne	// ne = any
+  1eec0c:	cmp	w28, #0x0
+  1eec10:	strb	w0, [x19, #208]
+  1eec14:	cset	w0, ne	// ne = any
+  1eec18:	cmp	w27, #0x0
+  1eec1c:	strb	w0, [x19, #471]
+  1eec20:	cset	w0, ne	// ne = any
+  1eec24:	cmp	w26, #0x0
+  1eec28:	strb	w0, [x19, #734]
+  1eec2c:	cset	w0, ne	// ne = any
+  1eec30:	strb	w0, [x19, #997]
+  1eec34:	cbnz	w2, 1eef54 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x8a0>
+  1eec38:	ldrb	w0, [x19, #471]
+  1eec3c:	cbz	w0, 1eec68 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x5b4>
+  1eec40:	ldrh	w4, [x19, #26]
+  1eec44:	add	x5, x19, #0x1d8
+  1eec48:	ldrh	w3, [x20, #12]
+  1eec4c:	mov	w2, w28
+  1eec50:	mov	w1, w24
+  1eec54:	mov	x0, x23
+  1eec58:	ubfx	w3, w3, #6, #10
+  1eec5c:	bl	1edc34 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x154>
+  1eec60:	mov	w21, w0
+  1eec64:	cbnz	w0, 1eef74 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x8c0>
+  1eec68:	ldrb	w0, [x19, #734]
+  1eec6c:	cbz	w0, 1eec98 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x5e4>
+  1eec70:	ldrh	w4, [x19, #26]
+  1eec74:	add	x5, x19, #0x2df
+  1eec78:	ldrh	w3, [x20, #12]
+  1eec7c:	mov	w2, w27
+  1eec80:	mov	w1, w24
+  1eec84:	mov	x0, x23
+  1eec88:	ubfx	w3, w3, #6, #10
+  1eec8c:	bl	1edc34 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x154>
+  1eec90:	mov	w21, w0
+  1eec94:	cbnz	w0, 1eef74 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x8c0>
+  1eec98:	ldrb	w0, [x19, #997]
+  1eec9c:	cbz	w0, 1eed58 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x6a4>
+  1eeca0:	ldrh	w4, [x19, #26]
+  1eeca4:	add	x5, x19, #0x3e6
+  1eeca8:	ldrh	w3, [x20, #12]
+  1eecac:	mov	w2, w26
+  1eecb0:	mov	w1, w24
+  1eecb4:	mov	x0, x23
+  1eecb8:	ubfx	w3, w3, #6, #10
+  1eecbc:	bl	1edc34 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x154>
+  1eecc0:	mov	w21, w0
+  1eecc4:	cbnz	w0, 1eef74 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x8c0>
+  1eecc8:	ldrb	w0, [x19, #997]
+  1eeccc:	cbz	w0, 1eed58 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x6a4>
+  1eecd0:	ldrb	w0, [x20, #76]
+  1eecd4:	add	x4, sp, #0x90
+  1eecd8:	ldrh	w1, [x20, #72]
+  1eecdc:	add	x2, sp, #0x88
+  1eece0:	mov	w3, #0x4                   	// #4
+  1eece4:	ubfx	x0, x0, #4, #1
+  1eece8:	orr	w1, w1, w0, lsl #16
+  1eecec:	mov	x0, x23
+  1eecf0:	bl	94620 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@plt>
+  1eecf4:	cbnz	w0, 1eed58 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x6a4>
+  1eecf8:	ldr	w0, [sp, #144]
+  1eecfc:	cmp	w0, #0x4
+  1eed00:	b.ne	1eed58 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x6a4>  // b.any
+  1eed04:	mov	w0, #0x1                   	// #1
+  1eed08:	strb	w0, [x19, #148]
+  1eed0c:	ldrb	w0, [sp, #136]
+  1eed10:	mov	w21, #0xff                  	// #255
+  1eed14:	sub	w0, w0, #0x2
+  1eed18:	cmp	w0, #0x3
+  1eed1c:	csel	w0, w0, w21, cc	// cc = lo, ul, last
+  1eed20:	str	w0, [x19, #152]
+  1eed24:	ldrb	w0, [sp, #137]
+  1eed28:	sub	w0, w0, #0x2
+  1eed2c:	cmp	w0, #0x3
+  1eed30:	csel	w0, w0, w21, cc	// cc = lo, ul, last
+  1eed34:	str	w0, [x19, #156]
+  1eed38:	ldrb	w0, [sp, #138]
+  1eed3c:	bl	92ab0 <_ZN4sidb32sidb2defStruct_AudioSamplingRateENS_17AudioSamplingRateE@plt>
+  1eed40:	str	w0, [x19, #160]
+  1eed44:	ldrb	w0, [sp, #139]
+  1eed48:	sub	w0, w0, #0x2
+  1eed4c:	cmp	w0, #0x5
+  1eed50:	csel	w0, w0, w21, cc	// cc = lo, ul, last
+  1eed54:	str	w0, [x19, #164]
+  1eed58:	ldrb	w2, [x19, #208]
+  1eed5c:	ldrb	w0, [x20, #110]
+  1eed60:	ldrb	w1, [x20, #91]
+  1eed64:	cbz	w2, 1eef94 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x8e0>
+  1eed68:	ubfx	x0, x0, #6, #1
+  1eed6c:	and	w1, w1, #0x3
+  1eed70:	orr	w0, w1, w0, lsl #2
+  1eed74:	str	w0, [x19, #1428]
+  1eed78:	ldrb	w0, [x20, #91]
+  1eed7c:	ubfx	x0, x0, #2, #2
+  1eed80:	str	w0, [x19, #1432]
+  1eed84:	ldrb	w0, [x20, #110]
+  1eed88:	ldrb	w1, [x20, #91]
+  1eed8c:	ubfx	x0, x0, #7, #1
+  1eed90:	ubfx	x1, x1, #4, #2
+  1eed94:	orr	w0, w1, w0, lsl #2
+  1eed98:	str	w0, [x19, #1444]
+  1eed9c:	ldrb	w0, [x20, #91]
+  1eeda0:	ubfx	x0, x0, #6, #2
+  1eeda4:	str	w0, [x19, #1448]
+  1eeda8:	ldrb	w0, [x20, #92]
+  1eedac:	and	w0, w0, #0x3
+  1eedb0:	str	w0, [x19, #1452]
+  1eedb4:	ldrb	w0, [x20, #92]
+  1eedb8:	cbz	w2, 1eefbc <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x908>
+  1eedbc:	ubfx	x0, x0, #2, #2
+  1eedc0:	str	w0, [x19, #1456]
+  1eedc4:	ldrb	w0, [x20, #92]
+  1eedc8:	ubfx	x0, x0, #4, #2
+  1eedcc:	str	w0, [x19, #1460]
+  1eedd0:	ldrb	w0, [x20, #92]
+  1eedd4:	ubfx	x0, x0, #6, #2
+  1eedd8:	str	w0, [x19, #1472]
+  1eeddc:	ldrb	w0, [x20, #93]
+  1eede0:	and	w0, w0, #0x3
+  1eede4:	str	w0, [x19, #1476]
+  1eede8:	ldrb	w0, [x20, #93]
+  1eedec:	ubfx	x0, x0, #2, #2
+  1eedf0:	str	w0, [x19, #1480]
+  1eedf4:	cbz	w2, 1eefdc <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x928>
+  1eedf8:	ldrb	w0, [x20, #93]
+  1eedfc:	ubfx	x0, x0, #4, #2
+  1eee00:	str	w0, [x19, #1484]
+  1eee04:	ldrb	w0, [x20, #93]
+  1eee08:	ubfx	x0, x0, #6, #2
+  1eee0c:	str	w0, [x19, #1492]
+  1eee10:	ldrb	w0, [x20, #94]
+  1eee14:	and	w0, w0, #0x3
+  1eee18:	str	w0, [x19, #1500]
+  1eee1c:	ldrb	w0, [x20, #94]
+  1eee20:	ubfx	x0, x0, #2, #2
+  1eee24:	str	w0, [x19, #1504]
+  1eee28:	ldrb	w0, [x20, #94]
+  1eee2c:	ubfx	x0, x0, #4, #2
+  1eee30:	str	w0, [x19, #1508]
+  1eee34:	cbz	w2, 1ef000 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x94c>
+  1eee38:	ldr	w0, [x20, #96]
+  1eee3c:	str	w0, [x19, #1272]
+  1eee40:	ldrh	w0, [x20, #104]
+  1eee44:	strh	w0, [x19, #1276]
+  1eee48:	ldr	w0, [x20, #100]
+  1eee4c:	add	x4, sp, #0x88
+  1eee50:	str	w0, [x19, #1280]
+  1eee54:	add	x2, sp, #0x90
+  1eee58:	mov	w3, #0x24                  	// #36
+  1eee5c:	ldrh	w0, [x20, #106]
+  1eee60:	strh	w0, [x19, #1284]
+  1eee64:	ldr	w0, [x20, #112]
+  1eee68:	str	w0, [x19, #1296]
+  1eee6c:	ldrb	w0, [x20, #94]
+  1eee70:	ubfx	x0, x0, #6, #1
+  1eee74:	strb	w0, [x19, #1818]
+  1eee78:	ldrb	w0, [x20, #94]
+  1eee7c:	ubfx	x0, x0, #7, #1
+  1eee80:	strb	w0, [x19, #1819]
+  1eee84:	ldrb	w0, [x20, #76]
+  1eee88:	ldrh	w1, [x20, #108]
+  1eee8c:	ubfx	x0, x0, #6, #1
+  1eee90:	orr	w1, w1, w0, lsl #16
+  1eee94:	mov	x0, x23
+  1eee98:	bl	94620 <_ZN4sidb21RestorateBinaryRecordEPKNS_13fileStructureEjPhjPj@plt>
+  1eee9c:	cbnz	w0, 1eeebc <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x808>
+  1eeea0:	ldr	w0, [sp, #136]
+  1eeea4:	cmp	w0, #0x24
+  1eeea8:	b.ne	1eeebc <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x808>  // b.any
+  1eeeac:	ldr	w0, [sp, #144]
+  1eeeb0:	str	w0, [x19, #1260]
+  1eeeb4:	ldur	x0, [sp, #148]
+  1eeeb8:	str	x0, [x19, #1264]
+  1eeebc:	ldrb	w21, [x20, #76]
+  1eeec0:	ldrh	w2, [x20, #74]
+  1eeec4:	ubfx	x21, x21, #5, #1
+  1eeec8:	orr	w21, w2, w21, lsl #16
+  1eeecc:	cbz	w21, 1eef28 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x874>
+  1eeed0:	ldrb	w0, [x19, #208]
+  1eeed4:	cbz	w0, 1ef01c <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x968>
+  1eeed8:	ldrb	w3, [x20, #77]
+  1eeedc:	add	x5, x19, #0x514
+  1eeee0:	ldrb	w6, [x20, #78]
+  1eeee4:	add	x4, x20, #0x4f
+  1eeee8:	ubfx	x3, x3, #4, #4
+  1eeeec:	mov	w2, w21
+  1eeef0:	mov	x1, x25
+  1eeef4:	mov	x0, x23
+  1eeef8:	bl	1ee650 <_ZN4sidb13RestorateUMIDEPhRKN9DefStruct9LocalTimeEPKhh@@Base+0x54>
+  1eeefc:	ldrb	w0, [x19, #471]
+  1eef00:	cbz	w0, 1eef28 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x874>
+  1eef04:	ldrb	w6, [x20, #78]
+  1eef08:	add	x5, x19, #0x534
+  1eef0c:	ldrb	w3, [x20, #77]
+  1eef10:	add	x4, x20, #0x52
+  1eef14:	mov	w2, w21
+  1eef18:	mov	x1, x25
+  1eef1c:	mov	x0, x23
+  1eef20:	ubfx	x3, x3, #4, #4
+  1eef24:	bl	1ee650 <_ZN4sidb13RestorateUMIDEPhRKN9DefStruct9LocalTimeEPKhh@@Base+0x54>
+  1eef28:	ldrb	w3, [x20, #90]
+  1eef2c:	add	x4, x19, #0x6fb
+  1eef30:	ldrh	w0, [x20, #88]
+  1eef34:	mov	w5, #0x10                  	// #16
+  1eef38:	mov	w1, #0x3                   	// #3
+  1eef3c:	ubfx	x2, x3, #3, #1
+  1eef40:	ubfx	x3, x3, #4, #4
+  1eef44:	orr	w2, w0, w2, lsl #16
+  1eef48:	mov	x0, x23
+  1eef4c:	bl	8fa10 <_ZN4sidb26RestorateArrayBinaryRecordEPKNS_13fileStructureENS_16BinaryRecordTypeEjjPhj@plt>
+  1eef50:	b	1ef49c <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0xde8>
+  1eef54:	ldrh	w3, [x20, #12]
+  1eef58:	add	x5, x19, #0xd1
+  1eef5c:	mov	w1, w24
+  1eef60:	mov	x0, x23
+  1eef64:	ubfx	w3, w3, #6, #10
+  1eef68:	bl	1edc34 <_ZN4sidb17RestorateFilePathEPKNS_13fileStructureEcjPcj@@Base+0x154>
+  1eef6c:	mov	w21, w0
+  1eef70:	cbz	w0, 1eec38 <_ZN4sidb30ConvRecordStructure2RecordInfoEPKNS_13fileStructureEcjPKNS_15recordStructureEPNS_10recordInfoE@@Base+0x584>
+  1eef74:	ldr	x0, [sp, #120]
+  1eef78:	ldr	x22, [x0, #1512]
+  1eef7c:	ldr	x0, [sp, #184]
+  1eef80:	ldr	x1, [x22]
+
+===== CreateStringRecord  0x1f2248-0x1f2960 =====
+  1f2248:	stp	x29, x30, [sp, #-160]!
+  1f224c:	mov	x29, sp
+  1f2250:	stp	x19, x20, [sp, #16]
+  1f2254:	stp	x21, x22, [sp, #32]
+  1f2258:	mov	w21, w0
+  1f225c:	stp	x23, x24, [sp, #48]
+  1f2260:	stp	x25, x26, [sp, #64]
+  1f2264:	stp	x27, x28, [sp, #80]
+  1f2268:	str	x3, [sp, #120]
+  1f226c:	cbz	x3, 1f24c4 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x27c>
+  1f2270:	mov	x22, x1
+  1f2274:	mov	w19, w2
+  1f2278:	cbnz	w2, 1f228c <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x44>
+  1f227c:	mov	x0, x22
+  1f2280:	mov	x1, #0x106                 	// #262
+  1f2284:	bl	951c0 <strnlen@plt>
+  1f2288:	mov	w19, w0
+  1f228c:	cmp	w19, #0xfff
+  1f2290:	b.hi	1f24cc <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x284>  // b.pmore
+  1f2294:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1f2298:	mov	w28, w21
+  1f229c:	adrp	x24, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  1f22a0:	mov	w23, w19
+  1f22a4:	ldr	x0, [x0, #1504]
+  1f22a8:	mov	w20, #0x0                   	// #0
+  1f22ac:	mov	x26, #0x0                   	// #0
+  1f22b0:	mov	x27, #0x0                   	// #0
+  1f22b4:	str	xzr, [sp, #104]
+  1f22b8:	ldr	x25, [x0, x28, lsl #3]
+  1f22bc:	mov	w0, #0x1                   	// #1
+  1f22c0:	stp	wzr, w0, [sp, #128]
+  1f22c4:	add	x0, x25, #0x4, lsl #12
+  1f22c8:	str	x0, [sp, #144]
+  1f22cc:	ldr	x0, [x24, #2976]
+  1f22d0:	str	wzr, [sp, #116]
+  1f22d4:	str	x0, [sp, #136]
+  1f22d8:	cbz	w23, 1f2434 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x1ec>
+  1f22dc:	ldr	x0, [sp, #104]
+  1f22e0:	add	x0, x0, w20, uxtw
+  1f22e4:	str	x0, [sp, #104]
+  1f22e8:	ldr	w0, [x25, #56]
+  1f22ec:	cmp	w0, w23
+  1f22f0:	sub	w20, w0, #0x1
+  1f22f4:	ldr	x0, [sp, #144]
+  1f22f8:	csel	w20, w20, w23, ls	// ls = plast
+  1f22fc:	sub	w23, w23, w20
+  1f2300:	ldr	w1, [x0, #15428]
+  1f2304:	mov	x0, x25
+  1f2308:	bl	8d240 <_ZN4sidb15headerStructure13FindNextIndexEj@plt>
+  1f230c:	mov	w24, w0
+  1f2310:	cmn	w0, #0x1
+  1f2314:	b.eq	1f24d4 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x28c>  // b.none
+  1f2318:	mov	w1, w0
+  1f231c:	mov	x0, x25
+  1f2320:	bl	8cba0 <_ZN4sidb15headerStructure9SetBitmapEj@plt>
+  1f2324:	ldr	x0, [sp, #136]
+  1f2328:	lsr	w2, w24, #13
+  1f232c:	ldr	x1, [sp, #136]
+  1f2330:	str	x2, [sp, #152]
+  1f2334:	ldr	w0, [x0, x28, lsl #2]
+  1f2338:	add	w0, w0, #0x1
+  1f233c:	str	w0, [x1, x28, lsl #2]
+  1f2340:	add	x0, x2, #0x10
+  1f2344:	mov	w1, #0x400                 	// #1024
+  1f2348:	add	x0, x25, x0, lsl #10
+  1f234c:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  1f2350:	mov	w3, #0xfffffffb            	// #-5
+  1f2354:	ldr	x2, [sp, #152]
+  1f2358:	udiv	x1, x0, x3
+  1f235c:	msub	x1, x1, x3, x0
+  1f2360:	mov	x3, #0x1f00                	// #7936
+  1f2364:	add	x2, x2, x3
+  1f2368:	mov	w0, w21
+  1f236c:	str	w1, [x25, x2, lsl #2]
+  1f2370:	bl	8e950 <_ZN4sidb18SetFlushAreaHeaderEj@plt>
+  1f2374:	ldr	w0, [sp, #128]
+  1f2378:	cbnz	w0, 1f2384 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x13c>
+  1f237c:	ldr	x0, [sp, #120]
+  1f2380:	str	w24, [x0]
+  1f2384:	cbz	x26, 1f238c <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x144>
+  1f2388:	str	w24, [x26]
+  1f238c:	ldr	w0, [sp, #116]
+  1f2390:	cmp	x27, #0x0
+  1f2394:	ccmp	w0, #0x0, #0x4, ne	// ne = any
+  1f2398:	b.eq	1f23c0 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x178>  // b.none
+  1f239c:	str	w24, [x27, #4]
+  1f23a0:	mov	x0, x27
+  1f23a4:	ldr	w26, [x25, #52]
+  1f23a8:	mov	w1, w26
+  1f23ac:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  1f23b0:	mov	x1, #0xfff1                	// #65521
+  1f23b4:	udiv	x2, x0, x1
+  1f23b8:	msub	x2, x2, x1, x0
+  1f23bc:	strh	w2, [x27, w26, uxtw]
+  1f23c0:	ldr	w0, [x25, #48]
+  1f23c4:	add	x1, x25, #0x10, lsl #12
+  1f23c8:	mov	w3, #0x1                   	// #1
+  1f23cc:	mov	w26, w20
+  1f23d0:	mul	w0, w24, w0
+  1f23d4:	add	x27, x0, x1
+  1f23d8:	ldrb	w2, [x0, x1]
+  1f23dc:	bfxil	w2, w3, #0, #4
+  1f23e0:	strb	w2, [x0, x1]
+  1f23e4:	ldr	x0, [sp, #104]
+  1f23e8:	mov	x2, x26
+  1f23ec:	mov	x3, #0x94                  	// #148
+  1f23f0:	add	x26, x27, x26
+  1f23f4:	add	x1, x22, x0
+  1f23f8:	add	x0, x27, #0xa
+  1f23fc:	bl	92540 <__strncpy_chk@plt>
+  1f2400:	ldr	w0, [sp, #132]
+  1f2404:	mov	w1, w24
+  1f2408:	strb	wzr, [x26, #10]
+  1f240c:	add	x26, x27, #0x4
+  1f2410:	orr	w0, w0, w20, lsl #1
+  1f2414:	strh	w0, [x27, #8]
+  1f2418:	mov	w0, w21
+  1f241c:	bl	91b60 <_ZN4sidb12SetFlushAreaEjj@plt>
+  1f2420:	str	w24, [sp, #116]
+  1f2424:	ldr	w0, [sp, #128]
+  1f2428:	add	w0, w0, #0x1
+  1f242c:	stp	w0, wzr, [sp, #128]
+  1f2430:	b	1f22d8 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x90>
+  1f2434:	cbz	x27, 1f2478 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x230>
+  1f2438:	mov	w0, #0xffffffff            	// #-1
+  1f243c:	str	w0, [x27, #4]
+  1f2440:	mov	x0, x27
+  1f2444:	ldr	w20, [x25, #52]
+  1f2448:	mov	w1, w20
+  1f244c:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  1f2450:	ldr	w1, [x25, #48]
+  1f2454:	ldr	w2, [sp, #116]
+  1f2458:	mul	w1, w2, w1
+  1f245c:	mov	x2, #0xfff1                	// #65521
+  1f2460:	add	x4, x25, x1
+  1f2464:	udiv	x1, x0, x2
+  1f2468:	add	x4, x4, w20, uxtw
+  1f246c:	add	x4, x4, #0x10, lsl #12
+  1f2470:	msub	x1, x1, x2, x0
+  1f2474:	strh	w1, [x4]
+  1f2478:	mov	w1, w19
+  1f247c:	mov	x0, x22
+  1f2480:	bl	95cf0 <_ZN4sidb8sidbhash11string_hashEPKcj@plt>
+  1f2484:	ldr	x1, [sp, #120]
+  1f2488:	mov	w3, #0x1fe8                	// #8168
+  1f248c:	ldr	w2, [x1]
+  1f2490:	mov	w1, w0
+  1f2494:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1f2498:	ldr	x0, [x0, #2568]
+  1f249c:	umaddl	x0, w21, w3, x0
+  1f24a0:	bl	94fe0 <_ZN4sidb8sidbhash6registEtj@plt>
+  1f24a4:	mov	w0, #0x0                   	// #0
+  1f24a8:	ldp	x19, x20, [sp, #16]
+  1f24ac:	ldp	x21, x22, [sp, #32]
+  1f24b0:	ldp	x23, x24, [sp, #48]
+  1f24b4:	ldp	x25, x26, [sp, #64]
+  1f24b8:	ldp	x27, x28, [sp, #80]
+  1f24bc:	ldp	x29, x30, [sp], #160
+  1f24c0:	ret
+  1f24c4:	mov	w0, #0x407                 	// #1031
+  1f24c8:	b	1f24a8 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x260>
+  1f24cc:	mov	w0, #0x403                 	// #1027
+  1f24d0:	b	1f24a8 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x260>
+  1f24d4:	mov	w0, #0x402                 	// #1026
+  1f24d8:	b	1f24a8 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x260>
+  1f24dc:	stp	x29, x30, [sp, #-352]!
+  1f24e0:	mov	x29, sp
+  1f24e4:	stp	x21, x22, [sp, #32]
+  1f24e8:	adrp	x21, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1f24ec:	mov	x22, x1
+  1f24f0:	stp	x23, x24, [sp, #48]
+  1f24f4:	mov	w23, w0
+  1f24f8:	mov	x24, x2
+  1f24fc:	ldr	x0, [x21, #1512]
+  1f2500:	stp	x25, x26, [sp, #64]
+  1f2504:	mov	x25, x3
+  1f2508:	ldr	x1, [x0]
+  1f250c:	str	x1, [sp, #344]
+  1f2510:	mov	x1, #0x0                   	// #0
+  1f2514:	mov	x0, x22
+  1f2518:	mov	x1, #0x106                 	// #262
+  1f251c:	stp	x19, x20, [sp, #16]
+  1f2520:	bl	951c0 <strnlen@plt>
+  1f2524:	str	w0, [x25]
+  1f2528:	cmp	w0, #0x1
+  1f252c:	b.ls	1f25d0 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x388>  // b.plast
+  1f2530:	ldrb	w1, [x22, #1]
+  1f2534:	add	x19, sp, #0x50
+  1f2538:	mov	x2, #0x106                 	// #262
+  1f253c:	cmp	w1, #0x3a
+  1f2540:	cset	w20, eq	// eq = none
+  1f2544:	lsl	w26, w20, #1
+  1f2548:	sub	w20, w0, w20, lsl #1
+  1f254c:	mov	x0, x19
+  1f2550:	add	x1, x22, w26, uxtw
+  1f2554:	bl	912c0 <strncpy@plt>
+  1f2558:	sub	w0, w20, #0x15
+  1f255c:	strb	wzr, [x19, w20, uxtw]
+  1f2560:	add	x1, x19, x0
+  1f2564:	mov	w2, #0x2a2a                	// #10794
+  1f2568:	mov	x3, x24
+  1f256c:	strh	w2, [x19, x0]
+  1f2570:	mov	w0, #0x2a                  	// #42
+  1f2574:	strb	w0, [x1, #2]
+  1f2578:	sub	w0, w20, #0x8
+  1f257c:	mov	w1, #0x2a2a                	// #10794
+  1f2580:	mov	w2, w20
+  1f2584:	movk	w1, #0x2a2a, lsl #16
+  1f2588:	str	w1, [x19, x0]
+  1f258c:	mov	x1, x19
+  1f2590:	mov	w0, w23
+  1f2594:	bl	90660 <_ZN4sidb18SearchStringRecordEjPKcjPj@plt>
+  1f2598:	cbz	w0, 1f25b4 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x36c>
+  1f259c:	ldr	w2, [x25]
+  1f25a0:	mov	x3, x24
+  1f25a4:	mov	x1, x19
+  1f25a8:	mov	w0, w23
+  1f25ac:	sub	w2, w2, w26
+  1f25b0:	bl	8fcf0 <_ZN4sidb18CreateStringRecordEjPKcjPj@plt>
+  1f25b4:	ldr	x21, [x21, #1512]
+  1f25b8:	ldr	x1, [sp, #344]
+  1f25bc:	ldr	x2, [x21]
+  1f25c0:	subs	x1, x1, x2
+  1f25c4:	mov	x2, #0x0                   	// #0
+  1f25c8:	b.eq	1f25d8 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x390>  // b.none
+  1f25cc:	bl	8ddb0 <__stack_chk_fail@plt>
+  1f25d0:	mov	w0, #0x407                 	// #1031
+  1f25d4:	b	1f25b4 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x36c>
+  1f25d8:	ldp	x19, x20, [sp, #16]
+  1f25dc:	ldp	x21, x22, [sp, #32]
+  1f25e0:	ldp	x23, x24, [sp, #48]
+  1f25e4:	ldp	x25, x26, [sp, #64]
+  1f25e8:	ldp	x29, x30, [sp], #352
+  1f25ec:	ret
+  1f25f0:	mov	x12, #0x20c0                	// #8384
+  1f25f4:	sub	sp, sp, x12
+  1f25f8:	mov	x7, x1
+  1f25fc:	stp	x29, x30, [sp]
+  1f2600:	mov	x29, sp
+  1f2604:	stp	x19, x20, [sp, #16]
+  1f2608:	adrp	x20, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1f260c:	mov	x19, x4
+  1f2610:	stp	x21, x22, [sp, #32]
+  1f2614:	mov	w22, w0
+  1f2618:	mov	x21, x6
+  1f261c:	ldr	x0, [x20, #1512]
+  1f2620:	stp	x23, x24, [sp, #48]
+  1f2624:	mov	x23, x5
+  1f2628:	ldr	x1, [x0]
+  1f262c:	str	x1, [sp, #8376]
+  1f2630:	mov	x1, #0x0                   	// #0
+  1f2634:	mov	x0, x7
+  1f2638:	mov	x1, #0x106                 	// #262
+  1f263c:	stp	x25, x26, [sp, #64]
+  1f2640:	stp	x27, x28, [sp, #80]
+  1f2644:	mov	w28, w2
+  1f2648:	mov	w27, w3
+  1f264c:	str	x7, [sp, #112]
+  1f2650:	bl	951c0 <strnlen@plt>
+  1f2654:	str	w0, [x21]
+  1f2658:	cmp	w0, #0x1
+  1f265c:	str	x20, [sp, #104]
+  1f2660:	b.ls	1f27a8 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x560>  // b.plast
+  1f2664:	ldr	x7, [sp, #112]
+  1f2668:	add	x25, sp, #0xb8
+  1f266c:	mov	x2, #0x1000                	// #4096
+  1f2670:	ldrb	w1, [x7, #1]
+  1f2674:	cmp	w1, #0x3a
+  1f2678:	cset	w26, eq	// eq = none
+  1f267c:	lsl	w24, w26, #1
+  1f2680:	sub	w26, w0, w26, lsl #1
+  1f2684:	mov	x0, x25
+  1f2688:	add	x1, x7, w24, uxtw
+  1f268c:	bl	912c0 <strncpy@plt>
+  1f2690:	add	w0, w26, w28
+  1f2694:	add	w2, w27, #0x1
+  1f2698:	sub	w2, w2, w28
+  1f269c:	mov	w1, #0x2a                  	// #42
+  1f26a0:	add	x0, x25, x0
+  1f26a4:	strb	wzr, [x25, w26, uxtw]
+  1f26a8:	bl	8ee30 <memset@plt>
+  1f26ac:	add	x26, sp, #0x88
+  1f26b0:	ldrsb	w7, [x19, #5]
+  1f26b4:	mov	x3, #0x10                  	// #16
+  1f26b8:	ldrsb	w6, [x19, #4]
+  1f26bc:	mov	x1, x3
+  1f26c0:	ldrsh	w5, [x19, #2]
+  1f26c4:	mov	w2, #0x1                   	// #1
+  1f26c8:	mov	x0, x26
+  1f26cc:	adrp	x4, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1f26d0:	add	x4, x4, #0xe69
+  1f26d4:	add	x28, sp, #0x98
+  1f26d8:	add	x27, sp, #0xa8
+  1f26dc:	bl	8f2e0 <__snprintf_chk@plt>
+  1f26e0:	ldrsb	w6, [x19, #4]
+  1f26e4:	mov	x3, #0x10                  	// #16
+  1f26e8:	ldrsh	w5, [x19, #2]
+  1f26ec:	mov	x1, x3
+  1f26f0:	mov	w2, #0x1                   	// #1
+  1f26f4:	mov	x0, x28
+  1f26f8:	adrp	x4, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1f26fc:	add	x4, x4, #0xe7f
+  1f2700:	bl	8f2e0 <__snprintf_chk@plt>
+  1f2704:	ldrsh	w5, [x19, #2]
+  1f2708:	adrp	x4, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1f270c:	add	x4, x4, #0xe8f
+  1f2710:	mov	x3, #0x10                  	// #16
+  1f2714:	mov	w2, #0x1                   	// #1
+  1f2718:	mov	x1, x3
+  1f271c:	mov	x0, x27
+  1f2720:	bl	8f2e0 <__snprintf_chk@plt>
+  1f2724:	mov	x1, x26
+  1f2728:	mov	x0, x25
+  1f272c:	bl	8cdf0 <strstr@plt>
+  1f2730:	cbnz	x0, 1f27b0 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x568>
+  1f2734:	mov	x1, x28
+  1f2738:	mov	x0, x25
+  1f273c:	bl	8cdf0 <strstr@plt>
+  1f2740:	cbnz	x0, 1f282c <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x5e4>
+  1f2744:	mov	x1, x27
+  1f2748:	mov	x0, x25
+  1f274c:	bl	8cdf0 <strstr@plt>
+  1f2750:	cbnz	x0, 1f2840 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x5f8>
+  1f2754:	ldr	w2, [x21]
+  1f2758:	sub	w24, w2, w24
+  1f275c:	mov	x3, x23
+  1f2760:	mov	w2, w24
+  1f2764:	mov	x1, x25
+  1f2768:	mov	w0, w22
+  1f276c:	bl	90660 <_ZN4sidb18SearchStringRecordEjPKcjPj@plt>
+  1f2770:	cbz	w0, 1f2788 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x540>
+  1f2774:	mov	x3, x23
+  1f2778:	mov	w2, w24
+  1f277c:	mov	x1, x25
+  1f2780:	mov	w0, w22
+  1f2784:	bl	8fcf0 <_ZN4sidb18CreateStringRecordEjPKcjPj@plt>
+  1f2788:	ldr	x1, [sp, #104]
+  1f278c:	ldr	x20, [x1, #1512]
+  1f2790:	ldr	x1, [sp, #8376]
+  1f2794:	ldr	x2, [x20]
+  1f2798:	subs	x1, x1, x2
+  1f279c:	mov	x2, #0x0                   	// #0
+  1f27a0:	b.eq	1f2854 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x60c>  // b.none
+  1f27a4:	bl	8ddb0 <__stack_chk_fail@plt>
+  1f27a8:	mov	w0, #0x407                 	// #1031
+  1f27ac:	b	1f2788 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x540>
+  1f27b0:	adrp	x26, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1f27b4:	add	x26, x26, #0xe5e
+  1f27b8:	mov	w20, #0x8                   	// #8
+  1f27bc:	mov	w28, #0xa                   	// #10
+  1f27c0:	sub	x5, x0, x25
+  1f27c4:	sub	w19, w0, w25
+  1f27c8:	mov	x3, #0x1000                	// #4096
+  1f27cc:	mov	x0, #0x10b8                	// #4280
+  1f27d0:	add	x27, sp, x0
+  1f27d4:	mov	x1, x25
+  1f27d8:	mov	x2, x19
+  1f27dc:	mov	x0, x27
+  1f27e0:	str	x5, [sp, #120]
+  1f27e4:	bl	8cd50 <__stpncpy_chk@plt>
+  1f27e8:	mov	w2, w28
+  1f27ec:	mov	x1, x26
+  1f27f0:	str	x2, [sp, #112]
+  1f27f4:	bl	8ec60 <stpncpy@plt>
+  1f27f8:	ldp	x2, x5, [sp, #112]
+  1f27fc:	mov	x1, #0x1000                	// #4096
+  1f2800:	sub	w28, w28, w20
+  1f2804:	sub	x2, x1, x2
+  1f2808:	add	w1, w20, w5
+  1f280c:	sub	x2, x2, x19
+  1f2810:	add	x1, x25, x1
+  1f2814:	bl	8ec60 <stpncpy@plt>
+  1f2818:	mov	x25, x27
+  1f281c:	ldr	w2, [x21]
+  1f2820:	sub	w24, w2, w24
+  1f2824:	add	w24, w24, w28
+  1f2828:	b	1f275c <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x514>
+  1f282c:	adrp	x26, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1f2830:	mov	w20, #0x6                   	// #6
+  1f2834:	add	x26, x26, #0xe76
+  1f2838:	mov	w28, #0x8                   	// #8
+  1f283c:	b	1f27c0 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x578>
+  1f2840:	adrp	x26, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1f2844:	mov	w20, #0x4                   	// #4
+  1f2848:	add	x26, x26, #0xe88
+  1f284c:	mov	w28, #0x6                   	// #6
+  1f2850:	b	1f27c0 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x578>
+  1f2854:	mov	x12, #0x20c0                	// #8384
+  1f2858:	ldp	x29, x30, [sp]
+  1f285c:	ldp	x19, x20, [sp, #16]
+  1f2860:	ldp	x21, x22, [sp, #32]
+  1f2864:	ldp	x23, x24, [sp, #48]
+  1f2868:	ldp	x25, x26, [sp, #64]
+  1f286c:	ldp	x27, x28, [sp, #80]
+  1f2870:	add	sp, sp, x12
+  1f2874:	ret
+  1f2878:	mov	x12, #0x2080                	// #8320
+  1f287c:	sub	sp, sp, x12
+  1f2880:	stp	x29, x30, [sp]
+  1f2884:	mov	x29, sp
+  1f2888:	stp	x21, x22, [sp, #32]
+  1f288c:	adrp	x21, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1f2890:	mov	w22, w0
+  1f2894:	ldr	x0, [x21, #1512]
+  1f2898:	stp	x23, x24, [sp, #48]
+  1f289c:	mov	x24, x5
+  1f28a0:	stp	x27, x28, [sp, #80]
+  1f28a4:	mov	x28, x1
+  1f28a8:	ldr	x1, [x0]
+  1f28ac:	str	x1, [sp, #8312]
+  1f28b0:	mov	x1, #0x0                   	// #0
+  1f28b4:	mov	x23, x4
+  1f28b8:	mov	x0, x28
+  1f28bc:	mov	x1, #0x106                 	// #262
+  1f28c0:	stp	x19, x20, [sp, #16]
+  1f28c4:	mov	w20, w2
+  1f28c8:	stp	x25, x26, [sp, #64]
+  1f28cc:	mov	x25, x3
+  1f28d0:	bl	951c0 <strnlen@plt>
+  1f28d4:	str	w0, [x24]
+  1f28d8:	cmp	w0, #0x1
+  1f28dc:	b.ls	1f29f0 <_ZN4sidb18CreateStringRecordEjPKcjPj@@Base+0x7a8>  // b.plast
+  1f28e0:	ldrb	w1, [x28, #1]
+  1f28e4:	add	x19, sp, #0x78
+  1f28e8:	mov	x2, #0x1000                	// #4096
+  1f28ec:	cmp	w1, #0x3a
+  1f28f0:	cset	w27, eq	// eq = none
+  1f28f4:	lsl	w26, w27, #1
+  1f28f8:	sub	w27, w0, w27, lsl #1
+  1f28fc:	add	w20, w20, w27
+  1f2900:	mov	x0, x19
+  1f2904:	add	x1, x28, w26, uxtw
+  1f2908:	bl	912c0 <strncpy@plt>
+  1f290c:	add	x0, x19, w20, uxtw
+  1f2910:	strb	wzr, [x19, w27, uxtw]
+  1f2914:	mov	w1, #0x2121                	// #8481
+  1f2918:	strh	w1, [x19, w20, uxtw]
+  1f291c:	mov	w1, #0x21                  	// #33
+  1f2920:	mov	w2, #0x2323                	// #8995
+  1f2924:	strb	w1, [x0, #2]
+  1f2928:	add	w0, w20, #0x3
+  1f292c:	mov	w1, #0x24                  	// #36
+  1f2930:	ldrsb	w7, [x25, #5]
+  1f2934:	ldrsb	w6, [x25, #4]
+  1f2938:	adrp	x4, 375000 <_ZN3mpr26XavcOutBandParamDataBuffer18ALIGNMENT_AREA_NUME@@Base+0x37e4>
+  1f293c:	strb	w1, [x19, x0]
+  1f2940:	add	w0, w20, #0x4
+  1f2944:	add	x1, x19, x0
+  1f2948:	add	w20, w20, #0xe
+  1f294c:	add	x4, x4, #0xe9d
+  1f2950:	mov	x3, #0x10                  	// #16
+  1f2954:	strh	w2, [x19, x0]
+  1f2958:	mov	w0, #0x23                  	// #35
+  1f295c:	strb	w0, [x1, #2]
+  1f2960:	mov	w0, #0x2a2a                	// #10794
+
+===== CreateBinaryRecord  0x1f2b68-0x1f2d80 =====
+  1f2b68:	stp	x29, x30, [sp, #-160]!
+  1f2b6c:	mov	x29, sp
+  1f2b70:	stp	x19, x20, [sp, #16]
+  1f2b74:	mov	w20, w0
+  1f2b78:	stp	x21, x22, [sp, #32]
+  1f2b7c:	stp	x23, x24, [sp, #48]
+  1f2b80:	stp	x25, x26, [sp, #64]
+  1f2b84:	stp	x27, x28, [sp, #80]
+  1f2b88:	str	x3, [sp, #120]
+  1f2b8c:	str	x1, [sp, #136]
+  1f2b90:	cbz	x3, 1f2db4 <_ZN4sidb18CreateBinaryRecordEjPKhjPj@@Base+0x24c>
+  1f2b94:	mov	w21, w2
+  1f2b98:	cmp	w2, #0x1, lsl #12
+  1f2b9c:	b.hi	1f2dbc <_ZN4sidb18CreateBinaryRecordEjPKhjPj@@Base+0x254>  // b.pmore
+  1f2ba0:	mov	w28, w0
+  1f2ba4:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  1f2ba8:	adrp	x24, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  1f2bac:	mov	w22, w2
+  1f2bb0:	ldr	x0, [x0, #1504]
+  1f2bb4:	mov	w19, #0x0                   	// #0
+  1f2bb8:	ldr	x24, [x24, #2976]
+  1f2bbc:	mov	x26, #0x0                   	// #0
+  1f2bc0:	ldr	x23, [x0, x28, lsl #3]
+  1f2bc4:	mov	w0, #0x1                   	// #1
+  1f2bc8:	mov	x25, #0x0                   	// #0
+  1f2bcc:	str	xzr, [sp, #104]
+  1f2bd0:	str	wzr, [sp, #116]
+  1f2bd4:	stp	wzr, w0, [sp, #128]
+  1f2bd8:	add	x0, x23, #0x4, lsl #12
+  1f2bdc:	str	x0, [sp, #144]
+  1f2be0:	cbz	w22, 1f2d24 <_ZN4sidb18CreateBinaryRecordEjPKhjPj@@Base+0x1bc>
+  1f2be4:	ldr	x0, [sp, #104]
+  1f2be8:	add	x0, x0, w19, uxtw
+  1f2bec:	str	x0, [sp, #104]
+  1f2bf0:	ldr	x0, [sp, #144]
+  1f2bf4:	ldr	w19, [x23, #60]
+  1f2bf8:	ldr	w1, [x0, #15428]
+  1f2bfc:	cmp	w19, w22
+  1f2c00:	csel	w19, w19, w22, ls	// ls = plast
+  1f2c04:	mov	x0, x23
+  1f2c08:	sub	w22, w22, w19
+  1f2c0c:	bl	8d240 <_ZN4sidb15headerStructure13FindNextIndexEj@plt>
+  1f2c10:	mov	w27, w0
+  1f2c14:	cmn	w0, #0x1
+  1f2c18:	b.eq	1f2dc4 <_ZN4sidb18CreateBinaryRecordEjPKhjPj@@Base+0x25c>  // b.none
+  1f2c1c:	mov	w1, w0
+  1f2c20:	mov	x0, x23
+  1f2c24:	bl	8cba0 <_ZN4sidb15headerStructure9SetBitmapEj@plt>
+  1f2c28:	ldr	w0, [x24, x28, lsl #2]
+  1f2c2c:	lsr	w2, w27, #13
+  1f2c30:	mov	w1, #0x400                 	// #1024
+  1f2c34:	str	x2, [sp, #152]
+  1f2c38:	add	w0, w0, #0x1
+  1f2c3c:	str	w0, [x24, x28, lsl #2]
+  1f2c40:	add	x0, x2, #0x10
+  1f2c44:	add	x0, x23, x0, lsl #10
+  1f2c48:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  1f2c4c:	mov	w6, #0xfffffffb            	// #-5
+  1f2c50:	mov	x3, #0x1f00                	// #7936
+  1f2c54:	ldr	x2, [sp, #152]
+  1f2c58:	udiv	x1, x0, x6
+  1f2c5c:	add	x2, x2, x3
+  1f2c60:	msub	x1, x1, x6, x0
+  1f2c64:	mov	w0, w20
+  1f2c68:	str	w1, [x23, x2, lsl #2]
+  1f2c6c:	bl	8e950 <_ZN4sidb18SetFlushAreaHeaderEj@plt>
+  1f2c70:	ldr	w0, [sp, #116]
+  1f2c74:	cbnz	w0, 1f2c80 <_ZN4sidb18CreateBinaryRecordEjPKhjPj@@Base+0x118>
+  1f2c78:	ldr	x0, [sp, #120]
+  1f2c7c:	str	w27, [x0]
+  1f2c80:	cbz	x26, 1f2c88 <_ZN4sidb18CreateBinaryRecordEjPKhjPj@@Base+0x120>
+  1f2c84:	str	w27, [x26]
+  1f2c88:	ldr	w0, [sp, #128]
+  1f2c8c:	cmp	x25, #0x0
+  1f2c90:	ccmp	w0, #0x0, #0x4, ne	// ne = any
+  1f2c94:	b.eq	1f2cbc <_ZN4sidb18CreateBinaryRecordEjPKhjPj@@Base+0x154>  // b.none
+  1f2c98:	str	w27, [x25, #4]
+  1f2c9c:	mov	x0, x25
+  1f2ca0:	ldr	w26, [x23, #52]
+  1f2ca4:	mov	w1, w26
+  1f2ca8:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  1f2cac:	mov	x1, #0xfff1                	// #65521
+  1f2cb0:	udiv	x2, x0, x1
+  1f2cb4:	msub	x2, x2, x1, x0
+  1f2cb8:	strh	w2, [x25, w26, uxtw]
+  1f2cbc:	ldr	w0, [x23, #48]
+  1f2cc0:	add	x1, x23, #0x10, lsl #12
+  1f2cc4:	mov	w6, #0x2                   	// #2
+  1f2cc8:	mul	w0, w27, w0
+  1f2ccc:	add	x25, x0, x1
+  1f2cd0:	add	x26, x25, #0x4
+  1f2cd4:	ldrb	w2, [x0, x1]
+  1f2cd8:	bfxil	w2, w6, #0, #4
+  1f2cdc:	strb	w2, [x0, x1]
+  1f2ce0:	ldr	x1, [sp, #104]
+  1f2ce4:	mov	w2, w19
+  1f2ce8:	ldr	x0, [sp, #136]
+  1f2cec:	add	x1, x0, x1
+  1f2cf0:	add	x0, x25, #0xa
+  1f2cf4:	bl	8cb40 <memcpy@plt>
+  1f2cf8:	ldr	w0, [sp, #132]
+  1f2cfc:	mov	w1, w27
+  1f2d00:	orr	w0, w0, w19, lsl #1
+  1f2d04:	strh	w0, [x25, #8]
+  1f2d08:	mov	w0, w20
+  1f2d0c:	bl	91b60 <_ZN4sidb12SetFlushAreaEjj@plt>
+  1f2d10:	stp	w27, wzr, [sp, #128]
+  1f2d14:	ldr	w0, [sp, #116]
+  1f2d18:	add	w0, w0, #0x1
+  1f2d1c:	str	w0, [sp, #116]
+  1f2d20:	b	1f2be0 <_ZN4sidb18CreateBinaryRecordEjPKhjPj@@Base+0x78>
+  1f2d24:	cbz	x25, 1f2d68 <_ZN4sidb18CreateBinaryRecordEjPKhjPj@@Base+0x200>
+  1f2d28:	mov	w0, #0xffffffff            	// #-1
+  1f2d2c:	str	w0, [x25, #4]
+  1f2d30:	mov	x0, x25
+  1f2d34:	ldr	w19, [x23, #52]
+  1f2d38:	mov	w1, w19
+  1f2d3c:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  1f2d40:	ldr	w1, [x23, #48]
+  1f2d44:	ldr	w2, [sp, #128]
+  1f2d48:	mul	w1, w2, w1
+  1f2d4c:	mov	x2, #0xfff1                	// #65521
+  1f2d50:	add	x3, x23, x1
+  1f2d54:	udiv	x1, x0, x2
+  1f2d58:	add	x3, x3, w19, uxtw
+  1f2d5c:	add	x3, x3, #0x10, lsl #12
+  1f2d60:	msub	x1, x1, x2, x0
+  1f2d64:	strh	w1, [x3]
+  1f2d68:	ldr	x0, [sp, #136]
+  1f2d6c:	mov	w1, w21
+  1f2d70:	bl	95af0 <_ZN4sidb8sidbhash11binary_hashEPKhj@plt>
+  1f2d74:	ldr	x1, [sp, #120]
+  1f2d78:	mov	w3, #0x1fe8                	// #8168
+  1f2d7c:	ldr	w2, [x1]
+  1f2d80:	mov	w1, w0
+
+===== sidb_Update  0x210f00-0x2115a0 =====
+  210f00:	sub	sp, sp, #0x800
+  210f04:	ands	w2, w2, #0xff
+  210f08:	stp	x29, x30, [sp]
+  210f0c:	mov	x29, sp
+  210f10:	stp	x19, x20, [sp, #16]
+  210f14:	mov	x19, x1
+  210f18:	and	w1, w3, #0xff
+  210f1c:	str	w1, [sp, #108]
+  210f20:	adrp	x1, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  210f24:	stp	x21, x22, [sp, #32]
+  210f28:	ldr	x3, [x1, #1512]
+  210f2c:	stp	x23, x24, [sp, #48]
+  210f30:	ldr	x4, [x3]
+  210f34:	str	x4, [sp, #2040]
+  210f38:	mov	x4, #0x0                   	// #0
+  210f3c:	stp	x25, x26, [sp, #64]
+  210f40:	stp	x27, x28, [sp, #80]
+  210f44:	add	x27, sp, #0xb8
+  210f48:	str	x1, [sp, #112]
+  210f4c:	str	w2, [sp, #152]
+  210f50:	b.eq	210f8c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x8c>  // b.none
+  210f54:	mov	x1, #0x2470                	// #9328
+  210f58:	str	w0, [sp, #192]
+  210f5c:	ldr	w0, [x19, #4]
+  210f60:	movk	x1, #0xf0, lsl #16
+  210f64:	str	w0, [sp, #196]
+  210f68:	movk	x1, #0x1, lsl #32
+  210f6c:	ldr	w0, [sp, #108]
+  210f70:	mov	w2, #0x18                  	// #24
+  210f74:	str	x1, [sp, #184]
+  210f78:	mov	x1, x27
+  210f7c:	str	w0, [sp, #200]
+  210f80:	mov	w0, #0x0                   	// #0
+  210f84:	str	wzr, [sp, #204]
+  210f88:	bl	1e8a70 <_ZN3mpr5Codec17CallbackFromAvbbcEPvS1_@@Base+0x394>
+  210f8c:	bl	8ee10 <osal_thread_id@plt>
+  210f90:	add	x26, sp, #0xd0
+  210f94:	mov	x1, x19
+  210f98:	mov	w0, #0xffffffff            	// #-1
+  210f9c:	mov	x2, #0x728                 	// #1832
+  210fa0:	str	w0, [sp, #164]
+  210fa4:	mov	x0, x26
+  210fa8:	bl	8cb40 <memcpy@plt>
+  210fac:	mov	x0, x27
+  210fb0:	bl	931d0 <_ZN4sidb21evtRecordChangedParamC1Ev@plt>
+  210fb4:	ldr	w24, [sp, #212]
+  210fb8:	add	x1, sp, #0xa4
+  210fbc:	mov	w0, w24
+  210fc0:	bl	8d340 <_ZN4sidb22GetMediaIdFromUniqueIdEjPj@plt>
+  210fc4:	cbz	w0, 21108c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x18c>
+  210fc8:	adrp	x20, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  210fcc:	ldr	x0, [x20, #3032]
+  210fd0:	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+  210fd4:	mov	w0, #0x3                   	// #3
+  210fd8:	str	w0, [sp, #172]
+  210fdc:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  210fe0:	mov	x19, x0
+  210fe4:	ldr	x2, [x0, #3824]
+  210fe8:	ldr	w1, [x2]
+  210fec:	subs	w1, w1, #0xc
+  210ff0:	b.mi	211084 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x184>  // b.first
+  210ff4:	mov	w0, #0x1                   	// #1
+  210ff8:	str	w1, [x2]
+  210ffc:	mov	w1, #0x2470                	// #9328
+  211000:	mov	w2, #0xc                   	// #12
+  211004:	movk	w1, #0xf6, lsl #16
+  211008:	str	w1, [sp, #168]
+  21100c:	ldr	w1, [sp, #212]
+  211010:	str	w1, [sp, #176]
+  211014:	add	x1, sp, #0xa8
+  211018:	bl	1e8a70 <_ZN3mpr5Codec17CallbackFromAvbbcEPvS1_@@Base+0x394>
+  21101c:	ldr	x0, [x19, #3824]
+  211020:	ldr	w1, [x0]
+  211024:	sub	w1, w1, #0xc
+  211028:	str	w1, [x0]
+  21102c:	ldr	x0, [x20, #3032]
+  211030:	bl	92ee0 <_ZN3mpr6thread10normalLock6unlockEv@plt>
+  211034:	mov	w26, #0x403                 	// #1027
+  211038:	ldr	w0, [sp, #152]
+  21103c:	cbz	w0, 211064 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x164>
+  211040:	mov	x0, #0x2470                	// #9328
+  211044:	add	x1, sp, #0xa8
+  211048:	movk	x0, #0xff, lsl #16
+  21104c:	mov	w2, #0xc                   	// #12
+  211050:	movk	x0, #0x3, lsl #32
+  211054:	str	x0, [sp, #168]
+  211058:	mov	w0, #0x0                   	// #0
+  21105c:	str	w26, [sp, #176]
+  211060:	bl	1e8a70 <_ZN3mpr5Codec17CallbackFromAvbbcEPvS1_@@Base+0x394>
+  211064:	ldr	x0, [sp, #112]
+  211068:	ldr	x0, [x0, #1512]
+  21106c:	ldr	x1, [sp, #2040]
+  211070:	ldr	x2, [x0]
+  211074:	subs	x1, x1, x2
+  211078:	mov	x2, #0x0                   	// #0
+  21107c:	b.eq	211484 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x584>  // b.none
+  211080:	bl	8ddb0 <__stack_chk_fail@plt>
+  211084:	mov	w0, #0x0                   	// #0
+  211088:	b	210ffc <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0xfc>
+  21108c:	adrp	x0, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  211090:	ldr	w1, [sp, #164]
+  211094:	ldr	x0, [x0, #3480]
+  211098:	bl	952f0 <_ZN3mpr8msidconv9GetSlotIDEj@plt>
+  21109c:	mov	w20, w0
+  2110a0:	cmn	w0, #0x1
+  2110a4:	b.eq	211034 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x134>  // b.none
+  2110a8:	ands	w23, w24, #0x1ffff
+  2110ac:	b.eq	211034 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x134>  // b.none
+  2110b0:	mov	w19, w0
+  2110b4:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  2110b8:	adrp	x22, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  2110bc:	ldr	x0, [x0, #1504]
+  2110c0:	ldr	x22, [x22, #408]
+  2110c4:	ldr	x21, [x0, x19, lsl #3]
+  2110c8:	add	x22, x22, x19, lsl #6
+  2110cc:	mov	x0, x22
+  2110d0:	ldr	w28, [x21, #48]
+  2110d4:	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+  2110d8:	adrp	x2, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  2110dc:	ldr	x1, [x2, #1424]
+  2110e0:	ldr	w0, [x1, x19, lsl #2]
+  2110e4:	add	w0, w0, #0x1
+  2110e8:	str	w0, [x1, x19, lsl #2]
+  2110ec:	mov	x0, x22
+  2110f0:	bl	92ee0 <_ZN3mpr6thread10normalLock6unlockEv@plt>
+  2110f4:	adrp	x1, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  2110f8:	ldr	x0, [x1, #656]
+  2110fc:	bl	909f0 <_ZN3mpr6thread6rwLock6wrlockEv@plt>
+  211100:	adrp	x0, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  211104:	adrp	x2, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  211108:	adrp	x1, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  21110c:	stp	x2, x1, [sp, #120]
+  211110:	ldr	x0, [x0, #2336]
+  211114:	ldr	w25, [x0, x19, lsl #2]
+  211118:	cmp	w25, #0x3
+  21111c:	b.ne	21146c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x56c>  // b.any
+  211120:	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  211124:	ldr	x0, [x0, #3184]
+  211128:	ldrb	w0, [x0, x19]
+  21112c:	cbnz	w0, 211474 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x574>
+  211130:	ubfx	x0, x23, #6, #11
+  211134:	add	x0, x0, #0x800
+  211138:	ldr	x0, [x21, x0, lsl #3]
+  21113c:	lsr	x24, x0, x24
+  211140:	tbz	w24, #0, 21147c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x57c>
+  211144:	adrp	x1, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  211148:	mul	w3, w28, w23
+  21114c:	add	x0, x21, #0x10, lsl #12
+  211150:	add	x28, x3, x0
+  211154:	ldr	x0, [x1, #2864]
+  211158:	ldr	x2, [x0, x19, lsl #3]
+  21115c:	mov	w0, w23
+  211160:	str	x0, [sp, #136]
+  211164:	ubfiz	x0, x23, #2, #17
+  211168:	ldrb	w24, [x2, x0]
+  21116c:	add	x0, x26, #0x6ec
+  211170:	bl	8f5e0 <_ZN3mpr4time6GetLTMEPN9DefStruct9LocalTimeE@plt>
+  211174:	adrp	x1, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  211178:	str	x1, [sp, #136]
+  21117c:	and	w24, w24, #0x1
+  211180:	cbz	w24, 21130c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x40c>
+  211184:	ldr	w1, [sp, #2028]
+  211188:	ldr	w0, [sp, #208]
+  21118c:	bl	8e5d0 <_ZN4sidb31ContentType2ContentTypeInternalENS_11ContentTypeENS_15MovieNamingModeE@plt>
+  211190:	mov	w1, w0
+  211194:	mov	w0, w20
+  211198:	bl	93570 <_ZN4sidb19IncrementContentNumEjNS_19ContentTypeInternalE@plt>
+  21119c:	mov	w4, #0x0                   	// #0
+  2111a0:	add	x2, x26, #0x6ec
+  2111a4:	mov	x1, x26
+  2111a8:	mov	x3, x28
+  2111ac:	mov	w0, w20
+  2111b0:	str	x2, [sp, #144]
+  2111b4:	str	w4, [sp, #156]
+  2111b8:	bl	906e0 <_ZN4sidb30ConvRecordInfo2RecordStructureEjRKNS_10recordInfoERKN9DefStruct9LocalTimeEPNS_15recordStructureE@plt>
+  2111bc:	mov	w26, w0
+  2111c0:	cbnz	w0, 2112d8 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x3d8>
+  2111c4:	ldr	x0, [sp, #136]
+  2111c8:	mov	w2, w23
+  2111cc:	ldr	w5, [sp, #2036]
+  2111d0:	ldr	x0, [x0, #2864]
+  2111d4:	ldr	x1, [x0, x19, lsl #3]
+  2111d8:	str	w5, [x1, x2, lsl #2]
+  2111dc:	lsl	x1, x2, #2
+  2111e0:	ldr	x2, [sp, #144]
+  2111e4:	ldr	x5, [x0, x19, lsl #3]
+  2111e8:	ldrb	w0, [x5, x1]
+  2111ec:	and	w0, w0, #0xfffffffe
+  2111f0:	strb	w0, [x5, x1]
+  2111f4:	mov	x0, x2
+  2111f8:	bl	92980 <_ZN4sidb33ConvDefStructLocalTime2SiDBUInt64ERKN9DefStruct9LocalTimeE@plt>
+  2111fc:	add	x2, x21, #0x8, lsl #12
+  211200:	mov	w1, #0x3ffc                	// #16380
+  211204:	str	x2, [sp, #136]
+  211208:	str	x0, [x2, #24]
+  21120c:	mov	x0, x2
+  211210:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  211214:	mov	w5, #0xfffffffb            	// #-5
+  211218:	ldr	x2, [sp, #136]
+  21121c:	udiv	x1, x0, x5
+  211220:	msub	x1, x1, x5, x0
+  211224:	mov	x0, x28
+  211228:	str	w1, [x2, #16380]
+  21122c:	ldr	w1, [x21, #52]
+  211230:	str	w1, [sp, #136]
+  211234:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  211238:	ldr	w2, [x21, #48]
+  21123c:	mov	x6, #0xfff1                	// #65521
+  211240:	add	x1, x21, #0x10, lsl #12
+  211244:	udiv	x3, x0, x6
+  211248:	mul	w2, w23, w2
+  21124c:	add	x2, x1, x2
+  211250:	ldr	w1, [sp, #136]
+  211254:	msub	x3, x3, x6, x0
+  211258:	mov	x0, #0x7c40                	// #31808
+  21125c:	add	x0, x21, x0
+  211260:	add	x21, x21, #0x4, lsl #12
+  211264:	strh	w3, [x2, w1, uxtw]
+  211268:	mov	w1, #0x3bc                 	// #956
+  21126c:	bl	8ce20 <_ZN4sidb12CalcChecksumEPKhj@plt>
+  211270:	mov	w5, #0xfffffffb            	// #-5
+  211274:	udiv	x1, x0, x5
+  211278:	msub	x5, x1, x5, x0
+  21127c:	mov	w1, w23
+  211280:	str	w5, [x21, #16380]
+  211284:	mov	w0, w20
+  211288:	bl	91b60 <_ZN4sidb12SetFlushAreaEjj@plt>
+  21128c:	mov	w0, w20
+  211290:	bl	8e950 <_ZN4sidb18SetFlushAreaHeaderEj@plt>
+  211294:	ldr	w0, [sp, #108]
+  211298:	cbz	w0, 2112d8 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x3d8>
+  21129c:	ldr	w4, [sp, #156]
+  2112a0:	cmp	w4, #0x0
+  2112a4:	ccmp	w24, #0x0, #0x0, eq	// eq = none
+  2112a8:	b.eq	2112d8 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x3d8>  // b.none
+  2112ac:	ldr	w0, [sp, #164]
+  2112b0:	cmp	w24, #0x0
+  2112b4:	csinc	w25, w25, wzr, eq	// eq = none
+  2112b8:	stp	w0, w25, [sp, #188]
+  2112bc:	ldr	w0, [sp, #208]
+  2112c0:	str	w0, [sp, #196]
+  2112c4:	ldr	w0, [sp, #212]
+  2112c8:	str	w4, [sp, #200]
+  2112cc:	str	w0, [sp, #204]
+  2112d0:	mov	x0, x27
+  2112d4:	bl	912b0 <_ZN4sidb26IssueCallbackRecordChangedERNS_21evtRecordChangedParamE@plt>
+  2112d8:	ldr	x0, [sp, #128]
+  2112dc:	ldr	x0, [x0, #656]
+  2112e0:	bl	953d0 <_ZN3mpr6thread6rwLock6unlockEv@plt>
+  2112e4:	mov	x0, x22
+  2112e8:	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+  2112ec:	ldr	x0, [sp, #120]
+  2112f0:	ldr	x1, [x0, #1424]
+  2112f4:	ldr	w0, [x1, x19, lsl #2]
+  2112f8:	sub	w0, w0, #0x1
+  2112fc:	str	w0, [x1, x19, lsl #2]
+  211300:	mov	x0, x22
+  211304:	bl	92ee0 <_ZN3mpr6thread10normalLock6unlockEv@plt>
+  211308:	b	211038 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x138>
+  21130c:	ldrb	w2, [x28, #7]
+  211310:	ldr	w0, [sp, #208]
+  211314:	ldr	w1, [sp, #2028]
+  211318:	and	w2, w2, #0xf
+  21131c:	str	w2, [sp, #144]
+  211320:	bl	8e5d0 <_ZN4sidb31ContentType2ContentTypeInternalENS_11ContentTypeENS_15MovieNamingModeE@plt>
+  211324:	ldr	w2, [sp, #144]
+  211328:	cmp	w2, w0
+  21132c:	b.eq	211354 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x454>  // b.none
+  211330:	mov	w1, w2
+  211334:	mov	w0, w20
+  211338:	bl	915f0 <_ZN4sidb19DecrementContentNumEjNS_19ContentTypeInternalE@plt>
+  21133c:	ldr	w1, [sp, #2028]
+  211340:	ldr	w0, [sp, #208]
+  211344:	bl	8e5d0 <_ZN4sidb31ContentType2ContentTypeInternalENS_11ContentTypeENS_15MovieNamingModeE@plt>
+  211348:	mov	w1, w0
+  21134c:	mov	w0, w20
+  211350:	bl	93570 <_ZN4sidb19IncrementContentNumEjNS_19ContentTypeInternalE@plt>
+  211354:	ldrb	w0, [x28, #4]
+  211358:	ldrb	w4, [sp, #244]
+  21135c:	ldrb	w1, [x28, #7]
+  211360:	ubfx	x0, x0, #0, #1
+  211364:	ldrsb	w2, [sp, #245]
+  211368:	eor	w4, w4, w0
+  21136c:	and	w0, w4, #0xff
+  211370:	sbfx	x1, x1, #4, #4
+  211374:	orr	w4, w0, #0x2
+  211378:	cmp	w2, w1
+  21137c:	csel	w4, w4, w0, ne	// ne = any
+  211380:	ldr	w0, [sp, #208]
+  211384:	cmp	w0, #0x4
+  211388:	b.eq	211394 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x494>  // b.none
+  21138c:	cmp	w0, #0x8
+  211390:	b.ne	211454 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x554>  // b.any
+  211394:	ldrb	w0, [x28, #110]
+  211398:	ldrb	w2, [sp, #2016]
+  21139c:	and	w1, w0, #0x1
+  2113a0:	cmp	w2, w1
+  2113a4:	b.ne	21143c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x53c>  // b.any
+  2113a8:	ldrb	w2, [sp, #2017]
+  2113ac:	ubfx	x1, x0, #1, #1
+  2113b0:	cmp	w2, w1
+  2113b4:	b.ne	21143c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x53c>  // b.any
+  2113b8:	ldrb	w2, [sp, #2018]
+  2113bc:	ubfx	x1, x0, #2, #1
+  2113c0:	cmp	w2, w1
+  2113c4:	b.ne	21143c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x53c>  // b.any
+  2113c8:	ldrb	w2, [sp, #2019]
+  2113cc:	ubfx	x1, x0, #3, #1
+  2113d0:	cmp	w2, w1
+  2113d4:	b.ne	21143c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x53c>  // b.any
+  2113d8:	ldrb	w2, [sp, #2020]
+  2113dc:	ubfx	x1, x0, #4, #1
+  2113e0:	cmp	w2, w1
+  2113e4:	b.ne	21143c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x53c>  // b.any
+  2113e8:	ldrb	w2, [sp, #2021]
+  2113ec:	ubfx	x1, x0, #5, #1
+  2113f0:	cmp	w2, w1
+  2113f4:	b.ne	21143c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x53c>  // b.any
+  2113f8:	ldrb	w2, [sp, #2022]
+  2113fc:	ubfx	x1, x0, #6, #1
+  211400:	cmp	w2, w1
+  211404:	b.ne	21143c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x53c>  // b.any
+  211408:	ldrb	w1, [sp, #2023]
+  21140c:	ubfx	x0, x0, #7, #1
+  211410:	cmp	w1, w0
+  211414:	b.ne	21143c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x53c>  // b.any
+  211418:	ldrb	w0, [x28, #111]
+  21141c:	ldrb	w2, [sp, #2024]
+  211420:	and	w1, w0, #0x1
+  211424:	cmp	w2, w1
+  211428:	b.ne	21143c <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x53c>  // b.any
+  21142c:	ldrb	w1, [sp, #2025]
+  211430:	ubfx	x0, x0, #1, #1
+  211434:	cmp	w1, w0
+  211438:	b.eq	211440 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x540>  // b.none
+  21143c:	orr	w4, w4, #0x8
+  211440:	ldrb	w0, [x28, #92]
+  211444:	ldr	w1, [sp, #2012]
+  211448:	ubfx	x0, x0, #6, #2
+  21144c:	cmp	w1, w0
+  211450:	b.ne	211464 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x564>  // b.any
+  211454:	cmp	w4, #0x0
+  211458:	mov	w0, #0x20                  	// #32
+  21145c:	csel	w4, w4, w0, ne	// ne = any
+  211460:	b	2111a0 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x2a0>
+  211464:	orr	w4, w4, #0x10
+  211468:	b	2111a0 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x2a0>
+  21146c:	mov	w26, #0x409                 	// #1033
+  211470:	b	2112d8 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x3d8>
+  211474:	mov	w26, #0x408                 	// #1032
+  211478:	b	2112d8 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x3d8>
+  21147c:	mov	w26, #0x403                 	// #1027
+  211480:	b	2112d8 <_ZN4sidb6UpdateEjRKNS_10recordInfoEbb@@Base+0x3d8>
+  211484:	mov	w0, w26
+  211488:	ldp	x29, x30, [sp]
+  21148c:	ldp	x19, x20, [sp, #16]
+  211490:	ldp	x21, x22, [sp, #32]
+  211494:	ldp	x23, x24, [sp, #48]
+  211498:	ldp	x25, x26, [sp, #64]
+  21149c:	ldp	x27, x28, [sp, #80]
+  2114a0:	add	sp, sp, #0x800
+  2114a4:	ret
+  2114a8:	stp	x29, x30, [sp, #-80]!
+  2114ac:	mov	x29, sp
+  2114b0:	stp	x23, x24, [sp, #48]
+  2114b4:	mov	x23, x1
+  2114b8:	ldr	x1, [x0, #40]
+  2114bc:	stp	x21, x22, [sp, #32]
+  2114c0:	mov	x21, x0
+  2114c4:	ldr	x3, [x0, #72]
+  2114c8:	stp	x19, x20, [sp, #16]
+  2114cc:	sub	x22, x3, x1
+  2114d0:	stp	x25, x26, [sp, #64]
+  2114d4:	and	w26, w2, #0xff
+  2114d8:	asr	x20, x22, #3
+  2114dc:	ldr	x0, [x0, #8]
+  2114e0:	add	x20, x20, #0x1
+  2114e4:	add	x20, x20, x23
+  2114e8:	cmp	x0, x20, lsl #1
+  2114ec:	b.ls	21158c <_ZNSt5dequeIN4sidb9FlushInfoESaIS1_EE17_M_reallocate_mapEmb@@Base+0xe4>  // b.plast
+  2114f0:	sub	x0, x0, x20
+  2114f4:	cmp	w26, #0x0
+  2114f8:	lsl	x23, x23, #3
+  2114fc:	lsr	x0, x0, #1
+  211500:	csel	x23, x23, xzr, ne	// ne = any
+  211504:	ldr	x19, [x21]
+  211508:	add	x23, x23, x0, lsl #3
+  21150c:	add	x0, x3, #0x8
+  211510:	add	x19, x19, x23
+  211514:	sub	x2, x0, x1
+  211518:	cmp	x1, x19
+  21151c:	b.ls	211574 <_ZNSt5dequeIN4sidb9FlushInfoESaIS1_EE17_M_reallocate_mapEmb@@Base+0xcc>  // b.plast
+  211520:	cmp	x1, x0
+  211524:	b.eq	211530 <_ZNSt5dequeIN4sidb9FlushInfoESaIS1_EE17_M_reallocate_mapEmb@@Base+0x88>  // b.none
+  211528:	mov	x0, x19
+  21152c:	bl	92480 <memmove@plt>
+  211530:	ldr	x0, [x19]
+  211534:	ldp	x23, x24, [sp, #48]
+  211538:	ldp	x25, x26, [sp, #64]
+  21153c:	str	x0, [x21, #24]
+  211540:	add	x0, x0, #0x200
+  211544:	str	x0, [x21, #32]
+  211548:	add	x0, x19, x22
+  21154c:	str	x0, [x21, #72]
+  211550:	ldr	x0, [x19, x22]
+  211554:	str	x19, [x21, #40]
+  211558:	ldp	x19, x20, [sp, #16]
+  21155c:	str	x0, [x21, #56]
+  211560:	add	x0, x0, #0x200
+  211564:	str	x0, [x21, #64]
+  211568:	ldp	x21, x22, [sp, #32]
+  21156c:	ldp	x29, x30, [sp], #80
+  211570:	ret
+  211574:	cmp	x1, x0
+  211578:	b.eq	211530 <_ZNSt5dequeIN4sidb9FlushInfoESaIS1_EE17_M_reallocate_mapEmb@@Base+0x88>  // b.none
+  21157c:	add	x0, x22, #0x8
+  211580:	sub	x0, x0, x2
+  211584:	add	x0, x19, x0
+  211588:	b	21152c <_ZNSt5dequeIN4sidb9FlushInfoESaIS1_EE17_M_reallocate_mapEmb@@Base+0x84>
+  21158c:	cmp	x0, x23
+  211590:	add	x24, x0, #0x2
+  211594:	csel	x0, x0, x23, cs	// cs = hs, nlast
+  211598:	add	x24, x24, x0
+  21159c:	mov	x0, #0xfffffffffffffff     	// #1152921504606846975
+  2115a0:	cmp	x24, x0
+
+===== mpr__Load  0xdf8a8-0xdfc60 =====
+
+===== bitmap  0x1e9cb0-0x1e9d60 =====
+  1e9cb0:	lsr	w2, w1, #6
+  1e9cb4:	add	x0, x0, x2, lsl #3
+  1e9cb8:	mov	x2, #0x1                   	// #1
+  1e9cbc:	lsl	x2, x2, x1
+  1e9cc0:	ldr	x1, [x0, #16384]
+  1e9cc4:	orr	x1, x1, x2
+  1e9cc8:	str	x1, [x0, #16384]
+  1e9ccc:	ret
+  1e9cd0:	ldr	w4, [x0, #68]
+  1e9cd4:	lsr	w9, w1, #6
+  1e9cd8:	and	w1, w1, #0x3f
+  1e9cdc:	mov	w3, #0x0                   	// #0
+  1e9ce0:	tst	x4, #0x3f
+  1e9ce4:	lsr	w7, w4, #6
+  1e9ce8:	cset	w6, ne	// ne = any
+  1e9cec:	add	w6, w6, w4, lsr #6
+  1e9cf0:	cmp	w3, w6
+  1e9cf4:	b.eq	1e9d48 <_ZN4sidb15headerStructure13FindNextIndexEj@@Base+0x78>  // b.none
+  1e9cf8:	add	w2, w9, w3
+  1e9cfc:	udiv	w5, w2, w7
+  1e9d00:	msub	w5, w5, w7, w2
+  1e9d04:	add	x5, x5, #0x800
+  1e9d08:	ldr	x8, [x0, x5, lsl #3]
+  1e9d0c:	cmn	x8, #0x1
+  1e9d10:	b.eq	1e9d30 <_ZN4sidb15headerStructure13FindNextIndexEj@@Base+0x60>  // b.none
+  1e9d14:	cmp	w3, #0x0
+  1e9d18:	csel	w5, w1, wzr, eq	// eq = none
+  1e9d1c:	lsr	x10, x8, x5
+  1e9d20:	tbz	w10, #0, 1e9d38 <_ZN4sidb15headerStructure13FindNextIndexEj@@Base+0x68>
+  1e9d24:	add	w5, w5, #0x1
+  1e9d28:	cmp	w5, #0x40
+  1e9d2c:	b.ne	1e9d1c <_ZN4sidb15headerStructure13FindNextIndexEj@@Base+0x4c>  // b.any
+  1e9d30:	add	w3, w3, #0x1
+  1e9d34:	b	1e9cf0 <_ZN4sidb15headerStructure13FindNextIndexEj@@Base+0x20>
+  1e9d38:	add	w2, w5, w2, lsl #6
+  1e9d3c:	udiv	w0, w2, w4
+  1e9d40:	msub	w0, w0, w4, w2
+  1e9d44:	ret
+  1e9d48:	mov	w0, #0xffffffff            	// #-1
+  1e9d4c:	b	1e9d44 <_ZN4sidb15headerStructure13FindNextIndexEj@@Base+0x74>
+  1e9d50:	ldr	x3, [x0]
+  1e9d54:	ldr	x2, [x1]
+  1e9d58:	cmp	x3, x2
+  1e9d5c:	b.ne	1e9d84 <_ZNK4sidb16ForDateViewValueeqERKS0_@@Base+0x34>  // b.any
+  1e9d60:	ldr	x3, [x0, #8]

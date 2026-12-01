@@ -1,0 +1,138 @@
+ap-batch-v79-20261110-065839       libmpr=0x7fd1680000 gp_db1=0x7f7039d000 delta=0x612e3000 slots=2408 unresolved_plt0=2152
+ap-batch-v79-20261110-084331       libmpr=0x7fd067d000 gp_db1=0x7f6e895000 delta=0x61de8000 slots=2408 unresolved_plt0=2152
+ap-batch-v79-20261110-085609       libmpr=0x7fd067d000 gp_db1=0x7f6e895000 delta=0x61de8000 slots=2408 unresolved_plt0=2152
+ap-batch-v79-20261110-111833       libmpr=0x7fd067b000 gp_db1=0x7f6e893000 delta=0x61de8000 slots=2408 unresolved_plt0=2146
+ap-batch-v79-20261110-113809       libmpr=0x7fd067b000 gp_db1=0x7f6e893000 delta=0x61de8000 slots=2408 unresolved_plt0=2146
+ap-batch-v79-20261110-121038       libmpr=0x7fd067b000 gp_db1=0x7f6e893000 delta=0x61de8000 slots=2408 unresolved_plt0=2146
+ap-batch-v79-20261110-123041       libmpr=0x7fd067b000 gp_db1=0x7f6e893000 delta=0x61de8000 slots=2408 unresolved_plt0=2146
+ap-batch-v79-20261110-124125       libmpr=0x7fd067b000 gp_db1=0x7f6e893000 delta=0x61de8000 slots=2408 unresolved_plt0=2146
+ap-batch-v79-20261110-125010       libmpr=0x7fd067b000 gp_db1=0x7f6e893000 delta=0x61de8000 slots=2408 unresolved_plt0=2145
+ap-batch-v79-20261110-131601       libmpr=0x7fd2381000 gp_db1=0x7f6e893000 delta=0x63aee000 slots=2408 unresolved_plt0=2145
+ap-batch-v79-20261110-132842       libmpr=0x7fd067b000 gp_db1=0x7f6e893000 delta=0x61de8000 slots=2408 unresolved_plt0=2145
+
+window modules identified: 129 distinct files over 11 samples
+modules whose base is identical in every sample:
+  runtime/original-root/lib/aarch64-linux-gnu/ld-2.31.so                 0x7ff7fcc000 (11/11)
+
+modules whose base varies:
+  runtime/original-root/lib/aarch64-linux-gnu/libanl-2.31.so             0x7fd15f0000 0x7fd2050000 0x7fd3e2c000 0x7fd462b000 0x7fd464f000 0x7fd5630000 0x7fd59eb000
+  runtime/original-root/lib/aarch64-linux-gnu/libc-2.31.so               0x7ff7612000 0x7ff7613000
+  runtime/original-root/lib/aarch64-linux-gnu/libcrypt.so.1.1.0          0x7fba353000 0x7fba355000 0x7fba373000 0x7fbbe5d000
+  runtime/original-root/lib/aarch64-linux-gnu/libdl-2.31.so              0x7ff7dd6000 0x7ff7dd7000
+  runtime/original-root/lib/aarch64-linux-gnu/libm-2.31.so               0x7ff7567000 0x7ff7568000
+  runtime/original-root/lib/aarch64-linux-gnu/libpthread-2.31.so         0x7ff7da5000 0x7ff7da6000
+  runtime/original-root/lib/aarch64-linux-gnu/libresolv-2.31.so          0x7fd1431000 0x7fd1e91000 0x7fd3c6d000 0x7fd446c000 0x7fd4490000 0x7fd5471000 0x7fd552c000
+  runtime/original-root/lib/libSTMcmdexecute.so                          0x7ff7d7f000 0x7ff7d80000
+  runtime/original-usr/lib/AdjChkConfig.so                               0x7fc3fbd000 0x7fc3fbf000 0x7fc42bd000 0x7fc52c2000
+  runtime/original-usr/lib/CameraOnDemandSaver.so                        0x7fd69be000 0x7fd69c0000 0x7fd79c3000 0x7fdad61000 0x7fdd571000 0x7fdddb4000
+  runtime/original-usr/lib/aarch64-linux-gnu/libSoundTouch.so.1.0.0      0x7fc3eb5000 0x7fc3eb7000 0x7fc41b5000 0x7fc51ba000
+  runtime/original-usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.0.7    0x7fd146c000 0x7fd1ecc000 0x7fd3ca8000 0x7fd44a7000 0x7fd44cb000 0x7fd54ac000 0x7fd5567000
+  runtime/original-usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.0.7       0x7fd1604000 0x7fd2064000 0x7fd3e40000 0x7fd463f000 0x7fd4663000 0x7fd5644000 0x7fd59ff000
+  runtime/original-usr/lib/aarch64-linux-gnu/libcrypto.so.3              0x7ff798e000 0x7ff798f000
+  runtime/original-usr/lib/aarch64-linux-gnu/libgssapi_krb5.so.2.2       0x7fd161f000 0x7fd207f000 0x7fd3e5b000 0x7fd465a000 0x7fd467e000 0x7fd565f000 0x7fd5a1a000
+  runtime/original-usr/lib/aarch64-linux-gnu/libjsoncpp.so.1.9.5         0x7fef8b5000 0x7fef8b6000
+  runtime/original-usr/lib/aarch64-linux-gnu/libk5crypto.so.3.1          0x7fd14ce000 0x7fd1f2e000 0x7fd3d0a000 0x7fd4509000 0x7fd452d000 0x7fd550e000 0x7fd57c9000
+  runtime/original-usr/lib/aarch64-linux-gnu/libkrb5.so.3.3              0x7fd150b000 0x7fd1f6b000 0x7fd3d47000 0x7fd4546000 0x7fd456a000 0x7fd554b000 0x7fd5806000
+  runtime/original-usr/lib/aarch64-linux-gnu/libkrb5support.so.0.1       0x7fd149d000 0x7fd1efd000 0x7fd3cd9000 0x7fd44d8000 0x7fd44fc000 0x7fd54dd000 0x7fd5698000
+  runtime/original-usr/lib/aarch64-linux-gnu/libnghttp2.so.14.19.0       0x7fd16da000 0x7fd213a000 0x7fd3f16000 0x7fd4715000 0x7fd4739000 0x7fd571a000 0x7fd5bd5000
+  runtime/original-usr/lib/aarch64-linux-gnu/libopus.so.0.8.0            0x7fc3ed7000 0x7fc3ed9000 0x7fc41d7000 0x7fc51dc000
+  runtime/original-usr/lib/aarch64-linux-gnu/libpng16.so.16.37.0         0x7fef9ee000 0x7fef9ef000
+  runtime/original-usr/lib/aarch64-linux-gnu/libpsl.so.5.3.2             0x7fd1677000 0x7fd20d7000 0x7fd3eb3000 0x7fd46b2000 0x7fd46d6000 0x7fd56b7000 0x7fd5b72000
+  runtime/original-usr/lib/aarch64-linux-gnu/libssh2.so.1.0.1            0x7fd168c000 0x7fd20ec000 0x7fd3ec8000 0x7fd46c7000 0x7fd46eb000 0x7fd56cc000 0x7fd5b87000
+  runtime/original-usr/lib/aarch64-linux-gnu/libssl.so.3                 0x7fd1711000 0x7fd2171000 0x7fd3f4d000 0x7fd474c000 0x7fd4770000 0x7fd5751000 0x7fd5c0c000
+  runtime/original-usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.28         0x7ff77a9000 0x7ff77aa000
+  runtime/original-usr/lib/aarch64-linux-gnu/libzbar.so.0                0x7fc3f39000 0x7fc3f3b000 0x7fc4239000 0x7fc523e000
+  runtime/original-usr/lib/appFw.so                                      0x7fc3fe8000 0x7fc3fea000 0x7fc42e8000 0x7fc52ed000
+  runtime/original-usr/lib/libAiDictionary.so                            0x7fd3c6b000 0x7fd446e000 0x7fd495c000 0x7fd4992000 0x7fd5997000 0x7fd61aa000 0x7fdb545000
+  runtime/original-usr/lib/libBTAdjust.so                                0x7fe3bea000 0x7fe3c07000 0x7fe3f49000 0x7fe4c0b000 0x7fe540a000 0x7fe5c0b000 0x7fe5c0e000 0x7fe676c000
+  runtime/original-usr/lib/libBTUtils.so                                 0x7fe6060000 0x7fe6502000 0x7fe6861000 0x7fe6d05000 0x7fe7024000 0x7fe7063000 0x7fe8065000 0x7fe8865000
+  runtime/original-usr/lib/libBusPower.so                                0x7fec65c000 0x7fec65d000
+  runtime/original-usr/lib/libCertificateManager.so                      0x7fd18ac000 0x7fd230c000 0x7fd40e8000 0x7fd48e7000 0x7fd510c000 0x7fd58ec000 0x7fd5da7000
+  runtime/original-usr/lib/libExternalCommand.so                         0x7fe3a33000 0x7fe3a35000 0x7fe3a8b000 0x7fe3b09000 0x7fe3b0a000
+  runtime/original-usr/lib/libGOConnectionManager.so                     0x7fc3f93000 0x7fc3f95000 0x7fc4293000 0x7fc5298000
+  runtime/original-usr/lib/libGetLog.so                                  0x7fed024000 0x7fed025000
+  runtime/original-usr/lib/libIMDB.so                                    0x7ff7e31000 0x7ff7e32000
+  runtime/original-usr/lib/libInfraAccessLog.so                          0x7ff29ea000 0x7ff29eb000
+  runtime/original-usr/lib/libInfraAdjMedia.so                           0x7fe3b33000 0x7fe3b42000 0x7fe3b8b000 0x7fe3e6e000 0x7fe53ab000 0x7fe53ae000 0x7fe5bae000
+  runtime/original-usr/lib/libInfraAirplaneMode.so                       0x7fe3ccc000 0x7fe400a000 0x7fe402b000 0x7fe4ceb000 0x7fe4ced000 0x7fe54ec000 0x7fe5ced000 0x7fe604d000 0x7fe684e000
+  runtime/original-usr/lib/libInfraAppRemoteBoard.so                     0x7fbc3f2000 0x7fbc3f4000 0x7fbdefc000
+  runtime/original-usr/lib/libInfraAvbbc.so                              0x7fe9bdf000 0x7fe9bf2000 0x7fe9bf3000 0x7fea3e1000 0x7fea3f3000 0x7fea3f4000
+  runtime/original-usr/lib/libInfraBluetooth.so                          0x7fe3c73000 0x7fe3c90000 0x7fe3fd2000 0x7fe4c94000 0x7fe5493000 0x7fe5c94000 0x7fe5c97000 0x7fe67f5000
+  runtime/original-usr/lib/libInfraBluetoothClassic.so                   0x7fb9b1e000 0x7fb9b20000 0x7fb9b3e000 0x7fbb628000
+  runtime/original-usr/lib/libInfraBluetoothCore.so                      0x7fe3c00000 0x7fe3c1d000 0x7fe3f5f000 0x7fe4c21000 0x7fe5420000 0x7fe5c21000 0x7fe5c24000 0x7fe6782000
+  runtime/original-usr/lib/libInfraBluetoothLowEnergy.so                 0x7fbfe49000 0x7fbfe4b000 0x7fc1953000
+  runtime/original-usr/lib/libInfraCertificate.so                        0x7fbf632000 0x7fbf634000 0x7fc113c000
+  runtime/original-usr/lib/libInfraCrypt.so                              0x7fd61a7000 0x7fd61a9000 0x7fd71ac000 0x7fda1c4000 0x7fdcd5a000 0x7fdd589000
+  runtime/original-usr/lib/libInfraCryptCore.so                          0x7fd5e52000 0x7fd5e54000 0x7fd6e57000 0x7fd966e000 0x7fdca05000 0x7fdd234000
+  runtime/original-usr/lib/libInfraFsys.so                               0x7fecea6000 0x7fecea7000
+  runtime/original-usr/lib/libInfraFtpClient.so                          0x7fbf5ec000 0x7fbf5ee000 0x7fc10f6000
+  runtime/original-usr/lib/libInfraGetVersion.so                         0x7fe98be000 0x7fe98bf000 0x7fe9bdf000 0x7fe9d9e000 0x7fea0bf000 0x7fea0c0000 0x7fea3e0000 0x7fea5a0000
+  runtime/original-usr/lib/libInfraHttpClient.so                         0x7fd1902000 0x7fd2362000 0x7fd413e000 0x7fd493d000 0x7fd5162000 0x7fd5942000 0x7fd5dfd000
+  runtime/original-usr/lib/libInfraHttpClientUtil.so                     0x7fd18ed000 0x7fd234d000 0x7fd4129000 0x7fd4928000 0x7fd514d000 0x7fd592d000 0x7fd5de8000
+  runtime/original-usr/lib/libInfraIPTC.so                               0x7fd0651000 0x7fd0653000 0x7fd1656000
+  runtime/original-usr/lib/libInfraIPsec.so                              0x7fdb25b000 0x7fe05eb000 0x7fe0dec000 0x7fe0dee000 0x7fe1df1000 0x7fe25fc000 0x7fe25fe000
+  runtime/original-usr/lib/libInfraKikiLogGenerator.so                   0x7ff2a29000 0x7ff2a2a000
+  runtime/original-usr/lib/libInfraMFi.so                                0x7fd1921000 0x7fd3925000 0x7fd415d000 0x7fd495c000 0x7fd497e000 0x7fd51ea000 0x7fd5961000 0x7fd5e1c000
+  runtime/original-usr/lib/libInfraMFiCommon.so                          0x7fd0c05000 0x7fd167d000 0x7fd4193000 0x7fdb21e000 0x7fdb220000 0x7fdb234000 0x7fdb248000 0x7fdc223000
+  runtime/original-usr/lib/libInfraMFiUsbConnectionManager.so            0x7fb92eb000 0x7fb92ed000 0x7fbadf5000
+  runtime/original-usr/lib/libInfraMediaCommon.so                        0x7fe3a5e000 0x7fe3a69000 0x7fe3a79000 0x7fe3a8e000 0x7fe3aa3000 0x7fe3ab7000 0x7fe3ae4000 0x7fe3b0f000 0x7fe3ecd000
+  runtime/original-usr/lib/libInfraMediaConfig.so                        0x7fe3b62000 0x7fe3b7a000 0x7fe3b8b000 0x7fe3bea000 0x7fe3bec000 0x7fe3ce0000 0x7fe3fed000 0x7fe403f000
+  runtime/original-usr/lib/libInfraMediaDetect.so                        0x7fd2420000 0x7fd2422000 0x7fd3c26000 0x7fd415c000 0x7fd74e8000
+  runtime/original-usr/lib/libInfraMediaMount.so                         0x7fd344a000 0x7fd344c000 0x7fd3c4b000 0x7fd3c4d000 0x7fd4c50000 0x7fd718a000 0x7fdad17000
+  runtime/original-usr/lib/libInfraNetConnectionManager.so               0x7fbcdcd000 0x7fbcdcf000 0x7fbe8d7000
+  runtime/original-usr/lib/libInfraNetConnectionManagerEther.so          0x7fdfdfb000 0x7fe2993000 0x7fe2995000 0x7fe2996000 0x7fe29a0000 0x7fe29ed000
+  runtime/original-usr/lib/libInfraNetDeviceInfo.so                      0x7fdb234000 0x7fdb247000 0x7fdca4a000 0x7fdca4c000 0x7fdd24b000 0x7fe15dc000 0x7fe25e8000 0x7fe25ea000
+  runtime/original-usr/lib/libInfraNetInitializer.so                     0x7fe3a8c000 0x7fe3a99000 0x7fe3ae4000 0x7fe3b15000 0x7fe3b17000 0x7fe3b60000 0x7fe3b63000 0x7fe3e43000 0x7fe4380000
+  runtime/original-usr/lib/libInfraNetRfTest.so                          0x7fe3aa3000 0x7fe3ab0000 0x7fe3afb000 0x7fe3b2c000 0x7fe3b2e000 0x7fe3b77000 0x7fe3b97000 0x7fe3e5a000 0x7fe5399000
+  runtime/original-usr/lib/libInfraNetworkCommon.so                      0x7fd17c0000 0x7fd2220000 0x7fd3ffc000 0x7fd47fb000 0x7fd481f000 0x7fd5800000 0x7fd5cbb000
+  runtime/original-usr/lib/libInfraOptionInstall.so                      0x7fd4c8f000 0x7fd5181000 0x7fd51b5000 0x7fd61ba000 0x7fd69cd000 0x7fdbd68000 0x7fdc569000
+  runtime/original-usr/lib/libInfraRemote.so                             0x7fbcc4f000 0x7fbcc51000 0x7fbe759000
+  runtime/original-usr/lib/libInfraSSHManager.so                         0x7fba3af000 0x7fba3b1000 0x7fba3cf000 0x7fbbeb9000
+  runtime/original-usr/lib/libInfraUpdaterServer.so                      0x7fe70a1000 0x7fe78a2000 0x7fe78a3000 0x7fe80a3000 0x7fe90a5000 0x7fe90a6000
+  runtime/original-usr/lib/libInfraUsbCmn.so                             0x7fef8f6000 0x7fef8f7000
+  runtime/original-usr/lib/libJiritsu.so                                 0x7fed865000 0x7fed866000
+  runtime/original-usr/lib/libMWF.so                                     0x7ff1baa000 0x7ff1bab000
+  runtime/original-usr/lib/libMpApp.so                                   0x7fcfd5f000 0x7fcfd61000 0x7fd0d64000
+  runtime/original-usr/lib/libNetCommon.so                               0x7fdb4b7000 0x7fe284b000 0x7fe2858000 0x7fe285a000 0x7fe285b000 0x7fe2865000 0x7fe28b2000
+  runtime/original-usr/lib/libNetService.so                              0x7fdb4e9000 0x7fe287d000 0x7fe288a000 0x7fe288c000 0x7fe288d000 0x7fe2897000 0x7fe28e4000
+  runtime/original-usr/lib/libNetServiceEther.so                         0x7fe31c2000 0x7fe31c4000 0x7fe31c5000 0x7fe321a000 0x7fe321c000
+  runtime/original-usr/lib/libNetServiceTethering.so                     0x7fdb1dc000 0x7fdb1de000 0x7fdc1e1000 0x7fdd106000 0x7fe2590000 0x7fe2592000
+  runtime/original-usr/lib/libNetworkMsgHandler.so                       0x7fba39c000 0x7fba39e000 0x7fba3bc000 0x7fbbea6000
+  runtime/original-usr/lib/libOnDemandLoader.so                          0x7ff325c000 0x7ff325d000 0x7ff3a5d000
+  runtime/original-usr/lib/libResourceBluetooth.so                       0x7fe6078000 0x7fe651a000 0x7fe6879000 0x7fe6d1d000 0x7fe703c000 0x7fe707b000 0x7fe807d000 0x7fe887d000
+  runtime/original-usr/lib/libSaveLoadSettings.so                        0x7ff4a98000 0x7ff4aa0000 0x7ff4aa1000
+  runtime/original-usr/lib/libSysDef.so                                  0x7ff1c16000 0x7ff1c17000
+  runtime/original-usr/lib/libTetheringResource.so                       0x7fdb20a000 0x7fdb20c000 0x7fdc20f000 0x7fdd59f000 0x7fe25be000 0x7fe25c0000
+  runtime/original-usr/lib/libUniqIDGen.so                               0x7fe608c000 0x7fe652e000 0x7fe688d000 0x7fe708e000 0x7fe708f000 0x7fe8091000 0x7fe8891000
+  runtime/original-usr/lib/libUsbControl.so                              0x7fef945000 0x7fef946000
+  runtime/original-usr/lib/libWiredLanAdjust.so                          0x7fe31ed000 0x7fe31ef000 0x7fe31f0000 0x7fe3245000 0x7fe3247000
+  runtime/original-usr/lib/libWiredLanResource.so                        0x7fe3a04000 0x7fe3a06000 0x7fe3a11000 0x7fe3a14000 0x7fe3a5c000 0x7fe3ada000
+  runtime/original-usr/lib/libWlanAdjust.so                              0x7fe3a46000 0x7fe3a48000 0x7fe3a9e000 0x7fe3b1c000 0x7fe3b1d000
+  runtime/original-usr/lib/libWlanControlCommon.so                       0x7fe3a1e000 0x7fe3a20000 0x7fe3a76000 0x7fe3af4000 0x7fe3af5000
+  runtime/original-usr/lib/libWlanResource.so                            0x7fe3a69000 0x7fe3a6b000 0x7fe3ac1000 0x7fe3ae5000 0x7fe3b3f000 0x7fe3b40000
+  runtime/original-usr/lib/libbackup.so                                  0x7ff7e1b000 0x7ff7e1c000
+  runtime/original-usr/lib/libbam_uipc.so                                0x7fefddd000 0x7fefdde000
+  runtime/original-usr/lib/libbkdmn.so                                   0x7ff3a80000 0x7ff4281000 0x7ff4282000 0x7ff4289000
+  runtime/original-usr/lib/libcom_err.so.2.1                             0x7fd14ba000 0x7fd1f1a000 0x7fd3cf6000 0x7fd44f5000 0x7fd4519000 0x7fd54fa000 0x7fd56b5000
+  runtime/original-usr/lib/libcurl.so.4.8.0                              0x7fd17eb000 0x7fd224b000 0x7fd4027000 0x7fd4826000 0x7fd484a000 0x7fd582b000 0x7fd5ce6000
+  runtime/original-usr/lib/libexpat.so.1.6.11                            0x7fdb277000 0x7fe260b000 0x7fe2618000 0x7fe261a000 0x7fe261b000 0x7fe2625000 0x7fe2672000
+  runtime/original-usr/lib/libgcc_s.so.1                                 0x7ff7785000 0x7ff7786000
+  runtime/original-usr/lib/libgps_rsrc.so                                0x7fdb21e000 0x7fdb231000 0x7fdb233000 0x7fdc233000 0x7fdca34000 0x7fdda39000 0x7fdf5cc000 0x7fe25d2000 0x7fe25d4000
+  runtime/original-usr/lib/libi2cuipc.so                                 0x7fefdf0000 0x7fefdf1000
+  runtime/original-usr/lib/libkeyutils.so.1.8                            0x7fd1457000 0x7fd1eb7000 0x7fd3c93000 0x7fd4492000 0x7fd44b6000 0x7fd5497000 0x7fd5552000
+  runtime/original-usr/lib/libmdt.so                                     0x7fd1406000 0x7fd1408000 0x7fd1419000 0x7fd240b000 0x7fd310c000
+  runtime/original-usr/lib/libmintx.so                                   0x7fdb2ae000 0x7fe2642000 0x7fe264f000 0x7fe2651000 0x7fe2652000 0x7fe265c000 0x7fe26a9000
+  runtime/original-usr/lib/libmpr.so                                     0x7fd067b000 0x7fd067d000 0x7fd1680000 0x7fd2381000
+  runtime/original-usr/lib/libosal_udate.so                              0x7fe9db1000 0x7fe9dd3000 0x7fe9e0d000 0x7fea5b2000 0x7fea5b3000 0x7fea5d3000
+  runtime/original-usr/lib/libosal_ulogio.so                             0x7ff5ac9000 0x7ff5aca000
+  runtime/original-usr/lib/libosal_utm.so                                0x7ff7e08000 0x7ff7e09000
+  runtime/original-usr/lib/libptp.so                                     0x7fbcc06000 0x7fbcc08000 0x7fbe710000
+  runtime/original-usr/lib/libqrencode.so                                0x7fc3f78000 0x7fc3f7a000 0x7fc4278000 0x7fc527d000
+  runtime/original-usr/lib/libread_refresh.so                            0x7fece7b000 0x7fece7c000
+  runtime/original-usr/lib/libsecvlt.so                                  0x7fd4cf8000 0x7fd521e000 0x7fd5220000 0x7fd6223000 0x7fd6a36000 0x7fdbdd1000 0x7fdc5d2000
+  runtime/original-usr/lib/libsencore.so                                 0x7fef979000 0x7fef97a000
+  runtime/original-usr/lib/libteec.so.2                                  0x7fefdc7000 0x7fefdc8000
+  runtime/original-usr/lib/libtestcmd.so                                 0x7fef930000 0x7fef931000
+  runtime/original-usr/lib/libutil_date.so                               0x7ff7d92000 0x7ff7d93000
+  runtime/original-usr/lib/libuuid.so.1.3.0                              0x7fece8f000 0x7fece90000
+  runtime/original-usr/lib/libz.so.1.2.11                                0x7ff29ff000 0x7ff2a00000

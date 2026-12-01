@@ -1,0 +1,52 @@
+[
+  {
+    "run": "ap-batch-v79-20261110-122020",
+    "recover_failed": "AssertionError: []"
+  },
+  {
+    "run": "ap-batch-v79-20261110-111833",
+    "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+    "app_base": "0x7fc3fe8000",
+    "roots": [
+      "0x27e218000"
+    ],
+    "task": {
+      "task": "0xffffff8002a01800",
+      "pid": 439,
+      "mm": "0xffffff8002b4c000",
+      "root": "0x27e218000"
+    },
+    "kernel_stopped_PC_exact": true,
+    "kernel_stopped_PC_original_jump_label_offsets": [],
+    "page_tables_read": 602,
+    "guest_memory_written": false
+  },
+  {
+    "run": "ap-batch-v79-20261110-085609",
+    "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+    "app_base": "0x7fc3fea000",
+    "roots": [
+      "0x202b6b000"
+    ],
+    "task": {
+      "task": "0xffffff80029d1800",
+      "pid": 439,
+      "mm": "0xffffff8002a5c000",
+      "root": "0x202b6b000"
+    },
+    "kernel_stopped_PC_exact": false,
+    "kernel_stopped_PC_original_jump_label_offsets": [
+      "0x7caf30"
+    ],
+    "page_tables_read": 595,
+    "guest_memory_written": false
+  },
+  {
+    "run": "ap-batch-v79-20261110-102147",
+    "recover_failed": "FileNotFoundError: [Errno 2] No such file or directory: '/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/runs/ap-batch-v79-20261110-102147/failure-ram.bin'"
+  },
+  {
+    "run": "ap-batch-v79-20261110-074046",
+    "recover_failed": "FileNotFoundError: [Errno 2] No such file or directory: '/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/runs/ap-batch-v79-20261110-074046/failure-ram.bin'"
+  }
+]

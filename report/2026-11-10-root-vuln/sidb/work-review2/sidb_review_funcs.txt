@@ -1,0 +1,381 @@
+
+═══════ FindNextIndex @ 0x1e9cd0 (128B) ═══════
+  0x1e9cd0  ldr        w4, [x0, #0x44]
+  0x1e9cd4  lsr        w9, w1, #6
+  0x1e9cd8  and        w1, w1, #0x3f
+  0x1e9cdc  mov        w3, #0
+  0x1e9ce0  tst        x4, #0x3f
+  0x1e9ce4  lsr        w7, w4, #6
+  0x1e9ce8  cset       w6, ne
+  0x1e9cec  add        w6, w6, w4, lsr #6
+  0x1e9cf0  cmp        w3, w6
+  0x1e9cf4  b.eq       #0x1e9d48
+  0x1e9cf8  add        w2, w9, w3
+  0x1e9cfc  udiv       w5, w2, w7
+  0x1e9d00  msub       w5, w5, w7, w2
+  0x1e9d04  add        x5, x5, #0x800
+  0x1e9d08  ldr        x8, [x0, x5, lsl #3]
+  0x1e9d0c  cmn        x8, #1
+  0x1e9d10  b.eq       #0x1e9d30
+  0x1e9d14  cmp        w3, #0
+  0x1e9d18  csel       w5, w1, wzr, eq
+  0x1e9d1c  lsr        x10, x8, x5
+  0x1e9d20  tbz        w10, #0, #0x1e9d38
+  0x1e9d24  add        w5, w5, #1
+  0x1e9d28  cmp        w5, #0x40
+  0x1e9d2c  b.ne       #0x1e9d1c
+  0x1e9d30  add        w3, w3, #1
+  0x1e9d34  b          #0x1e9cf0
+  0x1e9d38  add        w2, w5, w2, lsl #6
+  0x1e9d3c  udiv       w0, w2, w4
+  0x1e9d40  msub       w0, w0, w4, w2
+  0x1e9d44  ret        
+  0x1e9d48  mov        w0, #-1
+  0x1e9d4c  b          #0x1e9d44
+
+═══════ CreateStringRecord @ 0x1f2248 (660B) ═══════
+  0x1f2248  stp        x29, x30, [sp, #-0xa0]!
+  0x1f224c  mov        x29, sp
+  0x1f2250  stp        x19, x20, [sp, #0x10]
+  0x1f2254  stp        x21, x22, [sp, #0x20]
+  0x1f2258  mov        w21, w0
+  0x1f225c  stp        x23, x24, [sp, #0x30]
+  0x1f2260  stp        x25, x26, [sp, #0x40]
+  0x1f2264  stp        x27, x28, [sp, #0x50]
+  0x1f2268  str        x3, [sp, #0x78]
+  0x1f226c  cbz        x3, #0x1f24c4
+  0x1f2270  mov        x22, x1
+  0x1f2274  mov        w19, w2
+  0x1f2278  cbnz       w2, #0x1f228c
+  0x1f227c  mov        x0, x22
+  0x1f2280  mov        x1, #0x106
+  0x1f2284  bl         #0x951c0 →0x951c0 [strnlen]
+  0x1f2288  mov        w19, w0
+  0x1f228c  cmp        w19, #0xfff
+  0x1f2290  b.hi       #0x1f24cc
+  0x1f2294  adrp       x0, #0x427000
+  0x1f2298  mov        w28, w21
+  0x1f229c  adrp       x24, #0x428000
+  0x1f22a0  mov        w23, w19
+  0x1f22a4  ldr        x0, [x0, #0x5e0]
+  0x1f22a8  mov        w20, #0
+  0x1f22ac  mov        x26, #0
+  0x1f22b0  mov        x27, #0
+  0x1f22b4  str        xzr, [sp, #0x68]
+  0x1f22b8  ldr        x25, [x0, x28, lsl #3]
+  0x1f22bc  mov        w0, #1
+  0x1f22c0  stp        wzr, w0, [sp, #0x80]
+  0x1f22c4  add        x0, x25, #4, lsl #12
+  0x1f22c8  str        x0, [sp, #0x90]
+  0x1f22cc  ldr        x0, [x24, #0xba0]
+  0x1f22d0  str        wzr, [sp, #0x74]
+  0x1f22d4  str        x0, [sp, #0x88]
+  0x1f22d8  cbz        w23, #0x1f2434
+  0x1f22dc  ldr        x0, [sp, #0x68]
+  0x1f22e0  add        x0, x0, w20, uxtw
+  0x1f22e4  str        x0, [sp, #0x68]
+  0x1f22e8  ldr        w0, [x25, #0x38]
+  0x1f22ec  cmp        w0, w23
+  0x1f22f0  sub        w20, w0, #1
+  0x1f22f4  ldr        x0, [sp, #0x90]
+  0x1f22f8  csel       w20, w20, w23, ls
+  0x1f22fc  sub        w23, w23, w20
+  0x1f2300  ldr        w1, [x0, #0x3c44]
+  0x1f2304  mov        x0, x25
+  0x1f2308  bl         #0x8d240 →0x8d240 [_ZN4sidb15headerStructure13FindNextIndexEj]
+  0x1f230c  mov        w24, w0
+  0x1f2310  cmn        w0, #1
+  0x1f2314  b.eq       #0x1f24d4
+  0x1f2318  mov        w1, w0
+  0x1f231c  mov        x0, x25
+  0x1f2320  bl         #0x8cba0 →0x8cba0 [_ZN4sidb15headerStructure9SetBitmapEj]
+  0x1f2324  ldr        x0, [sp, #0x88]
+  0x1f2328  lsr        w2, w24, #0xd
+  0x1f232c  ldr        x1, [sp, #0x88]
+  0x1f2330  str        x2, [sp, #0x98]
+  0x1f2334  ldr        w0, [x0, x28, lsl #2]
+  0x1f2338  add        w0, w0, #1
+  0x1f233c  str        w0, [x1, x28, lsl #2]
+  0x1f2340  add        x0, x2, #0x10
+  0x1f2344  mov        w1, #0x400
+  0x1f2348  add        x0, x25, x0, lsl #10
+  0x1f234c  bl         #0x8ce20 →0x8ce20 [_ZN4sidb12CalcChecksumEPKhj]
+  0x1f2350  mov        w3, #-5
+  0x1f2354  ldr        x2, [sp, #0x98]
+  0x1f2358  udiv       x1, x0, x3
+  0x1f235c  msub       x1, x1, x3, x0
+  0x1f2360  mov        x3, #0x1f00
+  0x1f2364  add        x2, x2, x3
+  0x1f2368  mov        w0, w21
+  0x1f236c  str        w1, [x25, x2, lsl #2]
+  0x1f2370  bl         #0x8e950 →0x8e950 [_ZN4sidb18SetFlushAreaHeaderEj]
+  0x1f2374  ldr        w0, [sp, #0x80]
+  0x1f2378  cbnz       w0, #0x1f2384
+  0x1f237c  ldr        x0, [sp, #0x78]
+  0x1f2380  str        w24, [x0]
+  0x1f2384  cbz        x26, #0x1f238c
+  0x1f2388  str        w24, [x26]
+  0x1f238c  ldr        w0, [sp, #0x74]
+  0x1f2390  cmp        x27, #0
+  0x1f2394  ccmp       w0, #0, #4, ne
+  0x1f2398  b.eq       #0x1f23c0
+  0x1f239c  str        w24, [x27, #4]
+  0x1f23a0  mov        x0, x27
+  0x1f23a4  ldr        w26, [x25, #0x34]
+  0x1f23a8  mov        w1, w26
+  0x1f23ac  bl         #0x8ce20 →0x8ce20 [_ZN4sidb12CalcChecksumEPKhj]
+  0x1f23b0  mov        x1, #0xfff1
+  0x1f23b4  udiv       x2, x0, x1
+  0x1f23b8  msub       x2, x2, x1, x0
+  0x1f23bc  strh       w2, [x27, w26, uxtw]
+  0x1f23c0  ldr        w0, [x25, #0x30]
+  0x1f23c4  add        x1, x25, #0x10, lsl #12
+  0x1f23c8  mov        w3, #1
+  0x1f23cc  mov        w26, w20
+  0x1f23d0  mul        w0, w24, w0
+  0x1f23d4  add        x27, x0, x1
+  0x1f23d8  ldrb       w2, [x0, x1]
+  0x1f23dc  bfxil      w2, w3, #0, #4
+  0x1f23e0  strb       w2, [x0, x1]
+  0x1f23e4  ldr        x0, [sp, #0x68]
+  0x1f23e8  mov        x2, x26
+  0x1f23ec  mov        x3, #0x94
+  0x1f23f0  add        x26, x27, x26
+  0x1f23f4  add        x1, x22, x0
+  0x1f23f8  add        x0, x27, #0xa
+  0x1f23fc  bl         #0x92540 →0x92540 [__strncpy_chk]
+  0x1f2400  ldr        w0, [sp, #0x84]
+  0x1f2404  mov        w1, w24
+  0x1f2408  strb       wzr, [x26, #0xa]
+  0x1f240c  add        x26, x27, #4
+  0x1f2410  orr        w0, w0, w20, lsl #1
+  0x1f2414  strh       w0, [x27, #8]
+  0x1f2418  mov        w0, w21
+  0x1f241c  bl         #0x91b60 →0x91b60 [_ZN4sidb12SetFlushAreaEjj]
+  0x1f2420  str        w24, [sp, #0x74]
+  0x1f2424  ldr        w0, [sp, #0x80]
+  0x1f2428  add        w0, w0, #1
+  0x1f242c  stp        w0, wzr, [sp, #0x80]
+  0x1f2430  b          #0x1f22d8
+  0x1f2434  cbz        x27, #0x1f2478
+  0x1f2438  mov        w0, #-1
+  0x1f243c  str        w0, [x27, #4]
+  0x1f2440  mov        x0, x27
+  0x1f2444  ldr        w20, [x25, #0x34]
+  0x1f2448  mov        w1, w20
+  0x1f244c  bl         #0x8ce20 →0x8ce20 [_ZN4sidb12CalcChecksumEPKhj]
+  0x1f2450  ldr        w1, [x25, #0x30]
+  0x1f2454  ldr        w2, [sp, #0x74]
+  0x1f2458  mul        w1, w2, w1
+  0x1f245c  mov        x2, #0xfff1
+  0x1f2460  add        x4, x25, x1
+  0x1f2464  udiv       x1, x0, x2
+  0x1f2468  add        x4, x4, w20, uxtw
+  0x1f246c  add        x4, x4, #0x10, lsl #12
+  0x1f2470  msub       x1, x1, x2, x0
+  0x1f2474  strh       w1, [x4]
+  0x1f2478  mov        w1, w19
+  0x1f247c  mov        x0, x22
+  0x1f2480  bl         #0x95cf0 →0x95cf0 [_ZN4sidb8sidbhash11string_hashEPKcj]
+  0x1f2484  ldr        x1, [sp, #0x78]
+  0x1f2488  mov        w3, #0x1fe8
+  0x1f248c  ldr        w2, [x1]
+  0x1f2490  mov        w1, w0
+  0x1f2494  adrp       x0, #0x427000
+  0x1f2498  ldr        x0, [x0, #0xa08]
+  0x1f249c  umaddl     x0, w21, w3, x0
+  0x1f24a0  bl         #0x94fe0 →0x94fe0 [_ZN4sidb8sidbhash6registEtj]
+  0x1f24a4  mov        w0, #0
+  0x1f24a8  ldp        x19, x20, [sp, #0x10]
+  0x1f24ac  ldp        x21, x22, [sp, #0x20]
+  0x1f24b0  ldp        x23, x24, [sp, #0x30]
+  0x1f24b4  ldp        x25, x26, [sp, #0x40]
+  0x1f24b8  ldp        x27, x28, [sp, #0x50]
+  0x1f24bc  ldp        x29, x30, [sp], #0xa0
+  0x1f24c0  ret        
+  0x1f24c4  mov        w0, #0x407
+  0x1f24c8  b          #0x1f24a8
+  0x1f24cc  mov        w0, #0x403
+  0x1f24d0  b          #0x1f24a8
+  0x1f24d4  mov        w0, #0x402
+  0x1f24d8  b          #0x1f24a8
+
+═══════ CreateArrayBinaryRecord @ 0x1f2dcc (712B) ═══════
+  0x1f2dcc  stp        x29, x30, [sp, #-0x70]!
+  0x1f2dd0  mov        x29, sp
+  0x1f2dd4  stp        x19, x20, [sp, #0x10]
+  0x1f2dd8  stp        x21, x22, [sp, #0x20]
+  0x1f2ddc  stp        x23, x24, [sp, #0x30]
+  0x1f2de0  stp        x25, x26, [sp, #0x40]
+  0x1f2de4  stp        x27, x28, [sp, #0x50]
+  0x1f2de8  str        w1, [sp, #0x64]
+  0x1f2dec  cbz        x2, #0x1f3084
+  0x1f2df0  mov        x20, x5
+  0x1f2df4  cbz        x5, #0x1f3084
+  0x1f2df8  cbz        x7, #0x1f3084
+  0x1f2dfc  mov        w21, w4
+  0x1f2e00  cmp        w4, #1, lsl #12
+  0x1f2e04  b.ls       #0x1f2e28
+  0x1f2e08  mov        w0, #0x403
+  0x1f2e0c  ldp        x19, x20, [sp, #0x10]
+  0x1f2e10  ldp        x21, x22, [sp, #0x20]
+  0x1f2e14  ldp        x23, x24, [sp, #0x30]
+  0x1f2e18  ldp        x25, x26, [sp, #0x40]
+  0x1f2e1c  ldp        x27, x28, [sp, #0x50]
+  0x1f2e20  ldp        x29, x30, [sp], #0x70
+  0x1f2e24  ret        
+  0x1f2e28  mov        w27, w0
+  0x1f2e2c  mov        w24, w0
+  0x1f2e30  adrp       x0, #0x427000
+  0x1f2e34  ldr        w1, [x2]
+  0x1f2e38  mov        x26, x3
+  0x1f2e3c  mov        w3, #1
+  0x1f2e40  ldr        x0, [x0, #0x5e0]
+  0x1f2e44  mov        x28, x2
+  0x1f2e48  ldr        x19, [x0, x27, lsl #3]
+  0x1f2e4c  add        x22, x19, #0x10, lsl #12
+  0x1f2e50  ldr        w0, [x19, #0x30]
+  0x1f2e54  strb       w3, [x7]
+  0x1f2e58  ldr        w3, [x19, #0x44]
+  0x1f2e5c  cmp        w1, w3
+  0x1f2e60  b.hi       #0x1f2e08
+  0x1f2e64  mov        x25, x6
+  0x1f2e68  cbz        w1, #0x1f2f80
+  0x1f2e6c  mul        w0, w1, w0
+  0x1f2e70  ldr        w2, [sp, #0x64]
+  0x1f2e74  add        x0, x0, x22
+  0x1f2e78  ldrb       w3, [x0, #4]
+  0x1f2e7c  cmp        w3, w2
+  0x1f2e80  b.ne       #0x1f2f80
+  0x1f2e84  ldrb       w3, [x0, #5]
+  0x1f2e88  cmp        w4, w3
+  0x1f2e8c  b.ne       #0x1f2f80
+  0x1f2e90  ldr        w3, [x19, #0x40]
+  0x1f2e94  mov        w23, #0
+  0x1f2e98  ldrh       w0, [x0, #6]
+  0x1f2e9c  udiv       w3, w3, w4
+  0x1f2ea0  cmp        w3, w23
+  0x1f2ea4  b.eq       #0x1f2f80
+  0x1f2ea8  tbnz       w0, #0, #0x1f2f74
+  0x1f2eac  str        w1, [x20]
+  0x1f2eb0  mov        x0, x26
+  0x1f2eb4  str        w23, [x25]
+  0x1f2eb8  mov        w1, w21
+  0x1f2ebc  strb       wzr, [x7]
+  0x1f2ec0  and        w23, w23, #0x7fff
+  0x1f2ec4  bl         #0x95af0 →0x95af0 [_ZN4sidb8sidbhash11binary_hashEPKhj]
+  0x1f2ec8  mov        w1, w0
+  0x1f2ecc  adrp       x0, #0x427000
+  0x1f2ed0  mov        w3, #0x1fe8
+  0x1f2ed4  ldr        w2, [x20]
+  0x1f2ed8  ldr        x0, [x0, #0xae8]
+  0x1f2edc  orr        w2, w23, w2, lsl #15
+  0x1f2ee0  umaddl     x0, w24, w3, x0
+  0x1f2ee4  bl         #0x94fe0 →0x94fe0 [_ZN4sidb8sidbhash6registEtj]
+  0x1f2ee8  ldr        w0, [x28]
+  0x1f2eec  str        w0, [x20]
+  0x1f2ef0  ldr        w0, [x19, #0x30]
+  0x1f2ef4  mov        w2, w21
+  0x1f2ef8  ldr        w23, [x20]
+  0x1f2efc  ldr        w1, [x25]
+  0x1f2f00  mul        w23, w23, w0
+  0x1f2f04  mov        w0, #1
+  0x1f2f08  lsl        w0, w0, w1
+  0x1f2f0c  add        x23, x23, x22
+  0x1f2f10  add        x3, x23, #0xc
+  0x1f2f14  ldrh       w1, [x23, #6]
+  0x1f2f18  orr        w0, w0, w1
+  0x1f2f1c  strh       w0, [x23, #6]
+  0x1f2f20  mov        x1, x26
+  0x1f2f24  ldr        w0, [x25]
+  0x1f2f28  mul        w0, w21, w0
+  0x1f2f2c  add        x0, x3, x0
+  0x1f2f30  bl         #0x8cb40 →0x8cb40 [memcpy]
+  0x1f2f34  ldr        w21, [x19, #0x34]
+  0x1f2f38  mov        x0, x23
+  0x1f2f3c  mov        w1, w21
+  0x1f2f40  bl         #0x8ce20 →0x8ce20 [_ZN4sidb12CalcChecksumEPKhj]
+  0x1f2f44  ldr        w3, [x19, #0x30]
+  0x1f2f48  ldr        w1, [x20]
+  0x1f2f4c  mul        w3, w1, w3
+  0x1f2f50  add        x22, x22, x3
+  0x1f2f54  mov        x3, #0xfff1
+  0x1f2f58  udiv       x2, x0, x3
+  0x1f2f5c  msub       x2, x2, x3, x0
+  0x1f2f60  mov        w0, w24
+  0x1f2f64  strh       w2, [x22, w21, uxtw]
+  0x1f2f68  bl         #0x91b60 →0x91b60 [_ZN4sidb12SetFlushAreaEjj]
+  0x1f2f6c  mov        w0, #0
+  0x1f2f70  b          #0x1f2e0c
+  0x1f2f74  lsr        w0, w0, #1
+  0x1f2f78  add        w23, w23, #1
+  0x1f2f7c  b          #0x1f2ea0
+  0x1f2f80  add        x23, x19, #4, lsl #12
+  0x1f2f84  mov        x0, x19
+  0x1f2f88  ldr        w1, [x23, #0x3c44]
+  0x1f2f8c  bl         #0x8d240 →0x8d240 [_ZN4sidb15headerStructure13FindNextIndexEj]
+  0x1f2f90  str        w0, [x20]
+  0x1f2f94  mov        w1, w0
+  0x1f2f98  cmn        w0, #1
+  0x1f2f9c  b.eq       #0x1f308c
+  0x1f2fa0  mov        x0, x19
+  0x1f2fa4  bl         #0x8cba0 →0x8cba0 [_ZN4sidb15headerStructure9SetBitmapEj]
+  0x1f2fa8  adrp       x0, #0x428000
+  0x1f2fac  ldr        x0, [x0, #0xba0]
+  0x1f2fb0  ldr        w1, [x0, x27, lsl #2]
+  0x1f2fb4  add        w1, w1, #1
+  0x1f2fb8  str        w1, [x0, x27, lsl #2]
+  0x1f2fbc  mov        w1, #0x400
+  0x1f2fc0  ldr        w2, [x20]
+  0x1f2fc4  lsr        w2, w2, #0xd
+  0x1f2fc8  str        x2, [sp, #0x68]
+  0x1f2fcc  add        x0, x2, #0x10
+  0x1f2fd0  add        x0, x19, x0, lsl #10
+  0x1f2fd4  bl         #0x8ce20 →0x8ce20 [_ZN4sidb12CalcChecksumEPKhj]
+  0x1f2fd8  mov        w3, #-5
+  0x1f2fdc  ldr        x2, [sp, #0x68]
+  0x1f2fe0  udiv       x1, x0, x3
+  0x1f2fe4  msub       x1, x1, x3, x0
+  0x1f2fe8  mov        x3, #0x1f00
+  0x1f2fec  add        x2, x2, x3
+  0x1f2ff0  mov        x0, #0x7c40
+  0x1f2ff4  add        x0, x19, x0
+  0x1f2ff8  str        w1, [x19, x2, lsl #2]
+  0x1f2ffc  mov        w1, #0x3bc
+  0x1f3000  bl         #0x8ce20 →0x8ce20 [_ZN4sidb12CalcChecksumEPKhj]
+  0x1f3004  mov        w3, #-5
+  0x1f3008  udiv       x1, x0, x3
+  0x1f300c  msub       x3, x1, x3, x0
+  0x1f3010  mov        w0, w24
+  0x1f3014  str        w3, [x23, #0x3ffc]
+  0x1f3018  bl         #0x8e950 →0x8e950 [_ZN4sidb18SetFlushAreaHeaderEj]
+  0x1f301c  ldr        w23, [x20]
+  0x1f3020  str        w23, [x28]
+  0x1f3024  mov        w1, w21
+  0x1f3028  mov        x0, x26
+  0x1f302c  bl         #0x95af0 →0x95af0 [_ZN4sidb8sidbhash11binary_hashEPKhj]
+  0x1f3030  mov        w1, w0
+  0x1f3034  adrp       x0, #0x427000
+  0x1f3038  mov        w3, #0x1fe8
+  0x1f303c  ldr        w2, [x25]
+  0x1f3040  ldr        x0, [x0, #0xae8]
+  0x1f3044  and        w2, w2, #0x7fff
+  0x1f3048  orr        w2, w2, w23, lsl #15
+  0x1f304c  umaddl     x0, w24, w3, x0
+  0x1f3050  bl         #0x94fe0 →0x94fe0 [_ZN4sidb8sidbhash6registEtj]
+  0x1f3054  ldr        w1, [x19, #0x30]
+  0x1f3058  mov        w3, #3
+  0x1f305c  ldr        w0, [x20]
+  0x1f3060  mul        w0, w0, w1
+  0x1f3064  add        x1, x0, x22
+  0x1f3068  ldrb       w2, [x0, x22]
+  0x1f306c  bfxil      w2, w3, #0, #4
+  0x1f3070  strb       w2, [x0, x22]
+  0x1f3074  ldrb       w0, [sp, #0x64]
+  0x1f3078  strb       w0, [x1, #4]
+  0x1f307c  strb       w21, [x1, #5]
+  0x1f3080  b          #0x1f2ef0
+  0x1f3084  mov        w0, #0x407
+  0x1f3088  b          #0x1f2e0c
+  0x1f308c  mov        w0, #0x402
+  0x1f3090  b          #0x1f2e0c

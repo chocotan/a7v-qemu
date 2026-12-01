@@ -1,0 +1,686 @@
+[
+  {
+    "run": "ap-batch-v79-20261110-065839",
+    "root": "0x202c23000",
+    "libmpr_bases": [
+      "0x7fd1680000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd1680000",
+    "gp_db": [
+      "0x5555d5bf50",
+      "0x7f7039d000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d73c60",
+      "0x7f70361010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182461808816,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1630416896,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-084331",
+    "root": "0x27e1e7000",
+    "libmpr_bases": [
+      "0x7fd067d000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd067d000",
+    "gp_db": [
+      "0x5555d5cd60",
+      "0x7f6e895000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d74a70",
+      "0x7f6e859010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182445015712,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1641971712,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-085609",
+    "root": "0x202b6b000",
+    "libmpr_bases": [
+      "0x7fd067d000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd067d000",
+    "gp_db": [
+      "0x5555d5cc50",
+      "0x7f6e895000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d74960",
+      "0x7f6e859010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182445015984,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1641971712,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-111833",
+    "root": "0x27e218000",
+    "libmpr_bases": [
+      "0x7fd067b000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd067b000",
+    "gp_db": [
+      "0x5555d5cc50",
+      "0x7f6e893000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d74960",
+      "0x7f6e857010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182445007792,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1641971712,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-113809",
+    "root": "0x27e197000",
+    "libmpr_bases": [
+      "0x7fd067b000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd067b000",
+    "gp_db": [
+      "0x5555d5cc90",
+      "0x7f6e893000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d749a0",
+      "0x7f6e857010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182445007728,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1641971712,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-121038",
+    "root": "0x202ab3000",
+    "libmpr_bases": [
+      "0x7fd067b000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd067b000",
+    "gp_db": [
+      "0x5555d5cc50",
+      "0x7f6e893000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d74960",
+      "0x7f6e857010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182445007792,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1641971712,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-123041",
+    "root": "0x202a7c000",
+    "libmpr_bases": [
+      "0x7fd067b000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd067b000",
+    "gp_db": [
+      "0x5555d5cc20",
+      "0x7f6e893000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d74930",
+      "0x7f6e857010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182445007840,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1641971712,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-124125",
+    "root": "0x2cffdf000",
+    "libmpr_bases": [
+      "0x7fd067b000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd067b000",
+    "gp_db": [
+      "0x5555d5ccb0",
+      "0x7f6e893000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d749c0",
+      "0x7f6e857010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182445007696,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1641971712,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-125010",
+    "root": "0x27e1fd000",
+    "libmpr_bases": [
+      "0x7fd067b000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd067b000",
+    "gp_db": [
+      "0x5555d5cc50",
+      "0x7f6e893000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d74960",
+      "0x7f6e857010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182445007792,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1641971712,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-125946",
+    "root": "0x2066f9000",
+    "libmpr_bases": [
+      "0x7fd067b000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd067b000",
+    "gp_db": [
+      "0x5555d5ccc0",
+      "0x7f6e893000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d749d0",
+      "0x7f6e857010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182445007680,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1641971712,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-131601",
+    "root": "0x202b38000",
+    "libmpr_bases": [
+      "0x7fd2381000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd2381000",
+    "gp_db": [
+      "0x5555d5cc50",
+      "0x7f6e893000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d74960",
+      "0x7f6e857010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182475441072,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1672404992,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  },
+  {
+    "run": "ap-batch-v79-20261110-132842",
+    "root": "0x27e19a000",
+    "libmpr_bases": [
+      "0x7fd067b000"
+    ],
+    "libmpr_source": "console.log caller=",
+    "libmpr": "0x7fd067b000",
+    "gp_db": [
+      "0x5555d5cc70",
+      "0x7f6e893000",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "gp_onmem": [
+      "0x5555d74980",
+      "0x7f6e857010",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "g_dbStatus": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "g_dbStatus_u32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0
+    ],
+    "deltas": {
+      "0": {
+        "raw_signed": 182445007760,
+        "fits_u32": false,
+        "page_aligned": false
+      },
+      "1": {
+        "raw_signed": 1641971712,
+        "fits_u32": true,
+        "page_aligned": true
+      }
+    },
+    "check_elf_header": true,
+    "check_rodata_magic": true,
+    "check_text": true,
+    "check_got_gp_db": true,
+    "check_mac": true
+  }
+]

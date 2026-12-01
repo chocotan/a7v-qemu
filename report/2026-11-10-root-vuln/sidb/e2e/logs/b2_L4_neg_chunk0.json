@@ -1,0 +1,2576 @@
+{
+  "kind": "B2",
+  "corrupt": "chunk0",
+  "entry": "0x20e65c",
+  "db": {
+    "recsize": "0x20000",
+    "count": 2,
+    "used_bits": [
+      0
+    ]
+  },
+  "return_w0": 1030,
+  "returned_normally": true,
+  "pc_end": "0x6fff0000",
+  "fault_regs": {
+    "x0": "0x406",
+    "x1": "0x0",
+    "x2": "0x0",
+    "x3": "0x0",
+    "lr": "0x6fff0000"
+  },
+  "emu_error": null,
+  "trace_tail": [
+    "0x1eadfc",
+    "0x20ed4c",
+    "0x20ebf0",
+    "0x20e960",
+    "0x20e970",
+    "0x8ff60",
+    "0x600002c0",
+    "0x20e980",
+    "0x20eed8",
+    "0x953d0",
+    "0x127994",
+    "0x90b60",
+    "0x20eee4",
+    "0x20e988",
+    "0x20e9ac",
+    "0x20f064"
+  ],
+  "blocks_executed": 13890,
+  "reached_key_pcs": {
+    "0x20ea3c Load 记录遍历循环头": false,
+    "0x20ea5c recsize = hdr[0x30]": false,
+    "0x20ea64 mul w0,w22,w0 (idx*recsize)": false,
+    "0x20ec58 memcmp(magic,16)": true,
+    "0x20ec70 CalcChecksum(hdr,0x3ffc)": true,
+    "0x20ed2c 位图分块校验和循环起点": true,
+    "0x20ed78 校验全通过 -> gp_onmem memset": false,
+    "0x20edd0 位图统计 usedRecordNum": false,
+    "0x20f064 Load 返回路径": true
+  },
+  "hits_in_order": [
+    "0x20ec58",
+    "0x20ec70",
+    "0x20ed2c",
+    "0x20f064"
+  ],
+  "stubs_bound": [
+    {
+      "got": "0x422230",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422238",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d10",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d18",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d20",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d28",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d30",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d38",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d40",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d48",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d50",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d58",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d60",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d68",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d70",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d78",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d80",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d88",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d90",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x422d98",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x427328",
+      "sym": "_ZSt7nothrow",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x427448",
+      "sym": "__pthread_key_create",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4275e8",
+      "sym": "__stack_chk_guard",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x427738",
+      "sym": "strtol",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x427898",
+      "sym": "__cxa_finalize",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x427930",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x427a58",
+      "sym": "X509_free",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x427e38",
+      "sym": "optarg",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x427e60",
+      "sym": "optind",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x428028",
+      "sym": "isupper",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x428380",
+      "sym": "isalpha",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4283c0",
+      "sym": "_ZSt4cout",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x428578",
+      "sym": "vsnprintf",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x428720",
+      "sym": "isdigit",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x428b58",
+      "sym": "opterr",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x428be8",
+      "sym": "_ITM_deregisterTMCloneTable",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x428d38",
+      "sym": "_ZNSt5ctypeIcE2idE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x428e60",
+      "sym": "__gmon_start__",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x428ea0",
+      "sym": "_ITM_registerTMCloneTable",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x428fc0",
+      "sym": "_ZNSt8ios_base4InitD1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429028",
+      "sym": "_Znam",
+      "to": "stub"
+    },
+    {
+      "got": "0x429038",
+      "sym": "__fxstat",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429048",
+      "sym": "msgget",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429088",
+      "sym": "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareERKS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4290c0",
+      "sym": "fputs",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4290f0",
+      "sym": "SKD_SignBufFree",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429100",
+      "sym": "srandom",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429148",
+      "sym": "_ZNSt8__detail15_List_node_base7_M_hookEPS0_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429170",
+      "sym": "memcpy",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4291c0",
+      "sym": "_ZNSirsERj",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4291d8",
+      "sym": "_ZN10libXavcMxf6UnLoadEj",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4291e8",
+      "sym": "BIO_ctrl",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429200",
+      "sym": "SKD_Sign",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429278",
+      "sym": "__stpncpy_chk",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4292a0",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4292b8",
+      "sym": "fread",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4292c8",
+      "sym": "strstr",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4292e8",
+      "sym": "EVP_PKEY_get_id",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429300",
+      "sym": "XML_SetUserData",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429330",
+      "sym": "Fsys_PGExit",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429340",
+      "sym": "Fsys_EnterMovieRec",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429370",
+      "sym": "X509_NAME_cmp",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429378",
+      "sym": "_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4293a0",
+      "sym": "Fsys_Flush",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429418",
+      "sym": "SECVLT_sync",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429438",
+      "sym": "_ZSt11_Hash_bytesPKvmm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429458",
+      "sym": "X509_dup",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429470",
+      "sym": "puts",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429538",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS4_EES9_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429558",
+      "sym": "osal_set_msg_src",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4295d8",
+      "sym": "i2d_X509",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4295e0",
+      "sym": "OPENSSL_sk_delete",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4295f0",
+      "sym": "_ZN14MxfMovieWriterC1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429608",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEmm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429618",
+      "sym": "calloc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429648",
+      "sym": "Fsys_WriteAndFlush",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429650",
+      "sym": "_ZNSolsEm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429680",
+      "sym": "_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429688",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6insertEmPKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4296a0",
+      "sym": "Fsys_Stat",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4296a8",
+      "sym": "Fsys_Lock",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4297a0",
+      "sym": "Fsys_Write",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4297b0",
+      "sym": "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4297c0",
+      "sym": "Fsys_PGStopWriteThru",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429800",
+      "sym": "osal_snd_sync_direct",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429828",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcS5_S5_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429830",
+      "sym": "Fsys_SetPGConfig",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429838",
+      "sym": "SECVLT_store",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429840",
+      "sym": "OPENSSL_sk_insert",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4298a8",
+      "sym": "pthread_mutex_lock",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4298e0",
+      "sym": "strlen",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4298f8",
+      "sym": "OPENSSL_sk_pop_free",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429928",
+      "sym": "osal_create_waitable_thread",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429958",
+      "sym": "_ZN10libXavcMxf11ClipNameGetEjbPcS0_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x4299b8",
+      "sym": "_ZSt19__throw_regex_errorNSt15regex_constants10error_typeE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429a78",
+      "sym": "Fsys_SuspendAsyncRequests",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429a80",
+      "sym": "_ZNSolsEPFRSt8ios_baseS0_E",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429a98",
+      "sym": "__open_2",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429aa8",
+      "sym": "__stack_chk_fail",
+      "to": "stub"
+    },
+    {
+      "got": "0x429ab0",
+      "sym": "OPENSSL_sk_value",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429af0",
+      "sym": "_ZN10libXavcMxf20SetBufferInfoMxfBaseEPKN3mpr10DmmMemInfo18BufferTableMxfBaseE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429b28",
+      "sym": "iCrypt_VerifyData",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429b40",
+      "sym": "_ZSt17__throw_bad_allocv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429b48",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEmmRKS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429b70",
+      "sym": "_ZN10libXavcMxf14CueUpInfoWriteEjjj",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429b90",
+      "sym": "Fsys_Remove",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429b98",
+      "sym": "_ZSt25__throw_bad_function_callv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429c30",
+      "sym": "__strncat_chk",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429c98",
+      "sym": "strtok_r",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429d70",
+      "sym": "open",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429d80",
+      "sym": "strncat",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429d98",
+      "sym": "_ZSt9use_facetISt5ctypeIcEERKT_RKSt6locale",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429dc8",
+      "sym": "pthread_cond_init",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429e40",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1ERKS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429e60",
+      "sym": "uuid_unparse_lower",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429ec8",
+      "sym": "ERR_error_string",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429ed8",
+      "sym": "_ZN10libXavcMxf4LoadEjjcPK15FSYSDRIVEINFO_tPK15FSYSFREESPACE_tN4sidb11ContentTypeE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429ee8",
+      "sym": "SECVLT_delete",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429f00",
+      "sym": "_ZNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEED1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429f48",
+      "sym": "RAND_bytes",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x429f58",
+      "sym": "osal_wait_thread_exit",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a010",
+      "sym": "fclose",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a018",
+      "sym": "_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a020",
+      "sym": "OPENSSL_sk_new_null",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a030",
+      "sym": "sleep",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a038",
+      "sym": "Fsys_Open",
+      "to": "stub"
+    },
+    {
+      "got": "0x42a068",
+      "sym": "memcmp",
+      "to": "stub"
+    },
+    {
+      "got": "0x42a0a8",
+      "sym": "SKD_CipherExit",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a100",
+      "sym": "Fsys_Unmount",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a138",
+      "sym": "strtol",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a1b8",
+      "sym": "_ZNKSt6locale2id5_M_idEv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a1c0",
+      "sym": "iCrypt_FreeData",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a1d8",
+      "sym": "__assert_fail",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a1f8",
+      "sym": "_ZSt20__throw_length_errorPKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a200",
+      "sym": "stpncpy",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a220",
+      "sym": "_ZN10libXavcMxf18GetMovieDetailInfoEjjjPN3mpr15MovieDetailInfoE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a268",
+      "sym": "mcmn_rwlock_simple_unlock",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a280",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a2a0",
+      "sym": "free",
+      "to": "stub"
+    },
+    {
+      "got": "0x42a2d0",
+      "sym": "rand",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a2d8",
+      "sym": "osal_thread_id",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a2e8",
+      "sym": "memset",
+      "to": "stub"
+    },
+    {
+      "got": "0x42a338",
+      "sym": "X509_get0_pubkey",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a350",
+      "sym": "strchr",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a378",
+      "sym": "osal_snd_msg",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a398",
+      "sym": "_ZNSirsERt",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a3d8",
+      "sym": "XML_GetCurrentByteCount",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a3f8",
+      "sym": "pthread_mutex_unlock",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a428",
+      "sym": "__fprintf_chk",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a438",
+      "sym": "fmod",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a468",
+      "sym": "EVP_PKEY_free",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a4b0",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a4d8",
+      "sym": "_ZNSirsERl",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a520",
+      "sym": "__cxa_finalize",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a528",
+      "sym": "iCrypt_ExtractPublicKeyBodyData",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a540",
+      "sym": "__snprintf_chk",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a560",
+      "sym": "realloc",
+      "to": "stub"
+    },
+    {
+      "got": "0x42a598",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEmmPKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a5b0",
+      "sym": "_ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a5c8",
+      "sym": "_ZSt24__throw_invalid_argumentPKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a620",
+      "sym": "pthread_mutexattr_destroy",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a648",
+      "sym": "Fsys_ResumeAsyncRequests",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a690",
+      "sym": "_ZNSt6localeC1ERKS_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a6b0",
+      "sym": "srand",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a6b8",
+      "sym": "osal_rcv_msg_tmo",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a730",
+      "sym": "_ZN10libXavcMxf14GetAllClipListEjPNS_12MxfBasicInfoEjPj",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a748",
+      "sym": "__cxa_guard_release",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a760",
+      "sym": "X509_get_subject_name",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a7a0",
+      "sym": "Fsys_GetDriveInfo",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a7e8",
+      "sym": "pthread_mutex_init",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a808",
+      "sym": "_ZSt20__throw_system_errori",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a880",
+      "sym": "date_time_add_seconds",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a898",
+      "sym": "osal_get_msg_src",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a8b0",
+      "sym": "_ZNSo9_M_insertImEERSoT_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a8d0",
+      "sym": "X509_free",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a940",
+      "sym": "PEM_read_bio_X509",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a948",
+      "sym": "_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a988",
+      "sym": "strcpy",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a998",
+      "sym": "_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEC1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a9a0",
+      "sym": "_ZSt19__throw_logic_errorPKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a9b8",
+      "sym": "pthread_cond_timedwait",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42a9d0",
+      "sym": "_ZNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEC1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42aa18",
+      "sym": "osal_valloc_msg_wait",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42aa38",
+      "sym": "_ZN10libXavcMxf13SetBufferInfoEPN3mpr10DmmMemInfo11BufferTableEb",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42aa78",
+      "sym": "_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEED1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ab18",
+      "sym": "gettimeofday",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ab40",
+      "sym": "BIO_write",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ab80",
+      "sym": "Fsys_Close",
+      "to": "stub"
+    },
+    {
+      "got": "0x42ab90",
+      "sym": "_ZN10libXavcMxf13ClipStatusSetEjjjN4sidb10ClipStatusE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ac08",
+      "sym": "CRYPTO_free",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ac30",
+      "sym": "OPENSSL_sk_push",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ac70",
+      "sym": "getopt_long",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ac90",
+      "sym": "ioctl",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42acb8",
+      "sym": "Fsys_GetFileCount",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ace8",
+      "sym": "SKD_Verify",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ad38",
+      "sym": "_ZN10libXavcMxf11SetClipNameEjRA4_KN3mpr13ClipNameParamE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ad80",
+      "sym": "remove",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42adb8",
+      "sym": "pthread_cond_broadcast",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42adc8",
+      "sym": "putchar",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ae10",
+      "sym": "localtime",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ae38",
+      "sym": "XML_ParserFree",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ae60",
+      "sym": "_ZN10libXavcMxf13CueUpInfoReadEjPjS0_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ae80",
+      "sym": "mount",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ae98",
+      "sym": "atoi",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42aef0",
+      "sym": "iCrypt_GetPublicKey",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42af20",
+      "sym": "ASN1_TIME_to_tm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42af28",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42af60",
+      "sym": "Backup_get_datasize",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42afd8",
+      "sym": "iCrypt_HashData",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42aff8",
+      "sym": "pthread_mutexattr_settype",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b000",
+      "sym": "_ZN10libXavcMxf19GetLastSlotClipNameEPc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b070",
+      "sym": "_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b0d0",
+      "sym": "_ZSt9use_facetINSt7__cxx117collateIcEEERKT_RKSt6locale",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b0e8",
+      "sym": "iCrypt_GetPublicKeyDer",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b0f0",
+      "sym": "_ZNSolsEs",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b118",
+      "sym": "clock_gettime",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b138",
+      "sym": "Fsys_Read",
+      "to": "stub"
+    },
+    {
+      "got": "0x42b140",
+      "sym": "XML_SetElementHandler",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b180",
+      "sym": "pthread_rwlock_unlock",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b1b0",
+      "sym": "Fsys_GetFreeSpace",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b1e8",
+      "sym": "PEM_write_bio_PrivateKey",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b228",
+      "sym": "_ZdlPv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b298",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b320",
+      "sym": "atol",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b338",
+      "sym": "d2i_PKCS12_bio",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b388",
+      "sym": "PEM_write_bio_PUBKEY",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b398",
+      "sym": "Fsys_FindFirst",
+      "to": "stub"
+    },
+    {
+      "got": "0x42b3f0",
+      "sym": "mmap",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b3f8",
+      "sym": "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b410",
+      "sym": "iCrypt_EncryptData",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b418",
+      "sym": "_Znwm",
+      "to": "stub"
+    },
+    {
+      "got": "0x42b448",
+      "sym": "strncmp",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b450",
+      "sym": "_ZNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEaSEOS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b468",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6assignEOS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b4e8",
+      "sym": "_ZdlPvm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b530",
+      "sym": "strncpy",
+      "to": "stub"
+    },
+    {
+      "got": "0x42b538",
+      "sym": "posix_memalign",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b540",
+      "sym": "SECVLT_add_attr",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b548",
+      "sym": "PEM_write_bio_X509",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b580",
+      "sym": "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6substrEmm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b5c8",
+      "sym": "_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b648",
+      "sym": "munmap",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b668",
+      "sym": "_ZN14MxfMovieWriter17SetAutoDivideTimeEj",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b6a8",
+      "sym": "_ZNSt19_Sp_make_shared_tag5_S_eqERKSt9type_info",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b710",
+      "sym": "Fsys_Seek",
+      "to": "stub"
+    },
+    {
+      "got": "0x42b718",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEmc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b758",
+      "sym": "Fsys_PGEnter",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b7f8",
+      "sym": "SECVLT_load",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b808",
+      "sym": "osal_dynamic_id",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b828",
+      "sym": "_ZNSt6localeaSERKS_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b840",
+      "sym": "Backup_read",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b8a8",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b8e0",
+      "sym": "__isoc99_sscanf",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b968",
+      "sym": "Fsys_Chmod",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b978",
+      "sym": "OPENSSL_sk_num",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b9c0",
+      "sym": "__cxa_atexit",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b9d0",
+      "sym": "Fsys_FTruncate",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b9d8",
+      "sym": "_ZNKSt5ctypeIcE13_M_widen_initEv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42b9f0",
+      "sym": "mcmn_rwlock_simple_rdlock_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ba58",
+      "sym": "X509_NAME_print",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ba98",
+      "sym": "mcmn_rwlock_simple_wrlock_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42baa0",
+      "sym": "Fsys_Rename",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bab8",
+      "sym": "_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bac0",
+      "sym": "X509_get0_notBefore",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bac8",
+      "sym": "__vsnprintf_chk",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bad8",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bae0",
+      "sym": "PKCS12_free",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bb10",
+      "sym": "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bb40",
+      "sym": "XML_SetCharacterDataHandler",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bb78",
+      "sym": "OSSL_PROVIDER_available",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bba0",
+      "sym": "BIO_free_all",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bc08",
+      "sym": "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bc90",
+      "sym": "Fsys_Mount",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bce8",
+      "sym": "Fsys_ExitMovieRec",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bcf8",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bd60",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bd70",
+      "sym": "usleep",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bdd0",
+      "sym": "BIO_s_mem",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42be10",
+      "sym": "memmove",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42be70",
+      "sym": "__strncpy_chk",
+      "to": "stub"
+    },
+    {
+      "got": "0x42bea8",
+      "sym": "_ZSt16__throw_bad_castv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42beb8",
+      "sym": "X509_get_issuer_name",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bee8",
+      "sym": "time",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bef8",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLERKS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bf08",
+      "sym": "strrchr",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bf18",
+      "sym": "_ZdaPv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bf60",
+      "sym": "_ZN10libXavcMxf11ClipLockSetEjjjb",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bf98",
+      "sym": "_ZN10libXavcMxf11GetClipInfoEjjPNS_12MxfBasicInfoE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bfa0",
+      "sym": "__errno_location",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bfd0",
+      "sym": "pthread_cond_destroy",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bfe8",
+      "sym": "pthread_rwlock_destroy",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42bff0",
+      "sym": "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEcm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c028",
+      "sym": "XML_GetErrorCode",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c048",
+      "sym": "iCrypt_HashDataList",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c058",
+      "sym": "osal_unreg_msg_queue_cb",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c088",
+      "sym": "_ZNKSt8__detail20_Prime_rehash_policy14_M_need_rehashEmmm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c0a0",
+      "sym": "Fsys_SetFileTime",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c110",
+      "sym": "_ZNSolsEj",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c138",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6assignEPKcm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c158",
+      "sym": "BIO_read",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c188",
+      "sym": "_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c1b8",
+      "sym": "uuid_generate_random",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c1f0",
+      "sym": "strtoul",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c200",
+      "sym": "strtoll",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c208",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c240",
+      "sym": "_ZN10libXavcMxf16execHouseKeepingEj",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c2a8",
+      "sym": "SKD_CipherInit",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c360",
+      "sym": "Fsys_FindNext",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c368",
+      "sym": "system",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c400",
+      "sym": "Backup_read_8Byte",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c428",
+      "sym": "_ZNSt6localeD1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c478",
+      "sym": "fopen",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c480",
+      "sym": "_ZN10libXavcMxf15ClearBufferInfoEv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c500",
+      "sym": "close",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c520",
+      "sym": "umount",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c548",
+      "sym": "SKD_SignBufAlloc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c5b8",
+      "sym": "_ZSt20__throw_out_of_rangePKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c5f0",
+      "sym": "strcmp",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c600",
+      "sym": "_ZN10libXavcMxf11execSalvageEjPKb",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c640",
+      "sym": "fgets",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c660",
+      "sym": "atoll",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c6c0",
+      "sym": "_ZN10libXavcMxf20GetUmidFromClipObjIdEjjPh",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c700",
+      "sym": "_ZNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strERKNS_12basic_stringIcS2_S3_EE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c728",
+      "sym": "__xstat",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c748",
+      "sym": "Backup_nread",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c788",
+      "sym": "_ZN10libXavcMxf9MbModeSetENS_6MbModeEPN3mpr13movieRecParamE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c7c8",
+      "sym": "_ZSt24__throw_out_of_range_fmtPKcz",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c7e8",
+      "sym": "write",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c830",
+      "sym": "pthread_rwlock_rdlock",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c838",
+      "sym": "msgrcv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c888",
+      "sym": "_ZNSt8ios_base4InitC1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c8b8",
+      "sym": "BIO_new",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c8c0",
+      "sym": "Fsys_Combine",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c8d8",
+      "sym": "Fsys_PGStartWriteThru",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c8e8",
+      "sym": "malloc",
+      "to": "stub"
+    },
+    {
+      "got": "0x42c910",
+      "sym": "Fsys_RmdirRecursive",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c988",
+      "sym": "powf",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c9a0",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c9b0",
+      "sym": "_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_St8_SetfillIS3_E",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42c9f8",
+      "sym": "_ZN10libXavcMxf14getSalvageTimeEj",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cac8",
+      "sym": "_ZN6GpsMgr26SetAllInvalidDefStrGpsInfoEPN9DefStruct7GpsInfoE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cad0",
+      "sym": "SECVLT_exists",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cae0",
+      "sym": "_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cae8",
+      "sym": "_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEC1ERKNS_12basic_stringIcS2_S3_EESt13_Ios_Openmode",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42caf0",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6insertEmRKS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42caf8",
+      "sym": "pthread_cond_signal",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cb68",
+      "sym": "XML_StopParser",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cb80",
+      "sym": "XML_GetCurrentByteIndex",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cbc8",
+      "sym": "SKD_CipherUpdate",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cbd8",
+      "sym": "abort",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cbf8",
+      "sym": "uuid_generate",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cc68",
+      "sym": "_ZNSt8__detail15_List_node_base9_M_unhookEv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cca0",
+      "sym": "X509_get0_notAfter",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ccc0",
+      "sym": "pthread_mutex_destroy",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ccd8",
+      "sym": "pthread_mutexattr_init",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cd80",
+      "sym": "__memcpy_chk",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cdf0",
+      "sym": "_ZN10libXavcMxf11GetLastSlotEv",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ce40",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ce80",
+      "sym": "_ZNSirsEPFRSt8ios_baseS0_E",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ce98",
+      "sym": "_ZNSolsEt",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42ceb0",
+      "sym": "sysconf",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cf10",
+      "sym": "Fsys_WriteDirectFileAsyncV2",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cf28",
+      "sym": "_ZNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEC1ERKNS_12basic_stringIcS2_S3_EESt13_Ios_Openmode",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cf50",
+      "sym": "Fsys_Mkdir",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cf88",
+      "sym": "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5rfindEPKcm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42cff8",
+      "sym": "ERR_clear_error",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d008",
+      "sym": "pthread_rwlock_wrlock",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d050",
+      "sym": "_ZNKSt7__cxx117collateIcE9transformEPKcS3_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d0a8",
+      "sym": "strtod",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d0b8",
+      "sym": "_ZNSolsEi",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d0f8",
+      "sym": "XML_ParserCreate",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d180",
+      "sym": "osal_snd_sync_msg",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d188",
+      "sym": "pthread_self",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d1e8",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6assignEmc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d228",
+      "sym": "EVP_PKEY_get_bits",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d298",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d2d8",
+      "sym": "Backup_write",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d2f8",
+      "sym": "_ZN10libXavcMxf24SetLastSlotClipNameParamEPN3mpr13ClipNameParamE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d338",
+      "sym": "__cxa_guard_acquire",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d350",
+      "sym": "pthread_cond_wait",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d380",
+      "sym": "_ZN10libXavcMxf24GetLastSlotClipNameParamEPN3mpr13ClipNameParamE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d3b8",
+      "sym": "_ZNSolsEl",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d3e8",
+      "sym": "XML_Parse",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d400",
+      "sym": "PKCS12_parse",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d450",
+      "sym": "ferror",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d4b0",
+      "sym": "strnlen",
+      "to": "stub"
+    },
+    {
+      "got": "0x42d4b8",
+      "sym": "SECVLT_get_attr",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d4c8",
+      "sym": "Fsys_Format",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d4e8",
+      "sym": "random",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d508",
+      "sym": "__printf_chk",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d520",
+      "sym": "_ZSt7getlineIcSt11char_traitsIcESaIcEERSt13basic_istreamIT_T0_ES7_RNSt7__cxx1112basic_stringIS4_S5_T1_EES4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d5d8",
+      "sym": "OSSL_PROVIDER_unload",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d668",
+      "sym": "ERR_get_error",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d690",
+      "sym": "strncasecmp",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d6a8",
+      "sym": "OSSL_PROVIDER_load",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d6b8",
+      "sym": "fcntl",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d6d0",
+      "sym": "ftok",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d6f0",
+      "sym": "__gmon_start__",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d750",
+      "sym": "_ZN10libXavcMxf10ClipDeleteEjjj29LIBXAVCMXFMEDIACLIPUNITTYPE_t",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d760",
+      "sym": "__cxa_pure_virtual",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d768",
+      "sym": "__read_chk",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d7a0",
+      "sym": "msgctl",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d7f0",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d808",
+      "sym": "_ZN10libXavcMxf14GetMediaStatusEjPNS_11MediaStatusE",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d838",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6assignEPKc",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d848",
+      "sym": "pthread_rwlock_init",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d858",
+      "sym": "osal_free_msg",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d860",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d950",
+      "sym": "_ZdaPvm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d960",
+      "sym": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendERKS4_",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d978",
+      "sym": "osal_reg_msg_queue_cb",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d998",
+      "sym": "strcat",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42d9d8",
+      "sym": "fseek",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42da28",
+      "sym": "pthread_mutex_trylock",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42da38",
+      "sym": "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5rfindEcm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42da90",
+      "sym": "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42dab0",
+      "sym": "_ZnwmRKSt9nothrow_t",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42dac8",
+      "sym": "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findERKS4_m",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "got": "0x42daf0",
+      "sym": "_ZNSt6localeC1Ev",
+      "to": "stub:ret0(generic)"
+    },
+    {
+      "func_entry": "0x1e8a70",
+      "sym": "sub_1e8a70 (日志/事件发射)",
+      "to": "stub:ret"
+    },
+    {
+      "func_entry": "0x1f0250",
+      "sym": "sidb::SetFlushAreaHeader",
+      "to": "stub:ret"
+    },
+    {
+      "func_entry": "0x1f18c4",
+      "sym": "sidb::SetFlushArea",
+      "to": "stub:ret"
+    },
+    {
+      "func_entry": "0x1f3a68",
+      "sym": "sub_1f3a68 (flushArea 收尾)",
+      "to": "stub:ret"
+    }
+  ],
+  "fsys_read_calls": 1,
+  "fsys_read_total_pos": 10485760,
+  "generic_ret0_count": 403,
+  "generic_ret0_syms": [
+    "ASN1_TIME_to_tm",
+    "BIO_ctrl",
+    "BIO_free_all",
+    "BIO_new",
+    "BIO_read",
+    "BIO_s_mem",
+    "BIO_write",
+    "Backup_get_datasize",
+    "Backup_nread",
+    "Backup_read",
+    "Backup_read_8Byte",
+    "Backup_write",
+    "CRYPTO_free",
+    "ERR_clear_error",
+    "ERR_error_string",
+    "ERR_get_error",
+    "EVP_PKEY_free",
+    "EVP_PKEY_get_bits",
+    "EVP_PKEY_get_id",
+    "Fsys_Chmod",
+    "Fsys_Combine",
+    "Fsys_EnterMovieRec",
+    "Fsys_ExitMovieRec",
+    "Fsys_FTruncate",
+    "Fsys_FindNext",
+    "Fsys_Flush",
+    "Fsys_Format",
+    "Fsys_GetDriveInfo",
+    "Fsys_GetFileCount",
+    "Fsys_GetFreeSpace",
+    "Fsys_Lock",
+    "Fsys_Mkdir",
+    "Fsys_Mount",
+    "Fsys_PGEnter",
+    "Fsys_PGExit",
+    "Fsys_PGStartWriteThru",
+    "Fsys_PGStopWriteThru",
+    "Fsys_Remove",
+    "Fsys_Rename",
+    "Fsys_ResumeAsyncRequests",
+    "Fsys_RmdirRecursive",
+    "Fsys_SetFileTime",
+    "Fsys_SetPGConfig",
+    "Fsys_Stat",
+    "Fsys_SuspendAsyncRequests",
+    "Fsys_Unmount",
+    "Fsys_Write",
+    "Fsys_WriteAndFlush",
+    "Fsys_WriteDirectFileAsyncV2",
+    "OPENSSL_sk_delete",
+    "OPENSSL_sk_insert",
+    "OPENSSL_sk_new_null",
+    "OPENSSL_sk_num",
+    "OPENSSL_sk_pop_free",
+    "OPENSSL_sk_push",
+    "OPENSSL_sk_value",
+    "OSSL_PROVIDER_available",
+    "OSSL_PROVIDER_load",
+    "OSSL_PROVIDER_unload",
+    "PEM_read_bio_X509",
+    "PEM_write_bio_PUBKEY",
+    "PEM_write_bio_PrivateKey",
+    "PEM_write_bio_X509",
+    "PKCS12_free",
+    "PKCS12_parse",
+    "RAND_bytes",
+    "SECVLT_add_attr",
+    "SECVLT_delete",
+    "SECVLT_exists",
+    "SECVLT_get_attr",
+    "SECVLT_load",
+    "SECVLT_store",
+    "SECVLT_sync",
+    "SKD_CipherExit",
+    "SKD_CipherInit",
+    "SKD_CipherUpdate",
+    "SKD_Sign",
+    "SKD_SignBufAlloc",
+    "SKD_SignBufFree",
+    "SKD_Verify",
+    "X509_NAME_cmp",
+    "X509_NAME_print",
+    "X509_dup",
+    "X509_free",
+    "X509_get0_notAfter",
+    "X509_get0_notBefore",
+    "X509_get0_pubkey",
+    "X509_get_issuer_name",
+    "X509_get_subject_name",
+    "XML_GetCurrentByteCount",
+    "XML_GetCurrentByteIndex",
+    "XML_GetErrorCode",
+    "XML_Parse",
+    "XML_ParserCreate",
+    "XML_ParserFree",
+    "XML_SetCharacterDataHandler",
+    "XML_SetElementHandler",
+    "XML_SetUserData",
+    "XML_StopParser",
+    "_ITM_deregisterTMCloneTable",
+    "_ITM_registerTMCloneTable",
+    "_ZN10libXavcMxf10ClipDeleteEjjj29LIBXAVCMXFMEDIACLIPUNITTYPE_t",
+    "_ZN10libXavcMxf11ClipLockSetEjjjb",
+    "_ZN10libXavcMxf11ClipNameGetEjbPcS0_",
+    "_ZN10libXavcMxf11GetClipInfoEjjPNS_12MxfBasicInfoE",
+    "_ZN10libXavcMxf11GetLastSlotEv",
+    "_ZN10libXavcMxf11SetClipNameEjRA4_KN3mpr13ClipNameParamE",
+    "_ZN10libXavcMxf11execSalvageEjPKb",
+    "_ZN10libXavcMxf13ClipStatusSetEjjjN4sidb10ClipStatusE",
+    "_ZN10libXavcMxf13CueUpInfoReadEjPjS0_",
+    "_ZN10libXavcMxf13SetBufferInfoEPN3mpr10DmmMemInfo11BufferTableEb",
+    "_ZN10libXavcMxf14CueUpInfoWriteEjjj",
+    "_ZN10libXavcMxf14GetAllClipListEjPNS_12MxfBasicInfoEjPj",
+    "_ZN10libXavcMxf14GetMediaStatusEjPNS_11MediaStatusE",
+    "_ZN10libXavcMxf14getSalvageTimeEj",
+    "_ZN10libXavcMxf15ClearBufferInfoEv",
+    "_ZN10libXavcMxf16execHouseKeepingEj",
+    "_ZN10libXavcMxf18GetMovieDetailInfoEjjjPN3mpr15MovieDetailInfoE",
+    "_ZN10libXavcMxf19GetLastSlotClipNameEPc",
+    "_ZN10libXavcMxf20GetUmidFromClipObjIdEjjPh",
+    "_ZN10libXavcMxf20SetBufferInfoMxfBaseEPKN3mpr10DmmMemInfo18BufferTableMxfBaseE",
+    "_ZN10libXavcMxf24GetLastSlotClipNameParamEPN3mpr13ClipNameParamE",
+    "_ZN10libXavcMxf24SetLastSlotClipNameParamEPN3mpr13ClipNameParamE",
+    "_ZN10libXavcMxf4LoadEjjcPK15FSYSDRIVEINFO_tPK15FSYSFREESPACE_tN4sidb11ContentTypeE",
+    "_ZN10libXavcMxf6UnLoadEj",
+    "_ZN10libXavcMxf9MbModeSetENS_6MbModeEPN3mpr13movieRecParamE",
+    "_ZN14MxfMovieWriter17SetAutoDivideTimeEj",
+    "_ZN14MxfMovieWriterC1Ev",
+    "_ZN6GpsMgr26SetAllInvalidDefStrGpsInfoEPN9DefStruct7GpsInfoE",
+    "_ZNKSt5ctypeIcE13_M_widen_initEv",
+    "_ZNKSt6locale2id5_M_idEv",
+    "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm",
+    "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm",
+    "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findERKS4_m",
+    "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEcm",
+    "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5rfindEPKcm",
+    "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5rfindEcm",
+    "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6substrEmm",
+    "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc",
+    "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareERKS4_",
+    "_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv",
+    "_ZNKSt7__cxx117collateIcE9transformEPKcS3_",
+    "_ZNKSt8__detail20_Prime_rehash_policy14_M_need_rehashEmmm",
+    "_ZNSirsEPFRSt8ios_baseS0_E",
+    "_ZNSirsERj",
+    "_ZNSirsERl",
+    "_ZNSirsERt",
+    "_ZNSo9_M_insertImEERSoT_",
+    "_ZNSolsEPFRSt8ios_baseS0_E",
+    "_ZNSolsEi",
+    "_ZNSolsEj",
+    "_ZNSolsEl",
+    "_ZNSolsEm",
+    "_ZNSolsEs",
+    "_ZNSolsEt",
+    "_ZNSt19_Sp_make_shared_tag5_S_eqERKSt9type_info",
+    "_ZNSt5ctypeIcE2idE",
+    "_ZNSt6localeC1ERKS_",
+    "_ZNSt6localeC1Ev",
+    "_ZNSt6localeD1Ev",
+    "_ZNSt6localeaSERKS_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcS5_S5_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS4_EES9_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEmm",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendERKS4_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEmc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6assignEOS4_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6assignEPKc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6assignEPKcm",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6assignEmc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6insertEmPKc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6insertEmRKS4_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEmmPKc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEmmRKS4_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1ERKS4_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc",
+    "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLERKS4_",
+    "_ZNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strERKNS_12basic_stringIcS2_S3_EE",
+    "_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEC1ERKNS_12basic_stringIcS2_S3_EESt13_Ios_Openmode",
+    "_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEC1Ev",
+    "_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEED1Ev",
+    "_ZNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEC1ERKNS_12basic_stringIcS2_S3_EESt13_Ios_Openmode",
+    "_ZNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEC1Ev",
+    "_ZNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEED1Ev",
+    "_ZNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEaSEOS4_",
+    "_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev",
+    "_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev",
+    "_ZNSt8__detail15_List_node_base7_M_hookEPS0_",
+    "_ZNSt8__detail15_List_node_base9_M_unhookEv",
+    "_ZNSt8ios_base4InitC1Ev",
+    "_ZNSt8ios_base4InitD1Ev",
+    "_ZSt11_Hash_bytesPKvmm",
+    "_ZSt16__throw_bad_castv",
+    "_ZSt17__throw_bad_allocv",
+    "_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base",
+    "_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base",
+    "_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base",
+    "_ZSt19__throw_logic_errorPKc",
+    "_ZSt19__throw_regex_errorNSt15regex_constants10error_typeE",
+    "_ZSt20__throw_length_errorPKc",
+    "_ZSt20__throw_out_of_rangePKc",
+    "_ZSt20__throw_system_errori",
+    "_ZSt24__throw_invalid_argumentPKc",
+    "_ZSt24__throw_out_of_range_fmtPKcz",
+    "_ZSt25__throw_bad_function_callv",
+    "_ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_",
+    "_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_",
+    "_ZSt4cout",
+    "_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_",
+    "_ZSt7getlineIcSt11char_traitsIcESaIcEERSt13basic_istreamIT_T0_ES7_RNSt7__cxx1112basic_stringIS4_S5_T1_EES4_",
+    "_ZSt7nothrow",
+    "_ZSt9use_facetINSt7__cxx117collateIcEEERKT_RKSt6locale",
+    "_ZSt9use_facetISt5ctypeIcEERKT_RKSt6locale",
+    "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc",
+    "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c",
+    "_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_St8_SetfillIS3_E",
+    "_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE",
+    "_ZdaPv",
+    "_ZdaPvm",
+    "_ZdlPv",
+    "_ZdlPvm",
+    "_ZnwmRKSt9nothrow_t",
+    "__assert_fail",
+    "__cxa_atexit",
+    "__cxa_finalize",
+    "__cxa_guard_acquire",
+    "__cxa_guard_release",
+    "__cxa_pure_virtual",
+    "__errno_location",
+    "__fprintf_chk",
+    "__fxstat",
+    "__gmon_start__",
+    "__isoc99_sscanf",
+    "__memcpy_chk",
+    "__open_2",
+    "__printf_chk",
+    "__pthread_key_create",
+    "__read_chk",
+    "__snprintf_chk",
+    "__stack_chk_guard",
+    "__stpncpy_chk",
+    "__strncat_chk",
+    "__vsnprintf_chk",
+    "__xstat",
+    "abort",
+    "atoi",
+    "atol",
+    "atoll",
+    "calloc",
+    "clock_gettime",
+    "close",
+    "d2i_PKCS12_bio",
+    "date_time_add_seconds",
+    "fclose",
+    "fcntl",
+    "ferror",
+    "fgets",
+    "fmod",
+    "fopen",
+    "fputs",
+    "fread",
+    "fseek",
+    "ftok",
+    "getopt_long",
+    "gettimeofday",
+    "i2d_X509",
+    "iCrypt_EncryptData",
+    "iCrypt_ExtractPublicKeyBodyData",
+    "iCrypt_FreeData",
+    "iCrypt_GetPublicKey",
+    "iCrypt_GetPublicKeyDer",
+    "iCrypt_HashData",
+    "iCrypt_HashDataList",
+    "iCrypt_VerifyData",
+    "ioctl",
+    "isalpha",
+    "isdigit",
+    "isupper",
+    "localtime",
+    "mcmn_rwlock_simple_rdlock_",
+    "mcmn_rwlock_simple_unlock",
+    "mcmn_rwlock_simple_wrlock_",
+    "memcpy",
+    "memmove",
+    "mmap",
+    "mount",
+    "msgctl",
+    "msgget",
+    "msgrcv",
+    "munmap",
+    "open",
+    "optarg",
+    "opterr",
+    "optind",
+    "osal_create_waitable_thread",
+    "osal_dynamic_id",
+    "osal_free_msg",
+    "osal_get_msg_src",
+    "osal_rcv_msg_tmo",
+    "osal_reg_msg_queue_cb",
+    "osal_set_msg_src",
+    "osal_snd_msg",
+    "osal_snd_sync_direct",
+    "osal_snd_sync_msg",
+    "osal_thread_id",
+    "osal_unreg_msg_queue_cb",
+    "osal_valloc_msg_wait",
+    "osal_wait_thread_exit",
+    "posix_memalign",
+    "powf",
+    "pthread_cond_broadcast",
+    "pthread_cond_destroy",
+    "pthread_cond_init",
+    "pthread_cond_signal",
+    "pthread_cond_timedwait",
+    "pthread_cond_wait",
+    "pthread_mutex_destroy",
+    "pthread_mutex_init",
+    "pthread_mutex_lock",
+    "pthread_mutex_trylock",
+    "pthread_mutex_unlock",
+    "pthread_mutexattr_destroy",
+    "pthread_mutexattr_init",
+    "pthread_mutexattr_settype",
+    "pthread_rwlock_destroy",
+    "pthread_rwlock_init",
+    "pthread_rwlock_rdlock",
+    "pthread_rwlock_unlock",
+    "pthread_rwlock_wrlock",
+    "pthread_self",
+    "putchar",
+    "puts",
+    "rand",
+    "random",
+    "remove",
+    "sleep",
+    "srand",
+    "srandom",
+    "stpncpy",
+    "strcat",
+    "strchr",
+    "strcmp",
+    "strcpy",
+    "strlen",
+    "strncasecmp",
+    "strncat",
+    "strncmp",
+    "strrchr",
+    "strstr",
+    "strtod",
+    "strtok_r",
+    "strtol",
+    "strtoll",
+    "strtoul",
+    "sysconf",
+    "system",
+    "time",
+    "umount",
+    "usleep",
+    "uuid_generate",
+    "uuid_generate_random",
+    "uuid_unparse_lower",
+    "vsnprintf",
+    "write"
+  ],
+  "relocs_applied": 7781,
+  "db_image_after_pool_head": "00000000  9c 0c dd 8b 90 02 54 01 7f 91 ef ca eb e3 df 05   ......T.........\n00000010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................\n00000020  00 00 00 00 00 00 00 00 01 00 00 00 00 00 a0 00   ................\n00000030  00 00 02 00 90 00 00 00 95 00 00 00 00 10 00 00   ................\n00000040  00 10 00 00 02 00 00 00 00 00 00 00 00 00 00 00   ................\n00000050  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................",
+  "db_image_rec0_slot": "00010000  02 00 00 00 ff ff ff ff 3d 00 2f 50 52 49 56 41   ........=./PRIVA\n00010010  54 45 2f 4d 34 52 4f 4f 54 2f 43 4c 49 50 2f 43   TE/M4ROOT/CLIP/C\n00010020  30 30 30 31 2e 4d 50 34 00 00 00 00 00 00 00 00   0001.MP4........",
+  "db_status": 0,
+  "segs": [
+    {
+      "vaddr": 0,
+      "memsz": 4253416,
+      "filesz": 4253416
+    },
+    {
+      "vaddr": 4320224,
+      "memsz": 1487144,
+      "filesz": 501956
+    }
+  ]
+}

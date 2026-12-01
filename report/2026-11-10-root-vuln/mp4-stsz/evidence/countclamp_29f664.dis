@@ -1,0 +1,20 @@
+
+../../../../../a7m5-qemu/runtime/original-usr/lib/libmpr.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000029f664 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x2779c>:
+  29f664:	7100003f 	cmp	w1, #0x0
+  29f668:	fa401864 	ccmp	x3, #0x0, #0x4, ne	// ne = any
+  29f66c:	54000120 	b.eq	29f690 <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x277c8>  // b.none
+  29f670:	2a0103e1 	mov	w1, w1
+  29f674:	9ac10800 	udiv	x0, x0, x1
+  29f678:	2a0203e1 	mov	w1, w2
+  29f67c:	eb22401f 	cmp	x0, w2, uxtw
+  29f680:	9a802020 	csel	x0, x1, x0, cs	// cs = hs, nlast
+  29f684:	b9000060 	str	w0, [x3]
+  29f688:	52800000 	mov	w0, #0x0                   	// #0
+  29f68c:	d65f03c0 	ret
+  29f690:	52800020 	mov	w0, #0x1                   	// #1
+  29f694:	17fffffe 	b	29f68c <_ZN6libWav33ConvTimeReferenceToStringPureTimeEmN3mpr14AudioParamCombEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@@Base+0x277c4>

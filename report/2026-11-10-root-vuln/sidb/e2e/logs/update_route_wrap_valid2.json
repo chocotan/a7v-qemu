@@ -1,0 +1,92 @@
+{
+ "library": "/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/original-usr/lib/libmpr.so",
+ "db_sha256": "f4138b63350d05a9930d9798a2c9c8f8989b826eb244b88fbcad03d6e30cf020",
+ "geometry": {
+  "target": "0x16221548e",
+  "slot": "0x1622154b0",
+  "idx": "0x4e7e",
+  "recsize": "0x482f9",
+  "count": 20350,
+  "hint": 20093,
+  "root_index": 1,
+  "off": 24,
+  "addr": "982565f77f"
+ },
+ "select": {
+  "entry": "0x1ef6f0",
+  "w0": 0,
+  "pc": "0x6fff0000",
+  "normal": true,
+  "err": null
+ },
+ "select_info": {
+  "field0": 4,
+  "uniq": "0x45020001",
+  "d1": "",
+  "d7": 1,
+  "d8": "453a414141414141414141414141414141414141414141414141982565f77f",
+  "71c": 1,
+  "722": 1
+ },
+ "update": {
+  "entry": "0x210f00",
+  "w0": 1645990293,
+  "pc": "0x1f2cd4",
+  "normal": false,
+  "err": "Invalid memory read (UC_ERR_READ_UNMAPPED)"
+ },
+ "hits": [
+  "0x1ef6f0",
+  "0x210f00",
+  "0x20f900"
+ ],
+ "writes": [],
+ "target64": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+ "geoms": [
+  {
+   "pc": "0x1e9cd0",
+   "x0": "0x100000000",
+   "x1": "0x4e7d",
+   "x2": "0x28",
+   "x3": "0x700007f6fc",
+   "x27": "0x700007f8b8",
+   "w24": "0x4fbdd4",
+   "x8": "0x0"
+  },
+  {
+   "pc": "0x1e9d08",
+   "x0": "0x100000000",
+   "x1": "0x3d",
+   "x2": "0x139",
+   "x3": "0x0",
+   "x27": "0x700007f8b8",
+   "w24": "0x4fbdd4",
+   "x8": "0x0"
+  },
+  {
+   "pc": "0x1e9d38",
+   "x0": "0x100000000",
+   "x1": "0x3d",
+   "x2": "0x139",
+   "x3": "0x0",
+   "x27": "0x700007f8b8",
+   "w24": "0x4fbdd4",
+   "x8": "0x0"
+  }
+ ],
+ "bound": {
+  "_Znam": "0x429028",
+  "memcpy": "0x429170",
+  "__stack_chk_fail": "0x429aa8",
+  "memcmp": "0x42a068",
+  "free": "0x42a2a0",
+  "memset": "0x42a2e8",
+  "realloc": "0x42a560",
+  "_Znwm": "0x42b418",
+  "strncpy": "0x42b530",
+  "__strncpy_chk": "0x42be70",
+  "malloc": "0x42c8e8",
+  "strnlen": "0x42d4b0"
+ },
+ "unresolved": 419
+}

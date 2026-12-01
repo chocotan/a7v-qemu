@@ -1,0 +1,232 @@
+[
+ {
+  "run": "ap-batch-v79-20261110-132842",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc42e8000",
+  "roots": [
+   "0x27e19a000"
+  ],
+  "task": {
+   "task": "0xffffff800ac1bc00",
+   "pid": 440,
+   "mm": "0xffffff80099e3000",
+   "root": "0x27e19a000"
+  },
+  "kernel_stopped_PC_exact": true,
+  "kernel_stopped_PC_original_jump_label_offsets": [],
+  "page_tables_read": 598,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-124125",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc42e8000",
+  "roots": [
+   "0x2cffdf000"
+  ],
+  "task": {
+   "task": "0xffffff8002a65400",
+   "pid": 440,
+   "mm": "0xffffff8002963400",
+   "root": "0x2cffdf000"
+  },
+  "kernel_stopped_PC_exact": true,
+  "kernel_stopped_PC_original_jump_label_offsets": [],
+  "page_tables_read": 599,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-020458",
+  "recover_failed": "AssertionError: ('owner marker', set())"
+ },
+ {
+  "run": "ap-batch-v79-20261110-121038",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc42e8000",
+  "roots": [
+   "0x202ab3000"
+  ],
+  "task": {
+   "task": "0xffffff8002cb0c00",
+   "pid": 440,
+   "mm": "0xffffff80090c5000",
+   "root": "0x202ab3000"
+  },
+  "kernel_stopped_PC_exact": false,
+  "kernel_stopped_PC_original_jump_label_offsets": [
+   "0x7caf30"
+  ],
+  "page_tables_read": 598,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-084331",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc3fea000",
+  "roots": [
+   "0x27e1e7000"
+  ],
+  "task": {
+   "task": "0xffffff8008c20000",
+   "pid": 439,
+   "mm": "0xffffff8008cd7800",
+   "root": "0x27e1e7000"
+  },
+  "kernel_stopped_PC_exact": false,
+  "kernel_stopped_PC_original_jump_label_offsets": [
+   "0x7caf30"
+  ],
+  "page_tables_read": 596,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-065839",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc52ed000",
+  "roots": [
+   "0x202c23000"
+  ],
+  "task": {
+   "task": "0xffffff80029e6000",
+   "pid": 440,
+   "mm": "0xffffff8002963000",
+   "root": "0x202c23000"
+  },
+  "kernel_stopped_PC_exact": false,
+  "kernel_stopped_PC_original_jump_label_offsets": [
+   "0x7caf30"
+  ],
+  "page_tables_read": 587,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-125010",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc42e8000",
+  "roots": [
+   "0x27e1fd000"
+  ],
+  "task": {
+   "task": "0xffffff8002ceec00",
+   "pid": 440,
+   "mm": "0xffffff800963f000",
+   "root": "0x27e1fd000"
+  },
+  "kernel_stopped_PC_exact": true,
+  "kernel_stopped_PC_original_jump_label_offsets": [],
+  "page_tables_read": 598,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-113809",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc3fe8000",
+  "roots": [
+   "0x27e197000"
+  ],
+  "task": {
+   "task": "0xffffff80096cbc00",
+   "pid": 440,
+   "mm": "0xffffff800aa3c000",
+   "root": "0x27e197000"
+  },
+  "kernel_stopped_PC_exact": false,
+  "kernel_stopped_PC_original_jump_label_offsets": [
+   "0x7caf30"
+  ],
+  "page_tables_read": 600,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-131601",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc3fe8000",
+  "roots": [
+   "0x202b38000"
+  ],
+  "task": {
+   "task": "0xffffff8002a63000",
+   "pid": 440,
+   "mm": "0xffffff8002940800",
+   "root": "0x202b38000"
+  },
+  "kernel_stopped_PC_exact": false,
+  "kernel_stopped_PC_original_jump_label_offsets": [
+   "0x7caf30"
+  ],
+  "page_tables_read": 600,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-123041",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc42e8000",
+  "roots": [
+   "0x202a7c000"
+  ],
+  "task": {
+   "task": "0xffffff80029d1800",
+   "pid": 439,
+   "mm": "0xffffff80096f8000",
+   "root": "0x202a7c000"
+  },
+  "kernel_stopped_PC_exact": true,
+  "kernel_stopped_PC_original_jump_label_offsets": [],
+  "page_tables_read": 599,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-134814",
+  "recover_failed": "AssertionError: kernel stopped PC must be exact or unique jump-label site"
+ },
+ {
+  "run": "ap-batch-v79-20261110-122020",
+  "recover_failed": "AssertionError: []"
+ },
+ {
+  "run": "ap-batch-v79-20261110-111833",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc3fe8000",
+  "roots": [
+   "0x27e218000"
+  ],
+  "task": {
+   "task": "0xffffff8002a01800",
+   "pid": 439,
+   "mm": "0xffffff8002b4c000",
+   "root": "0x27e218000"
+  },
+  "kernel_stopped_PC_exact": true,
+  "kernel_stopped_PC_original_jump_label_offsets": [],
+  "page_tables_read": 602,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-085609",
+  "method": "original saved kernel task/mm/pgd and executable app code fingerprint PTE binding",
+  "app_base": "0x7fc3fea000",
+  "roots": [
+   "0x202b6b000"
+  ],
+  "task": {
+   "task": "0xffffff80029d1800",
+   "pid": 439,
+   "mm": "0xffffff8002a5c000",
+   "root": "0x202b6b000"
+  },
+  "kernel_stopped_PC_exact": false,
+  "kernel_stopped_PC_original_jump_label_offsets": [
+   "0x7caf30"
+  ],
+  "page_tables_read": 595,
+  "guest_memory_written": false
+ },
+ {
+  "run": "ap-batch-v79-20261110-102147",
+  "recover_failed": "FileNotFoundError: [Errno 2] No such file or directory: '/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/runs/ap-batch-v79-20261110-102147/failure-ram.bin'"
+ },
+ {
+  "run": "ap-batch-v79-20261110-074046",
+  "recover_failed": "FileNotFoundError: [Errno 2] No such file or directory: '/home/choco/Downloads/20261009sony7c2/final/a7m5-qemu/runtime/runs/ap-batch-v79-20261110-074046/failure-ram.bin'"
+ }
+]

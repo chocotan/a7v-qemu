@@ -1,0 +1,135 @@
+{
+ "stage1_marker": {
+  "stage": "stage1_marker",
+  "base": "0x7f2a3b4c0000",
+  "slot": "0x7f2a3b8ed4b0",
+  "pool": "0x7f29d96d8000",
+  "recsize": "0x622054a6",
+  "idx": 1,
+  "target": "0x7f3c5d6e70d0",
+  "target_bytes": "d0706e5d3c7f",
+  "db_bytes": 10485760,
+  "segments": [
+   [
+    "0x7f2a3b4c0000",
+    4253416
+   ],
+   [
+    "0x7f2a3b8debe0",
+    1487144
+   ]
+  ],
+  "relocs": 7781,
+  "bound": {
+   "_Znam": "0x7f2a3b8e9028",
+   "__stack_chk_fail": "0x7f2a3b8e9aa8",
+   "memcmp": "0x7f2a3b8ea068",
+   "free": "0x7f2a3b8ea2a0",
+   "memset": "0x7f2a3b8ea2e8",
+   "realloc": "0x7f2a3b8ea560",
+   "_Znwm": "0x7f2a3b8eb418",
+   "strncpy": "0x7f2a3b8eb530",
+   "__strncpy_chk": "0x7f2a3b8ebe70",
+   "malloc": "0x7f2a3b8ec8e8",
+   "strnlen": "0x7f2a3b8ed4b0"
+  },
+  "slot_before": "5001006000000000",
+  "plt_strnlen": "0x7f2a3b5551c0",
+  "write_err": null,
+  "create_string_entered": true,
+  "w0": 0,
+  "slot_after": "d0706e5d3c7f0000",
+  "slot_equals_target": true,
+  "slot_before_window": "80c75f3b2a7f0100445cffffffff0d00d0706e5d3c7f00000000000000000000",
+  "call_err": null,
+  "unmapped_reads": [],
+  "pass_scope": "slot byte-exact + dispatch reaches target; NOT a claim that the callee completed",
+  "landed": [
+   [
+    "0x7f3c5d6e70d0",
+    "0x63040000"
+   ]
+  ],
+  "dispatch_ok": true,
+  "landed_arg": "id",
+  "verdict": "PASS"
+ },
+ "stage2_system": {
+  "stage": "stage2_system",
+  "base": "0x7f2a3b4c0000",
+  "slot": "0x7f2a3b8ed4b0",
+  "pool": "0x7f29d96d8000",
+  "recsize": "0x622054a6",
+  "idx": 1,
+  "target": "0x7f5a6b800598",
+  "target_bytes": "9805806b5a7f",
+  "db_bytes": 10485760,
+  "segments": [
+   [
+    "0x7f2a3b4c0000",
+    4253416
+   ],
+   [
+    "0x7f2a3b8debe0",
+    1487144
+   ]
+  ],
+  "relocs": 7781,
+  "bound": {
+   "_Znam": "0x7f2a3b8e9028",
+   "__stack_chk_fail": "0x7f2a3b8e9aa8",
+   "memcmp": "0x7f2a3b8ea068",
+   "free": "0x7f2a3b8ea2a0",
+   "memset": "0x7f2a3b8ea2e8",
+   "realloc": "0x7f2a3b8ea560",
+   "_Znwm": "0x7f2a3b8eb418",
+   "strncpy": "0x7f2a3b8eb530",
+   "__strncpy_chk": "0x7f2a3b8ebe70",
+   "malloc": "0x7f2a3b8ec8e8",
+   "strnlen": "0x7f2a3b8ed4b0"
+  },
+  "libc_segments": [
+   [
+    "0x7f5a6b7c0000",
+    1420036
+   ],
+   [
+    "0x7f5a6b92abe8",
+    33752
+   ]
+  ],
+  "libc_relocs": 1336,
+  "libc_unresolved": 15,
+  "system": "0x7f5a6b800598",
+  "slot_before": "5001006000000000",
+  "plt_strnlen": "0x7f2a3b5551c0",
+  "write_err": null,
+  "create_string_entered": true,
+  "w0": 0,
+  "slot_after": "9805806b5a7f0000",
+  "slot_equals_target": true,
+  "slot_before_window": "80c75f3b2a7f0100445cffffffff0d009805806b5a7f00000000000000000000",
+  "call_err": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+  "unmapped_reads": [
+   {
+    "addr": "0x0",
+    "size": 8,
+    "pc": "0x7f5a6b800018"
+   }
+  ],
+  "pass_scope": "slot byte-exact + dispatch reaches target; NOT a claim that the callee completed",
+  "landed": [
+   [
+    "0x7f5a6b800598",
+    "0x63040000"
+   ],
+   [
+    "0x7f5a6b80059c",
+    "0x63040000"
+   ]
+  ],
+  "dispatch_ok": true,
+  "landed_arg": "id",
+  "verdict": "PASS"
+ }
+}

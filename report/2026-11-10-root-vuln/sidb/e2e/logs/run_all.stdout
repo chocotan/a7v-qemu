@@ -1,0 +1,401 @@
+[B1 R1_inpool             ] exp=0x100030000 rc=0 ok_norm=True match=True writes=35 err=None
+        write @ 0x100030000 (T+0) size=1 val=0x1 pc=0x1f23e0
+        write @ 0x10003000a (T+10) size=1 val=0x2f pc=0x60000144
+        write @ 0x10003000b (T+11) size=1 val=0x50 pc=0x60000144
+        write @ 0x10003000c (T+12) size=1 val=0x52 pc=0x60000144
+        write @ 0x10003000d (T+13) size=1 val=0x49 pc=0x60000144
+        write @ 0x10003000e (T+14) size=1 val=0x56 pc=0x60000144
+        write @ 0x10003000f (T+15) size=1 val=0x41 pc=0x60000144
+        write @ 0x100030010 (T+16) size=1 val=0x54 pc=0x60000144
+        write @ 0x100030011 (T+17) size=1 val=0x45 pc=0x60000144
+        write @ 0x100030012 (T+18) size=1 val=0x2f pc=0x60000144
+        write @ 0x100030013 (T+19) size=1 val=0x4d pc=0x60000144
+        write @ 0x100030014 (T+20) size=1 val=0x34 pc=0x60000144
+        write @ 0x100030015 (T+21) size=1 val=0x52 pc=0x60000144
+        write @ 0x100030016 (T+22) size=1 val=0x4f pc=0x60000144
+        write @ 0x100030017 (T+23) size=1 val=0x4f pc=0x60000144
+        write @ 0x100030018 (T+24) size=1 val=0x54 pc=0x60000144
+        write @ 0x100030019 (T+25) size=1 val=0x2f pc=0x60000144
+        write @ 0x10003001a (T+26) size=1 val=0x43 pc=0x60000144
+        write @ 0x10003001b (T+27) size=1 val=0x4c pc=0x60000144
+        write @ 0x10003001c (T+28) size=1 val=0x49 pc=0x60000144
+        write @ 0x10003001d (T+29) size=1 val=0x50 pc=0x60000144
+        write @ 0x10003001e (T+30) size=1 val=0x2f pc=0x60000144
+        write @ 0x10003001f (T+31) size=1 val=0x43 pc=0x60000144
+        write @ 0x100030020 (T+32) size=1 val=0x30 pc=0x60000144
+        write @ 0x100030021 (T+33) size=1 val=0x30 pc=0x60000144
+        write @ 0x100030022 (T+34) size=1 val=0x30 pc=0x60000144
+        write @ 0x100030023 (T+35) size=1 val=0x31 pc=0x60000144
+        write @ 0x100030024 (T+36) size=1 val=0x2e pc=0x60000144
+        write @ 0x100030025 (T+37) size=1 val=0x4d pc=0x60000144
+        write @ 0x100030026 (T+38) size=1 val=0x50 pc=0x60000144
+        write @ 0x100030027 (T+39) size=1 val=0x34 pc=0x60000144
+        write @ 0x100030028 (T+40) size=1 val=0x0 pc=0x1f2408
+        write @ 0x100030008 (T+8) size=2 val=0x3d pc=0x1f2414
+        write @ 0x100030004 (T+4) size=4 val=0xffffffff pc=0x1f243c
+        write @ 0x100030090 (T+144) size=2 val=0xb6ce pc=0x1f2474
+[B1 R2_64k_probe          ] exp=0x180000000 rc=0 ok_norm=True match=True writes=35 err=None
+        write @ 0x180000000 (T+0) size=1 val=0x51 pc=0x1f23e0
+        write @ 0x18000000a (T+10) size=1 val=0x2f pc=0x60000144
+        write @ 0x18000000b (T+11) size=1 val=0x50 pc=0x60000144
+        write @ 0x18000000c (T+12) size=1 val=0x52 pc=0x60000144
+        write @ 0x18000000d (T+13) size=1 val=0x49 pc=0x60000144
+        write @ 0x18000000e (T+14) size=1 val=0x56 pc=0x60000144
+        write @ 0x18000000f (T+15) size=1 val=0x41 pc=0x60000144
+        write @ 0x180000010 (T+16) size=1 val=0x54 pc=0x60000144
+        write @ 0x180000011 (T+17) size=1 val=0x45 pc=0x60000144
+        write @ 0x180000012 (T+18) size=1 val=0x2f pc=0x60000144
+        write @ 0x180000013 (T+19) size=1 val=0x4d pc=0x60000144
+        write @ 0x180000014 (T+20) size=1 val=0x34 pc=0x60000144
+        write @ 0x180000015 (T+21) size=1 val=0x52 pc=0x60000144
+        write @ 0x180000016 (T+22) size=1 val=0x4f pc=0x60000144
+        write @ 0x180000017 (T+23) size=1 val=0x4f pc=0x60000144
+        write @ 0x180000018 (T+24) size=1 val=0x54 pc=0x60000144
+        write @ 0x180000019 (T+25) size=1 val=0x2f pc=0x60000144
+        write @ 0x18000001a (T+26) size=1 val=0x43 pc=0x60000144
+        write @ 0x18000001b (T+27) size=1 val=0x4c pc=0x60000144
+        write @ 0x18000001c (T+28) size=1 val=0x49 pc=0x60000144
+        write @ 0x18000001d (T+29) size=1 val=0x50 pc=0x60000144
+        write @ 0x18000001e (T+30) size=1 val=0x2f pc=0x60000144
+        write @ 0x18000001f (T+31) size=1 val=0x43 pc=0x60000144
+        write @ 0x180000020 (T+32) size=1 val=0x30 pc=0x60000144
+        write @ 0x180000021 (T+33) size=1 val=0x30 pc=0x60000144
+        write @ 0x180000022 (T+34) size=1 val=0x30 pc=0x60000144
+        write @ 0x180000023 (T+35) size=1 val=0x31 pc=0x60000144
+        write @ 0x180000024 (T+36) size=1 val=0x2e pc=0x60000144
+        write @ 0x180000025 (T+37) size=1 val=0x4d pc=0x60000144
+        write @ 0x180000026 (T+38) size=1 val=0x50 pc=0x60000144
+        write @ 0x180000027 (T+39) size=1 val=0x34 pc=0x60000144
+        write @ 0x180000028 (T+40) size=1 val=0x0 pc=0x1f2408
+        write @ 0x180000008 (T+8) size=2 val=0x3d pc=0x1f2414
+        write @ 0x180000004 (T+4) size=4 val=0xffffffff pc=0x1f243c
+        write @ 0x180000090 (T+144) size=2 val=0xdfc1 pc=0x1f2474
+[B1 R3_idx2_probe         ] exp=0x160010000 rc=0 ok_norm=True match=True writes=35 err=None
+        write @ 0x160010000 (T+0) size=1 val=0x51 pc=0x1f23e0
+        write @ 0x16001000a (T+10) size=1 val=0x2f pc=0x60000144
+        write @ 0x16001000b (T+11) size=1 val=0x50 pc=0x60000144
+        write @ 0x16001000c (T+12) size=1 val=0x52 pc=0x60000144
+        write @ 0x16001000d (T+13) size=1 val=0x49 pc=0x60000144
+        write @ 0x16001000e (T+14) size=1 val=0x56 pc=0x60000144
+        write @ 0x16001000f (T+15) size=1 val=0x41 pc=0x60000144
+        write @ 0x160010010 (T+16) size=1 val=0x54 pc=0x60000144
+        write @ 0x160010011 (T+17) size=1 val=0x45 pc=0x60000144
+        write @ 0x160010012 (T+18) size=1 val=0x2f pc=0x60000144
+        write @ 0x160010013 (T+19) size=1 val=0x4d pc=0x60000144
+        write @ 0x160010014 (T+20) size=1 val=0x34 pc=0x60000144
+        write @ 0x160010015 (T+21) size=1 val=0x52 pc=0x60000144
+        write @ 0x160010016 (T+22) size=1 val=0x4f pc=0x60000144
+        write @ 0x160010017 (T+23) size=1 val=0x4f pc=0x60000144
+        write @ 0x160010018 (T+24) size=1 val=0x54 pc=0x60000144
+        write @ 0x160010019 (T+25) size=1 val=0x2f pc=0x60000144
+        write @ 0x16001001a (T+26) size=1 val=0x43 pc=0x60000144
+        write @ 0x16001001b (T+27) size=1 val=0x4c pc=0x60000144
+        write @ 0x16001001c (T+28) size=1 val=0x49 pc=0x60000144
+        write @ 0x16001001d (T+29) size=1 val=0x50 pc=0x60000144
+        write @ 0x16001001e (T+30) size=1 val=0x2f pc=0x60000144
+        write @ 0x16001001f (T+31) size=1 val=0x43 pc=0x60000144
+        write @ 0x160010020 (T+32) size=1 val=0x30 pc=0x60000144
+        write @ 0x160010021 (T+33) size=1 val=0x30 pc=0x60000144
+        write @ 0x160010022 (T+34) size=1 val=0x30 pc=0x60000144
+        write @ 0x160010023 (T+35) size=1 val=0x31 pc=0x60000144
+        write @ 0x160010024 (T+36) size=1 val=0x2e pc=0x60000144
+        write @ 0x160010025 (T+37) size=1 val=0x4d pc=0x60000144
+        write @ 0x160010026 (T+38) size=1 val=0x50 pc=0x60000144
+        write @ 0x160010027 (T+39) size=1 val=0x34 pc=0x60000144
+        write @ 0x160010028 (T+40) size=1 val=0x0 pc=0x1f2408
+        write @ 0x160010008 (T+8) size=2 val=0x3d pc=0x1f2414
+        write @ 0x160010004 (T+4) size=4 val=0xffffffff pc=0x1f243c
+        write @ 0x160010090 (T+144) size=2 val=0xdfc1 pc=0x1f2474
+[B1 R4_gotplt_start       ] exp=0x162210fe8 rc=0 ok_norm=True match=True writes=35 err=None
+        write @ 0x162210fe8 (T+0) size=1 val=0x51 pc=0x1f23e0
+        write @ 0x162210ff2 (T+10) size=1 val=0x2f pc=0x60000144
+        write @ 0x162210ff3 (T+11) size=1 val=0x50 pc=0x60000144
+        write @ 0x162210ff4 (T+12) size=1 val=0x52 pc=0x60000144
+        write @ 0x162210ff5 (T+13) size=1 val=0x49 pc=0x60000144
+        write @ 0x162210ff6 (T+14) size=1 val=0x56 pc=0x60000144
+        write @ 0x162210ff7 (T+15) size=1 val=0x41 pc=0x60000144
+        write @ 0x162210ff8 (T+16) size=1 val=0x54 pc=0x60000144
+        write @ 0x162210ff9 (T+17) size=1 val=0x45 pc=0x60000144
+        write @ 0x162210ffa (T+18) size=1 val=0x2f pc=0x60000144
+        write @ 0x162210ffb (T+19) size=1 val=0x4d pc=0x60000144
+        write @ 0x162210ffc (T+20) size=1 val=0x34 pc=0x60000144
+        write @ 0x162210ffd (T+21) size=1 val=0x52 pc=0x60000144
+        write @ 0x162210ffe (T+22) size=1 val=0x4f pc=0x60000144
+        write @ 0x162210fff (T+23) size=1 val=0x4f pc=0x60000144
+        write @ 0x162211000 (T+24) size=1 val=0x54 pc=0x60000144
+        write @ 0x162211001 (T+25) size=1 val=0x2f pc=0x60000144
+        write @ 0x162211002 (T+26) size=1 val=0x43 pc=0x60000144
+        write @ 0x162211003 (T+27) size=1 val=0x4c pc=0x60000144
+        write @ 0x162211004 (T+28) size=1 val=0x49 pc=0x60000144
+        write @ 0x162211005 (T+29) size=1 val=0x50 pc=0x60000144
+        write @ 0x162211006 (T+30) size=1 val=0x2f pc=0x60000144
+        write @ 0x162211007 (T+31) size=1 val=0x43 pc=0x60000144
+        write @ 0x162211008 (T+32) size=1 val=0x30 pc=0x60000144
+        write @ 0x162211009 (T+33) size=1 val=0x30 pc=0x60000144
+        write @ 0x16221100a (T+34) size=1 val=0x30 pc=0x60000144
+        write @ 0x16221100b (T+35) size=1 val=0x31 pc=0x60000144
+        write @ 0x16221100c (T+36) size=1 val=0x2e pc=0x60000144
+        write @ 0x16221100d (T+37) size=1 val=0x4d pc=0x60000144
+        write @ 0x16221100e (T+38) size=1 val=0x50 pc=0x60000144
+        write @ 0x16221100f (T+39) size=1 val=0x34 pc=0x60000144
+        write @ 0x162211010 (T+40) size=1 val=0x0 pc=0x1f2408
+        write @ 0x162210ff0 (T+8) size=2 val=0x3d pc=0x1f2414
+        write @ 0x162210fec (T+4) size=4 val=0xffffffff pc=0x1f243c
+        write @ 0x162211078 (T+144) size=2 val=0xdfc1 pc=0x1f2474
+        >> fake libmpr +0x428fe8  0x162210fe8
+        >> fake libmpr +0x428ff2  0x162210ff2
+        >> fake libmpr +0x428ff3  0x162210ff3
+        >> fake libmpr +0x428ff4  0x162210ff4
+        >> fake libmpr +0x428ff5  0x162210ff5
+        >> fake libmpr +0x428ff6  0x162210ff6
+        >> fake libmpr +0x428ff7  0x162210ff7
+        >> fake libmpr +0x428ff8  0x162210ff8
+        >> fake libmpr +0x428ff9  0x162210ff9
+        >> fake libmpr +0x428ffa  0x162210ffa
+        >> fake libmpr +0x428ffb  0x162210ffb
+        >> fake libmpr +0x428ffc  0x162210ffc
+        >> fake libmpr +0x428ffd  0x162210ffd
+        >> fake libmpr +0x428ffe  0x162210ffe
+        >> fake libmpr +0x428fff  0x162210fff
+        >> fake libmpr +0x429000  0x162211000
+        >> fake libmpr +0x429001  0x162211001
+        >> fake libmpr +0x429002  0x162211002
+        >> fake libmpr +0x429003  0x162211003
+        >> fake libmpr +0x429004  0x162211004
+        >> fake libmpr +0x429005  0x162211005
+        >> fake libmpr +0x429006  0x162211006
+        >> fake libmpr +0x429007  0x162211007
+        >> fake libmpr +0x429008  0x162211008
+        >> fake libmpr +0x429009  0x162211009
+        >> fake libmpr +0x42900a  0x16221100a
+        >> fake libmpr +0x42900b  0x16221100b
+        >> fake libmpr +0x42900c  0x16221100c
+        >> fake libmpr +0x42900d  0x16221100d
+        >> fake libmpr +0x42900e  0x16221100e
+        >> fake libmpr +0x42900f  0x16221100f
+        >> fake libmpr +0x429010  0x162211010
+        >> fake libmpr +0x428ff0  0x162210ff0
+        >> fake libmpr +0x428fec  0x162210fec
+        >> fake libmpr +0x429078  0x162211078
+[B1 R5_gotplt_jumpslot    ] exp=0x162211000 rc=0 ok_norm=True match=True writes=35 err=None
+        write @ 0x162211000 (T+0) size=1 val=0x51 pc=0x1f23e0
+        write @ 0x16221100a (T+10) size=1 val=0x2f pc=0x60000144
+        write @ 0x16221100b (T+11) size=1 val=0x50 pc=0x60000144
+        write @ 0x16221100c (T+12) size=1 val=0x52 pc=0x60000144
+        write @ 0x16221100d (T+13) size=1 val=0x49 pc=0x60000144
+        write @ 0x16221100e (T+14) size=1 val=0x56 pc=0x60000144
+        write @ 0x16221100f (T+15) size=1 val=0x41 pc=0x60000144
+        write @ 0x162211010 (T+16) size=1 val=0x54 pc=0x60000144
+        write @ 0x162211011 (T+17) size=1 val=0x45 pc=0x60000144
+        write @ 0x162211012 (T+18) size=1 val=0x2f pc=0x60000144
+        write @ 0x162211013 (T+19) size=1 val=0x4d pc=0x60000144
+        write @ 0x162211014 (T+20) size=1 val=0x34 pc=0x60000144
+        write @ 0x162211015 (T+21) size=1 val=0x52 pc=0x60000144
+        write @ 0x162211016 (T+22) size=1 val=0x4f pc=0x60000144
+        write @ 0x162211017 (T+23) size=1 val=0x4f pc=0x60000144
+        write @ 0x162211018 (T+24) size=1 val=0x54 pc=0x60000144
+        write @ 0x162211019 (T+25) size=1 val=0x2f pc=0x60000144
+        write @ 0x16221101a (T+26) size=1 val=0x43 pc=0x60000144
+        write @ 0x16221101b (T+27) size=1 val=0x4c pc=0x60000144
+        write @ 0x16221101c (T+28) size=1 val=0x49 pc=0x60000144
+        write @ 0x16221101d (T+29) size=1 val=0x50 pc=0x60000144
+        write @ 0x16221101e (T+30) size=1 val=0x2f pc=0x60000144
+        write @ 0x16221101f (T+31) size=1 val=0x43 pc=0x60000144
+        write @ 0x162211020 (T+32) size=1 val=0x30 pc=0x60000144
+        write @ 0x162211021 (T+33) size=1 val=0x30 pc=0x60000144
+        write @ 0x162211022 (T+34) size=1 val=0x30 pc=0x60000144
+        write @ 0x162211023 (T+35) size=1 val=0x31 pc=0x60000144
+        write @ 0x162211024 (T+36) size=1 val=0x2e pc=0x60000144
+        write @ 0x162211025 (T+37) size=1 val=0x4d pc=0x60000144
+        write @ 0x162211026 (T+38) size=1 val=0x50 pc=0x60000144
+        write @ 0x162211027 (T+39) size=1 val=0x34 pc=0x60000144
+        write @ 0x162211028 (T+40) size=1 val=0x0 pc=0x1f2408
+        write @ 0x162211008 (T+8) size=2 val=0x3d pc=0x1f2414
+        write @ 0x162211004 (T+4) size=4 val=0xffffffff pc=0x1f243c
+        write @ 0x162211090 (T+144) size=2 val=0xdfc1 pc=0x1f2474
+        >> fake libmpr +0x429000  0x162211000
+        >> fake libmpr +0x42900a  0x16221100a
+        >> fake libmpr +0x42900b  0x16221100b
+        >> fake libmpr +0x42900c  0x16221100c
+        >> fake libmpr +0x42900d  0x16221100d
+        >> fake libmpr +0x42900e  0x16221100e
+        >> fake libmpr +0x42900f  0x16221100f
+        >> fake libmpr +0x429010  0x162211010
+        >> fake libmpr +0x429011  0x162211011
+        >> fake libmpr +0x429012  0x162211012
+        >> fake libmpr +0x429013  0x162211013
+        >> fake libmpr +0x429014  0x162211014
+        >> fake libmpr +0x429015  0x162211015
+        >> fake libmpr +0x429016  0x162211016
+        >> fake libmpr +0x429017  0x162211017
+        >> fake libmpr +0x429018  0x162211018
+        >> fake libmpr +0x429019  0x162211019
+        >> fake libmpr +0x42901a  0x16221101a
+        >> fake libmpr +0x42901b  0x16221101b
+        >> fake libmpr +0x42901c  0x16221101c
+        >> fake libmpr +0x42901d  0x16221101d
+        >> fake libmpr +0x42901e  0x16221101e
+        >> fake libmpr +0x42901f  0x16221101f
+        >> fake libmpr +0x429020  0x162211020
+        >> fake libmpr +0x429021  0x162211021
+        >> fake libmpr +0x429022  0x162211022
+        >> fake libmpr +0x429023  0x162211023
+        >> fake libmpr +0x429024  0x162211024
+        >> fake libmpr +0x429025  0x162211025
+        >> fake libmpr +0x429026  0x162211026
+        >> fake libmpr +0x429027  0x162211027
+        >> fake libmpr +0x429028  0x162211028
+        >> fake libmpr +0x429008  0x162211008
+        >> fake libmpr +0x429004  0x162211004
+        >> fake libmpr +0x429090  0x162211090
+[B1 R6_got_strncpy_chk_slot] exp=0x162213e70 rc=0 ok_norm=True match=True writes=35 err=None
+        write @ 0x162213e70 (T+0) size=1 val=0x51 pc=0x1f23e0
+        write @ 0x162213e7a (T+10) size=1 val=0x2f pc=0x60000144
+        write @ 0x162213e7b (T+11) size=1 val=0x50 pc=0x60000144
+        write @ 0x162213e7c (T+12) size=1 val=0x52 pc=0x60000144
+        write @ 0x162213e7d (T+13) size=1 val=0x49 pc=0x60000144
+        write @ 0x162213e7e (T+14) size=1 val=0x56 pc=0x60000144
+        write @ 0x162213e7f (T+15) size=1 val=0x41 pc=0x60000144
+        write @ 0x162213e80 (T+16) size=1 val=0x54 pc=0x60000144
+        write @ 0x162213e81 (T+17) size=1 val=0x45 pc=0x60000144
+        write @ 0x162213e82 (T+18) size=1 val=0x2f pc=0x60000144
+        write @ 0x162213e83 (T+19) size=1 val=0x4d pc=0x60000144
+        write @ 0x162213e84 (T+20) size=1 val=0x34 pc=0x60000144
+        write @ 0x162213e85 (T+21) size=1 val=0x52 pc=0x60000144
+        write @ 0x162213e86 (T+22) size=1 val=0x4f pc=0x60000144
+        write @ 0x162213e87 (T+23) size=1 val=0x4f pc=0x60000144
+        write @ 0x162213e88 (T+24) size=1 val=0x54 pc=0x60000144
+        write @ 0x162213e89 (T+25) size=1 val=0x2f pc=0x60000144
+        write @ 0x162213e8a (T+26) size=1 val=0x43 pc=0x60000144
+        write @ 0x162213e8b (T+27) size=1 val=0x4c pc=0x60000144
+        write @ 0x162213e8c (T+28) size=1 val=0x49 pc=0x60000144
+        write @ 0x162213e8d (T+29) size=1 val=0x50 pc=0x60000144
+        write @ 0x162213e8e (T+30) size=1 val=0x2f pc=0x60000144
+        write @ 0x162213e8f (T+31) size=1 val=0x43 pc=0x60000144
+        write @ 0x162213e90 (T+32) size=1 val=0x30 pc=0x60000144
+        write @ 0x162213e91 (T+33) size=1 val=0x30 pc=0x60000144
+        write @ 0x162213e92 (T+34) size=1 val=0x30 pc=0x60000144
+        write @ 0x162213e93 (T+35) size=1 val=0x31 pc=0x60000144
+        write @ 0x162213e94 (T+36) size=1 val=0x2e pc=0x60000144
+        write @ 0x162213e95 (T+37) size=1 val=0x4d pc=0x60000144
+        write @ 0x162213e96 (T+38) size=1 val=0x50 pc=0x60000144
+        write @ 0x162213e97 (T+39) size=1 val=0x34 pc=0x60000144
+        write @ 0x162213e98 (T+40) size=1 val=0x0 pc=0x1f2408
+        write @ 0x162213e78 (T+8) size=2 val=0x3d pc=0x1f2414
+        write @ 0x162213e74 (T+4) size=4 val=0xffffffff pc=0x1f243c
+        write @ 0x162213f00 (T+144) size=2 val=0xdfc1 pc=0x1f2474
+        >> fake libmpr +0x42be70  0x162213e70
+        >> fake libmpr +0x42be7a  0x162213e7a
+        >> fake libmpr +0x42be7b  0x162213e7b
+        >> fake libmpr +0x42be7c  0x162213e7c
+        >> fake libmpr +0x42be7d  0x162213e7d
+        >> fake libmpr +0x42be7e  0x162213e7e
+        >> fake libmpr +0x42be7f  0x162213e7f
+        >> fake libmpr +0x42be80  0x162213e80
+        >> fake libmpr +0x42be81  0x162213e81
+        >> fake libmpr +0x42be82  0x162213e82
+        >> fake libmpr +0x42be83  0x162213e83
+        >> fake libmpr +0x42be84  0x162213e84
+        >> fake libmpr +0x42be85  0x162213e85
+        >> fake libmpr +0x42be86  0x162213e86
+        >> fake libmpr +0x42be87  0x162213e87
+        >> fake libmpr +0x42be88  0x162213e88
+        >> fake libmpr +0x42be89  0x162213e89
+        >> fake libmpr +0x42be8a  0x162213e8a
+        >> fake libmpr +0x42be8b  0x162213e8b
+        >> fake libmpr +0x42be8c  0x162213e8c
+        >> fake libmpr +0x42be8d  0x162213e8d
+        >> fake libmpr +0x42be8e  0x162213e8e
+        >> fake libmpr +0x42be8f  0x162213e8f
+        >> fake libmpr +0x42be90  0x162213e90
+        >> fake libmpr +0x42be91  0x162213e91
+        >> fake libmpr +0x42be92  0x162213e92
+        >> fake libmpr +0x42be93  0x162213e93
+        >> fake libmpr +0x42be94  0x162213e94
+        >> fake libmpr +0x42be95  0x162213e95
+        >> fake libmpr +0x42be96  0x162213e96
+        >> fake libmpr +0x42be97  0x162213e97
+        >> fake libmpr +0x42be98  0x162213e98
+        >> fake libmpr +0x42be78  0x162213e78
+        >> fake libmpr +0x42be74  0x162213e74
+        >> fake libmpr +0x42bf00  0x162213f00
+[B1 R8_u32_wrap           ] exp=0x100010002 rc=0 ok_norm=True match=True writes=35 err=None
+        write @ 0x100010002 (T+0) size=1 val=0x1 pc=0x1f23e0
+        write @ 0x10001000c (T+10) size=1 val=0x2f pc=0x60000144
+        write @ 0x10001000d (T+11) size=1 val=0x50 pc=0x60000144
+        write @ 0x10001000e (T+12) size=1 val=0x52 pc=0x60000144
+        write @ 0x10001000f (T+13) size=1 val=0x49 pc=0x60000144
+        write @ 0x100010010 (T+14) size=1 val=0x56 pc=0x60000144
+        write @ 0x100010011 (T+15) size=1 val=0x41 pc=0x60000144
+        write @ 0x100010012 (T+16) size=1 val=0x54 pc=0x60000144
+        write @ 0x100010013 (T+17) size=1 val=0x45 pc=0x60000144
+        write @ 0x100010014 (T+18) size=1 val=0x2f pc=0x60000144
+        write @ 0x100010015 (T+19) size=1 val=0x4d pc=0x60000144
+        write @ 0x100010016 (T+20) size=1 val=0x34 pc=0x60000144
+        write @ 0x100010017 (T+21) size=1 val=0x52 pc=0x60000144
+        write @ 0x100010018 (T+22) size=1 val=0x4f pc=0x60000144
+        write @ 0x100010019 (T+23) size=1 val=0x4f pc=0x60000144
+        write @ 0x10001001a (T+24) size=1 val=0x54 pc=0x60000144
+        write @ 0x10001001b (T+25) size=1 val=0x2f pc=0x60000144
+        write @ 0x10001001c (T+26) size=1 val=0x43 pc=0x60000144
+        write @ 0x10001001d (T+27) size=1 val=0x4c pc=0x60000144
+        write @ 0x10001001e (T+28) size=1 val=0x49 pc=0x60000144
+        write @ 0x10001001f (T+29) size=1 val=0x50 pc=0x60000144
+        write @ 0x100010020 (T+30) size=1 val=0x2f pc=0x60000144
+        write @ 0x100010021 (T+31) size=1 val=0x43 pc=0x60000144
+        write @ 0x100010022 (T+32) size=1 val=0x30 pc=0x60000144
+        write @ 0x100010023 (T+33) size=1 val=0x30 pc=0x60000144
+        write @ 0x100010024 (T+34) size=1 val=0x30 pc=0x60000144
+        write @ 0x100010025 (T+35) size=1 val=0x31 pc=0x60000144
+        write @ 0x100010026 (T+36) size=1 val=0x2e pc=0x60000144
+        write @ 0x100010027 (T+37) size=1 val=0x4d pc=0x60000144
+        write @ 0x100010028 (T+38) size=1 val=0x50 pc=0x60000144
+        write @ 0x100010029 (T+39) size=1 val=0x34 pc=0x60000144
+        write @ 0x10001002a (T+40) size=1 val=0x0 pc=0x1f2408
+        write @ 0x10001000a (T+8) size=2 val=0x3d pc=0x1f2414
+        write @ 0x100010006 (T+4) size=4 val=0xffffffff pc=0x1f243c
+        write @ 0x100010092 (T+144) size=2 val=0x57e6 pc=0x1f2474
+[B1 R7_via_1f2a78         ] exp=0x100030000 rc=0 ok_norm=True match=True writes=35 err=None
+        write @ 0x100030000 (T+0) size=1 val=0x1 pc=0x1f23e0
+        write @ 0x10003000a (T+10) size=1 val=0x2f pc=0x60000144
+        write @ 0x10003000b (T+11) size=1 val=0x50 pc=0x60000144
+        write @ 0x10003000c (T+12) size=1 val=0x52 pc=0x60000144
+        write @ 0x10003000d (T+13) size=1 val=0x49 pc=0x60000144
+        write @ 0x10003000e (T+14) size=1 val=0x56 pc=0x60000144
+        write @ 0x10003000f (T+15) size=1 val=0x41 pc=0x60000144
+        write @ 0x100030010 (T+16) size=1 val=0x54 pc=0x60000144
+        write @ 0x100030011 (T+17) size=1 val=0x45 pc=0x60000144
+        write @ 0x100030012 (T+18) size=1 val=0x2f pc=0x60000144
+        write @ 0x100030013 (T+19) size=1 val=0x4d pc=0x60000144
+        write @ 0x100030014 (T+20) size=1 val=0x34 pc=0x60000144
+        write @ 0x100030015 (T+21) size=1 val=0x52 pc=0x60000144
+        write @ 0x100030016 (T+22) size=1 val=0x4f pc=0x60000144
+        write @ 0x100030017 (T+23) size=1 val=0x4f pc=0x60000144
+        write @ 0x100030018 (T+24) size=1 val=0x54 pc=0x60000144
+        write @ 0x100030019 (T+25) size=1 val=0x2f pc=0x60000144
+        write @ 0x10003001a (T+26) size=1 val=0x43 pc=0x60000144
+        write @ 0x10003001b (T+27) size=1 val=0x4c pc=0x60000144
+        write @ 0x10003001c (T+28) size=1 val=0x49 pc=0x60000144
+        write @ 0x10003001d (T+29) size=1 val=0x50 pc=0x60000144
+        write @ 0x10003001e (T+30) size=1 val=0x2f pc=0x60000144
+        write @ 0x10003001f (T+31) size=1 val=0x43 pc=0x60000144
+        write @ 0x100030020 (T+32) size=1 val=0x30 pc=0x60000144
+        write @ 0x100030021 (T+33) size=1 val=0x30 pc=0x60000144
+        write @ 0x100030022 (T+34) size=1 val=0x30 pc=0x60000144
+        write @ 0x100030023 (T+35) size=1 val=0x31 pc=0x60000144
+        write @ 0x100030024 (T+36) size=1 val=0x2e pc=0x60000144
+        write @ 0x100030025 (T+37) size=1 val=0x4d pc=0x60000144
+        write @ 0x100030026 (T+38) size=1 val=0x50 pc=0x60000144
+        write @ 0x100030027 (T+39) size=1 val=0x34 pc=0x60000144
+        write @ 0x100030028 (T+40) size=1 val=0x0 pc=0x1f2408
+        write @ 0x100030008 (T+8) size=2 val=0x3d pc=0x1f2414
+        write @ 0x100030004 (T+4) size=4 val=0xffffffff pc=0x1f243c
+        write @ 0x100030090 (T+144) size=2 val=0xb6ce pc=0x1f2474
+[B2 L1_load_ok            ] rc=0 ok_norm=True blocks=90112 err=None hits=9/9
+        last: ['0x127994', '0x90b60', '0x20eee4', '0x20e988', '0x20e9ac', '0x20f064']
+[B2 L2_neg_magic          ] rc=1030 ok_norm=True blocks=956 err=None hits=2/9
+        last: ['0x127994', '0x90b60', '0x20eee4', '0x20e988', '0x20e9ac', '0x20f064']
+[B2 L3_neg_hdrck          ] rc=1030 ok_norm=True blocks=13623 err=None hits=3/9
+        last: ['0x127994', '0x90b60', '0x20eee4', '0x20e988', '0x20e9ac', '0x20f064']
+[B2 L4_neg_chunk0         ] rc=1030 ok_norm=True blocks=13890 err=None hits=4/9
+        last: ['0x127994', '0x90b60', '0x20eee4', '0x20e988', '0x20e9ac', '0x20f064']

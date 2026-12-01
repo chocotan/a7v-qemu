@@ -1,0 +1,71 @@
+
+final/a7m5-qemu/runtime/original-usr/lib/libmpr.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000243a2c <_ZN17LibMediaProfileIf25xavcIfo_DummyMediaProfile25xavcIfo_DummyMediaProfile23TransAspectRatio2StringEN3mpr11AspectRatioEPNS_15StringAttributeILj16EEE@@Base+0x10710>:
+  243a2c:	a9ba7bfd 	stp	x29, x30, [sp, #-96]!
+  243a30:	910003fd 	mov	x29, sp
+  243a34:	a90153f3 	stp	x19, x20, [sp, #16]
+  243a38:	90000f34 	adrp	x20, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  243a3c:	aa0003f3 	mov	x19, x0
+  243a40:	f942f680 	ldr	x0, [x20, #1512]
+  243a44:	a9025bf5 	stp	x21, x22, [sp, #32]
+  243a48:	aa0103f6 	mov	x22, x1
+  243a4c:	f9400001 	ldr	x1, [x0]
+  243a50:	f9002fe1 	str	x1, [sp, #88]
+  243a54:	d2800001 	mov	x1, #0x0                   	// #0
+  243a58:	d2800000 	mov	x0, #0x0                   	// #0
+  243a5c:	a90363f7 	stp	x23, x24, [sp, #48]
+  243a60:	910103f8 	add	x24, sp, #0x40
+  243a64:	97f943fb 	bl	94a50 <XML_ParserCreate@plt>
+  243a68:	f9000a60 	str	x0, [x19, #16]
+  243a6c:	aa1303e1 	mov	x1, x19
+  243a70:	97f924fc 	bl	8ce60 <XML_SetUserData@plt>
+  243a74:	90000f22 	adrp	x2, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  243a78:	b0000f21 	adrp	x1, 428000 <_ZN3mpr26CallbackPointForAudioCodecENS_5Codec9IntFactorEP12PayloadCodec@@Base+0x366f94>
+  243a7c:	f9400a60 	ldr	x0, [x19, #16]
+  243a80:	f9427c42 	ldr	x2, [x2, #1272]
+  243a84:	f940e821 	ldr	x1, [x1, #464]
+  243a88:	97f93416 	bl	90ae0 <XML_SetElementHandler@plt>
+  243a8c:	aa1803e8 	mov	x8, x24
+  243a90:	aa1603e0 	mov	x0, x22
+  243a94:	97fff3e1 	bl	240a18 <_ZN17LibMediaProfileIf25xavcIfo_DummyMediaProfile25xavcIfo_DummyMediaProfile23TransAspectRatio2StringEN3mpr11AspectRatioEPNS_15StringAttributeILj16EEE@@Base+0xd6fc>
+  243a98:	b94053f5 	ldr	w21, [sp, #80]
+  243a9c:	394133f7 	ldrb	w23, [sp, #76]
+  243aa0:	35000355 	cbnz	w21, 243b08 <_ZN17LibMediaProfileIf25xavcIfo_DummyMediaProfile25xavcIfo_DummyMediaProfile23TransAspectRatio2StringEN3mpr11AspectRatioEPNS_15StringAttributeILj16EEE@@Base+0x107ec>
+  243aa4:	b9404be2 	ldr	w2, [sp, #72]
+  243aa8:	2a1703e3 	mov	w3, w23
+  243aac:	f9400a60 	ldr	x0, [x19, #16]
+  243ab0:	f94023e1 	ldr	x1, [sp, #64]
+  243ab4:	97f9455f 	bl	95030 <XML_Parse@plt>
+  243ab8:	35000260 	cbnz	w0, 243b04 <_ZN17LibMediaProfileIf25xavcIfo_DummyMediaProfile25xavcIfo_DummyMediaProfile23TransAspectRatio2StringEN3mpr11AspectRatioEPNS_15StringAttributeILj16EEE@@Base+0x107e8>
+  243abc:	f9400a60 	ldr	x0, [x19, #16]
+  243ac0:	528001d5 	mov	w21, #0xe                   	// #14
+  243ac4:	97f93b7b 	bl	928b0 <XML_GetErrorCode@plt>
+  243ac8:	2a0003e3 	mov	w3, w0
+  243acc:	52800522 	mov	w2, #0x29                  	// #41
+  243ad0:	52800080 	mov	w0, #0x4                   	// #4
+  243ad4:	b00009a1 	adrp	x1, 378000 <_ZN4sidb7g_magicE@@Base+0xb7c>
+  243ad8:	91378021 	add	x1, x1, #0xde0
+  243adc:	97fff1cf 	bl	240218 <_ZN17LibMediaProfileIf25xavcIfo_DummyMediaProfile25xavcIfo_DummyMediaProfile23TransAspectRatio2StringEN3mpr11AspectRatioEPNS_15StringAttributeILj16EEE@@Base+0xcefc>
+  243ae0:	f9400a60 	ldr	x0, [x19, #16]
+  243ae4:	97f9327b 	bl	904d0 <XML_ParserFree@plt>
+  243ae8:	f942f694 	ldr	x20, [x20, #1512]
+  243aec:	f9402fe0 	ldr	x0, [sp, #88]
+  243af0:	f9400281 	ldr	x1, [x20]
+  243af4:	eb010000 	subs	x0, x0, x1
+  243af8:	d2800001 	mov	x1, #0x0                   	// #0
+  243afc:	540000c0 	b.eq	243b14 <_ZN17LibMediaProfileIf25xavcIfo_DummyMediaProfile25xavcIfo_DummyMediaProfile23TransAspectRatio2StringEN3mpr11AspectRatioEPNS_15StringAttributeILj16EEE@@Base+0x107f8>  // b.none
+  243b00:	97f928ac 	bl	8ddb0 <__stack_chk_fail@plt>
+  243b04:	34fffc57 	cbz	w23, 243a8c <_ZN17LibMediaProfileIf25xavcIfo_DummyMediaProfile25xavcIfo_DummyMediaProfile23TransAspectRatio2StringEN3mpr11AspectRatioEPNS_15StringAttributeILj16EEE@@Base+0x10770>
+  243b08:	f9400a60 	ldr	x0, [x19, #16]
+  243b0c:	97f93271 	bl	904d0 <XML_ParserFree@plt>
+  243b10:	17fffff6 	b	243ae8 <_ZN17LibMediaProfileIf25xavcIfo_DummyMediaProfile25xavcIfo_DummyMediaProfile23TransAspectRatio2StringEN3mpr11AspectRatioEPNS_15StringAttributeILj16EEE@@Base+0x107cc>
+  243b14:	2a1503e0 	mov	w0, w21
+  243b18:	a94153f3 	ldp	x19, x20, [sp, #16]
+  243b1c:	a9425bf5 	ldp	x21, x22, [sp, #32]
+  243b20:	a94363f7 	ldp	x23, x24, [sp, #48]
+  243b24:	a8c67bfd 	ldp	x29, x30, [sp], #96
+  243b28:	d65f03c0 	ret

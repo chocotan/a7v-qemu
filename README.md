@@ -14,9 +14,9 @@
 
 | 拍摄主页 | 原厂 MENU |
 | --- | --- |
-| ![原 AP 拍摄主页](report/2026-11-06-a7m5-bringup/original-home-menu-home-bodidata.png) | ![原 AP MENU](report/2026-11-06-a7m5-bringup/original-home-menu-menu-bodidata.png) |
+| ![原 AP 拍摄主页](report/2026-11-06-a7m5-bringup/original-home-menu-home.png) | ![原 AP MENU](report/2026-11-06-a7m5-bringup/original-home-menu-menu.png) |
 | **DOWN：Format** | **UP：Shutter Speed** |
-| ![DOWN 焦点移动至 Format](report/2026-11-06-a7m5-bringup/original-home-menu-down-bodidata.png) | ![UP 焦点返回 Shutter Speed](report/2026-11-06-a7m5-bringup/original-home-menu-up-bodidata.png) |
+| ![DOWN 焦点移动至 Format](report/2026-11-06-a7m5-bringup/original-home-menu-down.png) | ![UP 焦点返回 Shutter Speed](report/2026-11-06-a7m5-bringup/original-home-menu-up.png) |
 
 按 MENU 返回后，虚拟 LCD 中的主页像素与进入菜单前完全一致。原图和验证详情见 [完成记录](report/2026-11-06-a7m5-bringup/HOME-MENU-COMPLETED.md)。
 

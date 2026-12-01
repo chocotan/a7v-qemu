@@ -1,0 +1,45 @@
+libmpr.so: Fsys_Stat 调用点 44 处
+  0xbe2f0  in mpr::FilecueReadWav(void*)
+  0xc2ab0  in mpr::SrcOpenReadDstOpenWrite(sidb::recordInfo&, mpr::CopyInfo&, unsigned int, unsigned int, std::__cxx11::basi
+  0xc4afc  in mpr::ParseNrtFile(char const*, NrtMetaWrapper*)
+  0xc4c78  in mpr::GetFileSize(char const*, unsigned long&)
+  0xc4d00  in mpr::SetReadOnlyAttribute(char const*)
+  0xc4ee8  in mpr::UnsetReadOnlyAttribute(char const*, bool&)
+  0xc84d4  in mpr::IsClipEdit(unsigned int, unsigned int)
+  0xc905c  in mpr::RotateStill(unsigned int, unsigned int, int, sidb::recordInfo&, bool)
+  0xcb810  in mpr::ProtectStill(unsigned int, unsigned int, mpr::ProtectCtrl, sidb::recordInfo&, bool)
+  0xcbacc  in mpr::ProtectStill(unsigned int, unsigned int, mpr::ProtectCtrl, sidb::recordInfo&, bool)
+  0xcc03c  in mpr::ProtectMovie(unsigned int, unsigned int, mpr::ProtectCtrl, sidb::recordInfo&, bool, bool&)
+  0xcc238  in mpr::ProtectMovie(unsigned int, unsigned int, mpr::ProtectCtrl, sidb::recordInfo&, bool, bool&)
+  0xce8b0  in mpr::RatingStill(unsigned int, unsigned int, int, sidb::recordInfo&, bool)
+  0xcfc0c  in mpr::CheckCopyInternal(mpr::copyCondition const&, mpr::ContentsList const&, bool*, mpr::CopyInh*, mpr::CheckCo
+  0xd0424  in mpr::SrcReadMovie(sidb::recordInfo&, unsigned int, unsigned int, unsigned int, unsigned int, mpr::copyConditio
+  0xd1090  in mpr::ParseNrtFileFromMp4(char const*, NrtMetaWrapper*)
+  0xd1d78  in mpr::RotateMovie(unsigned int, unsigned int, int, sidb::recordInfo&, bool&)
+  0xea1d4  in mpr::stilledit::_edit(bool, mpr::stilledit::rotate_t&, bool, mpr::stilledit::rate_t&)
+  0xea9e8  in mpr::stillplay::GetJumbfInfoJPEG(libstill*, still::get_if_t*, char const*, DefStruct::CamMetaInfo*, stillcom::
+  0xeac7c  in mpr::stillplay::GetJumbfInfoRAW(libstill*, still::get_if_t*, char const*, DefStruct::CamMetaInfo*)
+  0xee940  in mpr::stillplay::_read_data(void*)
+  0xeea34  in mpr::stillplay::_read_data(void*)
+  0xeed10  in mpr::stillplay::_read_data(void*)
+  0xfbc3c  in mpr::UpdateMovieContentsForSidb(unsigned int, mpr::movie_stopCmp_t&)
+  0xfbd30  in mpr::UpdateMovieContentsForSidb(unsigned int, mpr::movie_stopCmp_t&)
+  0xfbf10  in mpr::UpdateMovieContentsForSidb(unsigned int, mpr::movie_stopCmp_t&)
+  0xfbfc4  in mpr::UpdateMovieContentsForSidb(unsigned int, mpr::movie_stopCmp_t&)
+  0xfc0b4  in mpr::UpdateMovieContentsForSidb(unsigned int, mpr::movie_stopCmp_t&)
+  0x12a950  in mpr::evtGetDigitalSignatureInfoForMovieFinishedParam::evtGetDigitalSignatureInfoForMovieFinishedParam()
+  0x12e40c  in mpr::file::_Stat(void*)
+  0x12f404  in mpr::file::Stat(char*, unsigned long*, DefStruct::LocalTime*, DefStruct::LocalTime*, DefStruct::LocalTime*)
+  0x1301ec  in mpr::file::_TrimOpen(void*)
+  0x131870  in mpr::file::ExtractNrtFile(mpr::file::extractNrtFileInParam, mpr::file::extractNrtFileOutParam*)
+  0x153e44  in XavcsMovieReader::_make_outband_param_info(libXavcMp4*, XavcsMovieReader::VideoSampleInfo*, mpr::XavcOutBandPa
+  0x154360  in XavcsMovieReader::_make_outband_param_info(libXavcMp4*, XavcsMovieReader::VideoSampleInfo*, mpr::XavcOutBandPa
+  0x154380  in XavcsMovieReader::_make_outband_param_info(libXavcMp4*, XavcsMovieReader::VideoSampleInfo*, mpr::XavcOutBandPa
+  0x154600  in XavcsMovieReader::ConvEmTypeNrtDef2Mpr(NRTDEF::MarkType, bool, mpr::EssenceMarkType*)
+  0x154794  in XavcsMovieReader::ConvEmTypeNrtDef2Mpr(NRTDEF::MarkType, bool, mpr::EssenceMarkType*)
+  0x15b0ec  in XavcsMovieReader::_read_stream_data(void*, unsigned char, XavcsMovieReader::VideoSampleInfo*, XavcsMovieReader
+  0x15becc  in XavcsMovieReader::_read_stream_data(void*, unsigned char, XavcsMovieReader::VideoSampleInfo*, XavcsMovieReader
+  0x187300  in GpsMgr::SetRecParam(unsigned int, mpr::Codec::GpsRecInfo*)
+  0x1881b4  in GpsMgr::SetRecParam(unsigned int, mpr::Codec::GpsRecInfo*)
+  0x25b738  in mpr::TCUBConv::ConvertExtTCUBToBasicTCUB(unsigned char*, unsigned char*, bool*, unsigned char*, bool*, unsigne
+  0x266710  in libMp4Signature::CreateMp4C2pa(unsigned char*, unsigned long, libMp4Signature::TableArea_t const&, bool, unsig

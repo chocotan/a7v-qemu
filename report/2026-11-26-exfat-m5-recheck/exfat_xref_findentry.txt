@@ -1,0 +1,10 @@
+0x99730 PFENT_ITER_EXFAT_DoFindEntry  (3 处)
+   0x751f4 (bl) in PFEX_ENT_findEntryByStartClust  [PLT]
+   0x7661c (bl) in PFENT_ITER_FindEntry  [PLT]
+   0x9a764 (bl) in PFENT_ITER_EXFAT_DoGetEntryOfPath  [PLT]
+0x9a168 PFENT_ITER_EXFAT_DoGetEntryOfPath  (3 处)
+   0x7713c (b) in PFENT_ITER_GetEntryOfPath  [PLT]
+   0x77168 (b) in PFENT_ITER_GetEntryOfPattern  [PLT]
+   0x96810 (bl) in sub_0x96810  [PLT]
+0x9a8d0 PFENT_ITER_EXFAT_GetEntryOfIter  (1 处)
+   0x96134 (bl) in PFDIR_EXFAT_get_ent_by_dta  [PLT]

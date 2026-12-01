@@ -1,0 +1,32 @@
+   ca1e0: adrp     x0, #0x427000
+   ca1e4: ldr      w2, [sp, #0x94]
+   ca1e8: mov      w4, w22
+   ca1ec: mov      w1, w25
+   ca1f0: ldr      x0, [x0, #0x30]
+   ca1f4: ldr      w3, [x0]
+   ca1f8: mov      w0, w23
+   ca1fc: bl       #0x8e020   ; mpr::CopyDstFinished(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+   ca200: b        #0xca594
+   ca204: mov      w23, #-1
+   ca208: b        #0xca114
+   ca20c: mov      w25, #-1
+   ca210: b        #0xca138
+   ca214: ldr      x24, [x4, #0x908]
+   ca218: add      x3, sp, #0xb8
+   ca21c: ldr      x5, [x19, #0x20]
+   ca220: mov      w2, #0
+   ca224: ldr      x0, [x24]
+   ca228: str      x5, [sp, #0x68]
+   ca22c: ldr      x1, [sp, #0x80]
+   ca230: bl       #0x91680   ; Fsys_Seek
+   ca234: ldr      x0, [x24]
+   ca238: mov      w2, w21
+   ca23c: ldr      x5, [sp, #0x68]
+   ca240: mov      x1, x5
+   ca244: bl       #0x8d7a0   ; Fsys_Write
+   ca248: mov      w0, #0x7fffff
+   ca24c: adrp     x4, #0x428000
+   ca250: cmp      w21, w0
+   ca254: b.le     #0xca148
+   ca258: str      wzr, [sp, #0x68]
+   ca25c: b        #0xca15c

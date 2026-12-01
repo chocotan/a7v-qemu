@@ -1,0 +1,100 @@
+[A] 快照内 glibc mmap chunk (size 低 2 位 = 0b10, size 为 4K 倍数, 0x1000 < size <= 0x8000000)
+   chunk 尺寸直方图 (size: count), 前 20:
+     0x0002000: 19
+     0x0003000: 14
+     0x0004000: 17
+     0x0005000: 11
+     0x0006000: 10
+     0x0007000: 5
+     0x0008000: 2
+     0x0009000: 4
+     0x000a000: 1
+     0x000c000: 2
+     0x0010000: 25
+     0x0012000: 1
+     0x0014000: 1
+     0x0015000: 1
+     0x0020000: 52
+     0x0021000: 1
+     0x0030000: 6
+     0x003b000: 2
+     0x0040000: 7
+     0x004f000: 1
+   >= 1MB 的 chunk: 467 个
+     sec    2 +0x5f99f8 phys 0x2007f19f8 size 0x100000
+     sec    2 +0x603c00 phys 0x2007fbc00 size 0x200000
+     sec    2 +0x665dd0 phys 0x20085ddd0 size 0x3010000
+     sec    2 +0x886ac0 phys 0x200a7eac0 size 0x100000
+     sec    6 +0x0fcca0 phys 0x200c5eca0 size 0x880000
+     sec    6 +0x0fda90 phys 0x200c5fa90 size 0x110000
+     sec    6 +0x171fe8 phys 0x200cd3fe8 size 0x200000
+     sec   10 +0x03c1c8 phys 0x202e591c8 size 0x200000
+     sec   11 +0x48f080 phys 0x2032f1080 size 0x100000
+     sec   11 +0x48f190 phys 0x2032f1190 size 0x100000
+     sec   11 +0x4ae300 phys 0x203310300 size 0x700000
+     sec   11 +0x4ae410 phys 0x203310410 size 0x700000
+     sec 1222 +0x0f40d8 phys 0x2050f40d8 size 0x423000
+     sec 1222 +0x3797a8 phys 0x2053797a8 size 0x140000
+     sec 1222 +0x3c1820 phys 0x2053c1820 size 0x1680000
+     sec 1222 +0x3c1838 phys 0x2053c1838 size 0x4120000
+     sec 1222 +0x3c1850 phys 0x2053c1850 size 0x4950000
+     sec 1222 +0x3c1868 phys 0x2053c1868 size 0x4ee0000
+     sec 1222 +0x3c1d30 phys 0x2053c1d30 size 0x65a0000
+     sec 1222 +0x3c1fb8 phys 0x2053c1fb8 size 0x6870000
+     sec 1222 +0x3c2180 phys 0x2053c2180 size 0x6d90000
+     sec 1222 +0x3c2198 phys 0x2053c2198 size 0x6e30000
+     sec   16 +0x030008 phys 0x206030008 size 0x1070000
+     sec   16 +0x030488 phys 0x206030488 size 0x1070000
+     sec   16 +0x030908 phys 0x206030908 size 0x1070000
+   是否出现 0x201000 (2MB 环应取的尺寸): 是
+
+[B] 把物理相邻的节合并后的连续区间
+   区间数 1223; 最长 12 个 (bytes, phys, first_sec, last_sec):
+     0x004e00000  phys 0x22b000000  sec 1217..1219
+     0x001800000  phys 0x2143e4000  sec 1224..1224
+     0x000907000  phys 0x202e62000  sec 11..11
+     0x0008f3000  phys 0x2001f8000  sec 2..2
+     0x000780000  phys 0x205000000  sec 1222..1222
+     0x0006b7000  phys 0x206be4000  sec 41..41
+     0x00056c000  phys 0x2062a4000  sec 18..18
+     0x000557000  phys 0x208128000  sec 105..105
+     0x00046b000  phys 0x20c800000  sec 286..286
+     0x000401000  phys 0x202800000  sec 8..8
+     0x0003ee000  phys 0x22a786000  sec 1206..1206
+     0x0002c9000  phys 0x22a400000  sec 1201..1201
+   能容纳 2MB 环 (>=0x201000) 的区间: 16 个
+
+[C] "ftyp" 命中上下文
+   sec    2 +0x7fed18 phys 0x2009f6d18  box_size=0x66735f brand=b'e_to'  后续=b'_dtype\x00fs_umode_to_ftype\x00fs_umod'
+        节范围 phys 0x2001f8000..0x200aeb000 (9383936 B); ftyp 距节尾 1000168 B
+   sec    2 +0x7fed33 phys 0x2009f6d33  box_size=0x5f746f5f brand=b'e\x00fs'  后续=b'_umode_to_dtype\x00vfs_parse_fs_par'
+        节范围 phys 0x2001f8000..0x200aeb000 (9383936 B); ftyp 距节尾 1000141 B
+   sec  287 +0x21bc19 phys 0x20ce87c19  box_size=0x5f746f5f brand=b'e\x00__'  后续=b'ctype_tolower_loc\x00audit_name_to_'
+        节范围 phys 0x20cc6c000..0x20cee7000 (2600960 B); ftyp 距节尾 390119 B
+   sec  287 +0x21be93 phys 0x20ce87e93  box_size=0x6469745f brand=b'e_to'  后续=b'_name\x00audit_fstype_to_name\x00getad'
+        节范围 phys 0x20cc6c000..0x20cee7000 (2600960 B); ftyp 距节尾 389485 B
+   sec  494 +0x009819 phys 0x225650819  box_size=0x5f746f5f brand=b'e\x00__'  后续=b'ctype_tolower_loc\x00audit_name_to_'
+        节范围 phys 0x225647000..0x2256e8000 (659456 B); ftyp 距节尾 620519 B
+   sec  494 +0x009a93 phys 0x225650a93  box_size=0x6469745f brand=b'e_to'  后续=b'_name\x00audit_fstype_to_name\x00getad'
+        节范围 phys 0x225647000..0x2256e8000 (659456 B); ftyp 距节尾 619885 B
+
+[D] sec 102 +0x6c000 上下文 (第一轮唯一 chunk 头命中)
+   -32: 0x0000000000000000
+   -24: 0x0000000000000000
+   -16: 0x0000000000000000
+    -8: 0x0000000000000000
+    +0: 0x00004000000e0020
+    +8: 0x0000000000201002
+   +16: 0x0000000000000060
+   +24: 0x00000000000000e0
+   +32: 0x0000000000000200
+   +40: 0x0000000000000100
+   节 102: phys 0x208000000, 688128 B
+
+[E] 补充: 0x201000 尺寸 chunk 的确切位置, 以及 2MB 环在快照里是否存在
+   合法 mmap chunk 总数 (按 [A] 判据): 668
+   size==0x201000: 1 处
+     sec  102 +0x06c000 phys 0x20806c000 prev_size=0x4000000e0020
+
+   对每个 0x201000 chunk 检查其所在节能否覆盖其后 >=0x1000 的数据, 并统计非零比例 (环应含媒体数据):
+     sec 102: 后续 245744 B 可读, 非零 24.3%

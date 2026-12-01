@@ -1,0 +1,180 @@
+15281c: stp      x29, x30, [sp, #-0xb0]!
+152820: mov      x29, sp
+152824: stp      x27, x28, [sp, #0x50]
+152828: adrp     x28, #0x427000
+15282c: stp      x25, x26, [sp, #0x40]
+152830: mov      x26, x0
+152834: mov      x25, x5
+152838: ldr      x0, [x28, #0x5e8]
+15283c: str      x1, [sp, #0x70]
+152840: stp      x19, x20, [sp, #0x10]
+152844: mov      x20, x2
+152848: ldr      x1, [x0]
+15284c: str      x1, [sp, #0xa8]
+152850: mov      x1, #0
+152854: ldr      x0, [x26, #0x1d30]
+152858: mov      x19, x6
+15285c: ldr      w2, [x26, #0x1d38]
+152860: stp      x21, x22, [sp, #0x20]
+152864: mov      w22, #0
+152868: lsl      x2, x2, #6
+15286c: stp      x23, x24, [sp, #0x30]
+152870: mov      x23, x4
+152874: mov      x24, x3
+152878: stp      wzr, wzr, [sp, #0x98]
+15287c: str      wzr, [sp, #0xa0]
+152880: bl       #0x8ee30   ; memset
+152884: ldr      w2, [x26, #0x1d48]
+152888: mov      w0, #0x48
+15288c: mov      w1, #0
+152890: umull    x2, w2, w0
+152894: ldr      x0, [x26, #0x1d40]
+152898: bl       #0x8ee30   ; memset
+15289c: ldr      w2, [x26, #0x1d58]
+1528a0: mov      w0, #0x4b0
+1528a4: mov      w1, #0
+1528a8: umull    x2, w2, w0
+1528ac: ldr      x0, [x26, #0x1d50]
+1528b0: bl       #0x8ee30   ; memset
+1528b4: ldr      x0, [x23, #0x10]
+1528b8: ldr      w0, [x0]
+1528bc: str      w0, [sp, #0x6c]
+1528c0: mov      w0, w0
+1528c4: bl       #0x93a30   ; malloc
+1528c8: mov      x21, x0
+1528cc: add      x0, sp, #0xa4
+1528d0: stp      x28, x0, [sp, #0x78]
+1528d4: add      x28, sp, #0x98
+1528d8: add      x0, sp, #0xa0
+1528dc: str      wzr, [sp, #0x68]
+1528e0: str      x0, [sp, #0x88]
+1528e4: ldr      w0, [x20, #4]
+1528e8: cmp      w0, w22
+1528ec: b.ls     #0x1529bc
+1528f0: ldr      x3, [sp, #0x80]
+1528f4: ubfiz    x4, x22, #6, #0x20
+1528f8: ldr      x1, [x20, #0x10]
+1528fc: mov      x2, x28
+152900: mov      x0, x26
+152904: str      x4, [sp, #0x60]
+152908: add      x1, x1, x4
+15290c: str      wzr, [sp, #0xa4]
+152910: bl       #0x151804
+152914: mov      w27, w0
+152918: cbnz     w0, #0x1529c0
+15291c: ldr      w1, [sp, #0x68]
+152920: mov      x2, x28
+152924: ldr      w0, [sp, #0xa4]
+152928: ldr      x4, [sp, #0x60]
+15292c: add      w0, w1, w0
+152930: ldr      x1, [x20, #0x10]
+152934: str      w0, [sp, #0x68]
+152938: mov      x0, x26
+15293c: add      x1, x1, x4
+152940: bl       #0x151294
+152944: mov      w27, w0
+152948: cbnz     w0, #0x1529c0
+15294c: mov      w0, #0x18
+152950: umull    x0, w22, w0
+152954: str      x0, [sp, #0x60]
+152958: ldr      x0, [x23, #0x10]
+15295c: ldr      x1, [sp, #0x60]
+152960: ldr      w2, [x0, x1]
+152964: ldr      w0, [sp, #0x6c]
+152968: cmp      w2, w0
+15296c: b.hi     #0x1529c0
+152970: mov      x3, x21
+152974: mov      x1, x25
+152978: mov      x0, x26
+15297c: bl       #0x8e410   ; _ZN16XavcsMovieReader17GetMetaSampleDataEPN3mpr8BaseListEjPh
+152980: mov      w27, w0
+152984: cbnz     w0, #0x1529c0
+152988: ldr      x2, [sp, #0x88]
+15298c: mov      x1, x21
+152990: mov      x0, x26
+152994: bl       #0x15135c
+152998: mov      w27, w0
+15299c: cbnz     w0, #0x1529c0
+1529a0: ldr      x0, [x23, #0x10]
+1529a4: add      w22, w22, #1
+1529a8: ldr      x1, [sp, #0x60]
+1529ac: ldr      w1, [x0, x1]
+1529b0: mov      x0, x25
+1529b4: bl       #0x91730   ; _ZN3mpr8BaseList8DelByLenEj
+1529b8: b        #0x1528e4
+1529bc: mov      w27, #0
+1529c0: mov      x0, x21
+1529c4: bl       #0x8eda0   ; free
+1529c8: ldrb     w0, [x26, #0x4b9]
+1529cc: cbz      w0, #0x152a28
+1529d0: add      x23, sp, #0xa4
+1529d4: add      x25, sp, #0x9c
+1529d8: mov      w22, #0
+1529dc: mov      w21, #0
+1529e0: str      wzr, [sp, #0xa4]
+1529e4: ldr      w0, [x24, #4]
+1529e8: cmp      w0, w22
+1529ec: b.ls     #0x152a2c
+1529f0: ldr      x1, [sp, #0x70]
+1529f4: ubfiz    x2, x22, #5, #0x20
+1529f8: ldr      x0, [x24, #0x10]
+1529fc: mov      x4, x23
+152a00: mov      x3, x25
+152a04: add      x2, x0, x2
+152a08: mov      x0, x26
+152a0c: bl       #0x15270c
+152a10: mov      w27, w0
+152a14: cbnz     w0, #0x152a60
+152a18: ldr      w0, [sp, #0xa4]
+152a1c: add      w22, w22, #1
+152a20: add      w21, w21, w0
+152a24: b        #0x1529e4
+152a28: mov      w21, #0
+152a2c: cbnz     w27, #0x152a60
+152a30: ldr      w1, [x20]
+152a34: mov      w0, #0x11
+152a38: tst      w1, w0
+152a3c: b.ne     #0x152a80
+152a40: ldr      w0, [sp, #0x68]
+152a44: stp      w0, w21, [x19, #4]
+152a48: ldr      w0, [sp, #0x98]
+152a4c: str      w0, [x19, #0x14]
+152a50: ldr      w0, [sp, #0x9c]
+152a54: str      w0, [x19, #0x18]
+152a58: ldr      w0, [sp, #0xa0]
+152a5c: str      w0, [x19, #0x1c]
+152a60: ldr      x0, [sp, #0x78]
+152a64: ldr      x0, [x0, #0x5e8]
+152a68: ldr      x1, [sp, #0xa8]
+152a6c: ldr      x2, [x0]
+152a70: subs     x1, x1, x2
+152a74: mov      x2, #0
+152a78: b.eq     #0x152acc
+152a7c: bl       #0x8ddb0   ; __stack_chk_fail
+152a80: add      x2, sp, #0x98
+152a84: mov      x0, x26
+152a88: mov      w1, #3
+152a8c: bl       #0x93d90   ; _ZN16XavcsMovieReader20MakeSpecialVideoInfoEN3mpr15BaseDecodeTable8InfoTypeERj
+152a90: cbnz     w0, #0x152ac4
+152a94: add      x2, sp, #0xa0
+152a98: mov      x0, x26
+152a9c: mov      w1, #3
+152aa0: bl       #0x8f1b0   ; _ZN16XavcsMovieReader19MakeSpecialMetaInfoEN3mpr15BaseDecodeTable8InfoTypeERj
+152aa4: cbnz     w0, #0x152ac4
+152aa8: ldrb     w0, [x26, #0x4b9]
+152aac: cbz      w0, #0x152a40
+152ab0: add      x2, sp, #0x9c
+152ab4: mov      x0, x26
+152ab8: mov      w1, #3
+152abc: bl       #0x91340   ; _ZN16XavcsMovieReader20MakeSpecialAudioInfoEN3mpr15BaseDecodeTable8InfoTypeERj
+152ac0: cbz      w0, #0x152a40
+152ac4: mov      w27, w0
+152ac8: b        #0x152a60
+152acc: mov      w0, w27
+152ad0: ldp      x19, x20, [sp, #0x10]
+152ad4: ldp      x21, x22, [sp, #0x20]
+152ad8: ldp      x23, x24, [sp, #0x30]
+152adc: ldp      x25, x26, [sp, #0x40]
+152ae0: ldp      x27, x28, [sp, #0x50]
+152ae4: ldp      x29, x30, [sp], #0xb0
+152ae8: ret      

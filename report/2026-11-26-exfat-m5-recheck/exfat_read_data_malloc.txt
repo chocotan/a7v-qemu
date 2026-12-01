@@ -1,0 +1,17 @@
+   f18f8: movk     x0, #0x5000, lsl #16
+   f18fc: mov      x1, x20
+   f1900: movk     x0, #4, lsl #32
+   f1904: stp      x25, x26, [sp, #0x40]
+   f1908: str      x27, [sp, #0x50]
+   f190c: str      x0, [sp, #0x90]
+   f1910: mov      w0, #0
+   f1914: bl       #0xf02f8
+   f1918: ldr      x2, [x19]
+   f191c: cbz      x2, #0xf192c
+   f1920: mov      w1, #0x5001
+   f1924: mov      w0, #0x2110
+   f1928: bl       #0xa75f0
+   f192c: mov      x0, #0xff000000ff
+   f1930: stp      x0, x0, [x21]
+   f1934: mov      x0, #0x400
+   f1938: bl       #0x93a30   ; malloc

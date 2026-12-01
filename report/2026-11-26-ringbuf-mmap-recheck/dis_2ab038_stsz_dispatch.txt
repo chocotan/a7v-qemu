@@ -1,0 +1,25 @@
+2ab038: ldr      x1, [x19, #0x100]
+2ab03c: cbnz     x1, #0x2aacc4
+2ab040: ldp      x2, x3, [sp, #0x178]
+2ab044: str      w0, [x19, #0xf8]
+2ab048: add      x4, sp, #0x118
+2ab04c: mov      x1, x21
+2ab050: mov      x0, x20
+2ab054: bl       #0x2a2970
+2ab058: mov      w2, w0
+2ab05c: cbnz     w0, #0x2ab090
+2ab060: add      x1, sp, #0x200
+2ab064: ldr      w0, [sp, #0x11c]
+2ab068: ldr      w2, [sp, #0x124]
+2ab06c: ldur     x1, [x1, #-0xe4]
+2ab070: str      x1, [x19, #0x110]
+2ab074: cbnz     w0, #0x2ab09c
+2ab078: ldr      x0, [sp, #0x130]
+2ab07c: add      x3, x19, #0x118
+2ab080: mov      w1, #4
+2ab084: bl       #0x29f664
+2ab088: mov      w2, w0
+2ab08c: cbz      w0, #0x2ab0a0
+2ab090: mov      x4, #0
+2ab094: mov      x27, #0
+2ab098: b        #0x2ab278

@@ -1,0 +1,128 @@
+144da0: stp      x29, x30, [sp, #-0x50]!
+144da4: mov      x29, sp
+144da8: stp      x23, x24, [sp, #0x30]
+144dac: add      x24, x0, #0x18
+144db0: stp      x19, x20, [sp, #0x10]
+144db4: mov      x19, x3
+144db8: mov      w20, w2
+144dbc: stp      x21, x22, [sp, #0x20]
+144dc0: mov      x22, x1
+144dc4: mov      x21, x0
+144dc8: mov      x0, x24
+144dcc: str      x25, [sp, #0x40]
+144dd0: bl       #0x8d9b0   ; pthread_mutex_lock
+144dd4: mov      x0, x19
+144dd8: bl       #0x94180   ; _ZN3mpr8BaseList5ClearEv
+144ddc: mov      x0, x19
+144de0: bl       #0x8eec0   ; _ZN3mpr8BaseList9GetMaxNumEv
+144de4: cmp      w0, #1
+144de8: b.ls     #0x144e24
+144dec: ldr      x23, [x21]
+144df0: ldr      w25, [x21, #8]
+144df4: sub      x23, x22, x23
+144df8: sub      w2, w25, w23
+144dfc: cmp      w2, w20
+144e00: b.hs     #0x144e40
+144e04: mov      x1, x22
+144e08: mov      x0, x19
+144e0c: bl       #0x95b70   ; _ZN3mpr8BaseList3AddEPvj
+144e10: sub      w2, w20, w25
+144e14: ldr      x1, [x21]
+144e18: add      w2, w2, w23
+144e1c: mov      x0, x19
+144e20: bl       #0x95b70   ; _ZN3mpr8BaseList3AddEPvj
+144e24: mov      x0, x24
+144e28: ldp      x19, x20, [sp, #0x10]
+144e2c: ldp      x21, x22, [sp, #0x20]
+144e30: ldp      x23, x24, [sp, #0x30]
+144e34: ldr      x25, [sp, #0x40]
+144e38: ldp      x29, x30, [sp], #0x50
+144e3c: b        #0x8f050   ; pthread_mutex_unlock
+144e40: mov      w2, w20
+144e44: mov      x1, x22
+144e48: b        #0x144e1c
+144e4c: ret      
+144e50: adrp     x1, #0x427000
+144e54: ldr      x1, [x1, #0x4d0]
+144e58: add      x1, x1, #0x10
+144e5c: str      x1, [x0]
+144e60: ldr      x0, [x0, #8]
+144e64: cbz      x0, #0x144e78
+144e68: ldr      x1, [x0]
+144e6c: ldr      x1, [x1, #8]
+144e70: mov      x16, x1
+144e74: br       x16
+144e78: ret      
+144e7c: stp      x29, x30, [sp, #-0x20]!
+144e80: mov      x29, sp
+144e84: str      x19, [sp, #0x10]
+144e88: mov      x19, x0
+144e8c: bl       #0x144e50
+144e90: mov      x0, x19
+144e94: mov      x1, #0x20
+144e98: ldr      x19, [sp, #0x10]
+144e9c: ldp      x29, x30, [sp], #0x20
+144ea0: b        #0x91230   ; _ZdlPvm
+144ea4: adrp     x1, #0x427000
+144ea8: stp      xzr, xzr, [x0, #0x10]
+144eac: ldr      x1, [x1, #0x4d0]
+144eb0: add      x1, x1, #0x10
+144eb4: stp      x1, xzr, [x0]
+144eb8: ret      
+144ebc: stp      x29, x30, [sp, #-0x30]!
+144ec0: mov      x29, sp
+144ec4: stp      x19, x20, [sp, #0x10]
+144ec8: mov      x19, x0
+144ecc: ldr      x0, [x0, #8]
+144ed0: stp      x21, x22, [sp, #0x20]
+144ed4: cbnz     x0, #0x144f00
+144ed8: mov      x21, x1
+144edc: mov      w22, w2
+144ee0: mov      x0, #0x40
+144ee4: bl       #0x91090   ; _Znwm
+144ee8: mov      w2, w22
+144eec: mov      x20, x0
+144ef0: mov      x1, x21
+144ef4: mov      x3, #0
+144ef8: bl       #0x365b78
+144efc: str      x20, [x19, #8]
+144f00: mov      w0, #0
+144f04: ldp      x19, x20, [sp, #0x10]
+144f08: ldp      x21, x22, [sp, #0x20]
+144f0c: ldp      x29, x30, [sp], #0x30
+144f10: ret      
+144f14: stp      x29, x30, [sp, #-0x20]!
+144f18: mov      x29, sp
+144f1c: str      x19, [sp, #0x10]
+144f20: mov      x19, x0
+144f24: ldr      x0, [x0, #8]
+144f28: cbz      x0, #0x144f3c
+144f2c: ldr      x1, [x0]
+144f30: ldr      x1, [x1, #8]
+144f34: blr      x1
+144f38: str      xzr, [x19, #8]
+144f3c: mov      w0, #0
+144f40: ldr      x19, [sp, #0x10]
+144f44: ldp      x29, x30, [sp], #0x20
+144f48: ret      
+144f4c: sub      sp, sp, #0x40
+144f50: stp      x29, x30, [sp, #0x10]
+144f54: add      x29, sp, #0x10
+144f58: stp      x19, x20, [sp, #0x20]
+144f5c: mov      x20, x0
+144f60: ldr      x0, [x0, #8]
+144f64: str      x21, [sp, #0x30]
+144f68: cbz      x0, #0x144fb4
+144f6c: ldr      x8, [x0]
+144f70: mov      w19, w7
+144f74: ldrb     w9, [sp, #0x40]
+144f78: and      w1, w1, #0xff
+144f7c: strb     w9, [sp]
+144f80: mov      x21, x6
+144f84: and      w4, w4, #0xff
+144f88: and      w5, w5, #0xff
+144f8c: ldr      x8, [x8, #0x20]
+144f90: blr      x8
+144f94: mov      w1, w19
+144f98: add      x19, x21, w19, uxtw
+144f9c: stp      x19, x1, [x20, #0x10]

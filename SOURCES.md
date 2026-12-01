@@ -24,7 +24,37 @@ python3 scripts/download-sources.py --self-test  # 离线检查链接枚举、HT
 
 校验范围：HTTP 状态、`Content-Length`（有则比对）、`Content-MD5`（有则比对）、落盘读回 SHA256、归档魔数（gzip/xz/bzip2/zip/RPM），再用 `tar -tf` 完整列目录或 `unzip -t` 检查可读性。本机没有 `rpm`/`rpm2cpio`，`src.rpm` 只能校验 lead 与头部魔数并定位主头，**载荷未打开**；本次页面也未提供 RPM。未安装任何系统依赖；下载脚本不解包、编译或执行源码包。移植调查随后按需读取了官方内核的 `.config` 和少量平台源文件，放在本地 `runtime/research/`。
 
-**分账说明**：以上只证明 Sony 公开发布了这些源码，不等同于相机内实际运行的二进制、也不等同于本工程 `dev.tar` 的来源。`dev.tar` 是另行提供的本地归档，其版本/内容与本页源码包的对应关系未经逐文件比对；QEMU 构建、原内核启动、原 AP 与原 LCD 的当前验收分别见 `validation/status.json`，源码下载完成不提升这些功能状态。
+**分账说明**：以上只证明 Sony 公开发布了这些源码，不等同于相机内实际运行的二进制，也不等同于官方更新包中每个文件的来源。本机系统镜像现在直接取自 Sony 官方 ILCE-7M5 Ver.2.00 更新包（见下一节）；这些公开源码包与更新包二进制的对应关系仍未逐文件比对。QEMU 构建、原内核启动、原 AP 与原 LCD 的当前验收分别见 `validation/status.json`，源码下载完成不提升这些功能状态。
+
+## Sony 官方固件更新包（系统镜像输入）
+
+本机原件：`final/a7m5-re/BODYDATA.DAT`（只读使用，项目内 `BODYDATA.DAT` 是相对符号链接）。
+
+```text
+376,540,720 字节
+098290778a84236a0f2be44ac8398fd428d522b5c2c6676f19df23d09ee293d6  BODYDATA.DAT
+```
+
+| 项 | 值 |
+| --- | --- |
+| FDAT 头 | `UDTRFIRM`；model `0x50030020`；region `0x1`；version `2.00`；头 CRC 通过 |
+| 解密器 | `CXD90201_k0` |
+| 解密全流 | 375,069,184 B；SHA-256 `2f4a80c097c6342c9f36114c30ca18c908815e8d0cb321091edc94a5c52f5778` |
+| firmware 区 | offset 229,888；374,839,296 B；SHA-256 `f1203f52f28a7cf6e284ff665ffedf27f86f9b31df361c07b77f67672b10bf11` |
+| updater 区 | offset 512；229,376 B；SHA-256 `ee5426353d42ed3f3f40f38e92859a1c0ff0ec1b049d6408ee994e934d290dd0`；`hsqs` |
+
+`prepare` 只从 firmware TAR 取六个分区，全部与先前使用的 `dev.tar` 对应成员同摘要：
+
+```text
+670a9cb4abc981d066ba87efcf4223f294b4d733b7b0df15258164221124a198  nflasha1   31,989,760 B
+2265f091b14f36badb536712cf4d26d981ba6e3da5d6552b8069227d5d96a576  nflasha3   53,564,416 B
+bac110d0f567c79cbc9b81457926faebe240a2c3d549e56d0ee945bb1b5d91eb  nflasha5   93,401,152 B
+a7093e696423edcb55d2ee546befa5e0d83b14a3f4d760340302cab15ccbc950  nflasha7    6,499,328 B
+d7d0e519c497acbc2e7e4e5b51777e92e964fd09980274a2bad915b331f40273  nflasha8   28,619,776 B
+30871c6b9338095cc6cf391e9a545086a36e4155db15ec36fc11396069b5f849  nflasha15 559,457,280 B
+```
+
+解密实现固定为 DavidBuchanan314/fwtool.py `a7iv` 分支提交 `a2f77d6e471ab084b5c7af85e65a5f1fe64cbfc5`，其中 `sony/{constants,dat,fdat}.py` 原样放在 `vendor/fwtool/`（MIT，摘要见 `vendor/fwtool/README.md`）。该提交的 `encrypt()` 明确不支持，本项目不声称能生成或签名更新包。运行 `prepare` 需要 `pycryptodomex` 或 `pycryptodome`。
 
 ## 模拟器与工具链
 

@@ -1,0 +1,411 @@
+   35c1c: stp      x29, x30, [sp, #-0x90]!
+   35c20: mov      w4, w2
+   35c24: mov      x29, sp
+   35c28: stp      x21, x22, [sp, #0x20]
+   35c2c: adrp     x21, #0xd6000
+   35c30: mov      w22, w2
+   35c34: stp      x19, x20, [sp, #0x10]
+   35c38: mov      x19, x0
+   35c3c: mov      x20, x1
+   35c40: ldr      x0, [x21, #0xe68]
+   35c44: stp      x23, x24, [sp, #0x30]
+   35c48: mov      x3, x20
+   35c4c: ldr      x1, [x0]
+   35c50: str      x1, [sp, #0x88]
+   35c54: mov      x1, #0
+   35c58: mov      x2, x19
+   35c5c: adrp     x1, #0xd9000
+   35c60: str      x25, [sp, #0x40]
+   35c64: adrp     x24, #0xa2000
+   35c68: ldrh     w23, [x1, #0x618]
+   35c6c: add      w0, w23, #1
+   35c70: ands     w0, w0, #0xffff
+   35c74: csinc    w0, w0, wzr, ne
+   35c78: strh     w0, [x1, #0x618]
+   35c7c: mov      w0, #2
+   35c80: adrp     x1, #0xa2000
+   35c84: add      x1, x1, #0xb2a
+   35c88: bl       #0x266b0   ; fsysDepTrace_Printf
+   35c8c: adrp     x0, #0xd6000
+   35c90: ldr      x0, [x0, #0xf00]
+   35c94: ldrh     w0, [x0]
+   35c98: tbnz     w0, #0, #0x35cd4
+   35c9c: mov      w2, #0x10
+   35ca0: mov      w0, #4
+   35ca4: add      x1, x24, #0xb46
+   35ca8: movk     w2, #0x8000, lsl #16
+   35cac: bl       #0x266b0   ; fsysDepTrace_Printf
+   35cb0: mov      w0, #0x10
+   35cb4: movk     w0, #0x8000, lsl #16
+   35cb8: ldr      x21, [x21, #0xe68]
+   35cbc: ldr      x1, [sp, #0x88]
+   35cc0: ldr      x2, [x21]
+   35cc4: subs     x1, x1, x2
+   35cc8: mov      x2, #0
+   35ccc: b.eq     #0x35e24
+   35cd0: bl       #0x22870   ; __stack_chk_fail
+   35cd4: mov      x3, x20
+   35cd8: mov      x2, x19
+   35cdc: mov      w1, w23
+   35ce0: mov      w0, #0xa
+   35ce4: str      wzr, [sp, #0x5c]
+   35ce8: bl       #0x24930   ; fsysDepLog_FuncIn__FsysReadWrite
+   35cec: cbnz     x20, #0x35d28
+   35cf0: mov      w0, #0x30
+   35cf4: movk     w0, #0x8000, lsl #16
+   35cf8: str      w0, [sp, #0x5c]
+   35cfc: ldr      w3, [sp, #0x5c]
+   35d00: mov      x2, x19
+   35d04: mov      w1, w23
+   35d08: mov      w0, #0xa
+   35d0c: bl       #0x234c0   ; fsysDepLog_FuncOut_FsysReadWrite
+   35d10: ldr      w2, [sp, #0x5c]
+   35d14: mov      w0, #4
+   35d18: add      x1, x24, #0xb46
+   35d1c: bl       #0x266b0   ; fsysDepTrace_Printf
+   35d20: ldr      w0, [sp, #0x5c]
+   35d24: b        #0x35cb8
+   35d28: tbnz     w22, #0x1f, #0x35cf0
+   35d2c: ldr      w0, [sp, #0x5c]
+   35d30: cbnz     w0, #0x35cfc
+   35d34: mov      x0, #9
+   35d38: add      x25, sp, #0x78
+   35d3c: add      x2, sp, #0x60
+   35d40: mov      x1, x25
+   35d44: mov      x3, #0
+   35d48: str      x0, [sp, #0x78]
+   35d4c: mov      x0, x19
+   35d50: str      wzr, [sp, #0x80]
+   35d54: bl       #0x34568
+   35d58: str      w0, [sp, #0x5c]
+   35d5c: tbnz     w0, #0x1f, #0x35cfc
+   35d60: ldr      x0, [sp, #0x60]
+   35d64: add      x2, sp, #0x68
+   35d68: mov      w1, w23
+   35d6c: stp      xzr, xzr, [sp, #0x68]
+   35d70: bl       #0x31788
+   35d74: ldr      x0, [sp, #0x60]
+   35d78: sxtw     x2, w22
+   35d7c: mov      x1, x20
+   35d80: mov      x3, #0
+   35d84: ldrb     w0, [x0, #0x13]
+   35d88: bl       #0x21d10   ; fsysDepMCmn_UpdateIOQueueBuffer
+   35d8c: ldr      x3, [sp, #0x60]
+   35d90: mov      w2, w22
+   35d94: mov      x1, x20
+   35d98: mov      x0, x19
+   35d9c: bl       #0x32004
+   35da0: str      w0, [sp, #0x5c]
+   35da4: ldr      x0, [sp, #0x60]
+   35da8: mov      x3, #0
+   35dac: mov      x2, #0
+   35db0: mov      x1, #0
+   35db4: ldrb     w0, [x0, #0x13]
+   35db8: bl       #0x21d10   ; fsysDepMCmn_UpdateIOQueueBuffer
+   35dbc: ldp      x0, x1, [sp, #0x60]
+   35dc0: add      x2, sp, #0x70
+   35dc4: ldrb     w0, [x0, #0x13]
+   35dc8: bl       #0x23960   ; fsysDepMCmn_EndIOQueue
+   35dcc: ldp      x1, x0, [sp, #0x68]
+   35dd0: cmp      x1, x0
+   35dd4: b.eq     #0x35e14
+   35dd8: ldr      x0, [sp, #0x60]
+   35ddc: ldr      x0, [x0, #0x6670]
+   35de0: ldrb     w0, [x0, #9]
+   35de4: bl       #0x228c0   ; fsysDep_UnlockDevice
+   35de8: ldp      x0, x1, [sp, #0x60]
+   35dec: add      x5, sp, #0x5c
+   35df0: ldr      x2, [sp, #0x70]
+   35df4: mov      x4, #0
+   35df8: mov      w3, #0
+   35dfc: ldrb     w0, [x0, #0x13]
+   35e00: bl       #0x23270   ; fsysDepMCmn_FlushIOQueue
+   35e04: ldr      x0, [sp, #0x60]
+   35e08: ldr      x0, [x0, #0x6670]
+   35e0c: ldrb     w0, [x0, #9]
+   35e10: bl       #0x23190   ; fsysDep_LockDevice
+   35e14: ldr      x0, [sp, #0x60]
+   35e18: mov      x1, x25
+   35e1c: bl       #0x31478
+   35e20: b        #0x35cfc
+   35e24: ldp      x19, x20, [sp, #0x10]
+   35e28: ldp      x21, x22, [sp, #0x20]
+   35e2c: ldp      x23, x24, [sp, #0x30]
+   35e30: ldr      x25, [sp, #0x40]
+   35e34: ldp      x29, x30, [sp], #0x90
+   35e38: ret      
+   35e3c: stp      x29, x30, [sp, #-0x90]!
+   35e40: mov      w4, w2
+   35e44: mov      x29, sp
+   35e48: stp      x23, x24, [sp, #0x30]
+   35e4c: adrp     x23, #0xd6000
+   35e50: stp      x19, x20, [sp, #0x10]
+   35e54: mov      x20, x0
+   35e58: ldr      x0, [x23, #0xe68]
+   35e5c: stp      x21, x22, [sp, #0x20]
+   35e60: mov      x22, x1
+   35e64: ldr      x1, [x0]
+   35e68: str      x1, [sp, #0x88]
+   35e6c: mov      x1, #0
+   35e70: mov      w21, w2
+   35e74: adrp     x1, #0xd9000
+   35e78: mov      x3, x22
+   35e7c: mov      x2, x20
+   35e80: stp      x25, x26, [sp, #0x40]
+   35e84: ldrh     w24, [x1, #0x618]
+   35e88: adrp     x25, #0xa2000
+   35e8c: add      w0, w24, #1
+   35e90: ands     w0, w0, #0xffff
+   35e94: csinc    w0, w0, wzr, ne
+   35e98: strh     w0, [x1, #0x618]
+   35e9c: mov      w0, #2
+   35ea0: adrp     x1, #0xa2000
+   35ea4: add      x1, x1, #0xb5a
+   35ea8: bl       #0x266b0   ; fsysDepTrace_Printf
+   35eac: adrp     x0, #0xd6000
+   35eb0: ldr      x0, [x0, #0xf00]
+   35eb4: ldrh     w0, [x0]
+   35eb8: tbnz     w0, #0, #0x35ef4
+   35ebc: mov      w19, #0x10
+   35ec0: mov      w2, #0x10
+   35ec4: movk     w19, #0x8000, lsl #16
+   35ec8: add      x1, x25, #0xb7c
+   35ecc: movk     w2, #0x8000, lsl #16
+   35ed0: mov      w0, #4
+   35ed4: bl       #0x266b0   ; fsysDepTrace_Printf
+   35ed8: ldr      x23, [x23, #0xe68]
+   35edc: ldr      x0, [sp, #0x88]
+   35ee0: ldr      x1, [x23]
+   35ee4: subs     x0, x0, x1
+   35ee8: mov      x1, #0
+   35eec: b.eq     #0x36074
+   35ef0: bl       #0x22870   ; __stack_chk_fail
+   35ef4: mov      x3, x22
+   35ef8: mov      x2, x20
+   35efc: mov      w1, w24
+   35f00: mov      w0, #0xb
+   35f04: bl       #0x24930   ; fsysDepLog_FuncIn__FsysReadWrite
+   35f08: cbz      x22, #0x36068
+   35f0c: tbnz     w21, #0x1f, #0x36068
+   35f10: mov      x0, #5
+   35f14: add      x26, sp, #0x78
+   35f18: add      x2, sp, #0x60
+   35f1c: mov      x1, x26
+   35f20: mov      x3, #0
+   35f24: str      x0, [sp, #0x78]
+   35f28: mov      x0, x20
+   35f2c: str      wzr, [sp, #0x80]
+   35f30: bl       #0x34568
+   35f34: mov      w19, w0
+   35f38: tbnz     w0, #0x1f, #0x36020
+   35f3c: ldr      x0, [sp, #0x60]
+   35f40: add      x2, sp, #0x68
+   35f44: mov      w1, w24
+   35f48: stp      xzr, xzr, [sp, #0x68]
+   35f4c: bl       #0x31788
+   35f50: ldr      x0, [sp, #0x60]
+   35f54: sxtw     x2, w21
+   35f58: mov      x1, x22
+   35f5c: mov      x3, #0
+   35f60: ldrb     w0, [x0, #0x13]
+   35f64: bl       #0x21d10   ; fsysDepMCmn_UpdateIOQueueBuffer
+   35f68: ldr      x5, [sp, #0x60]
+   35f6c: mov      w4, #0
+   35f70: mov      w2, w21
+   35f74: mov      x1, x22
+   35f78: mov      w3, #0
+   35f7c: mov      x0, x20
+   35f80: bl       #0x320cc
+   35f84: mov      w19, w0
+   35f88: ldr      x0, [sp, #0x60]
+   35f8c: bl       #0x2fce8
+   35f90: ldr      x0, [sp, #0x60]
+   35f94: mov      x3, #0
+   35f98: mov      x2, #0
+   35f9c: mov      x1, #0
+   35fa0: ldrb     w0, [x0, #0x13]
+   35fa4: bl       #0x21d10   ; fsysDepMCmn_UpdateIOQueueBuffer
+   35fa8: ldp      x0, x1, [sp, #0x60]
+   35fac: add      x2, sp, #0x70
+   35fb0: ldrb     w0, [x0, #0x13]
+   35fb4: bl       #0x23960   ; fsysDepMCmn_EndIOQueue
+   35fb8: ldp      x1, x0, [sp, #0x68]
+   35fbc: cmp      x1, x0
+   35fc0: b.eq     #0x36014
+   35fc4: ldr      x0, [sp, #0x60]
+   35fc8: str      wzr, [sp, #0x5c]
+   35fcc: ldr      x0, [x0, #0x6670]
+   35fd0: ldrb     w0, [x0, #9]
+   35fd4: bl       #0x228c0   ; fsysDep_UnlockDevice
+   35fd8: ldp      x0, x1, [sp, #0x60]
+   35fdc: add      x5, sp, #0x5c
+   35fe0: ldr      x2, [sp, #0x70]
+   35fe4: mov      x4, #0
+   35fe8: mov      w3, #0
+   35fec: ldrb     w0, [x0, #0x13]
+   35ff0: bl       #0x23270   ; fsysDepMCmn_FlushIOQueue
+   35ff4: ldr      x0, [sp, #0x60]
+   35ff8: ldr      x0, [x0, #0x6670]
+   35ffc: ldrb     w0, [x0, #9]
+   36000: bl       #0x23190   ; fsysDep_LockDevice
+   36004: tbnz     w19, #0x1f, #0x36014
+   36008: ldr      w0, [sp, #0x5c]
+   3600c: cmp      w0, #0
+   36010: csel     w19, w19, w0, ge
+   36014: ldr      x0, [sp, #0x60]
+   36018: mov      x1, x26
+   3601c: bl       #0x31478
+   36020: cmp      w19, #0
+   36024: ccmp     w19, w21, #4, ge
+   36028: b.eq     #0x36040
+   3602c: mov      w3, w19
+   36030: mov      w2, w21
+   36034: mov      x1, x20
+   36038: mov      w0, #0xb
+   3603c: bl       #0x255a0   ; fsysDepLog_WriteSizeError
+   36040: mov      w3, w19
+   36044: mov      x2, x20
+   36048: mov      w1, w24
+   3604c: mov      w0, #0xb
+   36050: bl       #0x234c0   ; fsysDepLog_FuncOut_FsysReadWrite
+   36054: mov      w2, w19
+   36058: add      x1, x25, #0xb7c
+   3605c: mov      w0, #4
+   36060: bl       #0x266b0   ; fsysDepTrace_Printf
+   36064: b        #0x35ed8
+   36068: mov      w19, #0x30
+   3606c: movk     w19, #0x8000, lsl #16
+   36070: b        #0x36020
+   36074: mov      w0, w19
+   36078: ldp      x19, x20, [sp, #0x10]
+   3607c: ldp      x21, x22, [sp, #0x20]
+   36080: ldp      x23, x24, [sp, #0x30]
+   36084: ldp      x25, x26, [sp, #0x40]
+   36088: ldp      x29, x30, [sp], #0x90
+   3608c: ret      
+   36090: stp      x29, x30, [sp, #-0x90]!
+   36094: mov      w4, w2
+   36098: mov      x29, sp
+   3609c: stp      x23, x24, [sp, #0x30]
+   360a0: adrp     x23, #0xd6000
+   360a4: stp      x21, x22, [sp, #0x20]
+   360a8: mov      x21, x0
+   360ac: mov      w22, w2
+   360b0: ldr      x0, [x23, #0xe68]
+   360b4: stp      x19, x20, [sp, #0x10]
+   360b8: mov      x20, x1
+   360bc: ldr      x1, [x0]
+   360c0: str      x1, [sp, #0x88]
+   360c4: mov      x1, #0
+   360c8: mov      x3, x20
+   360cc: adrp     x1, #0xd9000
+   360d0: mov      x2, x21
+   360d4: stp      x25, x26, [sp, #0x40]
+   360d8: adrp     x25, #0xa2000
+   360dc: ldrh     w24, [x1, #0x618]
+   360e0: add      w0, w24, #1
+   360e4: ands     w0, w0, #0xffff
+   360e8: csinc    w0, w0, wzr, ne
+   360ec: strh     w0, [x1, #0x618]
+   360f0: mov      w0, #2
+   360f4: adrp     x1, #0xa2000
+   360f8: add      x1, x1, #0xb91
+   360fc: bl       #0x266b0   ; fsysDepTrace_Printf
+   36100: adrp     x0, #0xd6000
+   36104: ldr      x0, [x0, #0xf00]
+   36108: ldrh     w0, [x0]
+   3610c: tbnz     w0, #0, #0x36148
+   36110: mov      w19, #0x10
+   36114: mov      w2, #0x10
+   36118: movk     w19, #0x8000, lsl #16
+   3611c: add      x1, x25, #0xbbb
+   36120: movk     w2, #0x8000, lsl #16
+   36124: mov      w0, #4
+   36128: bl       #0x266b0   ; fsysDepTrace_Printf
+   3612c: ldr      x23, [x23, #0xe68]
+   36130: ldr      x0, [sp, #0x88]
+   36134: ldr      x1, [x23]
+   36138: subs     x0, x0, x1
+   3613c: mov      x1, #0
+   36140: b.eq     #0x362fc
+   36144: bl       #0x22870   ; __stack_chk_fail
+   36148: mov      x3, x20
+   3614c: mov      x2, x21
+   36150: mov      w1, w24
+   36154: mov      w0, #0xc
+   36158: bl       #0x24930   ; fsysDepLog_FuncIn__FsysReadWrite
+   3615c: cbz      x20, #0x362f0
+   35d54: bl       #0x34568
+   35d58: str      w0, [sp, #0x5c]
+   35d5c: tbnz     w0, #0x1f, #0x35cfc
+   35d60: ldr      x0, [sp, #0x60]
+   35d64: add      x2, sp, #0x68
+   35d68: mov      w1, w23
+   35d6c: stp      xzr, xzr, [sp, #0x68]
+   35d70: bl       #0x31788
+   35d74: ldr      x0, [sp, #0x60]
+   35d78: sxtw     x2, w22
+   35d7c: mov      x1, x20
+   35d80: mov      x3, #0
+   35d84: ldrb     w0, [x0, #0x13]
+   35d88: bl       #0x21d10   ; fsysDepMCmn_UpdateIOQueueBuffer
+   35d8c: ldr      x3, [sp, #0x60]
+   35d90: mov      w2, w22
+   35d94: mov      x1, x20
+   35d98: mov      x0, x19
+   35d9c: bl       #0x32004
+   35da0: str      w0, [sp, #0x5c]
+   35da4: ldr      x0, [sp, #0x60]
+   35da8: mov      x3, #0
+   35dac: mov      x2, #0
+   35db0: mov      x1, #0
+   35db4: ldrb     w0, [x0, #0x13]
+   35db8: bl       #0x21d10   ; fsysDepMCmn_UpdateIOQueueBuffer
+   35dbc: ldp      x0, x1, [sp, #0x60]
+   35dc0: add      x2, sp, #0x70
+   35dc4: ldrb     w0, [x0, #0x13]
+   35dc8: bl       #0x23960   ; fsysDepMCmn_EndIOQueue
+   35dcc: ldp      x1, x0, [sp, #0x68]
+   35dd0: cmp      x1, x0
+   35dd4: b.eq     #0x35e14
+   35dd8: ldr      x0, [sp, #0x60]
+   35ddc: ldr      x0, [x0, #0x6670]
+   35de0: ldrb     w0, [x0, #9]
+   35de4: bl       #0x228c0   ; fsysDep_UnlockDevice
+   35de8: ldp      x0, x1, [sp, #0x60]
+   35dec: add      x5, sp, #0x5c
+   35df0: ldr      x2, [sp, #0x70]
+   35e14: ldr      x0, [sp, #0x60]
+   35e18: mov      x1, x25
+   35e1c: bl       #0x31478
+   35e20: b        #0x35cfc
+   35e24: ldp      x19, x20, [sp, #0x10]
+   35e28: ldp      x21, x22, [sp, #0x20]
+   35e2c: ldp      x23, x24, [sp, #0x30]
+   35e30: ldr      x25, [sp, #0x40]
+   35e34: ldp      x29, x30, [sp], #0x90
+   35e38: ret      
+   35e3c: stp      x29, x30, [sp, #-0x90]!
+   35e40: mov      w4, w2
+   35e44: mov      x29, sp
+   35e48: stp      x23, x24, [sp, #0x30]
+   35e4c: adrp     x23, #0xd6000
+   35e50: stp      x19, x20, [sp, #0x10]
+   35e54: mov      x20, x0
+   35e58: ldr      x0, [x23, #0xe68]
+   35e5c: stp      x21, x22, [sp, #0x20]
+   35e60: mov      x22, x1
+   35e64: ldr      x1, [x0]
+   35e68: str      x1, [sp, #0x88]
+   35e6c: mov      x1, #0
+   35e70: mov      w21, w2
+   35e74: adrp     x1, #0xd9000
+   35e78: mov      x3, x22
+   35e7c: mov      x2, x20
+   35e80: stp      x25, x26, [sp, #0x40]
+   35e84: ldrh     w24, [x1, #0x618]
+   35e88: adrp     x25, #0xa2000
+   35e8c: add      w0, w24, #1
+   35e90: ands     w0, w0, #0xffff
+   35e94: csinc    w0, w0, wzr, ne
+   35e98: strh     w0, [x1, #0x618]

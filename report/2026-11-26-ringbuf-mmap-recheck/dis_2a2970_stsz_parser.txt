@@ -1,0 +1,108 @@
+2a2970: stp      x29, x30, [sp, #-0x90]!
+2a2974: cmp      x0, #0
+2a2978: ccmp     x1, #0, #4, ne
+2a297c: mov      x29, sp
+2a2980: stp      x19, x20, [sp, #0x10]
+2a2984: adrp     x20, #0x427000
+2a2988: stp      x21, x22, [sp, #0x20]
+2a298c: mov      x22, x3
+2a2990: ldr      x3, [x20, #0x5e8]
+2a2994: stp      x23, x24, [sp, #0x30]
+2a2998: mov      x23, x4
+2a299c: ldr      x4, [x3]
+2a29a0: str      x4, [sp, #0x88]
+2a29a4: mov      x4, #0
+2a29a8: str      x25, [sp, #0x40]
+2a29ac: str      xzr, [sp, #0x50]
+2a29b0: b.eq     #0x2a2a90
+2a29b4: cbz      x23, #0x2a2a90
+2a29b8: cmp      x22, #0xb
+2a29bc: b.hi     #0x2a29e0
+2a29c0: mov      w19, #0x1000
+2a29c4: ldr      x20, [x20, #0x5e8]
+2a29c8: ldr      x0, [sp, #0x88]
+2a29cc: ldr      x1, [x20]
+2a29d0: subs     x0, x0, x1
+2a29d4: mov      x1, #0
+2a29d8: b.eq     #0x2a2aa0
+2a29dc: bl       #0x8ddb0   ; __stack_chk_fail
+2a29e0: mov      x21, x0
+2a29e4: mov      x25, x1
+2a29e8: mov      x24, x2
+2a29ec: mov      w3, #0
+2a29f0: bl       #0x293b8c
+2a29f4: mov      w19, w0
+2a29f8: cbnz     w0, #0x2a29c4
+2a29fc: add      x4, sp, #0x50
+2a2a00: add      x2, sp, #0x78
+2a2a04: mov      x1, x25
+2a2a08: mov      x0, x21
+2a2a0c: mov      x3, #0xc
+2a2a10: bl       #0x293954
+2a2a14: mov      w19, w0
+2a2a18: cbnz     w0, #0x2a29c4
+2a2a1c: ldr      x0, [sp, #0x50]
+2a2a20: cmp      x0, #0xc
+2a2a24: b.ne     #0x2a2a98
+2a2a28: add      x25, sp, #0x58
+2a2a2c: mov      w2, #0
+2a2a30: mov      x1, x25
+2a2a34: mov      x0, x21
+2a2a38: mov      x3, #0x20
+2a2a3c: bl       #0x293ccc
+2a2a40: ldp      w0, w2, [sp, #0x78]
+2a2a44: rev      w2, w2
+2a2a48: rev      w0, w0
+2a2a4c: stp      w0, w2, [sp, #0x58]
+2a2a50: ldr      w2, [sp, #0x80]
+2a2a54: lsr      w19, w0, #0x18
+2a2a58: cmp      wzr, w0, lsr #24
+2a2a5c: rev      w2, w2
+2a2a60: str      w2, [sp, #0x64]
+2a2a64: b.ne     #0x2a29c0
+2a2a68: add      x24, x24, #0xc
+2a2a6c: sub      x22, x22, #0xc
+2a2a70: mov      x4, #0x20
+2a2a74: mov      x3, x25
+2a2a78: mov      x2, x4
+2a2a7c: mov      x1, x23
+2a2a80: mov      x0, x21
+2a2a84: stp      x24, x22, [sp, #0x68]
+2a2a88: bl       #0x293cac
+2a2a8c: b        #0x2a29c4
+2a2a90: mov      w19, #1
+2a2a94: b        #0x2a29c4
+2a2a98: mov      w19, #0x101
+2a2a9c: b        #0x2a29c4
+2a2aa0: mov      w0, w19
+2a2aa4: ldp      x19, x20, [sp, #0x10]
+2a2aa8: ldp      x21, x22, [sp, #0x20]
+2a2aac: ldp      x23, x24, [sp, #0x30]
+2a2ab0: ldr      x25, [sp, #0x40]
+2a2ab4: ldp      x29, x30, [sp], #0x90
+2a2ab8: ret      
+2a2abc: stp      x29, x30, [sp, #-0x90]!
+2a2ac0: cmp      x0, #0
+2a2ac4: ccmp     x1, #0, #4, ne
+2a2ac8: mov      x29, sp
+2a2acc: stp      x19, x20, [sp, #0x10]
+2a2ad0: adrp     x20, #0x427000
+2a2ad4: stp      x21, x22, [sp, #0x20]
+2a2ad8: mov      x22, x3
+2a2adc: ldr      x3, [x20, #0x5e8]
+2a2ae0: stp      x23, x24, [sp, #0x30]
+2a2ae4: mov      x23, x4
+2a2ae8: ldr      x4, [x3]
+2a2aec: str      x4, [sp, #0x88]
+2a2af0: mov      x4, #0
+2a2af4: str      x25, [sp, #0x40]
+2a2af8: str      xzr, [sp, #0x50]
+2a2afc: b.eq     #0x2a2bf4
+2a2b00: cbz      x23, #0x2a2bf4
+2a2b04: cmp      x22, #0xb
+2a2b08: b.hi     #0x2a2b2c
+2a2b0c: mov      w19, #0x1000
+2a2b10: ldr      x20, [x20, #0x5e8]
+2a2b14: ldr      x0, [sp, #0x88]
+2a2b18: ldr      x1, [x20]
+2a2b1c: subs     x0, x0, x1

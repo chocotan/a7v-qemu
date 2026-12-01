@@ -1,0 +1,152 @@
+152e10: stp      x29, x30, [sp, #-0xe0]!
+152e14: mov      x29, sp
+152e18: stp      x23, x24, [sp, #0x30]
+152e1c: adrp     x24, #0x427000
+152e20: stp      x25, x26, [sp, #0x40]
+152e24: mov      x26, x0
+152e28: and      w0, w4, #0xff
+152e2c: str      w0, [sp, #0x7c]
+152e30: mov      x25, x5
+152e34: ldr      x0, [x24, #0x5e8]
+152e38: stp      x2, x1, [sp, #0x68]
+152e3c: ldr      x1, [x0]
+152e40: str      x1, [sp, #0xd8]
+152e44: mov      x1, #0
+152e48: mov      x0, #0x20
+152e4c: stp      x19, x20, [sp, #0x10]
+152e50: mov      w19, w3
+152e54: stp      x21, x22, [sp, #0x20]
+152e58: stp      x27, x28, [sp, #0x50]
+152e5c: str      x6, [sp, #0x80]
+152e60: bl       #0x91090
+152e64: mov      w1, #2
+152e68: mov      x22, x0
+152e6c: bl       #0x91920
+152e70: str      wzr, [sp, #0xac]
+152e74: ldr      x0, [sp, #0x70]
+152e78: str      xzr, [sp, #0xb0]
+152e7c: bl       #0x8fd30
+152e80: mov      x1, x0
+152e84: ldr      x0, [sp, #0x68]
+152e88: mov      x3, x22
+152e8c: str      x24, [sp, #0x98]
+152e90: and      x21, x0, #0x1ff
+152e94: and      x23, x0, #0xfffffffffffffe00
+152e98: add      x0, x21, w19, uxtw
+152e9c: add      w20, w19, w21
+152ea0: and      w2, w20, #0xfffffe00
+152ea4: tst      x0, #0x1ff
+152ea8: mov      w0, #0x1000
+152eac: cset     w20, ne
+152eb0: add      w20, w2, w20, lsl #9
+152eb4: ands     w2, w20, #0xfff
+152eb8: and      w27, w20, #0xfffff000
+152ebc: csel     w2, w2, w0, eq
+152ec0: ldr      x0, [sp, #0x70]
+152ec4: add      w2, w27, w2
+152ec8: str      w2, [sp, #0x78]
+152ecc: bl       #0x93750
+152ed0: mov      x0, x22
+152ed4: bl       #0x93250
+152ed8: add      x3, sp, #0xb8
+152edc: mov      w24, w0
+152ee0: mov      x1, x23
+152ee4: mov      x0, x26
+152ee8: mov      w2, #0
+152eec: bl       #0x91680
+152ef0: cbz      w0, #0x152f98
+152ef4: adrp     x19, #0x427000
+152ef8: mov      w27, w0
+152efc: ldr      x0, [x19, #0xbd8]
+152f00: bl       #0x8f860
+152f04: adrp     x2, #0x427000
+152f08: mov      w0, #1
+152f0c: str      w0, [sp, #0xc4]
+152f10: ldr      x2, [x2, #0xef0]
+152f14: ldr      w3, [x2]
+152f18: subs     w3, w3, #0x18
+152f1c: b.mi     #0x152f90
+152f20: str      w3, [x2]
+152f24: mov      w2, #0x2311
+152f28: add      x1, sp, #0xc0
+152f2c: movk     w2, #0x1b02, lsl #16
+152f30: str      w2, [sp, #0xc0]
+152f34: lsr      x2, x23, #0x20
+152f38: str      w2, [sp, #0xc8]
+152f3c: mov      w2, #0x18
+152f40: stp      w23, w27, [sp, #0xcc]
+152f44: str      wzr, [sp, #0xd4]
+152f48: bl       #0x14f7f4
+152f4c: ldr      x0, [x19, #0xbd8]
+152f50: mov      w27, #2
+152f54: bl       #0x92ee0
+152f58: mov      x0, x22
+152f5c: bl       #0x94180
+152f60: ldr      x0, [x22]
+152f64: ldr      x1, [x0, #8]
+152f68: mov      x0, x22
+152f6c: blr      x1
+152f70: ldr      x0, [sp, #0x98]
+152f74: ldr      x0, [x0, #0x5e8]
+152f78: ldr      x1, [sp, #0xd8]
+152f7c: ldr      x2, [x0]
+152f80: subs     x1, x1, x2
+152f84: mov      x2, #0
+152f88: b.eq     #0x15359c
+152f8c: bl       #0x8ddb0
+152f90: mov      w0, #0
+152f94: b        #0x152f24
+152f98: cmp      w24, #1
+152f9c: b.ne     #0x153168
+152fa0: add      x3, sp, #0xac
+152fa4: add      x2, sp, #0xb0
+152fa8: mov      w1, #0
+152fac: mov      x0, x22
+152fb0: bl       #0x92fa0
+152fb4: ldr      w2, [sp, #0xac]
+152fb8: mov      w1, #0
+152fbc: ldr      x0, [sp, #0xb0]
+152fc0: bl       #0x8ee30
+152fc4: ldr      x1, [sp, #0xb0]
+152fc8: mov      w2, w20
+152fcc: mov      x0, x26
+152fd0: bl       #0x90ad0
+152fd4: mov      w23, w0
+152fd8: tbnz     w0, #0x1f, #0x153028
+152fdc: ldr      x1, [sp, #0xb0]
+152fe0: mov      w2, w19
+152fe4: mov      x0, x25
+152fe8: add      x1, x1, x21
+152fec: bl       #0x95b70
+152ff0: mov      w27, w0
+152ff4: cbnz     w0, #0x153094
+152ff8: ldr      w1, [sp, #0x78]
+152ffc: ldr      x0, [sp, #0x70]
+153000: bl       #0x8c8e0
+153004: ldr      x0, [sp, #0x80]
+153008: ldr      w3, [x0]
+15300c: ldr      w0, [sp, #0x78]
+153010: sub      w19, w3, w19
+153014: add      w27, w19, w0
+153018: ldr      x0, [sp, #0x80]
+15301c: str      w27, [x0]
+153020: mov      w27, #0
+153024: b        #0x152f58
+153028: adrp     x21, #0x427000
+15302c: ldr      x0, [x21, #0xbd8]
+153030: bl       #0x8f860
+153034: str      w24, [sp, #0xc4]
+153038: adrp     x0, #0x427000
+15303c: ldr      x0, [x0, #0xef0]
+153040: ldr      w1, [x0]
+153044: subs     w1, w1, #0x18
+153048: b.mi     #0x15308c
+15304c: str      w1, [x0]
+153050: mov      w0, #0x2311
+153054: mov      w2, #0x18
+153058: movk     w0, #0x1b04, lsl #16
+15305c: str      w0, [sp, #0xc0]
+153060: ldr      x0, [sp, #0xb0]
+153064: stp      w20, w23, [sp, #0xd0]
+153068: lsr      x1, x0, #0x20
+15306c: stp      w1, w0, [sp, #0xc8]

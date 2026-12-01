@@ -1,0 +1,6 @@
+0xc29ec _ZN3mpr23SrcOpenReadDstOpenWriteERN4sidb10recordInfoERNS_8CopyInfoEjjNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_jjjPb  (5 处)
+   0xc55f8 (bl) in mpr::SrcReadGeneral(sidb::recordInfo&, unsigned int, unsigned int, char const*, char const*, unsigned int*, unsigned int, mpr::copyCondition, unsigned int, bool*)  [PLT]
+   0xc80c4 (bl) in mpr::SrcReadStill(sidb::recordInfo&, unsigned int, unsigned int, unsigned int, unsigned int, mpr::copyCondition, bool, unsigned int)  [PLT]
+   0xc8318 (bl) in mpr::SrcReadStill(sidb::recordInfo&, unsigned int, unsigned int, unsigned int, unsigned int, mpr::copyCondition, bool, unsigned int)  [PLT]
+   0xd0688 (bl) in mpr::SrcReadMovie(sidb::recordInfo&, unsigned int, unsigned int, unsigned int, unsigned int, mpr::copyCondition, unsigned int, bool, bool*)  [PLT]
+   0xd08c4 (bl) in mpr::SrcReadMovie(sidb::recordInfo&, unsigned int, unsigned int, unsigned int, unsigned int, mpr::copyCondition, unsigned int, bool, bool*)  [PLT]

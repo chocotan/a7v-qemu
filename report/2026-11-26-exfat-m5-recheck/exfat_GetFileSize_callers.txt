@@ -1,0 +1,3 @@
+GetFileSize 调用点 2 处
+  0xd1734  in mpr::ClipStatusMovie(unsigned int, unsigned int, sidb::ClipStatus, sidb::recordInfo&, bool, sidb::ClipStatus, bool&)
+  0xd17d4  in mpr::ClipStatusMovie(unsigned int, unsigned int, sidb::ClipStatus, sidb::recordInfo&, bool, sidb::ClipStatus, bool&)

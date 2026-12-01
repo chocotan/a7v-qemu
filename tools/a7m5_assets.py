@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Prepare the supplied A7M5 partition archive without mounting or changing it."""
+"""Prepare the official A7M5 firmware image without mounting or changing it."""
+import gzip
 import hashlib
 import io
 import json
@@ -13,9 +14,18 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
-ARCHIVE_SHA256 = '9c9a946b5197344febab3f729cf4576e01f4b2a8aeaedaa31ea6a8a2acd857f9'
-REQUIRED = {'dev/nflasha1', 'dev/nflasha3', 'dev/nflasha7', 'dev/nflasha8',
-            'dev/nflasha15', 'dev/vmlinux.bin', 'dev/initrd.img'}
+FIRMWARE = ROOT / 'BODYDATA.DAT'
+FIRMWARE_SHA256 = '098290778a84236a0f2be44ac8398fd428d522b5c2c6676f19df23d09ee293d6'
+FIRMWARE_VERSION = '2.00'
+# Destination name, firmware.tar member, member is gzip compressed.
+PARTITIONS = (
+    ('nflasha1', '0400_updater/dev/nflasha1', False),
+    ('nflasha3', '0700_part_image/dev/nflasha3.gz', True),
+    ('nflasha5', '0700_part_image/dev/nflasha5.gz', True),
+    ('nflasha7', '0700_part_image/dev/nflasha7.gz', True),
+    ('nflasha8', '0700_part_image/dev/nflasha8.gz', True),
+    ('nflasha15', '0700_part_image/dev/nflasha15.gz', True),
+)
 PREPARED = ROOT / 'runtime/prepared'
 
 
@@ -29,37 +39,66 @@ def record(path, base):
             'sha256': digest(path)}
 
 
-def validate_members(members):
-    seen = set()
-    total = 0
-    for member in members:
-        name = PurePosixPath(member.name)
-        if (name.is_absolute() or '..' in name.parts or not name.parts
-                or name.parts[0] != 'dev' or '\\' in member.name
-                or not (member.isdir() or member.isfile())):
-            raise ValueError('unsafe archive member: ' + member.name)
-        if str(name) in seen:
-            raise ValueError('duplicate archive member: ' + member.name)
-        seen.add(str(name))
-        total += member.size
-        if member.size < 0 or total > 2 << 30:
-            raise ValueError('archive exceeds the 2 GiB extraction limit')
-    if not REQUIRED <= seen:
-        raise ValueError('missing required assets: ' + ', '.join(sorted(REQUIRED - seen)))
+def decrypt_firmware(source, destination):
+    """Decrypt the pinned DAT and stream out only its firmware TAR section."""
+    sys.path.insert(0, str(ROOT / 'vendor/fwtool'))
+    from fwtool.sony import dat, fdat
+    with Path(source).open('rb') as stream:
+        crypter, plaintext = fdat.decryptFdat(dat.readDat(stream).firmwareData)
+        header = plaintext.read(fdat.FdatHeader.size)
+        metadata = fdat.readFdat(io.BytesIO(header))
+        if crypter != 'CXD90201_k0' or metadata.version != FIRMWARE_VERSION:
+            raise ValueError('unexpected firmware identity: %s %s' % (crypter, metadata.version))
+        skip = metadata.firmware.offset - len(header)
+        if skip < 0 or metadata.firmware.size <= 0:
+            raise ValueError('unexpected firmware section layout')
+
+        def copy(remaining, output):
+            while remaining:
+                chunk = plaintext.read(min(remaining, 1 << 20))
+                if not chunk:
+                    raise RuntimeError('decrypted firmware is truncated')
+                if output is not None:
+                    output.write(chunk)
+                remaining -= len(chunk)
+
+        with Path(destination).open('xb') as output:
+            copy(skip, None)
+            copy(metadata.firmware.size, output)
+        # Read past the firmware section so every block checksum and the last-block flag is checked.
+        while plaintext.read(1 << 20):
+            pass
 
 
-def extract_tar(archive, destination):
+def extract_partitions(archive, destination):
+    destination.mkdir(parents=True)
+    wanted = {member: (name, compressed) for name, member, compressed in PARTITIONS}
+
+    def expand(stream, target):
+        written = 0
+        while chunk := stream.read(1 << 20):
+            written += len(chunk)
+            if written > 1 << 30:
+                raise ValueError('firmware partition exceeds the 1 GiB limit: ' + target.name)
+            target.write(chunk)
+        return written
+
     with tarfile.open(archive, 'r:') as source:
-        members = source.getmembers()
-        validate_members(members)
-        for member in members:
-            target = destination / member.name
-            if member.isdir():
-                target.mkdir(parents=True, exist_ok=True)
-            else:
-                target.parent.mkdir(parents=True, exist_ok=True)
-                with source.extractfile(member) as src, target.open('xb') as dst:
-                    shutil.copyfileobj(src, dst, 1 << 20)
+        members = {member.name: member for member in source.getmembers()}
+        total = 0
+        for member, (name, compressed) in wanted.items():
+            info = members.get(member)
+            if info is None or not info.isfile():
+                raise ValueError('missing firmware partition: ' + member)
+            output = destination / name
+            with source.extractfile(info) as stream, output.open('xb') as target:
+                if compressed:
+                    with gzip.GzipFile(fileobj=stream) as expanded:
+                        total += expand(expanded, target)
+                else:
+                    total += expand(stream, target)
+            if total > 2 << 30:
+                raise ValueError('firmware partitions exceed the 2 GiB limit: ' + name)
 
 
 def extract_ext2(image, destination):
@@ -138,8 +177,8 @@ def build_cpio(root, output):
 def verify_prepared(prepared=PREPARED):
     prepared = Path(prepared)
     manifest = json.loads((prepared / 'manifest.json').read_text())
-    if (manifest.get('schema') != 1 or manifest.get('rootfs_recipe') != 2
-            or manifest.get('archive_sha256') != ARCHIVE_SHA256):
+    if (manifest.get('schema') != 1 or manifest.get('rootfs_recipe') != 3
+            or manifest.get('firmware_sha256') != FIRMWARE_SHA256):
         raise ValueError('unsupported prepared manifest identity')
     for asset in manifest['boot_assets']:
         rel = PurePosixPath(asset['path'])
@@ -151,10 +190,10 @@ def verify_prepared(prepared=PREPARED):
     return manifest
 
 
-def prepare(archive):
-    archive = Path(archive).resolve()
-    if not archive.is_file() or digest(archive) != ARCHIVE_SHA256:
-        raise ValueError('archive SHA256 differs from the supplied dev.tar baseline')
+def prepare(firmware):
+    firmware = Path(firmware).resolve()
+    if not firmware.is_file() or digest(firmware) != FIRMWARE_SHA256:
+        raise ValueError('firmware SHA256 differs from the official ILCE-7M5 Ver.2.00 package')
     if PREPARED.exists():
         return verify_prepared()
     runtime = PREPARED.parent
@@ -163,20 +202,21 @@ def prepare(archive):
         raise RuntimeError('preparation requires at least 4 GiB free disk space')
     stage = Path(tempfile.mkdtemp(prefix='prepare-', dir=runtime))
     try:
-        extract_tar(archive, stage / 'imports')
         parts = stage / 'imports/dev'
         originals = stage / 'originals'
         root = stage / 'root'
+        decrypt_firmware(firmware, stage / 'firmware.tar')
+        extract_partitions(stage / 'firmware.tar', parts)
+        (stage / 'firmware.tar').unlink()
         extract_ext2(parts / 'nflasha7', root)
         extract_ext2(parts / 'nflasha15', originals / 'usr')
         shutil.copytree(originals / 'usr', root / 'usr', dirs_exist_ok=True, symlinks=True)
         extract_fat(parts / 'nflasha1', originals / 'p1')
         extract_fat(parts / 'nflasha3', root / 'system')
         extract_fat(parts / 'nflasha8', root / 'cp')
+        shutil.copy2(root / 'system/vmlinux.bin', parts / 'vmlinux.bin')
         if (root / 'root/chassis').read_text().strip() != 'CXD90201':
             raise ValueError('unexpected platform; expected CXD90201')
-        if (root / 'system/vmlinux.bin').read_bytes() != (parts / 'vmlinux.bin').read_bytes():
-            raise ValueError('main kernel and nflasha3 kernel differ')
         for name in ('proc', 'sys', 'dev', 'tmp', 'run', 'log', 'setting', 'tmp_wbshd'):
             (root / name).mkdir(exist_ok=True)
         # Writable runtime trees are separate; this importer does not initialize Backup state.
@@ -185,8 +225,8 @@ def prepare(archive):
         (root / 'init').chmod(0o755)
         build_cpio(root, stage / 'root.cpio')
         manifest = {
-            'schema': 1, 'rootfs_recipe': 2, 'archive_sha256': ARCHIVE_SHA256,
-            'model': 'ILCE-7M5 (user-supplied archive)', 'platform': 'CXD90201',
+            'schema': 1, 'rootfs_recipe': 3, 'firmware_sha256': FIRMWARE_SHA256,
+            'model': 'ILCE-7M5 Ver.2.00 (official update package)', 'platform': 'CXD90201',
             'root_version': (root / 'version.txt').read_text().strip(),
             'profile': 'isolated-ram-root-v1',
             'runtime_preconditions': ['initialize /setting runtime backend',
@@ -201,6 +241,7 @@ def prepare(archive):
         stage.rename(PREPARED)
         return verify_prepared()
     except BaseException:
-        # Keep a failed preparation, including extraction errors, for diagnosis.
+        # Keep a failed preparation for diagnosis, but never the decrypted firmware container.
+        (stage / 'firmware.tar').unlink(missing_ok=True)
         (stage / 'FAILED').write_text('Preparation failed; original archive was not changed.\n')
         raise

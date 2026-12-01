@@ -1,0 +1,123 @@
+1588a0: stp      x29, x30, [sp, #-0xc0]!
+1588a4: mov      x29, sp
+1588a8: stp      x23, x24, [sp, #0x30]
+1588ac: adrp     x23, #0x427000
+1588b0: mov      w24, w2
+1588b4: stp      x21, x22, [sp, #0x20]
+1588b8: mov      x22, x0
+1588bc: add      x21, sp, #0x58
+1588c0: ldr      x0, [x23, #0x5e8]
+1588c4: stp      x19, x20, [sp, #0x10]
+1588c8: mov      x20, x1
+1588cc: ldr      x1, [x0]
+1588d0: str      x1, [sp, #0xb8]
+1588d4: mov      x1, #0
+1588d8: mov      x0, x21
+1588dc: stp      x25, x26, [sp, #0x40]
+1588e0: add      x19, sp, #0xa0
+1588e4: add      x26, sp, #0x88
+1588e8: stp      xzr, xzr, [sp, #0x58]
+1588ec: add      x25, sp, #0x70
+1588f0: stp      xzr, xzr, [sp, #0x68]
+1588f4: stp      xzr, xzr, [sp, #0x78]
+1588f8: stp      xzr, xzr, [sp, #0x88]
+1588fc: stp      xzr, xzr, [sp, #0x98]
+158900: stp      xzr, xzr, [sp, #0xa8]
+158904: bl       #0x916e0   ; _ZN3mpr5Codec19GetVideoEsWriteListEPSt6vectorINS0_14BufferAreaInfoESaIS2_EE
+158908: mov      x1, x21
+15890c: ldp      w2, w0, [x20]
+158910: add      w2, w2, w0
+158914: mov      x0, x22
+158918: bl       #0x93ea0   ; _ZN16XavcsMovieReader19CheckBufferFreeSizeEPSt6vectorIN3mpr5Codec14BufferAreaInfoESaIS3_EEm
+15891c: tst      w0, #0xff
+158920: b.eq     #0x158a40
+158924: mov      x0, x21
+158928: bl       #0x8fdd0   ; _ZNSt6vectorIN3mpr5Codec14BufferAreaInfoESaIS2_EE5clearEv
+15892c: mov      w4, w24
+158930: mov      x3, x19
+158934: mov      x2, x26
+158938: mov      x1, x25
+15893c: mov      x0, x21
+158940: bl       #0x8d290   ; _ZN3mpr5Codec19GetAudioEsWriteListEPSt6vectorINS0_14BufferAreaInfoESaIS2_EES5_S5_S5_h
+158944: ldr      w2, [x20, #8]
+158948: mov      x0, x22
+15894c: mov      x1, x21
+158950: udiv     w2, w2, w24
+158954: bl       #0x93ea0   ; _ZN16XavcsMovieReader19CheckBufferFreeSizeEPSt6vectorIN3mpr5Codec14BufferAreaInfoESaIS3_EEm
+158958: ands     w22, w0, #0xff
+15895c: b.eq     #0x158a40
+158960: mov      x0, x21
+158964: bl       #0x8fdd0   ; _ZNSt6vectorIN3mpr5Codec14BufferAreaInfoESaIS2_EE5clearEv
+158968: mov      x0, x19
+15896c: bl       #0x8e590   ; _ZNSt12_Vector_baseIN3mpr5Codec14BufferAreaInfoESaIS2_EED2Ev
+158970: mov      x0, x26
+158974: bl       #0x8e590   ; _ZNSt12_Vector_baseIN3mpr5Codec14BufferAreaInfoESaIS2_EED2Ev
+158978: mov      x0, x25
+15897c: bl       #0x8e590   ; _ZNSt12_Vector_baseIN3mpr5Codec14BufferAreaInfoESaIS2_EED2Ev
+158980: mov      x0, x21
+158984: bl       #0x8e590   ; _ZNSt12_Vector_baseIN3mpr5Codec14BufferAreaInfoESaIS2_EED2Ev
+158988: mov      x0, x19
+15898c: stp      xzr, xzr, [sp, #0xa0]
+158990: mov      x21, #-0x5555555555555556
+158994: str      xzr, [sp, #0xb0]
+158998: bl       #0x8df10   ; _ZN3mpr5Codec21GetVideoInfoWriteListEPSt6vectorINS0_14BufferAreaInfoESaIS2_EE
+15899c: ldp      x2, x0, [sp, #0xa0]
+1589a0: movk     x21, #0xaaab
+1589a4: ldr      w1, [x20, #0x14]
+1589a8: sub      x0, x0, x2
+1589ac: asr      x0, x0, #3
+1589b0: mul      x0, x0, x21
+1589b4: cmp      x1, x0
+1589b8: b.hi     #0x158a68
+1589bc: mov      x0, x19
+1589c0: bl       #0x8fdd0   ; _ZNSt6vectorIN3mpr5Codec14BufferAreaInfoESaIS2_EE5clearEv
+1589c4: mov      x0, x19
+1589c8: bl       #0x92eb0   ; _ZN3mpr5Codec21GetAudioInfoWriteListEPSt6vectorINS0_14BufferAreaInfoESaIS2_EE
+1589cc: ldp      x1, x2, [sp, #0xa0]
+1589d0: ldr      w0, [x20, #0x18]
+1589d4: sub      x2, x2, x1
+1589d8: asr      x2, x2, #3
+1589dc: mul      x2, x2, x21
+1589e0: cmp      x0, x2
+1589e4: b.hi     #0x158a68
+1589e8: mov      x0, x19
+1589ec: bl       #0x8fdd0   ; _ZNSt6vectorIN3mpr5Codec14BufferAreaInfoESaIS2_EE5clearEv
+1589f0: mov      x0, x19
+1589f4: bl       #0x8ceb0   ; _ZN3mpr5Codec20GetMetaInfoWriteListEPSt6vectorINS0_14BufferAreaInfoESaIS2_EE
+1589f8: ldp      x2, x1, [sp, #0xa0]
+1589fc: ldr      w0, [x20, #0x1c]
+158a00: sub      x1, x1, x2
+158a04: asr      x1, x1, #3
+158a08: mul      x1, x1, x21
+158a0c: cmp      x0, x1
+158a10: b.hi     #0x158a68
+158a14: mov      x0, x19
+158a18: bl       #0x8fdd0   ; _ZNSt6vectorIN3mpr5Codec14BufferAreaInfoESaIS2_EE5clearEv
+158a1c: mov      x0, x19
+158a20: bl       #0x8e590   ; _ZNSt12_Vector_baseIN3mpr5Codec14BufferAreaInfoESaIS2_EED2Ev
+158a24: ldr      x23, [x23, #0x5e8]
+158a28: ldr      x0, [sp, #0xb8]
+158a2c: ldr      x1, [x23]
+158a30: subs     x0, x0, x1
+158a34: mov      x1, #0
+158a38: b.eq     #0x158a70
+158a3c: bl       #0x8ddb0   ; __stack_chk_fail
+158a40: mov      x0, x19
+158a44: bl       #0x8e590   ; _ZNSt12_Vector_baseIN3mpr5Codec14BufferAreaInfoESaIS2_EED2Ev
+158a48: mov      x0, x26
+158a4c: bl       #0x8e590   ; _ZNSt12_Vector_baseIN3mpr5Codec14BufferAreaInfoESaIS2_EED2Ev
+158a50: mov      x0, x25
+158a54: bl       #0x8e590   ; _ZNSt12_Vector_baseIN3mpr5Codec14BufferAreaInfoESaIS2_EED2Ev
+158a58: mov      x0, x21
+158a5c: mov      w22, #0
+158a60: bl       #0x8e590   ; _ZNSt12_Vector_baseIN3mpr5Codec14BufferAreaInfoESaIS2_EED2Ev
+158a64: b        #0x158a24
+158a68: mov      x0, x19
+158a6c: b        #0x158a5c
+158a70: mov      w0, w22
+158a74: ldp      x19, x20, [sp, #0x10]
+158a78: ldp      x21, x22, [sp, #0x20]
+158a7c: ldp      x23, x24, [sp, #0x30]
+158a80: ldp      x25, x26, [sp, #0x40]
+158a84: ldp      x29, x30, [sp], #0xc0
+158a88: ret      

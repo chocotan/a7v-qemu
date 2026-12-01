@@ -8,14 +8,14 @@ from pathlib import Path
 import sys
 import time
 
-from a7m5_assets import ROOT, prepare, verify_prepared
+from a7m5_assets import FIRMWARE, ROOT, prepare, verify_prepared
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
-    imp = sub.add_parser('prepare', help='read dev.tar and assemble an isolated RAM root')
-    imp.add_argument('--archive', type=Path, default=ROOT / 'dev.tar')
+    imp = sub.add_parser('prepare', help='decrypt the official firmware and assemble an isolated RAM root')
+    imp.add_argument('--firmware', type=Path, default=FIRMWARE)
     sub.add_parser('status', help='verify prepared boot assets and show capability status')
     boot = sub.add_parser('boot', help='boot the original 5.15 kernel and run shell commands')
     boot.add_argument('--app', action='store_true', help='use the existing app hardware/resource DT profile with the root shell')
@@ -27,7 +27,7 @@ def main():
     if args.action == 'boot' and any(not command.isascii() for command in args.command):
         parser.error('--command must contain ASCII text')
     if args.action == 'prepare':
-        print(json.dumps(prepare(args.archive), indent=2))
+        print(json.dumps(prepare(args.firmware), indent=2))
         return 0
     if args.action == 'status':
         data = verify_prepared()

@@ -1,0 +1,117 @@
+   3813c: sub      sp, sp, #0x490
+   38140: stp      x29, x30, [sp]
+   38144: mov      x29, sp
+   38148: stp      x21, x22, [sp, #0x20]
+   3814c: adrp     x21, #0xd6000
+   38150: mov      x22, x1
+   38154: stp      x19, x20, [sp, #0x10]
+   38158: mov      x20, x0
+   3815c: mov      x3, x22
+   38160: ldr      x0, [x21, #0xe68]
+   38164: stp      x23, x24, [sp, #0x30]
+   38168: mov      x2, x20
+   3816c: ldr      x1, [x0]
+   38170: str      x1, [sp, #0x488]
+   38174: mov      x1, #0
+   38178: stp      x25, x26, [sp, #0x40]
+   3817c: adrp     x1, #0xd9000
+   38180: adrp     x24, #0xa2000
+   38184: ldrh     w23, [x1, #0x618]
+   38188: add      w0, w23, #1
+   3818c: ands     w0, w0, #0xffff
+   38190: csinc    w0, w0, wzr, ne
+   38194: strh     w0, [x1, #0x618]
+   38198: mov      w0, #1
+   3819c: adrp     x1, #0xa2000
+   381a0: add      x1, x1, #0xfa4
+   381a4: bl       #0x266b0   ; fsysDepTrace_Printf
+   381a8: adrp     x0, #0xd6000
+   381ac: ldr      x0, [x0, #0xf00]
+   381b0: ldrh     w0, [x0]
+   381b4: tbnz     w0, #0, #0x381f0
+   381b8: mov      w19, #0x10
+   381bc: mov      w2, #0x10
+   381c0: movk     w19, #0x8000, lsl #16
+   381c4: add      x1, x24, #0xfb8
+   381c8: movk     w2, #0x8000, lsl #16
+   381cc: mov      w0, #3
+   381d0: bl       #0x266b0   ; fsysDepTrace_Printf
+   381d4: ldr      x21, [x21, #0xe68]
+   381d8: ldr      x0, [sp, #0x488]
+   381dc: ldr      x1, [x21]
+   381e0: subs     x0, x0, x1
+   381e4: mov      x1, #0
+   381e8: b.eq     #0x382f0
+   381ec: bl       #0x22870   ; __stack_chk_fail
+   381f0: mov      x2, x20
+   381f4: mov      w1, w23
+   381f8: mov      w0, #0x1b
+   381fc: bl       #0x23540   ; fsysDepLog_FuncIn__Path
+   38200: cbz      x20, #0x382e4
+   38204: cbz      x22, #0x382e4
+   38208: mov      x0, #9
+   3820c: add      x25, sp, #0x58
+   38210: add      x2, sp, #0x50
+   38214: mov      x1, x25
+   38218: str      x0, [sp, #0x58]
+   3821c: mov      x0, x20
+   38220: str      wzr, [sp, #0x60]
+   38224: bl       #0x3119c
+   38228: mov      w19, w0
+   3822c: tbnz     w0, #0x1f, #0x38298
+   38230: ldr      x0, [sp, #0x50]
+   38234: ldr      x1, [x0, #0x63b8]
+   38238: ldr      w2, [x1]
+   3823c: mov      w1, #0x140
+   38240: tst      w2, w1
+   38244: b.ne     #0x382d8
+   38248: add      x26, sp, #0x68
+   3824c: mov      x1, x20
+   38250: mov      x2, x26
+   38254: bl       #0x238e0   ; fsys_CreatePathInfo
+   38258: cbz      w0, #0x382cc
+   3825c: ldr      x0, [sp, #0x70]
+   38260: ldrb     w0, [x0]
+   38264: cbz      w0, #0x382cc
+   38268: ldrb     w0, [sp, #0x6a]
+   3826c: tbnz     w0, #2, #0x382cc
+   38270: cbnz     w19, #0x38288
+   38274: ldr      x0, [sp, #0x50]
+   38278: mov      x2, x22
+   3827c: add      x1, x26, #0x10
+   38280: bl       #0x24260   ; PrFILE_fstat
+   38284: mov      w19, w0
+   38288: ldr      x0, [sp, #0x50]
+   3828c: mov      x1, x25
+   38290: bl       #0x31478
+   38294: tbz      w19, #0x1f, #0x382a4
+   38298: mov      x1, x20
+   3829c: mov      w0, #0x1b
+   382a0: bl       #0x24590   ; fsysDepLog_FilePath
+   382a4: mov      w3, w19
+   382a8: mov      x2, x20
+   382ac: mov      w1, w23
+   382b0: mov      w0, #0x1b
+   382b4: bl       #0x24330   ; fsysDepLog_FuncOut_Path
+   382b8: mov      w2, w19
+   382bc: add      x1, x24, #0xfb8
+   382c0: mov      w0, #3
+   382c4: bl       #0x266b0   ; fsysDepTrace_Printf
+   382c8: b        #0x381d4
+   382cc: mov      w19, #0x41
+   382d0: movk     w19, #0x8000, lsl #16
+   382d4: b        #0x38288
+   382d8: mov      w19, #2
+   382dc: movk     w19, #0x8001, lsl #16
+   382e0: b        #0x38288
+   382e4: mov      w19, #0x30
+   382e8: movk     w19, #0x8000, lsl #16
+   382ec: b        #0x38298
+   382f0: mov      w0, w19
+   382f4: ldp      x29, x30, [sp]
+   382f8: ldp      x19, x20, [sp, #0x10]
+   382fc: ldp      x21, x22, [sp, #0x20]
+   38300: ldp      x23, x24, [sp, #0x30]
+   38304: ldp      x25, x26, [sp, #0x40]
+   38308: add      sp, sp, #0x490
+   3830c: ret      

@@ -1,0 +1,42 @@
+Fsys_Read* 调用点 41 处
+  0xa8218 Fsys_Read    in InfraC2PA::UnlockCertificateFileAndStore(InfraC2PA::unlockCertificateF len ← mov w2, #0x4000                          
+  0xb05d0 Fsys_Read    in mpr::dbg::still(int, char**)                                           len ← mov w2, #0x40000                         
+  0xb1874 Fsys_Read    in mpr::dbg::fv_View(char const*)                                         len ← mov w2, #0x100000                        
+  0xbe524 Fsys_Read    in mpr::FilecueReadWav(void*)                                             len ← mov w2, #0x2c                            [同函数有 Stat]
+  0xbe6f8 Fsys_Read    in mpr::FilecueReadWav(void*)                                             len ← mov w2, w19                              [同函数有 Stat]
+  0xc2b64 Fsys_Read    in mpr::SrcOpenReadDstOpenWrite(sidb::recordInfo&, mpr::CopyInfo&, unsign len ← sub w2, w21, w25                         [同函数有 Stat]
+  0xc4b34 Fsys_Read    in mpr::ParseNrtFile(char const*, NrtMetaWrapper*)                        len ← mov w2, w21                              [同函数有 Stat]
+  0xea508 Fsys_Read    in mpr::stilledit::_edit(bool, mpr::stilledit::rotate_t&, bool, mpr::stil len ← ldr w2, [sp, #0xd0]  (来自栈变量)             [同函数有 Stat]
+  0xeb36c Fsys_Read    in mpr::stillplay::getRecordInfo(unsigned int, char const*, sidb::recordI len ← ldr w2, [sp, #0xa0]  (来自栈变量)             
+  0xf1a3c Fsys_Read    in mpr::GetAudioParamFromWav(std::__cxx11::basic_string<char, std::char_t len ← mov w2, #0x400                           
+  0x12d014 Fsys_Read    in mpr::file::_Read(void*)                                                len ← ldr w2, [x22, #0x20]                     
+  0x152fd0 Fsys_Read    in XavcsMovieReader::_read_stream_from_file(void*, mpr::RingBuffer*, unsi len ← mov w2, w20                              
+  0x1531b0 Fsys_Read    in XavcsMovieReader::_read_stream_from_file(void*, mpr::RingBuffer*, unsi len ← ldr w2, [sp, #0xac]  (来自栈变量)             
+  0x15339c Fsys_Read    in XavcsMovieReader::_read_stream_from_file(void*, mpr::RingBuffer*, unsi len ← mov w2, w20                              
+  0x153ffc Fsys_Read    in XavcsMovieReader::_make_outband_param_info(libXavcMp4*, XavcsMovieRead len ← mov w2, w19                              
+  0x183b9c Fsys_Read    in mpr::datasize::init()                                                  len ← mov w2, w25                              
+  0x183cc4 Fsys_Read    in mpr::datasize::init()                                                  len ← mov w2, w1                               
+  0x1880f0 Fsys_Read    in GpsMgr::SetRecParam(unsigned int, mpr::Codec::GpsRecInfo*)             len ← mov w2, #1                               
+  0x1babd0 Fsys_Read    in smf_AviEa_SetThumbPictFileAccessFlag                                   len ← mov w2, w19                              
+  0x1c83f0 Fsys_Read    in smf_AviEa_SetThumbPictFileAccessFlag                                   len ← mov w2, w19                              
+  0x20e924 Fsys_Read    in sidb::Load(unsigned int, char, std::__cxx11::basic_string<char, std::c len ← mov w2, w25                              
+  0x20eb48 Fsys_Read    in sidb::Load(unsigned int, char, std::__cxx11::basic_string<char, std::c len ← mov w2, w26                              
+  0x2238c4 Fsys_Read    in mpr::dbgcmd::send_to_ui(char const*, unsigned int)                     len ← ldr x2, [x19, #0x18]                     
+  0x25b8e4 Fsys_Read    in mpr::TCUBConv::ConvertExtTCUBToBasicTCUB(unsigned char*, unsigned char len ← ldr w2, [sp, #0x98]  (来自栈变量)             
+  0x265684 Fsys_Read    in libMp4Signature::CreateMp4C2pa(unsigned char*, unsigned long, libMp4Si len ← ldr w2, [x19, #8]                        
+  0x265950 Fsys_Read    in libMp4Signature::CreateMp4C2pa(unsigned char*, unsigned long, libMp4Si len ← mov w2, w20                              
+  0x266938 Fsys_Read    in libMp4Signature::CreateMp4C2pa(unsigned char*, unsigned long, libMp4Si len ← mov w2, #8                               
+  0x2669f0 Fsys_Read    in libMp4Signature::CreateMp4C2pa(unsigned char*, unsigned long, libMp4Si len ← mov w2, w22                              
+  0x266c2c Fsys_Read    in libMp4Signature::CreateMp4C2pa(unsigned char*, unsigned long, libMp4Si len ← mov w2, #0x10                            
+  0x2ea96c Fsys_Read    in libXavcMp4::Rotate(mpr::RotateDegree, libXavcMp4::MatrixInfo*)         len ← ldr w2, [x19, #0x30]                     
+  0x2eaa00 Fsys_Read    in libXavcMp4::Rotate(mpr::RotateDegree, libXavcMp4::MatrixInfo*)         len ← sub w2, w26, w3                          
+  0x2eaa14 Fsys_Read    in libXavcMp4::Rotate(mpr::RotateDegree, libXavcMp4::MatrixInfo*)         len ← mov w2, #0x241                           
+  0x2eade8 Fsys_Read    in libXavcMp4::Rotate(mpr::RotateDegree, libXavcMp4::MatrixInfo*)         len ← ldr w2, [x19, #0x30]                     
+  0x2eb0d4 Fsys_Read    in libXavcMp4::Rotate(mpr::RotateDegree, libXavcMp4::MatrixInfo*)         len ← ldr w2, [x22, #0x30]                     
+  0x2f0bc4 Fsys_Read    in libXavcMp4::Rotate(mpr::RotateDegree, libXavcMp4::MatrixInfo*)         len ← mov w2, w22                              
+  0x309c14 Fsys_Read    in NRTERRCNV::ConvToMPR2(int)                                             len ← mov w2, #8                               
+  0x309c78 Fsys_Read    in NRTERRCNV::ConvToMPR2(int)                                             len ← mov w2, w21                              
+  0x309dd8 Fsys_Read    in NRTERRCNV::ConvToMPR2(int)                                             len ← ldr w2, [x19, #0x40]                     
+  0x309fd4 Fsys_Read    in NRTERRCNV::ConvToMPR2(int)                                             len ← sub w2, w0, #8                           
+  0x30a150 Fsys_Read    in NRTERRCNV::ConvToMPR2(int)                                             len ← mov w2, #1                               
+  0x30a354 Fsys_Read    in NRTERRCNV::ConvToMPR2(int)                                             len ← ldr w2, [sp, #0x88]  (来自栈变量)             

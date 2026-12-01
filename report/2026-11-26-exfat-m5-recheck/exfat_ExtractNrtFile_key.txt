@@ -1,0 +1,226 @@
+1:  131804: stp      x29, x30, [sp, #-0xe0]!
+4:  131810: stp      x21, x22, [sp, #0x20]
+7:  13181c: stp      x19, x20, [sp, #0x10]
+10:  131828: stp      x23, x24, [sp, #0x30]
+12:  131830: ldr      x1, [x0]
+13:  131834: str      x1, [sp, #0xd8]
+19:  13184c: stp      x25, x26, [sp, #0x40]
+21:  131854: str      x0, [sp, #0x68]
+28:  131870: bl       #0x8d5a0   ; Fsys_Stat
+104:  1319a0: str      x26, [x24]
+113:  1319c4: str      x0, [sp, #0x68]
+118:  1319d8: ldr      x1, [x21]
+130:  131a08: stp      x29, x30, [sp, #-0x50]!
+132:  131a10: stp      x19, x20, [sp, #0x10]
+136:  131a20: stp      xzr, xzr, [sp, #0x28]
+137:  131a24: ldr      x1, [x0]
+138:  131a28: str      x1, [sp, #0x48]
+141:  131a34: str      xzr, [x20]
+145:  131a44: stp      xzr, xzr, [sp, #0x38]
+154:  131a68: str      x1, [x20]
+156:  131a70: ldr      x2, [x19]
+164:  131a90: stp      x29, x30, [sp, #-0x50]!
+168:  131aa0: str      x23, [sp, #0x30]
+170:  131aa8: stp      x21, x22, [sp, #0x20]
+174:  131ab8: stp      x19, x20, [sp, #0x10]
+176:  131ac0: ldr      x1, [x0]
+177:  131ac4: str      x1, [sp, #0x48]
+187:  131aec: str      x0, [x19]
+194:  131b08: bl       #0x8cb40   ; memcpy
+233:  131ba4: ldr      x2, [x0]
+246:  131bd8: stp      x29, x30, [sp, #-0x40]!
+250:  131be8: stp      x19, x20, [sp, #0x10]
+253:  131bf4: stp      x21, x22, [sp, #0x20]
+256:  131c00: stp      x23, x24, [sp, #0x30]
+259:  131c0c: stp      x21, xzr, [x19, #8]
+262:  131c18: str      xzr, [x19, #0x20]
+269:  131c34: stp      xzr, x21, [x3]
+270:  131c38: stp      xzr, xzr, [x3, #0x10]
+271:  131c3c: str      x0, [x19, #0x458]
+273:  131c44: str      x0, [x19, #0x5a8]
+275:  131c4c: str      x0, [x19, #0x5c8]
+277:  131c54: str      x0, [x19]
+280:  131c60: str      x0, [x19, #0x18]
+283:  131c6c: stp      xzr, xzr, [x19, #0x50]
+284:  131c70: str      xzr, [x19, #0x460]
+285:  131c74: str      xzr, [x19, #0x5b0]
+286:  131c78: str      xzr, [x19, #0x5d0]
+297:  131ca4: stp      xzr, xzr, [x4]
+298:  131ca8: stp      xzr, xzr, [x4, #0x10]
+299:  131cac: str      xzr, [x0]
+309:  131cd4: str      xzr, [x19, #0x548]
+311:  131cdc: str      xzr, [x19, #0x550]
+312:  131ce0: str      xzr, [x19, #0x558]
+313:  131ce4: stp      xzr, xzr, [x0]
+316:  131cf0: stp      xzr, xzr, [x5]
+317:  131cf4: stp      x0, x21, [x5, #0x10]
+318:  131cf8: str      x0, [x19, #0x590]
+320:  131d00: str      x0, [x19, #0x598]
+  131850: mov      w25, #0x200000
+  131854: str      x0, [sp, #0x68]
+  131858: mov      w0, #0
+  13185c: bl       #0x12cdd0
+  131860: str      w25, [sp, #0x54]
+  131864: mov      x1, x22
+  131868: mov      x0, x19
+  13186c: ldr      x26, [x19, #0x410]
+  131870: bl       #0x8d5a0   ; Fsys_Stat
+  131874: mov      w20, w0
+  131878: cbz      w0, #0x1318f4
+  13187c: adrp     x23, #0x427000
+  131880: ldr      x0, [x23, #0xbd8]
+  131884: bl       #0x8f860   ; mpr::thread::normalLock::lock()
+  131888: mov      w0, #3
+  13188c: str      w0, [sp, #0x5c]
+  131890: adrp     x0, #0x427000
+  131894: mov      x19, x0
+  131898: ldr      x2, [x0, #0xef0]
+  13189c: ldr      w1, [x2]
+  1318a0: subs     w1, w1, #0xc
+  1318a4: b.mi     #0x1318ec
+  1318a8: mov      w0, #1
+  1318ac: str      w1, [x2]
+  1318b0: mov      w1, #0x2170
+  1318b4: mov      w2, #0xc
+  1318b8: movk     w1, #0x101, lsl #16
+  1318bc: str      w1, [sp, #0x58]
+  131ad0: mov      x1, x22
+  131ad4: movk     w0, #0x8f, lsl #16
+  131ad8: bl       #0x8fc90   ; osal_valloc_msg_wait
+  131adc: cbnz     w0, #0x131bb8
+  131ae0: ldr      x19, [sp, #0x40]
+  131ae4: mov      x0, #2
+  131ae8: movk     x0, #0x3c, lsl #16
+  131aec: str      x0, [x19]
+  131af0: add      x0, x19, #0x10
+  131af4: str      w20, [x19, #8]
+  131af8: bl       #0x131a08
+  131afc: sxtw     x2, w20
+  131b00: mov      x1, x21
+  131b04: add      x0, x19, #0x18
+  131b08: bl       #0x8cb40   ; memcpy
+  131b0c: ldr      x0, [sp, #0x40]
+  131b10: mov      w1, #0x13a
+  131b14: movk     w1, #0x8f, lsl #16
+  131b18: bl       #0x8d310   ; osal_set_msg_src
+  131b1c: ldr      x1, [sp, #0x40]
+  1318f4: add      x23, sp, #0x88
+  1318f8: mov      x0, x23
+  1318fc: bl       #0x309a4c
+  131900: mov      w3, w25
+  131904: add      x4, sp, #0x54
+  131908: mov      x2, x26
+  13190c: mov      x1, x19
+  131910: mov      x0, x23
+  131914: bl       #0x30a24c
+  131918: mov      w25, w0
+  13191c: cbz      w0, #0x13199c
+  131920: adrp     x20, #0x427000
+  131924: ldr      x0, [x20, #0xbd8]
+  131928: bl       #0x8f860   ; mpr::thread::normalLock::lock()
+  13192c: mov      w0, #3
+  131930: str      w0, [sp, #0x5c]
+  131934: adrp     x0, #0x427000
+  131938: mov      x19, x0
+  13193c: ldr      x2, [x0, #0xef0]
+  131940: ldr      w1, [x2]
+  131944: subs     w1, w1, #0xc
+  131948: b.mi     #0x131994
+  13194c: mov      w0, #1
+  131950: str      w1, [x2]
+  131954: mov      w1, #0x2170
+  131958: mov      w2, #0xc
+  13195c: movk     w1, #0x102, lsl #16
+  131960: str      w1, [sp, #0x58]
+  131964: add      x1, sp, #0x58
+  131968: str      w25, [sp, #0x60]
+  13196c: bl       #0x12cdd0
+  131970: ldr      x0, [x19, #0xef0]
+  131974: ldr      w1, [x0]
+  131978: sub      w1, w1, #0xc
+  13197c: str      w1, [x0]
+  131980: ldr      x0, [x20, #0xbd8]
+  131984: bl       #0x92ee0   ; mpr::thread::normalLock::unlock()
+  131988: mov      x0, x23
+  13198c: bl       #0x309aec
+  131990: b        #0x1318e4
+  131994: mov      w0, #0
+  131998: b        #0x131954
+  13199c: ldr      w0, [sp, #0x54]
+  1319a0: str      x26, [x24]
+  1319a4: str      w0, [x24, #8]
+  1319a8: mov      x0, x23
+  1319ac: bl       #0x309aec
+  1319b0: mov      x0, #0x2170
+  1319b4: mov      x1, x22
+  1319b8: movk     x0, #0x10f, lsl #16
+  1319bc: mov      w2, #8
+  1319c0: movk     x0, #4, lsl #32
+  1319c4: str      x0, [sp, #0x68]
+  1319c8: mov      w0, #0
+  1319cc: bl       #0x12cdd0
+  1319d0: ldr      x21, [x21, #0x5e8]
+  1319d4: ldr      x0, [sp, #0xd8]
+  1319d8: ldr      x1, [x21]
+  1319dc: subs     x0, x0, x1
+  1319e0: mov      x1, #0
+  1319e4: b.eq     #0x1319ec
+  1319e8: bl       #0x8ddb0   ; __stack_chk_fail
+  1319ec: mov      w0, w20
+  1319f0: ldp      x19, x20, [sp, #0x10]
+  1319f4: ldp      x21, x22, [sp, #0x20]
+  1319f8: ldp      x23, x24, [sp, #0x30]
+  1319fc: ldp      x25, x26, [sp, #0x40]
+  131a00: ldp      x29, x30, [sp], #0xe0
+  131a04: ret      
+  131a08: stp      x29, x30, [sp, #-0x50]!
+  131a0c: mov      x29, sp
+  131a10: stp      x19, x20, [sp, #0x10]
+  131a14: adrp     x19, #0x427000
+  131a18: mov      x20, x0
+  131a1c: ldr      x0, [x19, #0x5e8]
+  131a20: stp      xzr, xzr, [sp, #0x28]
+  131a24: ldr      x1, [x0]
+  131a28: str      x1, [sp, #0x48]
+  131a2c: mov      x1, #0
+  131a30: mov      w0, #0x20
+  131a34: str      xzr, [x20]
+  131a38: add      x1, sp, #0x28
+  131a3c: str      w0, [sp, #0x28]
+  131a40: mov      w0, #1
+  131a44: stp      xzr, xzr, [sp, #0x38]
+  131a48: str      w0, [sp, #0x38]
+  131a4c: mov      w0, #0x42
+  131a50: movk     w0, #0x91, lsl #16
+  131a54: bl       #0x8d860   ; osal_snd_sync_direct
+  131a58: cbnz     w0, #0x131a60
+  131a5c: ldr      w0, [sp, #0x3c]
+  131a60: ldr      x19, [x19, #0x5e8]
+  131a64: ldr      x1, [sp, #0x40]
+  131a68: str      x1, [x20]
+  131a6c: ldr      x1, [sp, #0x48]
+  131a70: ldr      x2, [x19]
+  131a74: subs     x1, x1, x2
+  131a78: mov      x2, #0
+  131a7c: b.eq     #0x131a84
+  131a80: bl       #0x8ddb0   ; __stack_chk_fail
+  131a84: ldp      x19, x20, [sp, #0x10]
+  131a88: ldp      x29, x30, [sp], #0x50
+  131a8c: ret      
+  131a90: stp      x29, x30, [sp, #-0x50]!
+  131a94: add      w2, w1, #0x20
+  131a98: mov      w3, #0
+  131a9c: mov      x29, sp
+  131aa0: str      x23, [sp, #0x30]
+  131aa4: adrp     x23, #0x427000
+  131aa8: stp      x21, x22, [sp, #0x20]
+  131aac: mov      x21, x0
+  131ab0: add      x22, sp, #0x40
+  131ab4: ldr      x0, [x23, #0x5e8]
+  131ab8: stp      x19, x20, [sp, #0x10]
+  131abc: mov      w20, w1
+  131ac0: ldr      x1, [x0]
+  131ac4: str      x1, [sp, #0x48]
+  131ac8: mov      x1, #0
+  131acc: mov      w0, #0x13a
+  131ad0: mov      x1, x22

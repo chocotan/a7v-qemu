@@ -1,0 +1,175 @@
+15c228: sub      sp, sp, #0xd0
+15c22c: stp      x29, x30, [sp, #0x30]
+15c230: add      x29, sp, #0x30
+15c234: stp      x19, x20, [sp, #0x40]
+15c238: adrp     x20, #0x427000
+15c23c: mov      x19, x2
+15c240: stp      x27, x28, [sp, #0x80]
+15c244: mov      x27, x0
+15c248: and      w0, w1, #0xff
+15c24c: str      w0, [sp, #0x9c]
+15c250: ldr      x0, [x20, #0x5e8]
+15c254: stp      x21, x22, [sp, #0x50]
+15c258: mov      x21, x3
+15c25c: ldr      x1, [x0]
+15c260: str      x1, [sp, #0xc8]
+15c264: mov      x1, #0
+15c268: stp      x23, x24, [sp, #0x60]
+15c26c: mov      x23, x5
+15c270: ldr      x0, [x27, #0x1d28]
+15c274: stp      x25, x26, [sp, #0x70]
+15c278: mov      x26, x4
+15c27c: str      x6, [sp, #0xa0]
+15c280: bl       #0x93250   ; _ZNK3mpr8BaseList6GetNumEv
+15c284: str      x20, [sp, #0xa8]
+15c288: cbnz     w0, #0x15c2b4
+15c28c: mov      w21, #0
+15c290: strb     wzr, [x23]
+15c294: ldr      x0, [sp, #0xa8]
+15c298: ldr      x0, [x0, #0x5e8]
+15c29c: ldr      x1, [sp, #0xc8]
+15c2a0: ldr      x2, [x0]
+15c2a4: subs     x1, x1, x2
+15c2a8: mov      x2, #0
+15c2ac: b.eq     #0x15c4c0
+15c2b0: bl       #0x8ddb0   ; __stack_chk_fail
+15c2b4: ldr      x0, [x27, #0x1d28]
+15c2b8: add      x3, sp, #0xb8
+15c2bc: add      x2, sp, #0xc0
+15c2c0: mov      w1, #0
+15c2c4: bl       #0x92fa0   ; _ZNK3mpr8BaseList3GetEjPPvPj
+15c2c8: ldr      x20, [sp, #0xc0]
+15c2cc: add      x22, x20, #0xa0
+15c2d0: add      x24, x20, #0xb8
+15c2d4: ldrb     w0, [x20, #0x91]
+15c2d8: add      x25, x20, #0x118
+15c2dc: cbnz     w0, #0x15c308
+15c2e0: mov      w0, #1
+15c2e4: strb     w0, [x26]
+15c2e8: ldrb     w0, [x27, #0x45e]
+15c2ec: cbz      w0, #0x15c364
+15c2f0: add      x1, sp, #0xbc
+15c2f4: mov      x0, x27
+15c2f8: str      wzr, [sp, #0xbc]
+15c2fc: bl       #0x15c20c
+15c300: eor      w0, w0, #1
+15c304: strb     w0, [x27, #0x4ba]
+15c308: mov      x1, x22
+15c30c: mov      x2, x24
+15c310: mov      x0, x27
+15c314: bl       #0x151188
+15c318: strb     w0, [x19, #0x20]
+15c31c: mov      w1, #0
+15c320: ldr      w0, [x22, #8]
+15c324: mov      w5, #0x18
+15c328: str      w0, [x21]
+15c32c: mov      w0, #0
+15c330: ldrb     w2, [x20, #0x9f]
+15c334: ldr      w3, [x21]
+15c338: cmp      w2, w0
+15c33c: b.ls     #0x15c36c
+15c340: umaddl   x4, w0, w5, x24
+15c344: add      w0, w0, #1
+15c348: and      w0, w0, #0xff
+15c34c: ldr      w2, [x4, #8]
+15c350: add      w2, w2, w3
+15c354: str      w2, [x21]
+15c358: ldr      w2, [x4, #4]
+15c35c: add      w1, w1, w2
+15c360: b        #0x15c330
+15c364: strb     wzr, [x27, #0x4ba]
+15c368: b        #0x15c308
+15c36c: ldr      w0, [x25, #8]
+15c370: add      w0, w0, w3
+15c374: str      w0, [x21]
+15c378: ldr      w0, [x22, #8]
+15c37c: str      w0, [x19]
+15c380: ldr      w0, [x27, #0x44c]
+15c384: cbz      w0, #0x15c3a0
+15c388: cmp      w0, #1
+15c38c: b.ne     #0x15c4b8
+15c390: ldr      w0, [x27, #0x468]
+15c394: and      w0, w0, #0xfffffffb
+15c398: cmp      w0, #2
+15c39c: b.ne     #0x15c4b8
+15c3a0: cmp      w1, #0
+15c3a4: cset     w0, ne
+15c3a8: strb     w0, [x27, #0x4b9]
+15c3ac: ldrb     w0, [x20, #0x9f]
+15c3b0: str      w0, [x27, #0x4bc]
+15c3b4: ldr      x0, [x25, #0x10]
+15c3b8: stur     xzr, [x19, #0xc]
+15c3bc: ldr      w21, [x0]
+15c3c0: mov      w0, w21
+15c3c4: bl       #0x93a30   ; malloc
+15c3c8: ldr      x1, [x27, #0x1dc0]
+15c3cc: mov      x3, x0
+15c3d0: mov      w2, w21
+15c3d4: mov      x28, x0
+15c3d8: mov      x0, x27
+15c3dc: bl       #0x8e410   ; _ZN16XavcsMovieReader17GetMetaSampleDataEPN3mpr8BaseListEjPh
+15c3e0: mov      w21, w0
+15c3e4: cbnz     w0, #0x15c434
+15c3e8: ldr      x0, [sp, #0xa0]
+15c3ec: mov      x5, x28
+15c3f0: ldrb     w7, [x26]
+15c3f4: mov      x4, x25
+15c3f8: str      x23, [sp, #0x10]
+15c3fc: mov      x3, x24
+15c400: str      x0, [sp, #0x20]
+15c404: mov      x2, x22
+15c408: ldrb     w6, [sp, #0x9c]
+15c40c: mov      x1, x20
+15c410: ldr      x0, [x19, #0x28]
+15c414: str      x0, [sp, #0x18]
+15c418: add      x0, x19, #0x10
+15c41c: str      x0, [sp, #8]
+15c420: add      x0, x19, #0xc
+15c424: str      x0, [sp]
+15c428: mov      x0, x27
+15c42c: bl       #0x158a8c
+15c430: mov      w21, w0
+15c434: mov      x0, x28
+15c438: bl       #0x8eda0   ; free
+15c43c: cbnz     w21, #0x15c294
+15c440: ldrb     w0, [x23]
+15c444: cbz      w0, #0x15c294
+15c448: ldr      x0, [x27, #0x1dc0]
+15c44c: stur     xzr, [x19, #4]
+15c450: str      wzr, [x19, #0x14]
+15c454: str      xzr, [x19, #0x18]
+15c458: bl       #0x93250   ; _ZNK3mpr8BaseList6GetNumEv
+15c45c: mov      w21, w0
+15c460: mov      x0, #0x20
+15c464: bl       #0x91090   ; _Znwm
+15c468: mov      w1, w21
+15c46c: mov      x23, x0
+15c470: bl       #0x91920   ; _ZN3mpr8BaseListC1Ej
+15c474: ldr      x0, [x27, #0x1dc0]
+15c478: mov      x1, x23
+15c47c: bl       #0x8d650   ; _ZN3mpr8BaseList6CopyToEPS0_
+15c480: mov      x1, x20
+15c484: mov      x6, x19
+15c488: mov      x5, x23
+15c48c: mov      x4, x25
+15c490: mov      x3, x24
+15c494: mov      x2, x22
+15c498: mov      x0, x27
+15c49c: bl       #0x91510   ; _ZN16XavcsMovieReader12MakeInfoListEPN10libXavcMp421MoviePresentationInfoEPNS_15VideoSampleInfoEPNS_15AudioSampleInfoEPNS_18MetadataSampleInfoEPN3mpr8BaseListEPNS_14TransferParamsE
+15c4a0: mov      w21, w0
+15c4a4: ldr      x0, [x23]
+15c4a8: ldr      x1, [x0, #8]
+15c4ac: mov      x0, x23
+15c4b0: blr      x1
+15c4b4: b        #0x15c294
+15c4b8: mov      w0, #0
+15c4bc: b        #0x15c3a8
+15c4c0: mov      w0, w21
+15c4c4: ldp      x29, x30, [sp, #0x30]
+15c4c8: ldp      x19, x20, [sp, #0x40]
+15c4cc: ldp      x21, x22, [sp, #0x50]
+15c4d0: ldp      x23, x24, [sp, #0x60]
+15c4d4: ldp      x25, x26, [sp, #0x70]
+15c4d8: ldp      x27, x28, [sp, #0x80]
+15c4dc: add      sp, sp, #0xd0
+15c4e0: ret      

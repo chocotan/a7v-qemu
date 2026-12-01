@@ -1,0 +1,28 @@
+== 0x99730 PFENT_ITER_EXFAT_DoFindEntry
+   0x751f4 in PFEX_ENT_findEntryByStartClust                x1 ← 未知(透传?)   [0x751e8 mov x1, x23]
+   0x7661c in PFENT_ITER_FindEntry                          x1 ← 未知(透传?)   []
+   0x9a764 in PFENT_ITER_EXFAT_DoGetEntryOfPath             x1 ← 未知(透传?)   [0x9a754 mov x1, x20]
+== 0x9a168 PFENT_ITER_EXFAT_DoGetEntryOfPath
+   0x96810 in sub_0x96810                                   x1 ← 栈 sp+0x30   [0x96800 add x1, sp, #0x30]
+== 0x9a8d0 PFENT_ITER_EXFAT_GetEntryOfIter
+   0x96134 in PFDIR_EXFAT_get_ent_by_dta                    x1 ← 未知(透传?)   [0x9612c mov x1, x20]
+== 0x765a8 PFENT_ITER_FindEntry
+   0x691c8 in sub_0x691c8                                   x1 ← 未知(透传?)   [0x691b4 mov x1, x23]
+   0x6c4f4 in sub_0x6c4f4                                   x1 ← 来自栈变量 (x25)   [0x6c4dc mov x1, x25 | 0x6c4d0 ldr x4, [sp, #0x98]]
+   0x71d04 in sub_0x71d04                                   x1 ← 未知(透传?)   [0x71ce8 mov x1, x23]
+   0x73874 in PFENT_findEntry                               x1 ← 未知(透传?)   [0x73868 mov x1, x22]
+   0x9606c in PFDIR_EXFAT_get_ent_by_dta                    x1 ← 来自某结构字段 (x20)   [0x96054 mov x1, x20 | 0x96040 ldr w0, [x26, #0x28]]
+== 0x77118 PFENT_ITER_GetEntryOfPath
+   0x6e358 in sub_0x6e358                                   x1 ← 栈 sp+0x80   [0x6e34c add x1, sp, #0x80]
+   0x7250c in sub_0x7250c                                   x1 ← 栈 sp+0x48   [0x724cc add x1, sp, #0x48]
+   0x736bc in PFENT_GetEntryOfPath                          x1 ← 栈 sp+0x38   [0x736b4 add x1, sp, #0x38]
+   0x73740 in PFENT_GetParentEntryOfPath                    x1 ← 栈 sp+0x38   [0x73738 add x1, sp, #0x38]
+   0x7dc0c in sub_0x7dc0c                                   x1 ← 未知(透传?)   [0x7dbfc mov x1, x27]
+   0x7de2c in sub_0x7de2c                                   x1 ← 未知(透传?)   [0x7de20 mov x1, x27]
+   0x7e360 in sub_0x7e360                                   x1 ← 栈 sp+0x50   [0x7e354 add x1, sp, #0x50]
+   0x7ea38 in sub_0x7ea38                                   x1 ← 栈 sp+0x80   [0x7ea2c add x1, sp, #0x80]
+   0x7eb48 in sub_0x7eb48                                   x1 ← 未知(透传?)   [0x7eb3c mov x1, x22]
+   0x7ebb4 in sub_0x7ebb4                                   x1 ← 未知(透传?)   [0x7eb58 mov x1, x19]
+   0x80990 in sub_0x80990                                   x1 ← 栈 sp+0x48   [0x8094c add x1, sp, #0x48]
+== 0x77148 PFENT_ITER_GetEntryOfPattern
+   0x6bcb0 in sub_0x6bcb0                                   x1 ← 未知(透传?)   [0x6bca8 mov x1, x26]

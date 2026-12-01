@@ -1,0 +1,67 @@
+
+final/a7m5-qemu/runtime/original-usr/lib/libmpr.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000000eb350 <_ZN3mpr9stillplay13getRecordInfoEjPKcPN4sidb10recordInfoEb@@Base+0x1f8>:
+   eb350:	910263fc 	add	x28, sp, #0x98
+   eb354:	aa1b03e0 	mov	x0, x27
+   eb358:	aa1c03e1 	mov	x1, x28
+   eb35c:	97fffb02 	bl	e9f64 <_ZN9stillutil7createrEN3mpr9StillTypeE@@Base+0x148>
+   eb360:	b940a3e2 	ldr	w2, [sp, #160]
+   eb364:	f9403fe0 	ldr	x0, [sp, #120]
+   eb368:	f94057e1 	ldr	x1, [sp, #168]
+   eb36c:	97fe95d9 	bl	90ad0 <Fsys_Read@plt>
+   eb370:	2a0003f4 	mov	w20, w0
+   eb374:	f9403fe0 	ldr	x0, [sp, #120]
+   eb378:	b900bbf4 	str	w20, [sp, #184]
+   eb37c:	97fe92f9 	bl	8ff60 <Fsys_Close@plt>
+   eb380:	7100001f 	cmp	w0, #0x0
+   eb384:	2a0003e1 	mov	w1, w0
+   eb388:	7a400a84 	ccmp	w20, #0x0, #0x4, eq	// eq = none
+   eb38c:	5400034c 	b.gt	eb3f4 <_ZN3mpr9stillplay13getRecordInfoEjPKcPN4sidb10recordInfoEb@@Base+0x29c>
+   eb390:	900019f3 	adrp	x19, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+   eb394:	b9006fe1 	str	w1, [sp, #108]
+   eb398:	f945ee60 	ldr	x0, [x19, #3032]
+   eb39c:	97fe9131 	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+   eb3a0:	52800040 	mov	w0, #0x2                   	// #2
+   eb3a4:	b900cfe0 	str	w0, [sp, #204]
+   eb3a8:	900019e0 	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+   eb3ac:	b9406fe1 	ldr	w1, [sp, #108]
+   eb3b0:	f9477800 	ldr	x0, [x0, #3824]
+   eb3b4:	b9400002 	ldr	w2, [x0]
+   eb3b8:	71004042 	subs	w2, w2, #0x10
+   eb3bc:	54000184 	b.mi	eb3ec <_ZN3mpr9stillplay13getRecordInfoEjPKcPN4sidb10recordInfoEb@@Base+0x294>  // b.first
+   eb3c0:	b9000002 	str	w2, [x0]
+   eb3c4:	52800020 	mov	w0, #0x1                   	// #1
+   eb3c8:	52842802 	mov	w2, #0x2140                	// #8512
+   eb3cc:	291a53e1 	stp	w1, w20, [sp, #208]
+   eb3d0:	72a46002 	movk	w2, #0x2300, lsl #16
+   eb3d4:	aa1903e1 	mov	x1, x25
+   eb3d8:	b900cbe2 	str	w2, [sp, #200]
+   eb3dc:	52800202 	mov	w2, #0x10                  	// #16
+   eb3e0:	97fff9f1 	bl	e9ba4 <_ZN3mpr18GetMoviePropertiesERKNS_25getMoviePropertiesInParamEPNS_26getMoviePropertiesOutParamE@@Base+0x454>
+   eb3e4:	f945ee60 	ldr	x0, [x19, #3032]
+   eb3e8:	17ffffa2 	b	eb270 <_ZN3mpr9stillplay13getRecordInfoEjPKcPN4sidb10recordInfoEb@@Base+0x118>
+   eb3ec:	52800000 	mov	w0, #0x0                   	// #0
+   eb3f0:	17fffff6 	b	eb3c8 <_ZN3mpr9stillplay13getRecordInfoEjPKcPN4sidb10recordInfoEb@@Base+0x270>
+   eb3f4:	2a1603e0 	mov	w0, w22
+   eb3f8:	97fe9336 	bl	900d0 <_ZN9stillutil7createrEN3mpr9StillTypeE@plt>
+   eb3fc:	aa0003f4 	mov	x20, x0
+   eb400:	b5000300 	cbnz	x0, eb460 <_ZN3mpr9stillplay13getRecordInfoEjPKcPN4sidb10recordInfoEb@@Base+0x308>
+   eb404:	900019f3 	adrp	x19, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+   eb408:	f945ee60 	ldr	x0, [x19, #3032]
+   eb40c:	97fe9115 	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+   eb410:	52800080 	mov	w0, #0x4                   	// #4
+   eb414:	b900cfe0 	str	w0, [sp, #204]
+   eb418:	900019e0 	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+   eb41c:	f9477800 	ldr	x0, [x0, #3824]
+   eb420:	b9400001 	ldr	w1, [x0]
+   eb424:	71002021 	subs	w1, w1, #0x8
+   eb428:	54000184 	b.mi	eb458 <_ZN3mpr9stillplay13getRecordInfoEjPKcPN4sidb10recordInfoEb@@Base+0x300>  // b.first
+   eb42c:	b9000001 	str	w1, [x0]
+   eb430:	52800020 	mov	w0, #0x1                   	// #1
+   eb434:	52842801 	mov	w1, #0x2140                	// #8512
+   eb438:	52800102 	mov	w2, #0x8                   	// #8
+   eb43c:	72a46201 	movk	w1, #0x2310, lsl #16

@@ -1,0 +1,224 @@
+
+final/a7m5-qemu/runtime/original-usr/lib/libmpr.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000033448c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8b88>:
+  33448c:	a9b47bfd 	stp	x29, x30, [sp, #-192]!
+  334490:	f0000781 	adrp	x1, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  334494:	910003fd 	mov	x29, sp
+  334498:	a90153f3 	stp	x19, x20, [sp, #16]
+  33449c:	aa0203f4 	mov	x20, x2
+  3344a0:	f942f422 	ldr	x2, [x1, #1512]
+  3344a4:	a9025bf5 	stp	x21, x22, [sp, #32]
+  3344a8:	f9400043 	ldr	x3, [x2]
+  3344ac:	f9005fe3 	str	x3, [sp, #184]
+  3344b0:	d2800003 	mov	x3, #0x0                   	// #0
+  3344b4:	a90363f7 	stp	x23, x24, [sp, #48]
+  3344b8:	a9046bf9 	stp	x25, x26, [sp, #64]
+  3344bc:	a90573fb 	stp	x27, x28, [sp, #80]
+  3344c0:	f9003be1 	str	x1, [sp, #112]
+  3344c4:	b5000414 	cbnz	x20, 334544 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8c40>
+  3344c8:	f0000793 	adrp	x19, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  3344cc:	f945ee60 	ldr	x0, [x19, #3032]
+  3344d0:	97f56ce4 	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+  3344d4:	52800080 	mov	w0, #0x4                   	// #4
+  3344d8:	b900b7e0 	str	w0, [sp, #180]
+  3344dc:	f0000780 	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  3344e0:	f9477800 	ldr	x0, [x0, #3824]
+  3344e4:	b9400001 	ldr	w1, [x0]
+  3344e8:	71002021 	subs	w1, w1, #0x8
+  3344ec:	54000284 	b.mi	33453c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8c38>  // b.first
+  3344f0:	b9000001 	str	w1, [x0]
+  3344f4:	52800020 	mov	w0, #0x1                   	// #1
+  3344f8:	52844c61 	mov	w1, #0x2263                	// #8803
+  3344fc:	52800102 	mov	w2, #0x8                   	// #8
+  334500:	72b50721 	movk	w1, #0xa839, lsl #16
+  334504:	b900b3e1 	str	w1, [sp, #176]
+  334508:	9102c3e1 	add	x1, sp, #0xb0
+  33450c:	97ffdc6a 	bl	32b6b4 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1e18>
+  334510:	f945ee60 	ldr	x0, [x19, #3032]
+  334514:	52800033 	mov	w19, #0x1                   	// #1
+  334518:	97f57a72 	bl	92ee0 <_ZN3mpr6thread10normalLock6unlockEv@plt>
+  33451c:	f9403be0 	ldr	x0, [sp, #112]
+  334520:	f942f400 	ldr	x0, [x0, #1512]
+  334524:	f9405fe1 	ldr	x1, [sp, #184]
+  334528:	f9400002 	ldr	x2, [x0]
+  33452c:	eb020021 	subs	x1, x1, x2
+  334530:	d2800002 	mov	x2, #0x0                   	// #0
+  334534:	54001440 	b.eq	3347bc <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8eb8>  // b.none
+  334538:	97f5661e 	bl	8ddb0 <__stack_chk_fail@plt>
+  33453c:	52800000 	mov	w0, #0x0                   	// #0
+  334540:	17ffffee 	b	3344f8 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8bf4>
+  334544:	91027be1 	add	x1, sp, #0x9e
+  334548:	aa0003f6 	mov	x22, x0
+  33454c:	97fff33a 	bl	331234 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x5930>
+  334550:	d000027a 	adrp	x26, 382000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x88e6>
+  334554:	12003c19 	and	w25, w0, #0xffff
+  334558:	d2803982 	mov	x2, #0x1cc                 	// #460
+  33455c:	aa1403e0 	mov	x0, x20
+  334560:	52800001 	mov	w1, #0x0                   	// #0
+  334564:	b000027b 	adrp	x27, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  334568:	97f56a32 	bl	8ee30 <memset@plt>
+  33456c:	aa1403f8 	mov	x24, x20
+  334570:	9110375a 	add	x26, x26, #0x40d
+  334574:	911f177b 	add	x27, x27, #0x7c5
+  334578:	910273fc 	add	x28, sp, #0x9c
+  33457c:	d0000260 	adrp	x0, 382000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x88e6>
+  334580:	52800015 	mov	w21, #0x0                   	// #0
+  334584:	91106800 	add	x0, x0, #0x41a
+  334588:	f90037e0 	str	x0, [sp, #104]
+  33458c:	aa1a03e3 	mov	x3, x26
+  334590:	aa1b03e1 	mov	x1, x27
+  334594:	5281f782 	mov	w2, #0xfbc                 	// #4028
+  334598:	52800020 	mov	w0, #0x1                   	// #1
+  33459c:	97ffdc22 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  3345a0:	f94037e1 	ldr	x1, [sp, #104]
+  3345a4:	2a1503e2 	mov	w2, w21
+  3345a8:	52800020 	mov	w0, #0x1                   	// #1
+  3345ac:	97ffdc1e 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  3345b0:	aa1c03e2 	mov	x2, x28
+  3345b4:	2a1503e1 	mov	w1, w21
+  3345b8:	aa1603e0 	mov	x0, x22
+  3345bc:	97ffff67 	bl	334358 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8a54>
+  3345c0:	2a0003f7 	mov	w23, w0
+  3345c4:	34000540 	cbz	w0, 33466c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8d68>
+  3345c8:	aa1a03e3 	mov	x3, x26
+  3345cc:	5281f7e2 	mov	w2, #0xfbf                 	// #4031
+  3345d0:	aa1b03e1 	mov	x1, x27
+  3345d4:	52800020 	mov	w0, #0x1                   	// #1
+  3345d8:	97ffdc13 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  3345dc:	b0000261 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  3345e0:	52800020 	mov	w0, #0x1                   	// #1
+  3345e4:	91080821 	add	x1, x1, #0x202
+  3345e8:	97ffdc0f 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  3345ec:	110006b5 	add	w21, w21, #0x1
+  3345f0:	9101c318 	add	x24, x24, #0x70
+  3345f4:	710012bf 	cmp	w21, #0x4
+  3345f8:	54fffca1 	b.ne	33458c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8c88>  // b.any
+  3345fc:	aa1603e0 	mov	x0, x22
+  334600:	97fffd43 	bl	333b0c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8208>
+  334604:	79013be0 	strh	w0, [sp, #156]
+  334608:	2a0003e1 	mov	w1, w0
+  33460c:	72003c1f 	tst	w0, #0xffff
+  334610:	54000d20 	b.eq	3347b4 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8eb0>  // b.none
+  334614:	9102a3e2 	add	x2, sp, #0xa8
+  334618:	aa1603e0 	mov	x0, x22
+  33461c:	97fffb62 	bl	3333a4 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x7aa0>
+  334620:	2a0003f3 	mov	w19, w0
+  334624:	34000c20 	cbz	w0, 3347a8 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8ea4>
+  334628:	f0000794 	adrp	x20, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  33462c:	f945ee80 	ldr	x0, [x20, #3032]
+  334630:	97f56c8c 	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+  334634:	b900b7f5 	str	w21, [sp, #180]
+  334638:	f0000780 	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  33463c:	f9477800 	ldr	x0, [x0, #3824]
+  334640:	b9400001 	ldr	w1, [x0]
+  334644:	71002021 	subs	w1, w1, #0x8
+  334648:	54000ac4 	b.mi	3347a0 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8e9c>  // b.first
+  33464c:	b9000001 	str	w1, [x0]
+  334650:	52800020 	mov	w0, #0x1                   	// #1
+  334654:	52844c61 	mov	w1, #0x2263                	// #8803
+  334658:	52800102 	mov	w2, #0x8                   	// #8
+  33465c:	72b132a1 	movk	w1, #0x8995, lsl #16
+  334660:	b900b3e1 	str	w1, [sp, #176]
+  334664:	9102c3e1 	add	x1, sp, #0xb0
+  334668:	14000026 	b	334700 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8dfc>
+  33466c:	710002bf 	cmp	w21, #0x0
+  334670:	910283e2 	add	x2, sp, #0xa0
+  334674:	7a400b24 	ccmp	w25, #0x0, #0x4, eq	// eq = none
+  334678:	540005e0 	b.eq	334734 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8e30>  // b.none
+  33467c:	aa1403e3 	mov	x3, x20
+
+final/a7m5-qemu/runtime/original-usr/lib/libmpr.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000033467c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8d78>:
+  33467c:	aa1403e3 	mov	x3, x20
+  334680:	52800004 	mov	w4, #0x0                   	// #0
+  334684:	b8004479 	str	w25, [x3], #4
+  334688:	79413fe1 	ldrh	w1, [sp, #158]
+  33468c:	aa1603e0 	mov	x0, x22
+  334690:	f9003fe2 	str	x2, [sp, #120]
+  334694:	0b010081 	add	w1, w4, w1
+  334698:	b90087e4 	str	w4, [sp, #132]
+  33469c:	f90047e3 	str	x3, [sp, #136]
+  3346a0:	97fffb41 	bl	3333a4 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x7aa0>
+  3346a4:	b94087e4 	ldr	w4, [sp, #132]
+  3346a8:	2a0003f3 	mov	w19, w0
+  3346ac:	f9403fe2 	ldr	x2, [sp, #120]
+  3346b0:	f94047e3 	ldr	x3, [sp, #136]
+  3346b4:	340002e0 	cbz	w0, 334710 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8e0c>
+  3346b8:	f0000794 	adrp	x20, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  3346bc:	f945ee80 	ldr	x0, [x20, #3032]
+  3346c0:	97f56c68 	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+  3346c4:	52800080 	mov	w0, #0x4                   	// #4
+  3346c8:	b900b7e0 	str	w0, [sp, #180]
+  3346cc:	f0000780 	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  3346d0:	f9477800 	ldr	x0, [x0, #3824]
+  3346d4:	b9400001 	ldr	w1, [x0]
+  3346d8:	71002021 	subs	w1, w1, #0x8
+  3346dc:	54000064 	b.mi	3346e8 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8de4>  // b.first
+  3346e0:	52800037 	mov	w23, #0x1                   	// #1
+  3346e4:	b9000001 	str	w1, [x0]
+  3346e8:	52844c60 	mov	w0, #0x2263                	// #8803
+  3346ec:	72b13300 	movk	w0, #0x8998, lsl #16
+  3346f0:	9102c3e1 	add	x1, sp, #0xb0
+  3346f4:	b900b3e0 	str	w0, [sp, #176]
+  3346f8:	2a1703e0 	mov	w0, w23
+  3346fc:	52800102 	mov	w2, #0x8                   	// #8
+  334700:	97ffdbed 	bl	32b6b4 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1e18>
+  334704:	f945ee80 	ldr	x0, [x20, #3032]
+  334708:	97f579f6 	bl	92ee0 <_ZN3mpr6thread10normalLock6unlockEv@plt>
+  33470c:	17ffff84 	b	33451c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8c18>
+  334710:	b940a3e0 	ldr	w0, [sp, #160]
+  334714:	11000484 	add	w4, w4, #0x1
+  334718:	b9000060 	str	w0, [x3]
+  33471c:	6b04033f 	cmp	w25, w4
+  334720:	b940a7e0 	ldr	w0, [sp, #164]
+  334724:	91003063 	add	x3, x3, #0xc
+  334728:	b81f8060 	stur	w0, [x3, #-8]
+  33472c:	54fffae8 	b.hi	334688 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8d84>  // b.pmore
+  334730:	17ffffaf 	b	3345ec <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8ce8>
+  334734:	79413be1 	ldrh	w1, [sp, #156]
+  334738:	aa1603e0 	mov	x0, x22
+  33473c:	97fffb1a 	bl	3333a4 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x7aa0>
+  334740:	2a0003f3 	mov	w19, w0
+  334744:	34000200 	cbz	w0, 334784 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8e80>
+  334748:	f0000794 	adrp	x20, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  33474c:	f945ee80 	ldr	x0, [x20, #3032]
+  334750:	97f56c44 	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+  334754:	52800080 	mov	w0, #0x4                   	// #4
+  334758:	b900b7e0 	str	w0, [sp, #180]
+  33475c:	f0000780 	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  334760:	f9477800 	ldr	x0, [x0, #3824]
+  334764:	b9400001 	ldr	w1, [x0]
+  334768:	71002021 	subs	w1, w1, #0x8
+  33476c:	54000064 	b.mi	334778 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8e74>  // b.first
+  334770:	52800037 	mov	w23, #0x1                   	// #1
+  334774:	b9000001 	str	w1, [x0]
+  334778:	52844c60 	mov	w0, #0x2263                	// #8803
+  33477c:	72b13280 	movk	w0, #0x8994, lsl #16
+  334780:	17ffffdc 	b	3346f0 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8dec>
+  334784:	52800020 	mov	w0, #0x1                   	// #1
+  334788:	b9000300 	str	w0, [x24]
+  33478c:	b940a3e0 	ldr	w0, [sp, #160]
+  334790:	b9000700 	str	w0, [x24, #4]
+  334794:	b940a7e0 	ldr	w0, [sp, #164]
+  334798:	b9000b00 	str	w0, [x24, #8]
+  33479c:	17ffff94 	b	3345ec <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8ce8>
+  3347a0:	52800000 	mov	w0, #0x0                   	// #0
+  3347a4:	17ffffac 	b	334654 <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8d50>
+  3347a8:	f94057e0 	ldr	x0, [sp, #168]
+  3347ac:	f900e280 	str	x0, [x20, #448]
+  3347b0:	17ffff5b 	b	33451c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8c18>
+  3347b4:	52800013 	mov	w19, #0x0                   	// #0
+  3347b8:	17ffff59 	b	33451c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8c18>
+  3347bc:	2a1303e0 	mov	w0, w19
+  3347c0:	a94153f3 	ldp	x19, x20, [sp, #16]
+  3347c4:	a9425bf5 	ldp	x21, x22, [sp, #32]
+  3347c8:	a94363f7 	ldp	x23, x24, [sp, #48]
+  3347cc:	a9446bf9 	ldp	x25, x26, [sp, #64]

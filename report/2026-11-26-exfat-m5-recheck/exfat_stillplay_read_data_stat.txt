@@ -1,0 +1,112 @@
+   ee910: bl       #0xe9ba4
+   ee914: ldr      x0, [x20, #0xbd8]
+   ee918: b        #0xeef64
+   ee91c: cmp      w1, #3
+   ee920: b.ne     #0xee9fc
+   ee924: add      x2, sp, #0x100
+   ee928: add      x22, x25, #0xd8
+   ee92c: add      x1, sp, #0xf8
+   ee930: mov      x0, x22
+   ee934: bl       #0x8e3c0   ; mpr::stillplay::_calc_image_area(still::area_list_t&, unsigned long*, unsigned long*)
+   ee938: add      x1, sp, #0x118
+   ee93c: mov      x0, x19
+   ee940: bl       #0x8d5a0   ; Fsys_Stat
+   ee944: ldr      x0, [sp, #0x100]
+   ee948: cbz      x0, #0xf01ac
+   ee94c: ldr      x1, [sp, #0xf8]
+   ee950: add      x0, x0, x1
+   ee954: ldr      x1, [sp, #0x118]
+   ee958: cmp      x0, x1
+   ee95c: b.hi     #0xf01ac
+   ee960: ldrb     w0, [x19, #0x128]
+   ee964: cbnz     w0, #0xeedf4
+   ee968: ldr      x0, [x19, #0x130]
+   ee96c: cbz      x0, #0xee980
+   ee970: ldr      x1, [x19, #0x108]
+   ee974: mov      x0, #0x400000004
+   ee978: cmp      x1, x0
+   ee97c: b.eq     #0xeedf4
+   ee980: ldr      w0, [sp, #0x100]
+   ee984: mov      w1, #1
+   ee988: bl       #0x35015c
+   ee98c: mov      w20, w0
+   ee990: cbnz     w0, #0xeedf8
+   ee994: adrp     x22, #0x427000
+   ee998: mov      w0, #5
+   ee99c: str      w0, [sp, #0x1130]
+   ee9a0: ldr      x0, [x22, #0xbd8]
+   ee9a4: bl       #0x8f860   ; mpr::thread::normalLock::lock()
+   ee9a8: mov      w0, #3
+   ee9ac: str      w0, [sp, #0x1fc]
+   ee9b0: adrp     x0, #0x427000
+   ee9b4: mov      x21, x0
+   ee9b8: ldr      x2, [x0, #0xef0]
+   ee9bc: ldr      w1, [x2]
+   ee9c0: subs     w1, w1, #0xc
+   ee9c4: b.mi     #0xee9d0
+   ee9c8: mov      w20, #1
+   ee9cc: str      w1, [x2]
+   ee9d0: mov      w0, #0x2140
+   ee9d4: add      x1, sp, #0x1f8
+   ee9d8: movk     w0, #0x3d00, lsl #16
+   ee9dc: str      w0, [sp, #0x1f8]
+   ee9e0: ldr      x0, [sp, #0x100]
+   ee9e4: str      w0, [sp, #0x200]
+   ee9e8: mov      w0, w20
+   ee9ec: mov      w2, #0xc
+   ee9f0: bl       #0xe9ba4
+   ee9f4: ldr      x0, [x21, #0xef0]
+   ee9f8: b        #0xef934
+   ee9fc: cmp      w1, #1
+   eea00: b.hi     #0xefc58
+   eea04: cmp      w1, #0
+   eea08: add      x0, x25, #0x170
+   eea0c: add      x22, x25, #0x10
+   eea10: add      x2, sp, #0x100
+   eea14: csel     x22, x22, x0, eq
+   eea18: add      x1, sp, #0xf8
+   eea1c: mov      x0, x22
+   eea20: bl       #0x8e3c0   ; mpr::stillplay::_calc_image_area(still::area_list_t&, unsigned long*, unsigned long*)
+   eea24: ldr      x0, [sp, #0x100]
+   eea28: cbz      x0, #0xeeca4
+   eea2c: add      x1, sp, #0x118
+   eea30: mov      x0, x19
+   eea34: bl       #0x8d5a0   ; Fsys_Stat
+   eea38: ldp      x1, x0, [sp, #0xf8]
+   eea3c: add      x0, x0, x1
+   eea40: ldr      x1, [sp, #0x118]
+   eea44: cmp      x0, x1
+   eea48: b.hi     #0xf01ac
+   eea4c: ldr      w1, [sp, #0x138]
+   eea50: mov      x2, x27
+   eea54: ldr      w0, [sp, #0x144]
+   eea58: add      x24, sp, #0x1f8
+   eea5c: bl       #0x350e40
+   eea60: mov      x20, x0
+   eea64: cbnz     x0, #0xeeac0
+   eea68: adrp     x22, #0x427000
+   eea6c: ldr      x0, [x22, #0xbd8]
+   eea70: bl       #0x8f860   ; mpr::thread::normalLock::lock()
+   eea74: mov      w0, #4
+   eea78: str      w0, [sp, #0x1fc]
+   eea7c: adrp     x0, #0x427000
+   eea80: ldr      x0, [x0, #0xef0]
+   eea84: ldr      w1, [x0]
+   eea88: subs     w1, w1, #8
+   eea8c: b.mi     #0xeea98
+   eea90: mov      w21, #1
+   eea94: str      w1, [x0]
+   eea98: mov      w0, #0x2140
+   eea9c: mov      x1, x24
+   eeaa0: movk     w0, #0x3b00, lsl #16
+   eeaa4: mov      w2, #8
+   eeaa8: str      w0, [sp, #0x1f8]
+   eeaac: mov      w0, w21
+   eeab0: bl       #0xe9ba4
+   eeab4: ldr      x0, [x22, #0xbd8]
+   eeab8: bl       #0x92ee0   ; mpr::thread::normalLock::unlock()
+   eeabc: b        #0xee274
+   eeac0: add      x0, sp, #0x200
+   eeac4: mov      x17, #0x1260
+   eeac8: add      x2, sp, x17
+   eeacc: mov      w20, #1

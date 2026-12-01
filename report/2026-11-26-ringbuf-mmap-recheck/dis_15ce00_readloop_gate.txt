@@ -1,0 +1,104 @@
+15ce00: add      x4, sp, #0xa3
+15ce04: mov      x2, x23
+15ce08: mov      x0, x19
+15ce0c: bl       #0x15c228
+15ce10: mov      w3, w0
+15ce14: ldr      w0, [sp, #0x74]
+15ce18: cbz      w0, #0x15ceb0
+15ce1c: cmp      w20, #0
+15ce20: mov      w0, #0x86a0
+15ce24: movk     w0, #1, lsl #16
+15ce28: csel     w0, w0, wzr, eq
+15ce2c: bl       #0x92340   ; usleep
+15ce30: ldr      w0, [sp, #0x74]
+15ce34: stp      wzr, w0, [sp, #0x74]
+15ce38: b        #0x15c63c
+15ce3c: mov      x2, x21
+15ce40: mov      x1, x22
+15ce44: mov      x0, x19
+15ce48: mov      w3, #1
+15ce4c: bl       #0x150f04
+15ce50: b        #0x15caf8
+15ce54: mov      x2, x21
+15ce58: mov      x1, x22
+15ce5c: mov      x0, x19
+15ce60: mov      w3, #1
+15ce64: mov      w27, #0
+15ce68: bl       #0x150f04
+15ce6c: b        #0x15c8a8
+15ce70: ldr      x0, [x19]
+15ce74: mov      w2, #1
+15ce78: ldr      x3, [x0, #0x38]
+15ce7c: b        #0x15c8c4
+15ce80: ldr      x0, [x19]
+15ce84: mov      w2, #1
+15ce88: ldr      x3, [x0, #0x48]
+15ce8c: b        #0x15c8d8
+15ce90: ldr      x0, [x19, #0x1da8]
+15ce94: bl       #0x94110   ; _ZN3mpr10RingBuffer11GetUsedSizeEv
+15ce98: mov      w1, w0
+15ce9c: mov      x0, x28
+15cea0: bl       #0x1342dc
+15cea4: b        #0x15ccf4
+15cea8: mov      w0, #0
+15ceac: b        #0x15cd50
+15ceb0: ldrb     w25, [sp, #0xa1]
+15ceb4: cbnz     w25, #0x15ced8
+15ceb8: cmp      w20, #0
+15cebc: mov      w0, #0x86a0
+15cec0: movk     w0, #1, lsl #16
+15cec4: csel     w0, w0, wzr, eq
+15cec8: bl       #0x92340   ; usleep
+15cecc: mov      w0, #1
+15ced0: str      w0, [sp, #0x78]
+15ced4: b        #0x15c63c
+15ced8: str      w3, [sp, #0x88]
+15cedc: cbz      w3, #0x15cf6c
+15cee0: adrp     x25, #0x427000
+15cee4: ldr      x0, [x25, #0xbd8]
+15cee8: bl       #0x8f860   ; _ZN3mpr6thread10normalLock4lockEv
+15ceec: adrp     x1, #0x427000
+15cef0: mov      w0, #3
+15cef4: str      w0, [sp, #0xac]
+15cef8: mov      x24, x1
+15cefc: ldr      x2, [x1, #0xef0]
+15cf00: ldr      w3, [sp, #0x88]
+15cf04: ldr      w0, [x2]
+15cf08: subs     w0, w0, #0xc
+15cf0c: b.mi     #0x15cf64
+15cf10: str      w0, [x2]
+15cf14: mov      w0, #1
+15cf18: mov      w1, #0x2311
+15cf1c: mov      w2, #0xc
+15cf20: movk     w1, #3, lsl #16
+15cf24: str      w3, [sp, #0x88]
+15cf28: str      w1, [sp, #0xa8]
+15cf2c: add      x1, sp, #0xa8
+15cf30: str      w3, [sp, #0xb0]
+15cf34: bl       #0x14f7f4
+15cf38: ldr      x1, [x24, #0xef0]
+15cf3c: ldr      w0, [x1]
+15cf40: sub      w0, w0, #0xc
+15cf44: str      w0, [x1]
+15cf48: ldr      x0, [x25, #0xbd8]
+15cf4c: bl       #0x92ee0   ; _ZN3mpr6thread10normalLock6unlockEv
+15cf50: ldr      w3, [sp, #0x88]
+15cf54: ldr      x0, [x19, #0x460]
+15cf58: mov      w1, w3
+15cf5c: bl       #0x137730
+15cf60: b        #0x15c63c
+15cf64: mov      w0, #0
+15cf68: b        #0x15cf18
+15cf6c: ldr      w2, [x19, #0x4bc]
+15cf70: mov      x1, x23
+15cf74: mov      x0, x19
+15cf78: bl       #0x1588a0
+15cf7c: strb     w0, [sp, #0xa1]
+15cf80: ands     w0, w0, #0xff
+15cf84: str      w0, [sp, #0x88]
+15cf88: b.ne     #0x15cfa8
+15cf8c: cmp      w20, #0
+15cf90: mov      w0, #0x86a0
+15cf94: movk     w0, #1, lsl #16
+15cf98: csel     w0, w0, wzr, eq
+15cf9c: bl       #0x92340   ; usleep

@@ -1,0 +1,176 @@
+   8e3c0: ldp      x4, x5, [x21, #0x10]
+   8e3c4: stp      x4, x5, [x0, #0x10]
+   8e3c8: ldr      x2, [x21, #0x20]
+   8e3cc: str      x2, [x0, #0x20]
+   8e3d0: ldr      x2, [x27, #0xf20]
+   8e3d4: str      x2, [sp, #0x78]
+   8e3d8: str      w3, [sp, #0xc0]
+   8e3dc: mov      x0, x2
+   8e3e0: bl       #0x8d66c
+   8e3e4: ldr      x2, [sp, #0x78]
+   8e3e8: cbnz     x0, #0x8e3fc
+   8e3ec: mov      x1, x28
+   8e3f0: mov      x0, x2
+   8e3f4: bl       #0x8e110   ; sidb::SortCompFunc<unsigned char>::SortCompFunc(sidb::SortCompFunc<unsigned char>&&)
+   8e3f8: str      w20, [x0]
+   8e3fc: ldr      x2, [x27, #0xf20]
+   8e400: orr      w0, w20, w24, lsl #8
+   8e404: mov      x1, x28
+   8e408: str      x2, [sp, #0x78]
+   8e40c: str      w0, [sp, #0xc0]
+   8e410: mov      x0, x2
+   8e414: bl       #0x8d66c
+   8e418: ldr      x2, [sp, #0x78]
+   8e41c: cbnz     x0, #0x8e430
+   8e420: mov      x1, x28
+   8e424: mov      x0, x2
+   8e428: bl       #0x8e110   ; sidb::SortCompFunc<unsigned char>::SortCompFunc(sidb::SortCompFunc<unsigned char>&&)
+   8e42c: str      w20, [x0]
+   8e430: mov      x0, x19
+   8e434: stp      xzr, xzr, [sp, #0xc0]
+   8e438: stp      xzr, xzr, [sp, #0xd0]
+   8e43c: str      xzr, [sp, #0xe0]
+   8e440: bl       #0xffffffffffdbea40
+   8e444: ldr      x0, [x0, #8]
+   8e448: str      x0, [sp, #0xc0]
+   8e44c: str      w25, [sp, #0xd0]
+   8e450: mov      x0, x19
+   8e454: str      w24, [sp, #0xd4]
+   8e458: bl       #0xffffffffffdbea40
+   8e45c: ldr      x0, [x0, #0x18]
+   8e460: mov      x1, x28
+   8e464: str      x0, [sp, #0xd8]
+   8e468: mov      x0, x23
+   8e46c: bl       #0xffffffffffdbeb40
+   8e470: mov      w25, w24
+   8e474: b        #0x8e580   ; mpr::pconv::GetVideoBitrate(DefStruct::VQuality)
+   8e478: mov      w0, #1
+   8e47c: b        #0x8e2c4
+   8e480: mov      x0, x21
+   8e484: mov      x21, x24
+   8e488: bl       #0xffffffffffdbcac0
+   8e48c: b        #0x8e2e0   ; std::_Rb_tree<unsigned long, std::pair<unsigned long const, mpr::log::trace_dq_stack_t>, std::_Select1st<std::pair<unsigned long const, mpr::log::trace_dq_stack_t> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, mpr::log::trace_dq_stack_t> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned long const, mpr::log::trace_dq_stack_t> >*)
+   8e490: cmp      w2, #2
+   8e494: b.ne     #0x8e5cc
+   8e498: ldr      x0, [x23, #0x10]
+   8e49c: str      w2, [sp, #0x8c]
+   8e4a0: ldr      x1, [x23, #0x30]
+   8e4a4: cmp      x1, x0
+   8e4a8: b.eq     #0x8e580
+   8e4ac: mov      x0, x23
+   8e4b0: bl       #0xffffffffffdc1090
+   8e4b4: ldr      x5, [x0, #0x18]
+   8e4b8: str      x5, [sp, #0x80]
+   8e4bc: ldp      w25, w28, [x0, #0x10]
+   8e4c0: ldr      x24, [x0]
+   8e4c4: mov      x0, x23
+   8e4c8: bl       #0xffffffffffdc0810
+   8e4cc: strh     wzr, [sp, #0xe6]
+   8e4d0: and      x0, x26, #0xff
+   8e4d4: sub      x4, x22, x24
+   8e4d8: orr      x0, x0, x22, lsl #8
+   8e4dc: str      x0, [sp, #0x98]
+   8e4e0: adrp     x0, #0x154000
+   8e4e4: mov      x1, x21
+   8e4e8: str      x4, [sp, #0x78]
+   8e4ec: orr      w28, w20, w28, lsl #8
+   8e4f0: ldr      x0, [x0, #0x300]
+   8e4f4: orr      w24, w20, w25, lsl #8
+   8e4f8: bl       #0xffffffffffdbce20
+   8e4fc: stp      w28, w24, [sp, #0xd0]
+   8e500: ldp      x4, x5, [sp, #0x78]
+   8e504: stp      x22, x4, [sp, #0xc0]
+   8e508: ldr      w2, [sp, #0x8c]
+   8e50c: str      x5, [sp, #0xd8]
+   8e510: str      w2, [sp, #0xe0]
+   8e514: strh     w20, [sp, #0xe4]
+   8e518: ldp      x4, x5, [sp, #0xc0]
+   8e51c: stp      x4, x5, [x0]
+   8e520: ldp      x4, x5, [sp, #0xd0]
+   8e524: stp      x4, x5, [x0, #0x10]
+   8e528: ldr      x1, [sp, #0xe0]
+   8e52c: str      x1, [x0, #0x20]
+   8e530: str      w28, [sp, #0x98]
+   8e534: mov      x1, x21
+   8e538: ldr      x28, [x27, #0xf20]
+   8e53c: mov      x0, x28
+   8e540: bl       #0x8d66c
+   8e544: cbnz     x0, #0x8e558
+   8e548: mov      x1, x21
+   8e54c: mov      x0, x28
+   8e550: bl       #0x8e110   ; sidb::SortCompFunc<unsigned char>::SortCompFunc(sidb::SortCompFunc<unsigned char>&&)
+   8e554: str      w20, [x0]
+   8e558: str      w24, [sp, #0x98]
+   8e55c: mov      x1, x21
+   8e560: ldr      x24, [x27, #0xf20]
+   8e564: mov      x0, x24
+   8e568: bl       #0x8d66c
+   8e56c: cbnz     x0, #0x8e580
+   8e570: mov      x1, x21
+   8e574: mov      x0, x24
+   8e578: bl       #0x8e110   ; sidb::SortCompFunc<unsigned char>::SortCompFunc(sidb::SortCompFunc<unsigned char>&&)
+   8e57c: str      w20, [x0]
+   8e580: ldr      x1, [x19, #0x20]
+   8e584: ldr      x0, [x19, #0x10]
+   8e588: sub      x1, x1, #0x20
+   8e58c: cmp      x0, x1
+   8e590: b.eq     #0x8e740
+   8e594: add      x0, x0, #0x20
+   8e598: str      x0, [x19, #0x10]
+   8e59c: ldr      x1, [x19, #0x30]
+   8e5a0: ldr      x0, [x19, #0x10]
+   8e5a4: cmp      x1, x0
+   8e5a8: b.ne     #0x8e30c
+   8e5ac: ldr      x0, [sp, #0x68]
+   8e5b0: ldr      x0, [x0, #0x5e8]
+   8e5b4: ldr      x1, [sp, #0xe8]
+   8e5b8: ldr      x2, [x0]
+   8e5bc: subs     x1, x1, x2
+   8e5c0: mov      x2, #0
+   8e5c4: b.eq     #0x8e768
+   8e5c8: bl       #0xffffffffffdb9bc0
+   8e5cc: cmp      w2, #3
+   8e5d0: b.eq     #0x8e680
+   8e5d4: cmp      w2, #4
+   8e5d8: b.ne     #0x8e580
+   8e5dc: mov      x0, x23
+   8e5e0: bl       #0xffffffffffdc1090
+   8e5e4: ldr      x25, [x0]
+   8e5e8: mov      x0, x23
+   8e5ec: bl       #0xffffffffffdc0810
+   8e5f0: strh     wzr, [sp, #0xe6]
+   8e5f4: mov      x0, x19
+   8e5f8: bl       #0xffffffffffdbea40
+   8e5fc: ldr      x3, [x0, #0x18]
+   8e600: and      x0, x26, #0xff
+   8e604: orr      x0, x0, x22, lsl #8
+   8e608: str      x0, [sp, #0x98]
+   8e60c: ldr      x0, [sp, #0x70]
+   8e610: mov      x1, x21
+   8e614: sub      x25, x22, x25
+   8e618: str      x3, [sp, #0x78]
+   8e61c: orr      w28, w20, w24, lsl #8
+   8e620: bl       #0xffffffffffdbce20
+   8e624: stp      x22, x25, [sp, #0xc0]
+   8e628: mov      w2, #2
+   8e62c: ldr      x3, [sp, #0x78]
+   8e630: stp      w28, w28, [sp, #0xd0]
+   8e634: str      x3, [sp, #0xd8]
+   8e638: mov      x1, x21
+   8e63c: str      w2, [sp, #0xe0]
+   8e640: strh     w20, [sp, #0xe4]
+   8e644: ldp      x2, x3, [sp, #0xc0]
+   8e648: stp      x2, x3, [x0]
+   8e64c: ldp      x2, x3, [sp, #0xd0]
+   8e650: stp      x2, x3, [x0, #0x10]
+   8e654: ldr      x2, [sp, #0xe0]
+   8e658: str      x2, [x0, #0x20]
+   8e65c: ldr      x0, [sp, #0x60]
+   8e660: str      w28, [sp, #0x98]
+   8e664: bl       #0x8d66c
+   8e668: cbnz     x0, #0x8e470
+   8e66c: ldr      x0, [sp, #0x60]
+   8e670: mov      x1, x21
+   8e674: bl       #0x8e110   ; sidb::SortCompFunc<unsigned char>::SortCompFunc(sidb::SortCompFunc<unsigned char>&&)
+   8e678: str      w20, [x0]
+   8e67c: b        #0x8e470   ; std::vector<mpr::libcrypt::hash_t, std::allocator<mpr::libcrypt::hash_t> >::vector(unsigned long, std::allocator<mpr::libcrypt::hash_t> const&)

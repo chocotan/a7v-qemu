@@ -1,0 +1,78 @@
+
+final/a7m5-qemu/runtime/original-usr/lib/libmpr.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000336f94 <_ZN10HEIFCoreIf3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x17d4>:
+  336f94:	d108c3ff 	sub	sp, sp, #0x230
+  336f98:	a9007bfd 	stp	x29, x30, [sp]
+  336f9c:	910003fd 	mov	x29, sp
+  336fa0:	a90153f3 	stp	x19, x20, [sp, #16]
+  336fa4:	b0000793 	adrp	x19, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  336fa8:	2a0103f4 	mov	w20, w1
+  336fac:	a9025bf5 	stp	x21, x22, [sp, #32]
+  336fb0:	aa0003f6 	mov	x22, x0
+  336fb4:	f942f660 	ldr	x0, [x19, #1512]
+  336fb8:	f9400001 	ldr	x1, [x0]
+  336fbc:	f90117e1 	str	x1, [sp, #552]
+  336fc0:	d2800001 	mov	x1, #0x0                   	// #0
+  336fc4:	f9001bf7 	str	x23, [sp, #48]
+  336fc8:	350003f4 	cbnz	w20, 337044 <_ZN10HEIFCoreIf3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1884>
+  336fcc:	b0000795 	adrp	x21, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  336fd0:	f945eea0 	ldr	x0, [x21, #3032]
+  336fd4:	97f56223 	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+  336fd8:	52800040 	mov	w0, #0x2                   	// #2
+  336fdc:	b9004fe0 	str	w0, [sp, #76]
+  336fe0:	b0000780 	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  336fe4:	f9477800 	ldr	x0, [x0, #3824]
+  336fe8:	b9400001 	ldr	w1, [x0]
+  336fec:	71004021 	subs	w1, w1, #0x10
+  336ff0:	54000064 	b.mi	336ffc <_ZN10HEIFCoreIf3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x183c>  // b.first
+  336ff4:	52800034 	mov	w20, #0x1                   	// #1
+  336ff8:	b9000001 	str	w1, [x0]
+  336ffc:	52844c40 	mov	w0, #0x2262                	// #8802
+  337000:	910123e1 	add	x1, sp, #0x48
+  337004:	72a63fe0 	movk	w0, #0x31ff, lsl #16
+  337008:	52800202 	mov	w2, #0x10                  	// #16
+  33700c:	b9004be0 	str	w0, [sp, #72]
+  337010:	2a1403e0 	mov	w0, w20
+  337014:	f9002bff 	str	xzr, [sp, #80]
+  337018:	97fff805 	bl	33502c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x9728>
+  33701c:	f945eea0 	ldr	x0, [x21, #3032]
+  337020:	52800034 	mov	w20, #0x1                   	// #1
+  337024:	97f56faf 	bl	92ee0 <_ZN3mpr6thread10normalLock6unlockEv@plt>
+  337028:	f942f673 	ldr	x19, [x19, #1512]
+  33702c:	f94117e0 	ldr	x0, [sp, #552]
+  337030:	f9400261 	ldr	x1, [x19]
+  337034:	eb010000 	subs	x0, x0, x1
+  337038:	d2800001 	mov	x1, #0x0                   	// #0
+  33703c:	54000640 	b.eq	337104 <_ZN10HEIFCoreIf3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1944>  // b.none
+  337040:	97f55b5c 	bl	8ddb0 <__stack_chk_fail@plt>
+  337044:	aa0203f5 	mov	x21, x2
+  337048:	52800001 	mov	w1, #0x0                   	// #0
+  33704c:	d2803982 	mov	x2, #0x1cc                 	// #460
+  337050:	aa1503e0 	mov	x0, x21
+  337054:	97f55f77 	bl	8ee30 <memset@plt>
+  337058:	910163f7 	add	x23, sp, #0x58
+  33705c:	f9400ac0 	ldr	x0, [x22, #16]
+  337060:	2a1403e1 	mov	w1, w20
+  337064:	97fff24e 	bl	33399c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8098>
+  337068:	2a0003f4 	mov	w20, w0
+  33706c:	d2803982 	mov	x2, #0x1cc                 	// #460
+  337070:	52800001 	mov	w1, #0x0                   	// #0
+  337074:	aa1703e0 	mov	x0, x23
+  337078:	97f55f6e 	bl	8ee30 <memset@plt>
+  33707c:	f9400ac0 	ldr	x0, [x22, #16]
+  337080:	2a1403e1 	mov	w1, w20
+  337084:	aa1703e2 	mov	x2, x23
+  337088:	97fff501 	bl	33448c <_ZN10HEIFCoreIC15createUUIDJumbfEPhPjPN3mpr8libcrypt10assetParamElPNS3_9cryptAreaEjb@@Base+0x8b88>
+  33708c:	2a0003f4 	mov	w20, w0
+  337090:	34000300 	cbz	w0, 3370f0 <_ZN10HEIFCoreIf3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1930>
+  337094:	90000795 	adrp	x21, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  337098:	f945eea0 	ldr	x0, [x21, #3032]
+  33709c:	97f561f1 	bl	8f860 <_ZN3mpr6thread10normalLock4lockEv@plt>
+  3370a0:	52800080 	mov	w0, #0x4                   	// #4
+  3370a4:	b9004fe0 	str	w0, [sp, #76]
+  3370a8:	90000780 	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  3370ac:	f9477800 	ldr	x0, [x0, #3824]

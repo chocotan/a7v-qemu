@@ -1,0 +1,144 @@
+15a4b0: stp      x29, x30, [sp, #-0xb0]!
+15a4b4: and      w8, w1, #0xff
+15a4b8: mov      x29, sp
+15a4bc: stp      x19, x20, [sp, #0x10]
+15a4c0: adrp     x20, #0x427000
+15a4c4: mov      x19, x3
+15a4c8: stp      x21, x22, [sp, #0x20]
+15a4cc: mov      x21, x0
+15a4d0: mov      x22, x6
+15a4d4: ldr      x0, [x20, #0x5e8]
+15a4d8: stp      x27, x28, [sp, #0x50]
+15a4dc: add      x28, sp, #0x88
+15a4e0: ldr      x1, [x0]
+15a4e4: str      x1, [sp, #0xa8]
+15a4e8: mov      x1, #0
+15a4ec: add      x27, sp, #0x70
+15a4f0: ldr      x0, [x2, #0x10]
+15a4f4: stp      x23, x24, [sp, #0x30]
+15a4f8: ldr      w1, [x2, #8]
+15a4fc: mov      x24, x4
+15a500: mov      x23, x5
+15a504: ldr      x3, [x0, #8]
+15a508: stp      x25, x26, [sp, #0x40]
+15a50c: ldr      w0, [x2, #4]
+15a510: str      w8, [sp, #0x64]
+15a514: stp      xzr, xzr, [sp, #0x70]
+15a518: stp      xzr, x3, [sp, #0x80]
+15a51c: stp      w1, w0, [sp, #0x90]
+15a520: mov      x1, x28
+15a524: mov      x0, x27
+15a528: str      x7, [sp, #0x98]
+15a52c: strb     wzr, [sp, #0xa0]
+15a530: ldp      x26, x25, [sp, #0xb0]
+15a534: bl       #0x15a00c
+15a538: ldr      w8, [sp, #0x64]
+15a53c: mov      w2, #0x18
+15a540: cmp      w8, #1
+15a544: cset     w3, hi
+15a548: umaddl   x2, w2, w8, x19
+15a54c: str      x2, [sp, #0x68]
+15a550: cmp      x2, x19
+15a554: b.eq     #0x15a598
+15a558: ldr      x0, [x19, #0x10]
+15a55c: str      w3, [sp, #0x64]
+15a560: ldr      w1, [x19, #8]
+15a564: add      x19, x19, #0x18
+15a568: ldr      x4, [x0, #8]
+15a56c: str      x4, [sp, #0x88]
+15a570: ldur     w0, [x19, #-0x14]
+15a574: stp      w1, w0, [sp, #0x90]
+15a578: mov      x1, x28
+15a57c: mov      x0, x27
+15a580: str      x26, [sp, #0x98]
+15a584: strb     w3, [sp, #0xa0]
+15a588: bl       #0x15a00c
+15a58c: ldr      w3, [sp, #0x64]
+15a590: ldr      x2, [sp, #0x68]
+15a594: b        #0x15a54c
+15a598: ldr      x0, [x24, #0x10]
+15a59c: ldr      w1, [x24, #8]
+15a5a0: ldr      x2, [x0, #8]
+15a5a4: str      x2, [sp, #0x88]
+15a5a8: ldr      w0, [x24, #4]
+15a5ac: stp      w1, w0, [sp, #0x90]
+15a5b0: mov      x1, x28
+15a5b4: mov      x0, x27
+15a5b8: str      x25, [sp, #0x98]
+15a5bc: strb     wzr, [sp, #0xa0]
+15a5c0: bl       #0x15a00c
+15a5c4: ldp      x24, x25, [sp, #0x70]
+15a5c8: cmp      x24, x25
+15a5cc: b.eq     #0x15a63c
+15a5d0: sub      x19, x25, x24
+15a5d4: mov      x1, x25
+15a5d8: asr      x2, x19, #5
+15a5dc: clz      x0, x2
+15a5e0: mov      w2, #0x3f
+15a5e4: sub      w2, w2, w0
+15a5e8: mov      x0, x24
+15a5ec: sbfiz    x2, x2, #1, #0x20
+15a5f0: bl       #0x15a330
+15a5f4: cmp      x19, #0x200
+15a5f8: b.le     #0x15a62c
+15a5fc: add      x19, x24, #0x200
+15a600: mov      x0, x24
+15a604: mov      x1, x19
+15a608: mov      w2, #0
+15a60c: bl       #0x15a0a8
+15a610: cmp      x25, x19
+15a614: b.eq     #0x15a63c
+15a618: mov      x0, x19
+15a61c: mov      w1, #0
+15a620: add      x19, x19, #0x20
+15a624: bl       #0x15a03c
+15a628: b        #0x15a610
+15a62c: mov      x1, x25
+15a630: mov      x0, x24
+15a634: mov      w2, #0
+15a638: bl       #0x15a0a8
+15a63c: ldp      x0, x25, [sp, #0x70]
+15a640: mov      w19, #0
+15a644: sub      x25, x25, x0
+15a648: ubfx     x25, x25, #5, #0x20
+15a64c: cmp      w19, w25
+15a650: ldr      x2, [sp, #0x70]
+15a654: b.hs     #0x15a6c8
+15a658: ubfiz    x1, x19, #5, #8
+15a65c: add      x0, x2, x1
+15a660: ldr      w3, [x0, #0xc]
+15a664: cbnz     w3, #0x15a674
+15a668: add      w19, w19, #1
+15a66c: and      w19, w19, #0xff
+15a670: b        #0x15a64c
+15a674: ldr      w3, [x0, #8]
+15a678: cbz      w3, #0x15a668
+15a67c: ldrb     w4, [x0, #0x18]
+15a680: mov      x6, x23
+15a684: ldr      x2, [x2, x1]
+15a688: mov      x1, x22
+15a68c: ldr      x5, [x0, #0x10]
+15a690: mov      x0, x21
+15a694: bl       #0x8fd60   ; _ZN16XavcsMovieReader22_read_stream_from_fileEPvPN3mpr10RingBufferEmjbPNS1_8BaseListEPj
+15a698: mov      w24, w0
+15a69c: cbz      w0, #0x15a668
+15a6a0: ldr      x0, [sp, #0x70]
+15a6a4: cbz      x0, #0x15a6ac
+15a6a8: bl       #0x90cb0   ; _ZdlPv
+15a6ac: ldr      x20, [x20, #0x5e8]
+15a6b0: ldr      x0, [sp, #0xa8]
+15a6b4: ldr      x1, [x20]
+15a6b8: subs     x0, x0, x1
+15a6bc: mov      x1, #0
+15a6c0: b.eq     #0x15a6d0
+15a6c4: bl       #0x8ddb0   ; __stack_chk_fail
+15a6c8: mov      w24, #0
+15a6cc: b        #0x15a6a0
+15a6d0: mov      w0, w24
+15a6d4: ldp      x19, x20, [sp, #0x10]
+15a6d8: ldp      x21, x22, [sp, #0x20]
+15a6dc: ldp      x23, x24, [sp, #0x30]
+15a6e0: ldp      x25, x26, [sp, #0x40]
+15a6e4: ldp      x27, x28, [sp, #0x50]
+15a6e8: ldp      x29, x30, [sp], #0xb0
+15a6ec: ret      

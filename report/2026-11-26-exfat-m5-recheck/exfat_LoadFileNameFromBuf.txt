@@ -1,0 +1,19 @@
+   977fc: stp      x29, x30, [sp, #-0x20]!
+   97800: mov      x29, sp
+   97804: stp      x19, x20, [sp, #0x10]
+   97808: mov      x20, x0
+   9780c: mov      w19, #0
+   97810: ldrh     w0, [x20, w19, sxtw #1]
+   97814: cbnz     w0, #0x9783c
+   97818: add      x0, x20, w19, uxtb #1
+   9781c: add      w19, w19, #0xf
+   97820: add      x1, x1, #2
+   97824: mov      x2, #0x1e
+   97828: bl       #0x26560   ; pf_memcpy
+   9782c: strh     wzr, [x20, w19, sxtw #1]
+   97830: ldp      x19, x20, [sp, #0x10]
+   97834: ldp      x29, x30, [sp], #0x20
+   97838: ret      
+   9783c: add      w19, w19, #1
+   97840: and      w19, w19, #0xff
+   97844: b        #0x97810

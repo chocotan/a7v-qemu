@@ -1,0 +1,48 @@
+   c82b8: bl       #0x92c70   ; std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(char const*)
+   c82bc: add      x1, x21, #8
+   c82c0: mov      x0, x23
+   c82c4: bl       #0x8ed60   ; std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+   c82c8: ldr      x0, [sp, #0x120]
+   c82cc: cbz      x0, #0xc8380
+   c82d0: ldr      x0, [sp, #0xd0]
+   c82d4: mov      x1, x26
+   c82d8: add      x22, x0, x22
+   c82dc: mov      x0, x19
+   c82e0: bl       #0x8e4e0   ; std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+   c82e4: mov      x1, x23
+   c82e8: mov      x0, x24
+   c82ec: bl       #0x8e4e0   ; std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+   c82f0: str      xzr, [sp, #8]
+   c82f4: ldr      w3, [sp, #0x70]
+   c82f8: mov      x1, x22
+   c82fc: ldp      w2, w6, [sp, #0x8c]
+   c8300: mov      x5, x24
+   c8304: ldr      w7, [sp, #0x94]
+   c8308: mov      x4, x19
+   c830c: ldr      w0, [sp, #0xc8]
+   c8310: str      w0, [sp]
+   c8314: mov      x0, x20
+   c8064: mov      x0, x19
+   c8068: bl       #0x92320   ; std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose()
+   c806c: mov      w0, #4
+   c8070: str      w0, [sp, #0x100]
+   c8074: ldr      x0, [sp, #0xd0]
+   c8078: mov      x1, x26
+   c807c: ldr      w0, [x0, #4]
+   c8080: str      w0, [sp, #0x104]
+   c8084: mov      x0, x28
+   c8088: strh     wzr, [sp, #0x108]
+   c808c: bl       #0x8e4e0   ; std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+   c8090: mov      x1, x23
+   c8094: mov      x0, x19
+   c8098: bl       #0x8e4e0   ; std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+   c809c: str      xzr, [sp, #8]
+   c80a0: ldr      w3, [sp, #0x70]
+   c80a4: mov      x5, x19
+   c80a8: ldp      w2, w6, [sp, #0x8c]
+   c80ac: mov      x4, x28
+   c80b0: ldr      w7, [sp, #0x94]
+   c80b4: ldr      x1, [sp, #0xc0]
+   c80b8: ldr      w0, [sp, #0xc8]
+   c80bc: str      w0, [sp]
+   c80c0: mov      x0, x20

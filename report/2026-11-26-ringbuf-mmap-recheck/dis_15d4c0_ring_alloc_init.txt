@@ -1,0 +1,32 @@
+15d4c0: mov      x0, #0x200000
+15d4c4: bl       #0x8c8b0   ; _Znam
+15d4c8: add      x28, x29, #0x118
+15d4cc: mov      x26, x0
+15d4d0: mov      x0, #0x200000
+15d4d4: str      wzr, [x29, #0xa0]
+15d4d8: bl       #0x8c8b0   ; _Znam
+15d4dc: str      x0, [x29, #0x88]
+15d4e0: mov      x0, x28
+15d4e4: str      wzr, [x29, #0xa4]
+15d4e8: bl       #0x309a4c
+15d4ec: mov      x0, x21
+15d4f0: bl       #0x309a4c
+15d4f4: mov      w0, #3
+15d4f8: add      x1, x29, #0xa8
+15d4fc: str      w0, [x29, #0xa8]
+15d500: mov      x0, x25
+15d504: bl       #0x31cc8c
+15d508: add      x3, x29, #0xa0
+15d50c: mov      x1, x26
+15d510: mov      x0, x25
+15d514: mov      w2, #0x200000
+15d518: bl       #0x31b850
+15d51c: mov      w19, w0
+15d520: cbnz     w0, #0x15d290
+15d524: ldr      w0, [x29, #0xa0]
+15d528: cbz      w0, #0x15d294
+15d52c: mov      w2, #2
+15d530: add      x1, x29, #0xc8
+15d534: mov      x0, x24
+15d538: str      xzr, [x29, #0xe8]
+15d53c: bl       #0x8e8d0   ; Fsys_Open

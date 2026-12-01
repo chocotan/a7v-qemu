@@ -1,0 +1,100 @@
+
+final/a7m5-qemu/runtime/original-usr/lib/libmpr.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000033a02c <_ZN6libarw13GetExceptListEPN3mpr8libcrypt9cryptAreaEjPhPNS1_21EncryptOrExceptArea_tEPj@@Base+0x1488>:
+  33a02c:	d10d03ff 	sub	sp, sp, #0x340
+  33a030:	d2804f82 	mov	x2, #0x27c                 	// #636
+  33a034:	a9007bfd 	stp	x29, x30, [sp]
+  33a038:	910003fd 	mov	x29, sp
+  33a03c:	a9025bf5 	stp	x21, x22, [sp, #32]
+  33a040:	b0000776 	adrp	x22, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  33a044:	a90153f3 	stp	x19, x20, [sp, #16]
+  33a048:	aa0003f3 	mov	x19, x0
+  33a04c:	aa0103f4 	mov	x20, x1
+  33a050:	f942f6c0 	ldr	x0, [x22, #1512]
+  33a054:	a90363f7 	stp	x23, x24, [sp, #48]
+  33a058:	9102e3f7 	add	x23, sp, #0xb8
+  33a05c:	f9400001 	ldr	x1, [x0]
+  33a060:	f9019fe1 	str	x1, [sp, #824]
+  33a064:	d2800001 	mov	x1, #0x0                   	// #0
+  33a068:	aa1703e0 	mov	x0, x23
+  33a06c:	a9046bf9 	stp	x25, x26, [sp, #64]
+  33a070:	a9077fff 	stp	xzr, xzr, [sp, #112]
+  33a074:	a9087fff 	stp	xzr, xzr, [sp, #128]
+  33a078:	a9097fff 	stp	xzr, xzr, [sp, #144]
+  33a07c:	a90a7fff 	stp	xzr, xzr, [sp, #160]
+  33a080:	f9005bff 	str	xzr, [sp, #176]
+  33a084:	97f5536b 	bl	8ee30 <memset@plt>
+  33a088:	f949ba75 	ldr	x21, [x19, #4976]
+  33a08c:	b40000d5 	cbz	x21, 33a0a4 <_ZN6libarw13GetExceptListEPN3mpr8libcrypt9cryptAreaEjPhPNS1_21EncryptOrExceptArea_tEPj@@Base+0x1500>
+  33a090:	aa1503e0 	mov	x0, x21
+  33a094:	97ffb9d2 	bl	3287dc <_ZN4C2PA10VerifyDataEPhmS0_mPN3mpr8libcrypt12offsetArea_tE@@Base+0x3f44>
+  33a098:	aa1503e0 	mov	x0, x21
+  33a09c:	d2807b01 	mov	x1, #0x3d8                 	// #984
+  33a0a0:	97f55c64 	bl	91230 <_ZdlPvm@plt>
+  33a0a4:	d2807b00 	mov	x0, #0x3d8                 	// #984
+  33a0a8:	97f55bfa 	bl	91090 <_Znwm@plt>
+  33a0ac:	52800001 	mov	w1, #0x0                   	// #0
+  33a0b0:	aa0003f5 	mov	x21, x0
+  33a0b4:	97ffb9bd 	bl	3287a8 <_ZN4C2PA10VerifyDataEPhmS0_mPN3mpr8libcrypt12offsetArea_tE@@Base+0x3f10>
+  33a0b8:	f9400a80 	ldr	x0, [x20, #16]
+  33a0bc:	f90033e0 	str	x0, [sp, #96]
+  33a0c0:	f9400e80 	ldr	x0, [x20, #24]
+  33a0c4:	f9002fe0 	str	x0, [sp, #88]
+  33a0c8:	b9402281 	ldr	w1, [x20, #32]
+  33a0cc:	b9400a80 	ldr	w0, [x20, #8]
+  33a0d0:	f909ba75 	str	x21, [x19, #4976]
+  33a0d4:	6b00003f 	cmp	w1, w0
+  33a0d8:	54000062 	b.cs	33a0e4 <_ZN6libarw13GetExceptListEPN3mpr8libcrypt9cryptAreaEjPhPNS1_21EncryptOrExceptArea_tEPj@@Base+0x1540>  // b.hs, b.nlast
+  33a0dc:	7100003f 	cmp	w1, #0x0
+  33a0e0:	1a810000 	csel	w0, w0, w1, eq	// eq = none
+  33a0e4:	9101c3e2 	add	x2, sp, #0x70
+  33a0e8:	910163e1 	add	x1, sp, #0x58
+  33a0ec:	b9006be0 	str	w0, [sp, #104]
+  33a0f0:	aa1503e0 	mov	x0, x21
+  33a0f4:	97ffbe65 	bl	329a88 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1ec>
+  33a0f8:	35001060 	cbnz	w0, 33a304 <_ZN6libarw13GetExceptListEPN3mpr8libcrypt9cryptAreaEjPhPNS1_21EncryptOrExceptArea_tEPj@@Base+0x1760>
+  33a0fc:	794113e0 	ldrh	w0, [sp, #136]
+  33a100:	d2828004 	mov	x4, #0x1400                	// #5120
+  33a104:	79271260 	strh	w0, [x19, #5000]
+  33a108:	8b040260 	add	x0, x19, x4
+  33a10c:	f848a3e1 	ldur	x1, [sp, #138]
+  33a110:	f90a0a61 	str	x1, [x19, #5136]
+  33a114:	794127e1 	ldrh	w1, [sp, #146]
+  33a118:	79283261 	strh	w1, [x19, #5144]
+  33a11c:	a9478fe2 	ldp	x2, x3, [sp, #120]
+  33a120:	a93f8c02 	stp	x2, x3, [x0, #-8]
+  33a124:	f84ac3e0 	ldur	x0, [sp, #172]
+  33a128:	f90a0660 	str	x0, [x19, #5128]
+  33a12c:	b9540260 	ldr	w0, [x19, #5120]
+  33a130:	350003a0 	cbnz	w0, 33a1a4 <_ZN6libarw13GetExceptListEPN3mpr8libcrypt9cryptAreaEjPhPNS1_21EncryptOrExceptArea_tEPj@@Base+0x1600>
+  33a134:	d2824003 	mov	x3, #0x1200                	// #4608
+  33a138:	8b030260 	add	x0, x19, x3
+  33a13c:	f849c3e1 	ldur	x1, [sp, #156]
+  33a140:	aa1703e2 	mov	x2, x23
+  33a144:	f80a4001 	stur	x1, [x0, #164]
+  33a148:	f84a43e1 	ldur	x1, [sp, #164]
+  33a14c:	f8084001 	stur	x1, [x0, #132]
+  33a150:	f949ba60 	ldr	x0, [x19, #4976]
+  33a154:	52800021 	mov	w1, #0x1                   	// #1
+  33a158:	97ffc000 	bl	32a158 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x8bc>
+  33a15c:	b94323e0 	ldr	w0, [sp, #800]
+  33a160:	f9400a95 	ldr	x21, [x20, #16]
+  33a164:	35000300 	cbnz	w0, 33a1c4 <_ZN6libarw13GetExceptListEPN3mpr8libcrypt9cryptAreaEjPhPNS1_21EncryptOrExceptArea_tEPj@@Base+0x1620>
+  33a168:	b9432fe0 	ldr	w0, [sp, #812]
+  33a16c:	350007c0 	cbnz	w0, 33a264 <_ZN6libarw13GetExceptListEPN3mpr8libcrypt9cryptAreaEjPhPNS1_21EncryptOrExceptArea_tEPj@@Base+0x16c0>
+  33a170:	b9432fe0 	ldr	w0, [sp, #812]
+  33a174:	52800014 	mov	w20, #0x0                   	// #0
+  33a178:	b9137a60 	str	w0, [x19, #4984]
+  33a17c:	b9432be0 	ldr	w0, [sp, #808]
+  33a180:	8b0002b5 	add	x21, x21, x0
+  33a184:	f909c275 	str	x21, [x19, #4992]
+  33a188:	f942f6d6 	ldr	x22, [x22, #1512]
+  33a18c:	f9419fe0 	ldr	x0, [sp, #824]
+  33a190:	f94002c1 	ldr	x1, [x22]
+  33a194:	eb010000 	subs	x0, x0, x1
+  33a198:	d2800001 	mov	x1, #0x0                   	// #0
+  33a19c:	54000bc0 	b.eq	33a314 <_ZN6libarw13GetExceptListEPN3mpr8libcrypt9cryptAreaEjPhPNS1_21EncryptOrExceptArea_tEPj@@Base+0x1770>  // b.none

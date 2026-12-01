@@ -1,0 +1,147 @@
+1511b4: ldp      x4, x0, [x1]
+1511b8: mov      x1, #-0x5555555555555556
+1511bc: movk     x1, #0xaaab
+1511c0: mov      x3, #0
+1511c4: mov      w6, #0x18
+1511c8: sub      x0, x0, x4
+1511cc: asr      x0, x0, #3
+1511d0: mul      x0, x0, x1
+1511d4: mov      w1, #0
+1511d8: cmp      x0, w1, uxtw
+1511dc: b.ls     #0x1511f4
+1511e0: umaddl   x5, w1, w6, x4
+1511e4: add      w1, w1, #1
+1511e8: ldr      x5, [x5, #8]
+1511ec: add      x3, x3, x5
+1511f0: b        #0x1511d8
+1511f4: cmp      x3, x2
+1511f8: cset     w0, hs
+1511fc: ret      
+151200: stp      x29, x30, [sp, #-0x50]!
+151204: mov      x29, sp
+151208: stp      x25, x26, [sp, #0x40]
+15120c: mov      w25, w3
+151210: mov      x26, #0x18
+151214: stp      x19, x20, [sp, #0x10]
+151218: mov      x20, x25
+15121c: mov      x19, #0
+151220: stp      x21, x22, [sp, #0x20]
+151224: mov      w22, w4
+151228: mov      w21, #0
+15122c: stp      x23, x24, [sp, #0x30]
+151230: mov      x23, x1
+151234: mov      x24, x2
+151238: cmp      x19, x22
+15123c: b.eq     #0x151278
+151240: and      x0, x21, #0xfffffff8
+151244: add      w21, w21, w20
+151248: ldr      x3, [x23]
+15124c: add      x1, x24, x0
+151250: mul      x0, x19, x26
+151254: add      x19, x19, #1
+151258: add      x2, x3, x0
+15125c: ldr      x2, [x2, #8]
+151260: cmp      x25, x2
+151264: b.hi     #0x151278
+151268: ldr      x0, [x3, x0]
+15126c: mov      x2, x25
+151270: bl       #0x8cb40   ; memcpy
+151274: b        #0x151238
+151278: mov      w0, #0
+15127c: ldp      x19, x20, [sp, #0x10]
+151280: ldp      x21, x22, [sp, #0x20]
+151284: ldp      x23, x24, [sp, #0x30]
+151288: ldp      x25, x26, [sp, #0x40]
+15128c: ldp      x29, x30, [sp], #0x50
+151290: ret      
+151294: ldr      x4, [x0, #0x1d30]
+151298: mov      w11, #0xf3ff
+15129c: ldr      w3, [x2]
+1512a0: movk     w11, #0xfe00, lsl #16
+1512a4: add      x3, x4, x3, lsl #6
+1512a8: stp      xzr, xzr, [x3]
+1512ac: stp      xzr, xzr, [x3, #0x10]
+1512b0: stp      xzr, xzr, [x3, #0x20]
+1512b4: stp      xzr, xzr, [x3, #0x30]
+1512b8: ldp      w10, w9, [x1, #0x10]
+1512bc: ldr      w6, [x2]
+1512c0: cmp      w10, w9
+1512c4: ldrb     w4, [x1, #0x2a]
+1512c8: ldr      x8, [x0, #0x1d30]
+1512cc: ubfiz    x7, x6, #6, #0x20
+1512d0: cset     w5, ne
+1512d4: add      w5, w5, #2
+1512d8: add      x3, x8, x7
+1512dc: strb     wzr, [x8, x7]
+1512e0: lsl      w5, w5, #0xa
+1512e4: orr      w5, w5, #0x10000
+1512e8: orr      w4, w5, w4, lsl #24
+1512ec: ldr      w5, [x8, x7]
+1512f0: and      w4, w4, #0x1fffc00
+1512f4: and      w5, w5, w11
+1512f8: and      w4, w4, #0xffff0fff
+1512fc: orr      w4, w4, w5
+151300: str      w4, [x8, x7]
+151304: ldr      w4, [x1]
+151308: ldr      w1, [x1, #0x1c]
+15130c: str      w4, [x3, #0x10]
+151310: ldur     x4, [x3, #0x24]
+151314: sub      w1, w1, #1
+151318: str      xzr, [x3, #8]
+15131c: and      x4, x4, #0xffffffff00000000
+151320: stp      w10, wzr, [x3, #0x18]
+151324: and      x4, x4, #0xff00ffffffffffff
+151328: str      w9, [x3, #0x20]
+15132c: orr      x4, x4, #0xff000000000000
+151330: stur     x4, [x3, #0x24]
+151334: mov      w4, #1
+151338: strb     w4, [x3, #0x34]
+15133c: str      w1, [x3, #0x38]
+151340: add      w1, w6, #1
+151344: str      w1, [x2]
+151348: ldr      w0, [x0, #0x1d38]
+15134c: cmp      w1, w0
+151350: cset     w0, hi
+151354: lsl      w0, w0, w4
+151358: ret      
+15135c: stp      x29, x30, [sp, #-0x80]!
+151360: mov      x29, sp
+151364: stp      x21, x22, [sp, #0x20]
+151368: adrp     x21, #0x427000
+15136c: ldr      w3, [x2]
+151370: stp      x19, x20, [sp, #0x10]
+151374: mov      x19, x0
+151378: mov      x22, x1
+15137c: ldr      x0, [x21, #0x5e8]
+151380: stp      x23, x24, [sp, #0x30]
+151384: mov      w23, #0x4b0
+151388: ldr      x1, [x0]
+15138c: str      x1, [sp, #0x78]
+151390: mov      x1, #0
+151394: mov      x20, x2
+151398: ldr      x0, [x19, #0x1d50]
+15139c: mov      x2, #0x4b0
+1513a0: umaddl   x0, w3, w23, x0
+1513a4: bl       #0x8ee30   ; memset
+1513a8: ldr      w0, [x20]
+1513ac: mov      w2, #8
+1513b0: ldr      x1, [x19, #0x1d50]
+1513b4: umull    x0, w0, w23
+1513b8: strb     w2, [x1, x0]
+1513bc: mov      x1, x22
+1513c0: ldr      x0, [x19, #0x100]
+1513c4: bl       #0x8e0e0   ; _ZN3mpr22RTMetadatSmplDatParser18TransitToQueryModeEPh
+1513c8: cbnz     w0, #0x1516ac
+1513cc: ldr      x0, [x19, #0x100]
+1513d0: add      x24, sp, #0x68
+1513d4: add      x22, sp, #0x47
+1513d8: mov      x4, x24
+1513dc: mov      x3, x22
+1513e0: add      x23, sp, #0x48
+1513e4: mov      w2, #0x10
+1513e8: mov      w1, #-0xfff
+1513ec: strb     wzr, [sp, #0x45]
+1513f0: strb     wzr, [sp, #0x46]
+1513f4: str      wzr, [sp, #0x58]
+1513f8: str      wzr, [sp, #0x60]
+1513fc: bl       #0x8f0a0   ; _ZN3mpr22RTMetadatSmplDatParser20GetBasicMetadataItemEttPbPh

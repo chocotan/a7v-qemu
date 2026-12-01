@@ -1,0 +1,21 @@
+   f19ec: mov      w0, #3
+   f19f0: str      w0, [sp, #0x94]
+   f19f4: adrp     x0, #0x427000
+   f19f8: mov      x19, x0
+   f19fc: ldr      x2, [x0, #0xef0]
+   f1a00: ldr      w1, [x2]
+   f1a04: subs     w1, w1, #0xc
+   f1a08: b.mi     #0xf1a28
+   f1a0c: mov      w0, #1
+   f1a10: str      w1, [x2]
+   f1a14: mov      w1, #0x2110
+   f1a18: str      w22, [sp, #0x98]
+   f1a1c: movk     w1, #0x5003, lsl #16
+   f1a20: str      w1, [sp, #0x90]
+   f1a24: b        #0xf198c
+   f1a28: mov      w0, #0
+   f1a2c: b        #0xf1a14
+   f1a30: ldr      x0, [sp, #0x78]
+   f1a34: mov      x1, x24
+   f1a38: mov      w2, #0x400
+   f1a3c: bl       #0x90ad0   ; Fsys_Read

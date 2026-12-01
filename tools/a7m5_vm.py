@@ -408,7 +408,7 @@ class Guest:
                                 app=app, mp_file=mp_file, gpe_ram=functional_dmm, sd_card=sd_card)
             env = {key: value for key, value in os.environ.items() if not key.startswith('QEMU_SONY_')}
             self.launch = {'argv': argv, 'qemu_sha256': digest(qemu),
-                           'archive_sha256': self.manifest['archive_sha256'],
+                           'firmware_sha256': self.manifest['firmware_sha256'],
                            'build_patch_sha256': self.build['patch_sha256'],
                            'kernel_sha256': digest(kernel), 'dtb_sha256': digest(dtb),
                            'initrd_sha256': digest(initrd), 'initrd_path': str(initrd),

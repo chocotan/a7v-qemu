@@ -1,0 +1,112 @@
+153360: cmp      w27, #0
+153364: ccmp     w19, w24, #0, eq
+153368: b.ls     #0x153564
+15336c: ldp      x3, x2, [sp, #0x88]
+153370: mov      w1, #1
+153374: mov      x0, x22
+153378: sub      w20, w20, w23
+15337c: bl       #0x92fa0   ; _ZNK3mpr8BaseList3GetEjPPvPj
+153380: ldr      w2, [sp, #0xac]
+153384: mov      w1, #0
+153388: ldr      x0, [sp, #0xb0]
+15338c: bl       #0x8ee30   ; memset
+153390: ldr      x1, [sp, #0xb0]
+153394: mov      w2, w20
+153398: mov      x0, x26
+15339c: bl       #0x90ad0   ; Fsys_Read
+1533a0: mov      w23, w0
+1533a4: tbz      w0, #0x1f, #0x153478
+1533a8: adrp     x21, #0x427000
+1533ac: ldr      x0, [x21, #0xbd8]
+1533b0: bl       #0x8f860   ; _ZN3mpr6thread10normalLock4lockEv
+1533b4: adrp     x1, #0x427000
+1533b8: mov      w0, #1
+1533bc: str      w0, [sp, #0xc4]
+1533c0: ldr      x1, [x1, #0xef0]
+1533c4: ldr      w2, [x1]
+1533c8: subs     w2, w2, #0x18
+1533cc: b.mi     #0x153470
+1533d0: str      w2, [x1]
+1533d4: mov      w1, #0x2311
+1533d8: stp      w20, w23, [sp, #0xd0]
+1533dc: movk     w1, #0x1b24, lsl #16
+1533e0: str      w1, [sp, #0xc0]
+1533e4: ldr      x1, [sp, #0xb0]
+1533e8: lsr      x2, x1, #0x20
+1533ec: stp      w2, w1, [sp, #0xc8]
+1533f0: add      x1, sp, #0xc0
+1533f4: mov      w2, #0x18
+1533f8: b        #0x153078
+1533fc: mov      w0, #0
+153400: b        #0x153330
+153404: adrp     x24, #0x427000
+153408: ldr      x0, [x24, #0xbd8]
+15340c: bl       #0x8f860   ; _ZN3mpr6thread10normalLock4lockEv
+153410: mov      w0, #2
+153414: str      w0, [sp, #0xc4]
+153418: adrp     x0, #0x427000
+15341c: ldr      x0, [x0, #0xef0]
+153420: ldr      w1, [x0]
+153424: subs     w1, w1, #0x10
+153428: b.mi     #0x153468
+15342c: str      w1, [x0]
+153430: mov      w0, #1
+153434: mov      w1, #0x2311
+153438: mov      w2, #0x10
+15343c: movk     w1, #0x1b21, lsl #16
+153440: str      w1, [sp, #0xc0]
+153444: add      x1, sp, #0xc0
+153448: stp      w23, w21, [sp, #0xc8]
+15344c: bl       #0x14f7f4
+153450: mov      x28, #0
+153454: ldr      x0, [x24, #0xbd8]
+153458: mov      w27, #2
+15345c: mov      w24, #0
+153460: bl       #0x92ee0   ; _ZN3mpr6thread10normalLock6unlockEv
+153464: b        #0x153360
+153468: mov      w0, #0
+15346c: b        #0x153434
+153470: mov      w0, #0
+153474: b        #0x1533d4
+153478: ldr      w0, [sp, #0x7c]
+15347c: cbnz     w0, #0x1534fc
+153480: ldr      x1, [sp, #0xb0]
+153484: sub      w24, w19, w24
+153488: mov      w2, w24
+15348c: mov      x0, x25
+153490: bl       #0x95b70   ; _ZN3mpr8BaseList3AddEPvj
+153494: mov      w27, w0
+153498: cbz      w0, #0x152ff8
+15349c: adrp     x20, #0x427000
+1534a0: ldr      x0, [x20, #0xbd8]
+1534a4: bl       #0x8f860   ; _ZN3mpr6thread10normalLock4lockEv
+1534a8: adrp     x1, #0x427000
+1534ac: mov      w0, #1
+1534b0: str      w0, [sp, #0xc4]
+1534b4: ldr      x1, [x1, #0xef0]
+1534b8: ldr      w2, [x1]
+1534bc: subs     w2, w2, #0x18
+1534c0: b.mi     #0x1534f4
+1534c4: str      w2, [x1]
+1534c8: mov      w1, #0x2311
+1534cc: str      w24, [sp, #0xd0]
+1534d0: movk     w1, #0x1b28, lsl #16
+1534d4: str      w1, [sp, #0xc0]
+1534d8: ldr      x1, [sp, #0xb0]
+1534dc: lsr      x2, x1, #0x20
+1534e0: stp      w2, w1, [sp, #0xc8]
+1534e4: add      x1, sp, #0xc0
+1534e8: mov      w2, #0x18
+1534ec: str      w27, [sp, #0xd4]
+1534f0: b        #0x1530ec
+1534f4: mov      w0, #0
+1534f8: b        #0x1534c8
+1534fc: mov      w2, w19
+153500: mov      x1, x28
+153504: mov      x0, x25
+153508: bl       #0x95b70   ; _ZN3mpr8BaseList3AddEPvj
+15350c: mov      w27, w0
+153510: cbz      w0, #0x152ff8
+153514: adrp     x20, #0x427000
+153518: ldr      x0, [x20, #0xbd8]
+15351c: bl       #0x8f860   ; _ZN3mpr6thread10normalLock4lockEv

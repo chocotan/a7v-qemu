@@ -2,7 +2,7 @@
 
 参考相邻 `a7c2-qemu` 建立的 **A7M5 独立移植工程**。运行 A7M5 自己的 ARM64 内核与用户空间；QEMU、DTB、根文件系统和输出均在本项目内构建。
 
-**当前依赖用户自己的 `dev.tar` 完整系统归档，尚不支持仅凭 `BODYDATA.DAT` 启动。** 另需固定版本QEMU源码、下述构建依赖及原模块构建所需的Sony公开内核源码。固件／系统归档不包含在本仓库中。
+**系统镜像取自 Sony 官方 ILCE-7M5 Ver.2.00 更新包 `BODYDATA.DAT`：`prepare` 用项目内固定的 `CXD90201_k0` 解密器解出 FDAT，再只提取其中六个分区。** 另需固定版本 QEMU 源码、下述构建依赖及原模块构建所需的 Sony 公开内核源码。固件包不包含在本仓库中。
 
 **原厂拍摄主页 → MENU → DOWN / UP 焦点移动 → MENU 返回已在隔离 QEMU 实际完成。** 原 AP 生成拍摄 HUD、菜单文字、分类栏和焦点；软件 GPE 消费原绘制请求，原 MP 提交真实 framebuffer 到虚拟 LCD。保存的 LCD 内存独立解码与原 PNG 核同，返回主页的全部像素与进入前一致，两次验收 owner 均正常 QMP 退出。原图、两线程复核及准确边界见 [主页／MENU 完成记录](report/2026-11-06-a7m5-bringup/HOME-MENU-COMPLETED.md) 和 [机器收据](report/2026-11-06-a7m5-bringup/original-home-menu-validation.json)。
 
@@ -35,16 +35,16 @@ python3 scripts/download-sources.py
 (cd sources/sony-ilce7m5-ver200 && sha256sum -c SHA256SUMS)
 ```
 
-这些公开源码不包含 Sony 专有相机应用的全部源码，也不能据此认定它们与 `dev.tar` 每个二进制逐字节对应。
+这些公开源码不包含 Sony 专有相机应用的全部源码，也不能据此认定它们与官方更新包每个二进制逐字节对应。
 
 ## 准备和启动
 
 要求 Linux x86_64、Python 3.12+、`debugfs`、GNU `cpio`、`fakeroot`；构建还需 C/C++ 编译器、make、ninja、patch、pkg-config、bubblewrap、flock、flex、bison 及 glib、pixman、zlib 开发包。建议至少 8 GiB 可用内存。生成大文件前须满足64 GiB磁盘余量加本轮峰值；本次原AP验收另计4 GiB主RAM、16 MiB GPE RAM、512 MiB输出及12 GiB并发余量，预算不能算出则拒绝启动。
 
-将自己的 `dev.tar` 放在本目录。当前固定支持本次提供的归档：
+将 Sony 官方 ILCE-7M5 Ver.2.00 更新包放到本目录并命名为 `BODYDATA.DAT`（或以便捷路径用 `--firmware` 指定）。当前固定只接受这一原包：
 
 ```text
-9c9a946b5197344febab3f729cf4576e01f4b2a8aeaedaa31ea6a8a2acd857f9  dev.tar
+098290778a84236a0f2be44ac8398fd428d522b5c2c6676f19df23d09ee293d6  BODYDATA.DAT
 ```
 
 在本目录执行：
@@ -62,7 +62,7 @@ python3 scripts/download-sources.py
 ./build-qemu.sh /path/to/qemu-11.1.2.tar.xz
 ```
 
-`prepare` 只读原归档，用 `debugfs` 提取 ext2、只读解析 FAT，再生成独立 `runtime/prepared/root.cpio`。它不挂载主机设备、不修改原分区。已准备的镜像不会被重复覆盖，启动前重新校验 boot 资产和 QEMU/DTC 构建摘要。
+`prepare` 只读原包：验证 DAT 外层 CRC 与 FDAT 明文头，用 `vendor/fwtool`（固定上游提交）流式解密，只提取 firmware TAR 里的六个分区，再用 `debugfs` 提取 ext2、只读解析 FAT，生成独立 `runtime/prepared/root.cpio`。它不挂载主机设备、不修改原包；成功时删除解出的 firmware TAR，只保留分区与根树，失败时保留 staging 供诊断但同样删除该解密中间件。已准备的镜像不会被重复覆盖，启动前重新校验 boot 资产和 QEMU/DTC 构建摘要。
 
 `boot` 启动原内核并进入 root shell，执行指定诊断命令后通过 QMP 正常退出；失败则保留原串口日志、CPU 寄存器和退出记录，并返回非零。可以指定 ASCII shell 命令：
 
@@ -86,7 +86,7 @@ python3 scripts/download-sources.py
 | DTB | `0x2001F0000`；原入口会改写 x0 为 Image 基址减 64 KiB |
 | 中断 | GICv3，单 Cortex-A53 |
 | 串口 | 8250/DW APB 系列；A7C2 的 PL011 不能直接使用 |
-| 运行时初态 | `dev.tar` 为本次全部系统镜像；当前 RAM 根树的 Backup bank 未建立，UI 使用显式本机资源 profile 推进 |
+| 运行时初态 | 官方更新包六个分区；当前 RAM 根树的 Backup bank 未建立，UI 使用显式本机资源 profile 推进 |
 
 A7C2 的 appFw 地址、预加载 observer、设置模板、设备寄存器和 CP 模型没有直接套入 A7M5。原 P1 和主系统内核摘要不同，当前选择主系统内核，保留 P1 作独立对照。
 

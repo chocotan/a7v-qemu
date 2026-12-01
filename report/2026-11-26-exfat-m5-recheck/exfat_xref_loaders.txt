@@ -1,0 +1,28 @@
+0x977fc PFENT_EXFAT_LoadFileNameFromBuf  (2 处)
+   0x99520 (bl) in sub_0x99520  [PLT]
+   0x9a9d4 (bl) in PFENT_ITER_EXFAT_GetEntryOfIter  [PLT]
+0x977c8 PFENT_EXFAT_LoadStreamExtensionFromBuf  (2 处)
+   0x99498 (bl) in sub_0x99498  [PLT]
+   0x9a984 (bl) in PFENT_ITER_EXFAT_GetEntryOfIter  [PLT]
+0x97728 PFENT_EXFAT_LoadFileFromBuf  (2 处)
+   0x99400 (bl) in sub_0x99400  [PLT]
+   0x9a8f8 (bl) in PFENT_ITER_EXFAT_GetEntryOfIter  [PLT]
+0x654a0 PFCACHE_AllocateDataPage  (18 处)
+   0x5b990 (bl) in sub_0x5b990  [PLT]
+   0x5ba80 (bl) in PFDRV_GetFSINFOInformation  [PLT]
+   0x5bfdc (bl) in PFDRV_StoreVolumeLabelToBPB  [PLT]
+   0x5c1f0 (bl) in PFDRV_StoreFreeCountToFSINFO  [PLT]
+   0x5c5b4 (bl) in PFDRV_mount  [PLT]
+   0x67948 (bl) in PFCLUSTER_DivideFile  [PLT]
+   0x73a08 (bl) in PFENT_compareEntryName  [PLT]
+   0x73bb8 (bl) in PFENT_CompareEntry  [PLT]
+   0x74a08 (bl) in PFENT_FillVoidEntryToSectorsSub  [PLT]
+   0x74d04 (bl) in PFENT_FillVoidEntryToSectors  [PLT]
+   0x93314 (bl) in PFDRV_EXFAT_GetBSSInformation  [PLT]
+   0x9370c (bl) in PFDRV_EXFAT_StoreVolumeDirty  [PLT]
+   0x98000 (bl) in PFENT_EXFAT_InitENT  [PLT]
+   0x99858 (bl) in PFENT_ITER_EXFAT_DoFindEntry  [PLT]
+   0x99ba4 (bl) in PFENT_ITER_EXFAT_DoAllocateEntry  [PLT]
+   0x9c914 (bl) in PFUPCASE_EXFAT_WriteInitUpcaseTable  [PLT]
+   0x9caf4 (bl) in PFVOL_EXFAT_InitReservedArea  [PLT]
+   0x9cb60 (bl) in PFVOL_EXFAT_InitReservedArea  [PLT]

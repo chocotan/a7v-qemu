@@ -1,0 +1,104 @@
+   99400: bl       #0x242f0   ; PFENT_EXFAT_LoadFileFromBuf
+   99404: ldr      x0, [x20, #0x88]
+   99408: str      x0, [x19, #0x248]
+   9940c: ldrh     w0, [x20, #0x90]
+   99410: mov      x2, x26
+   99414: strh     w0, [x19, #0x250]
+   99418: mov      w1, w25
+   9941c: ldr      w0, [x20]
+   99420: str      w0, [x19, #0x240]
+   99424: ldrb     w0, [x19, #0x269]
+   99428: str      w0, [x22]
+   9942c: strh     wzr, [x23]
+   99430: mov      x0, x23
+   99434: bl       #0x25c60   ; PFENT_EXFAT_CalcEntryChecksum
+   99438: mov      w0, #-1
+   9943c: ldr      x24, [x24, #0xe68]
+   99440: ldr      x1, [sp, #0x68]
+   99444: ldr      x2, [x24]
+   99448: subs     x1, x1, x2
+   9944c: mov      x2, #0
+   99450: b.eq     #0x99718
+   99454: bl       #0x22870   ; __stack_chk_fail
+   99458: cmp      w2, #0xc0
+   9945c: b.ne     #0x994fc
+   99460: ldr      w0, [x7]
+   99464: cmp      w0, #1
+   99468: b.ls     #0x9935c
+   9946c: cmn      w21, #1
+   99470: b.ne     #0x994c8
+   99474: cmp      w5, #1
+   99478: b.ne     #0x9948c
+   9947c: ldrh     w0, [x20, #0x98]
+   99480: and      w4, w4, #0xffff
+   99484: cmp      w0, w4
+   99488: b.ne     #0x9935c
+   9948c: add      x21, x20, #0x94
+   99490: mov      x0, x19
+   99494: mov      x1, x21
+   99498: bl       #0x22610   ; PFENT_EXFAT_LoadStreamExtensionFromBuf
+   9949c: ldr      x0, [x20, #0x88]
+   994a0: ldr      x1, [x19, #0x248]
+   994a4: cmp      x1, x0
+   994a8: b.eq     #0x994b0
+   994ac: str      x0, [x19, #0x278]
+   994b0: ldr      w0, [x22]
+   994b4: mov      x2, x21
+   994b8: mov      w1, #0
+   994bc: sub      w0, w0, #1
+   994c0: str      w0, [x22]
+   994c4: b        #0x99430
+   994c8: ldr      w0, [x20, #0xa8]
+   994cc: cmp      w21, w0
+   994d0: b.ne     #0x9935c
+   994d4: ldr      w0, [x19, #0x208]
+   994d8: tbz      w0, #4, #0x994ec
+   994dc: ldr      x0, [x19, #0x248]
+   994e0: cbnz     x0, #0x994ec
+   994e4: mov      w0, #1
+   994e8: str      w0, [x19, #0x23c]
+   994ec: ldr      x0, [x20, #0x18]
+   994f0: ldr      w0, [x0]
+   994f4: str      w0, [x19, #0x254]
+   994f8: b        #0x9948c
+   994fc: cmp      w2, #0xc1
+   99500: b.ne     #0x995e0
+   99504: ldr      w1, [x7]
+   99508: cbz      w1, #0x9935c
+   9950c: ldr      w1, [x0, #0x23c]
+   99510: cmn      w1, #1
+   99514: b.eq     #0x9935c
+   99518: add      x26, x20, #0x94
+   9951c: mov      x1, x26
+   99520: bl       #0x245a0   ; PFENT_EXFAT_LoadFileNameFromBuf
+   99524: ldr      w0, [x22]
+   99528: ldr      x1, [x19, #0x278]
+   9952c: sub      w0, w0, #1
+   99530: str      w0, [x22]
+   99534: cmn      x1, #1
+   99538: ldr      x0, [x20, #0x88]
+   9953c: b.ne     #0x995d0
+   99540: ldr      x1, [x19, #0x248]
+   99544: cmp      x1, x0
+   99548: b.eq     #0x99550
+   9954c: str      x0, [x19, #0x278]
+   99550: mov      x0, x23
+   99554: mov      x2, x26
+   99558: mov      w1, #0
+   9955c: bl       #0x25c60   ; PFENT_EXFAT_CalcEntryChecksum
+   99560: ldr      w0, [x22]
+   99564: cbnz     w0, #0x99438
+   99568: ldrh     w1, [x19, #0x26a]
+   9956c: ldrh     w0, [x23]
+   99570: cmp      w1, w0
+   99574: b.ne     #0x9935c
+   99578: cmn      w21, #1
+   9957c: b.ne     #0x99710
+   99580: add      x21, sp, #0x50
+   99584: mov      x1, x25
+   99588: mov      x0, x21
+   9958c: mov      w2, #2
+   99590: bl       #0x25f10   ; PFSTR_InitStr
+   99594: cbnz     w0, #0x9935c
+   99598: mov      x1, x21
+   9959c: mov      x0, x19

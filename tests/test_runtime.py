@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Small host regression for import boundaries and ARM64 launch protocol."""
 from contextlib import ExitStack
+import gzip
 import io
 import json
 import os
@@ -14,7 +15,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from a7m5_assets import ARCHIVE_SHA256, REQUIRED, build_cpio, digest, validate_members, verify_prepared
+from a7m5_assets import FIRMWARE_SHA256, PARTITIONS, build_cpio, digest, extract_partitions, verify_prepared
 from a7m5_vm import (DTB_ADDR, KERNEL_ADDR, INITRD_ADDR, APP_INITRD_ADDR, ENTRY_ADDR, LCD_RANGE, Guest, app_reservations, bootargs, lcd_reservation,
                     MP_RESOURCE_ADDR, MP_RESOURCE_TOKEN, MPR_BACKING_RANGES, MPR_RESOURCE_VALUES, mpr_reservations,
                     VIRTUAL_GPE_RAM_RANGE, VIRTUAL_GPE_RAM_TOKEN,
@@ -28,29 +29,26 @@ def member(name, kind=tarfile.REGTYPE):
 
 
 class ImportTests(unittest.TestCase):
-    def base(self):
-        return [member(name) for name in sorted(REQUIRED)]
-
-    def test_required_set(self):
-        validate_members(self.base())
-        with self.assertRaises(ValueError):
-            validate_members([])
-
-    def test_unsafe_members(self):
-        for name in ('../escape', '/tmp/escape', 'dev/../escape', 'other/a', 'dev/a\\b'):
-            with self.subTest(name=name), self.assertRaises(ValueError):
-                validate_members(self.base() + [member(name)])
-        for kind in (tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.CHRTYPE, tarfile.FIFOTYPE):
-            with self.subTest(kind=kind), self.assertRaises(ValueError):
-                validate_members(self.base() + [member('dev/unsafe', kind)])
-
-    def test_duplicate_and_oversize(self):
-        with self.assertRaises(ValueError):
-            validate_members(self.base() * 2)
-        big = member('dev/big')
-        big.size = (2 << 30) + 1
-        with self.assertRaises(ValueError):
-            validate_members(self.base() + [big])
+    def test_partitions_are_selected_and_expanded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive, out = Path(tmp) / 'firmware.tar', Path(tmp) / 'parts'
+            payloads = {path: name.encode() for name, path, _ in PARTITIONS}
+            with tarfile.open(archive, 'w') as tar:
+                for name, path, compressed in PARTITIONS:
+                    data = gzip.compress(payloads[path]) if compressed else payloads[path]
+                    info = member(path)
+                    info.size = len(data)
+                    tar.addfile(info, io.BytesIO(data))
+            extract_partitions(archive, out)
+            for name, path, _ in PARTITIONS:
+                self.assertEqual((out / name).read_bytes(), payloads[path])
+            incomplete = Path(tmp) / 'incomplete.tar'
+            with tarfile.open(incomplete, 'w') as tar:
+                info = member(PARTITIONS[0][1])
+                info.size = 1
+                tar.addfile(info, io.BytesIO(b'x'))
+            with self.assertRaisesRegex(ValueError, 'missing firmware partition'):
+                extract_partitions(incomplete, Path(tmp) / 'other')
 
     def test_cpio_has_real_initial_devices(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -78,7 +76,7 @@ class ImportTests(unittest.TestCase):
             root = Path(tmp)
             asset = root / 'kernel'
             asset.write_bytes(b'original')
-            payload = {'schema': 1, 'rootfs_recipe': 2, 'archive_sha256': ARCHIVE_SHA256,
+            payload = {'schema': 1, 'rootfs_recipe': 3, 'firmware_sha256': FIRMWARE_SHA256,
                        'boot_assets': [{'path': 'kernel', 'size': 8, 'sha256': digest(asset)}]}
             (root / 'manifest.json').write_text(json.dumps(payload))
             verify_prepared(root)
@@ -413,7 +411,7 @@ class LifecycleTests(unittest.TestCase):
                 return original_write(path, text, *args, **kwargs)
 
             with patch('a7m5_vm.PREPARED', prepared), \
-                 patch('a7m5_vm.verify_prepared', return_value={'archive_sha256': ARCHIVE_SHA256}), \
+                 patch('a7m5_vm.verify_prepared', return_value={'firmware_sha256': FIRMWARE_SHA256}), \
                  patch('a7m5_vm.verify_build', return_value={'patch_sha256': 'patch'}), \
                  patch('a7m5_vm.subprocess.run', side_effect=lambda argv, **kwargs: Path(argv[-2]).write_bytes(b'dtb')), \
                  patch('a7m5_vm.subprocess.Popen', return_value=proc), \

@@ -1,0 +1,481 @@
+
+final/a7m5-qemu/runtime/original-usr/lib/libmpr.so:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000032a158 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x8bc>:
+  32a158:	a9b37bfd 	stp	x29, x30, [sp, #-208]!
+  32a15c:	910003fd 	mov	x29, sp
+  32a160:	a90363f7 	stp	x23, x24, [sp, #48]
+  32a164:	b00007f8 	adrp	x24, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  32a168:	f00002b7 	adrp	x23, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a16c:	a90153f3 	stp	x19, x20, [sp, #16]
+  32a170:	aa0003f3 	mov	x19, x0
+  32a174:	aa0203f4 	mov	x20, x2
+  32a178:	f942f700 	ldr	x0, [x24, #1512]
+  32a17c:	a9046bf9 	stp	x25, x26, [sp, #64]
+  32a180:	910a9efa 	add	x26, x23, #0x2a7
+  32a184:	aa1a03e3 	mov	x3, x26
+  32a188:	52805342 	mov	w2, #0x29a                 	// #666
+  32a18c:	a9025bf5 	stp	x21, x22, [sp, #32]
+  32a190:	2a0103f5 	mov	w21, w1
+  32a194:	d00002b6 	adrp	x22, 380000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x68e6>
+  32a198:	f9400001 	ldr	x1, [x0]
+  32a19c:	f90067e1 	str	x1, [sp, #200]
+  32a1a0:	d2800001 	mov	x1, #0x0                   	// #0
+  32a1a4:	9112e6d9 	add	x25, x22, #0x4b9
+  32a1a8:	aa1903e1 	mov	x1, x25
+  32a1ac:	52800020 	mov	w0, #0x1                   	// #1
+  32a1b0:	a90573fb 	stp	x27, x28, [sp, #80]
+  32a1b4:	9400051c 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a1b8:	d00002a1 	adrp	x1, 380000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x68e6>
+  32a1bc:	52800020 	mov	w0, #0x1                   	// #1
+  32a1c0:	91390821 	add	x1, x1, #0xe42
+  32a1c4:	94000518 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a1c8:	aa1a03e3 	mov	x3, x26
+  32a1cc:	aa1903e1 	mov	x1, x25
+  32a1d0:	52805382 	mov	w2, #0x29c                 	// #668
+  32a1d4:	52800020 	mov	w0, #0x1                   	// #1
+  32a1d8:	94000513 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a1dc:	2a1503e2 	mov	w2, w21
+  32a1e0:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a1e4:	52800020 	mov	w0, #0x1                   	// #1
+  32a1e8:	910aac21 	add	x1, x1, #0x2ab
+  32a1ec:	9400050e 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a1f0:	f9400260 	ldr	x0, [x19]
+  32a1f4:	91082262 	add	x2, x19, #0x208
+  32a1f8:	2a1503e1 	mov	w1, w21
+  32a1fc:	94003366 	bl	336f94 <_ZN10HEIFCoreIf3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x17d4>
+  32a200:	f90037f7 	str	x23, [sp, #104]
+  32a204:	f90043f8 	str	x24, [sp, #128]
+  32a208:	b9009be0 	str	w0, [sp, #152]
+  32a20c:	2a0003e0 	mov	w0, w0
+  32a210:	34000420 	cbz	w0, 32a294 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x9f8>
+  32a214:	b00007f3 	adrp	x19, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  32a218:	f945ee60 	ldr	x0, [x19, #3032]
+  32a21c:	91002000 	add	x0, x0, #0x8
+  32a220:	97f58de4 	bl	8d9b0 <pthread_mutex_lock@plt>
+  32a224:	52800080 	mov	w0, #0x4                   	// #4
+  32a228:	b900c7e0 	str	w0, [sp, #196]
+  32a22c:	b00007e0 	adrp	x0, 427000 <_ZN3mpr19g_finThreadFinishedE@@Base-0x89598>
+  32a230:	f9477800 	ldr	x0, [x0, #3824]
+  32a234:	b9400001 	ldr	w1, [x0]
+  32a238:	71002021 	subs	w1, w1, #0x8
+  32a23c:	54000284 	b.mi	32a28c <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x9f0>  // b.first
+  32a240:	b9000001 	str	w1, [x0]
+  32a244:	52800020 	mov	w0, #0x1                   	// #1
+  32a248:	52844c21 	mov	w1, #0x2261                	// #8801
+  32a24c:	52800102 	mov	w2, #0x8                   	// #8
+  32a250:	72a5ffc1 	movk	w1, #0x2ffe, lsl #16
+  32a254:	b900c3e1 	str	w1, [sp, #192]
+  32a258:	910303e1 	add	x1, sp, #0xc0
+  32a25c:	97fff900 	bl	32865c <_ZN4C2PA10VerifyDataEPhmS0_mPN3mpr8libcrypt12offsetArea_tE@@Base+0x3dc4>
+  32a260:	f945ee73 	ldr	x19, [x19, #3032]
+  32a264:	91002260 	add	x0, x19, #0x8
+  32a268:	97f5937a 	bl	8f050 <pthread_mutex_unlock@plt>
+  32a26c:	f94043e0 	ldr	x0, [sp, #128]
+  32a270:	f942f400 	ldr	x0, [x0, #1512]
+  32a274:	f94067e1 	ldr	x1, [sp, #200]
+  32a278:	f9400002 	ldr	x2, [x0]
+  32a27c:	eb020021 	subs	x1, x1, x2
+  32a280:	d2800002 	mov	x2, #0x0                   	// #0
+  32a284:	54002fc0 	b.eq	32a87c <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0xfe0>  // b.none
+  32a288:	97f58eca 	bl	8ddb0 <__stack_chk_fail@plt>
+  32a28c:	52800000 	mov	w0, #0x0                   	// #0
+  32a290:	17ffffee 	b	32a248 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x9ac>
+  32a294:	b941ba60 	ldr	w0, [x19, #440]
+  32a298:	aa1303fa 	mov	x26, x19
+  32a29c:	9100427b 	add	x27, x19, #0x10
+  32a2a0:	aa1403f5 	mov	x21, x20
+  32a2a4:	b9000280 	str	w0, [x20]
+  32a2a8:	f00002a0 	adrp	x0, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a2ac:	910af800 	add	x0, x0, #0x2be
+  32a2b0:	f00002bc 	adrp	x28, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a2b4:	d2800019 	mov	x25, #0x0                   	// #0
+  32a2b8:	f9003fe0 	str	x0, [sp, #120]
+  32a2bc:	910ae380 	add	x0, x28, #0x2b8
+  32a2c0:	f9003be0 	str	x0, [sp, #112]
+  32a2c4:	f94037e0 	ldr	x0, [sp, #104]
+  32a2c8:	9112e6c1 	add	x1, x22, #0x4b9
+  32a2cc:	528054c2 	mov	w2, #0x2a6                 	// #678
+  32a2d0:	2a1903f8 	mov	w24, w25
+  32a2d4:	910a9c1c 	add	x28, x0, #0x2a7
+  32a2d8:	52800020 	mov	w0, #0x1                   	// #1
+  32a2dc:	aa1c03e3 	mov	x3, x28
+  32a2e0:	940004d1 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a2e4:	b9420b43 	ldr	w3, [x26, #520]
+  32a2e8:	2a1903e2 	mov	w2, w25
+  32a2ec:	f9403fe1 	ldr	x1, [sp, #120]
+  32a2f0:	52800020 	mov	w0, #0x1                   	// #1
+  32a2f4:	940004cc 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a2f8:	9106c260 	add	x0, x19, #0x1b0
+  32a2fc:	38796800 	ldrb	w0, [x0, x25]
+  32a300:	34001380 	cbz	w0, 32a570 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0xcd4>
+  32a304:	f1000f3f 	cmp	x25, #0x3
+  32a308:	54001ac0 	b.eq	32a660 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0xdc4>  // b.none
+  32a30c:	b9420b40 	ldr	w0, [x26, #520]
+  32a310:	aa1a03e7 	mov	x7, x26
+  32a314:	b90006a0 	str	w0, [x21, #4]
+  32a318:	aa1503e9 	mov	x9, x21
+  32a31c:	aa1a03f7 	mov	x23, x26
+  32a320:	aa1c03e6 	mov	x6, x28
+  32a324:	b9400360 	ldr	w0, [x27]
+  32a328:	5280000b 	mov	w11, #0x0                   	// #0
+  32a32c:	b9000aa0 	str	w0, [x21, #8]
+  32a330:	b9400760 	ldr	w0, [x27, #4]
+  32a334:	b9000ea0 	str	w0, [x21, #12]
+  32a338:	f00002a0 	adrp	x0, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a33c:	910b4800 	add	x0, x0, #0x2d2
+  32a340:	f90047e0 	str	x0, [sp, #136]
+  32a344:	b9420b40 	ldr	w0, [x26, #520]
+  32a348:	91003125 	add	x5, x9, #0xc
+  32a34c:	910030ed 	add	x13, x7, #0xc
+  32a350:	b9009feb 	str	w11, [sp, #156]
+  32a354:	a90a1fed 	stp	x13, x7, [sp, #160]
+  32a358:	910032f7 	add	x23, x23, #0xc
+  32a35c:	6b0b001f 	cmp	w0, w11
+  32a360:	a90b27e5 	stp	x5, x9, [sp, #176]
+  32a364:	54000689 	b.ls	32a434 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0xb98>  // b.plast
+  32a368:	9112e6c8 	add	x8, x22, #0x4b9
+  32a36c:	aa0603e3 	mov	x3, x6
+  32a370:	aa0803fc 	mov	x28, x8
+  32a374:	aa0803e1 	mov	x1, x8
+  32a378:	528055a2 	mov	w2, #0x2ad                 	// #685
+  32a37c:	52800020 	mov	w0, #0x1                   	// #1
+  32a380:	f9004be6 	str	x6, [sp, #144]
+  32a384:	940004a8 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a388:	b94006a3 	ldr	w3, [x21, #4]
+  32a38c:	2a1803e2 	mov	w2, w24
+  32a390:	f9403be1 	ldr	x1, [sp, #112]
+  32a394:	52800020 	mov	w0, #0x1                   	// #1
+  32a398:	940004a3 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a39c:	f9404be6 	ldr	x6, [sp, #144]
+  32a3a0:	aa1c03e1 	mov	x1, x28
+  32a3a4:	528055c2 	mov	w2, #0x2ae                 	// #686
+  32a3a8:	52800020 	mov	w0, #0x1                   	// #1
+  32a3ac:	aa0603e3 	mov	x3, x6
+  32a3b0:	9400049d 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a3b4:	b94202e4 	ldr	w4, [x23, #512]
+  32a3b8:	2a1803e2 	mov	w2, w24
+  32a3bc:	f94047e1 	ldr	x1, [sp, #136]
+  32a3c0:	2a0403e3 	mov	w3, w4
+  32a3c4:	52800020 	mov	w0, #0x1                   	// #1
+  32a3c8:	94000497 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a3cc:	f9404be6 	ldr	x6, [sp, #144]
+  32a3d0:	aa1c03e1 	mov	x1, x28
+  32a3d4:	528055e2 	mov	w2, #0x2af                 	// #687
+  32a3d8:	52800020 	mov	w0, #0x1                   	// #1
+  32a3dc:	aa0603e3 	mov	x3, x6
+  32a3e0:	94000491 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a3e4:	b94206e4 	ldr	w4, [x23, #516]
+  32a3e8:	2a1803e2 	mov	w2, w24
+  32a3ec:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a3f0:	52800020 	mov	w0, #0x1                   	// #1
+  32a3f4:	910bcc21 	add	x1, x1, #0x2f3
+  32a3f8:	2a0403e3 	mov	w3, w4
+  32a3fc:	9400048a 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a400:	a94a1fed 	ldp	x13, x7, [sp, #160]
+  32a404:	a94b27e5 	ldp	x5, x9, [sp, #176]
+  32a408:	b9409feb 	ldr	w11, [sp, #156]
+  32a40c:	f9404be6 	ldr	x6, [sp, #144]
+  32a410:	910830e7 	add	x7, x7, #0x20c
+  32a414:	1100056b 	add	w11, w11, #0x1
+  32a418:	f94000e0 	ldr	x0, [x7]
+  32a41c:	f9000920 	str	x0, [x9, #16]
+  32a420:	b94008e0 	ldr	w0, [x7, #8]
+  32a424:	aa0d03e7 	mov	x7, x13
+  32a428:	b9001920 	str	w0, [x9, #24]
+  32a42c:	aa0503e9 	mov	x9, x5
+  32a430:	17ffffc5 	b	32a344 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0xaa8>
+  32a434:	b9400b60 	ldr	w0, [x27, #8]
+  32a438:	9112e6c4 	add	x4, x22, #0x4b9
+  32a43c:	b9007ea0 	str	w0, [x21, #124]
+  32a440:	aa0403fc 	mov	x28, x4
+  32a444:	f94037e0 	ldr	x0, [sp, #104]
+  32a448:	aa0403e1 	mov	x1, x4
+  32a44c:	52805662 	mov	w2, #0x2b3                 	// #691
+  32a450:	910a9c06 	add	x6, x0, #0x2a7
+  32a454:	52800020 	mov	w0, #0x1                   	// #1
+  32a458:	aa0603f7 	mov	x23, x6
+  32a45c:	aa0603e3 	mov	x3, x6
+  32a460:	94000471 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a464:	b9400b63 	ldr	w3, [x27, #8]
+  32a468:	2a1803e2 	mov	w2, w24
+  32a46c:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a470:	52800020 	mov	w0, #0x1                   	// #1
+  32a474:	910c5021 	add	x1, x1, #0x314
+  32a478:	9400046b 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a47c:	b9400f60 	ldr	w0, [x27, #12]
+  32a480:	aa1703e3 	mov	x3, x23
+  32a484:	b90082a0 	str	w0, [x21, #128]
+  32a488:	aa1c03e1 	mov	x1, x28
+  32a48c:	528056c2 	mov	w2, #0x2b6                 	// #694
+  32a490:	b9401360 	ldr	w0, [x27, #16]
+  32a494:	b90086a0 	str	w0, [x21, #132]
+  32a498:	52800020 	mov	w0, #0x1                   	// #1
+  32a49c:	94000462 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a4a0:	b9401363 	ldr	w3, [x27, #16]
+  32a4a4:	2a1803e2 	mov	w2, w24
+  32a4a8:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a4ac:	52800020 	mov	w0, #0x1                   	// #1
+  32a4b0:	910ca421 	add	x1, x1, #0x329
+  32a4b4:	9400045c 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a4b8:	b9401760 	ldr	w0, [x27, #20]
+  32a4bc:	aa1703e3 	mov	x3, x23
+  32a4c0:	b9008aa0 	str	w0, [x21, #136]
+  32a4c4:	aa1c03e1 	mov	x1, x28
+  32a4c8:	b9408360 	ldr	w0, [x27, #128]
+  32a4cc:	52805742 	mov	w2, #0x2ba                 	// #698
+  32a4d0:	b9008ea0 	str	w0, [x21, #140]
+  32a4d4:	b9408760 	ldr	w0, [x27, #132]
+  32a4d8:	b90092a0 	str	w0, [x21, #144]
+  32a4dc:	52800020 	mov	w0, #0x1                   	// #1
+  32a4e0:	94000451 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a4e4:	b9408ea3 	ldr	w3, [x21, #140]
+  32a4e8:	2a1803e2 	mov	w2, w24
+  32a4ec:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a4f0:	52800020 	mov	w0, #0x1                   	// #1
+  32a4f4:	910d0421 	add	x1, x1, #0x341
+  32a4f8:	9400044b 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a4fc:	aa1703e3 	mov	x3, x23
+  32a500:	aa1c03e1 	mov	x1, x28
+  32a504:	52805762 	mov	w2, #0x2bb                 	// #699
+  32a508:	52800020 	mov	w0, #0x1                   	// #1
+  32a50c:	94000446 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a510:	b94092a3 	ldr	w3, [x21, #144]
+  32a514:	2a1803e2 	mov	w2, w24
+  32a518:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a51c:	52800020 	mov	w0, #0x1                   	// #1
+  32a520:	910d6021 	add	x1, x1, #0x358
+  32a524:	94000440 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a528:	2a1803e0 	mov	w0, w24
+  32a52c:	d2801101 	mov	x1, #0x88                  	// #136
+  32a530:	aa1703e3 	mov	x3, x23
+  32a534:	528057a2 	mov	w2, #0x2bd                 	// #701
+  32a538:	9b014c00 	madd	x0, x0, x1, x19
+  32a53c:	aa1c03e1 	mov	x1, x28
+  32a540:	3940f000 	ldrb	w0, [x0, #60]
+  32a544:	f27b081f 	tst	x0, #0xe0
+  32a548:	1a9f07e0 	cset	w0, ne	// ne = any
+  32a54c:	b9009aa0 	str	w0, [x21, #152]
+  32a550:	52800020 	mov	w0, #0x1                   	// #1
+  32a554:	94000434 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a558:	b9409aa3 	ldr	w3, [x21, #152]
+  32a55c:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a560:	2a1803e2 	mov	w2, w24
+  32a564:	910dbc21 	add	x1, x1, #0x36f
+  32a568:	52800020 	mov	w0, #0x1                   	// #1
+  32a56c:	9400042e 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a570:	91000739 	add	x25, x25, #0x1
+  32a574:	9101c35a 	add	x26, x26, #0x70
+  32a578:	9102237b 	add	x27, x27, #0x88
+  32a57c:	910262b5 	add	x21, x21, #0x98
+  32a580:	f100133f 	cmp	x25, #0x4
+  32a584:	54ffea01 	b.ne	32a2c4 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0xa28>  // b.any
+  32a588:	f94037e0 	ldr	x0, [sp, #104]
+  32a58c:	9112e6d6 	add	x22, x22, #0x4b9
+  32a590:	aa1603e1 	mov	x1, x22
+  32a594:	52805b62 	mov	w2, #0x2db                 	// #731
+  32a598:	910a9c17 	add	x23, x0, #0x2a7
+  32a59c:	52800020 	mov	w0, #0x1                   	// #1
+  32a5a0:	aa1703e3 	mov	x3, x23
+  32a5a4:	94000420 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a5a8:	b943ca62 	ldr	w2, [x19, #968]
+  32a5ac:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a5b0:	52800020 	mov	w0, #0x1                   	// #1
+  32a5b4:	910e8821 	add	x1, x1, #0x3a2
+  32a5b8:	9400041b 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a5bc:	aa1703e3 	mov	x3, x23
+  32a5c0:	aa1603e1 	mov	x1, x22
+  32a5c4:	52805b82 	mov	w2, #0x2dc                 	// #732
+  32a5c8:	52800020 	mov	w0, #0x1                   	// #1
+  32a5cc:	94000416 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a5d0:	b943ce62 	ldr	w2, [x19, #972]
+  32a5d4:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a5d8:	52800020 	mov	w0, #0x1                   	// #1
+  32a5dc:	910edc21 	add	x1, x1, #0x3b7
+  32a5e0:	94000411 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a5e4:	91099280 	add	x0, x20, #0x264
+  32a5e8:	aa1703e3 	mov	x3, x23
+  32a5ec:	f941e661 	ldr	x1, [x19, #968]
+  32a5f0:	52805bc2 	mov	w2, #0x2de                 	// #734
+  32a5f4:	f9000001 	str	x1, [x0]
+  32a5f8:	52800020 	mov	w0, #0x1                   	// #1
+  32a5fc:	9106f273 	add	x19, x19, #0x1bc
+  32a600:	b9421661 	ldr	w1, [x19, #532]
+  32a604:	b9026e81 	str	w1, [x20, #620]
+  32a608:	aa1603e1 	mov	x1, x22
+  32a60c:	94000406 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a610:	b9400262 	ldr	w2, [x19]
+  32a614:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a618:	52800020 	mov	w0, #0x1                   	// #1
+  32a61c:	910f3021 	add	x1, x1, #0x3cc
+  32a620:	94000401 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a624:	aa1703e3 	mov	x3, x23
+  32a628:	aa1603e1 	mov	x1, x22
+  32a62c:	52805be2 	mov	w2, #0x2df                 	// #735
+  32a630:	52800020 	mov	w0, #0x1                   	// #1
+  32a634:	940003fc 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a638:	b9400662 	ldr	w2, [x19, #4]
+  32a63c:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a640:	52800020 	mov	w0, #0x1                   	// #1
+  32a644:	910f8421 	add	x1, x1, #0x3e1
+  32a648:	940003f7 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a64c:	f9400260 	ldr	x0, [x19]
+  32a650:	f9013a80 	str	x0, [x20, #624]
+  32a654:	b9400a60 	ldr	w0, [x19, #8]
+  32a658:	b9027a80 	str	w0, [x20, #632]
+  32a65c:	17ffff04 	b	32a26c <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x9d0>
+  32a660:	9108028a 	add	x10, x20, #0x200
+  32a664:	b20003e0 	mov	x0, #0x100000001           	// #4294967297
+  32a668:	910d7278 	add	x24, x19, #0x35c
+  32a66c:	91076285 	add	x5, x20, #0x1d8
+  32a670:	5280000b 	mov	w11, #0x0                   	// #0
+  32a674:	f81cc140 	stur	x0, [x10, #-52]
+  32a678:	52800020 	mov	w0, #0x1                   	// #1
+  32a67c:	b901d680 	str	w0, [x20, #468]
+  32a680:	f00002a0 	adrp	x0, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a684:	910b4817 	add	x23, x0, #0x2d2
+  32a688:	b9435a60 	ldr	w0, [x19, #856]
+  32a68c:	b9009feb 	str	w11, [sp, #156]
+  32a690:	f90053e5 	str	x5, [sp, #160]
+  32a694:	6b0b001f 	cmp	w0, w11
+  32a698:	54000629 	b.ls	32a75c <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0xec0>  // b.plast
+  32a69c:	9112e6c7 	add	x7, x22, #0x4b9
+  32a6a0:	aa1c03e3 	mov	x3, x28
+  32a6a4:	aa0703e1 	mov	x1, x7
+  32a6a8:	52805882 	mov	w2, #0x2c4                 	// #708
+  32a6ac:	52800020 	mov	w0, #0x1                   	// #1
+  32a6b0:	a908abe7 	stp	x7, x10, [sp, #136]
+  32a6b4:	940003dc 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a6b8:	b941ce83 	ldr	w3, [x20, #460]
+  32a6bc:	52800062 	mov	w2, #0x3                   	// #3
+  32a6c0:	f9403be1 	ldr	x1, [sp, #112]
+  32a6c4:	52800020 	mov	w0, #0x1                   	// #1
+  32a6c8:	91003318 	add	x24, x24, #0xc
+  32a6cc:	940003d6 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a6d0:	f94047e7 	ldr	x7, [sp, #136]
+  32a6d4:	aa1c03e3 	mov	x3, x28
+  32a6d8:	528058a2 	mov	w2, #0x2c5                 	// #709
+  32a6dc:	52800020 	mov	w0, #0x1                   	// #1
+  32a6e0:	aa0703e1 	mov	x1, x7
+  32a6e4:	940003d0 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a6e8:	b85f4304 	ldur	w4, [x24, #-12]
+  32a6ec:	aa1703e1 	mov	x1, x23
+  32a6f0:	52800062 	mov	w2, #0x3                   	// #3
+  32a6f4:	52800020 	mov	w0, #0x1                   	// #1
+  32a6f8:	2a0403e3 	mov	w3, w4
+  32a6fc:	940003ca 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a700:	f94047e7 	ldr	x7, [sp, #136]
+  32a704:	aa1c03e3 	mov	x3, x28
+  32a708:	528058c2 	mov	w2, #0x2c6                 	// #710
+  32a70c:	52800020 	mov	w0, #0x1                   	// #1
+  32a710:	aa0703e1 	mov	x1, x7
+  32a714:	940003c4 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a718:	b85f8304 	ldur	w4, [x24, #-8]
+  32a71c:	52800062 	mov	w2, #0x3                   	// #3
+  32a720:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a724:	52800020 	mov	w0, #0x1                   	// #1
+  32a728:	910bcc21 	add	x1, x1, #0x2f3
+  32a72c:	2a0403e3 	mov	w3, w4
+  32a730:	940003bd 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a734:	f94053e5 	ldr	x5, [sp, #160]
+  32a738:	f85f4300 	ldur	x0, [x24, #-12]
+  32a73c:	910030a5 	add	x5, x5, #0xc
+  32a740:	f81f40a0 	stur	x0, [x5, #-12]
+  32a744:	b9409feb 	ldr	w11, [sp, #156]
+  32a748:	b85fc300 	ldur	w0, [x24, #-4]
+  32a74c:	1100056b 	add	w11, w11, #0x1
+  32a750:	b81fc0a0 	stur	w0, [x5, #-4]
+  32a754:	f9404bea 	ldr	x10, [sp, #144]
+  32a758:	17ffffcc 	b	32a688 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0xdec>
+  32a75c:	b941aa60 	ldr	w0, [x19, #424]
+  32a760:	9112e6d8 	add	x24, x22, #0x4b9
+  32a764:	b9024680 	str	w0, [x20, #580]
+  32a768:	aa1803e1 	mov	x1, x24
+  32a76c:	f94037e0 	ldr	x0, [sp, #104]
+  32a770:	52805942 	mov	w2, #0x2ca                 	// #714
+  32a774:	f90047ea 	str	x10, [sp, #136]
+  32a778:	910a9c04 	add	x4, x0, #0x2a7
+  32a77c:	52800020 	mov	w0, #0x1                   	// #1
+  32a780:	aa0403fc 	mov	x28, x4
+  32a784:	aa0403e3 	mov	x3, x4
+  32a788:	940003a7 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a78c:	b941aa63 	ldr	w3, [x19, #424]
+  32a790:	52800062 	mov	w2, #0x3                   	// #3
+  32a794:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a798:	52800020 	mov	w0, #0x1                   	// #1
+  32a79c:	910c5021 	add	x1, x1, #0x314
+  32a7a0:	940003a1 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a7a4:	b941ae60 	ldr	w0, [x19, #428]
+  32a7a8:	aa1c03e3 	mov	x3, x28
+  32a7ac:	b9024a80 	str	w0, [x20, #584]
+  32a7b0:	aa1803e1 	mov	x1, x24
+  32a7b4:	528059a2 	mov	w2, #0x2cd                 	// #717
+  32a7b8:	b941aa60 	ldr	w0, [x19, #424]
+  32a7bc:	b9024e80 	str	w0, [x20, #588]
+  32a7c0:	52800020 	mov	w0, #0x1                   	// #1
+  32a7c4:	94000398 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a7c8:	b941aa63 	ldr	w3, [x19, #424]
+  32a7cc:	52800062 	mov	w2, #0x3                   	// #3
+  32a7d0:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a7d4:	52800020 	mov	w0, #0x1                   	// #1
+  32a7d8:	910ca421 	add	x1, x1, #0x329
+  32a7dc:	94000392 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a7e0:	f94047ea 	ldr	x10, [sp, #136]
+  32a7e4:	aa1c03e3 	mov	x3, x28
+  32a7e8:	b941ae60 	ldr	w0, [x19, #428]
+  32a7ec:	aa1803e1 	mov	x1, x24
+  32a7f0:	b9025280 	str	w0, [x20, #592]
+  32a7f4:	52805a42 	mov	w2, #0x2d2                 	// #722
+  32a7f8:	52800c60 	mov	w0, #0x63                  	// #99
+  32a7fc:	290a8140 	stp	w0, w0, [x10, #84]
+  32a800:	52800040 	mov	w0, #0x2                   	// #2
+  32a804:	b9026280 	str	w0, [x20, #608]
+  32a808:	52800020 	mov	w0, #0x1                   	// #1
+  32a80c:	94000386 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a810:	b9425683 	ldr	w3, [x20, #596]
+  32a814:	52800062 	mov	w2, #0x3                   	// #3
+  32a818:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a81c:	52800020 	mov	w0, #0x1                   	// #1
+  32a820:	910d0421 	add	x1, x1, #0x341
+  32a824:	94000380 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a828:	aa1c03e3 	mov	x3, x28
+  32a82c:	aa1803e1 	mov	x1, x24
+  32a830:	52805a62 	mov	w2, #0x2d3                 	// #723
+  32a834:	52800020 	mov	w0, #0x1                   	// #1
+  32a838:	9400037b 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a83c:	b9425a83 	ldr	w3, [x20, #600]
+  32a840:	52800062 	mov	w2, #0x3                   	// #3
+  32a844:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a848:	52800020 	mov	w0, #0x1                   	// #1
+  32a84c:	910d6021 	add	x1, x1, #0x358
+  32a850:	94000375 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a854:	aa1c03e3 	mov	x3, x28
+  32a858:	aa1803e1 	mov	x1, x24
+  32a85c:	52805a82 	mov	w2, #0x2d4                 	// #724
+  32a860:	52800020 	mov	w0, #0x1                   	// #1
+  32a864:	94000370 	bl	32b624 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0x1d88>
+  32a868:	f00002a1 	adrp	x1, 381000 <_ZN3mpr12KlvConverter9CommonKeyE@@Base+0x78e6>
+  32a86c:	b9426283 	ldr	w3, [x20, #608]
+  32a870:	910e2421 	add	x1, x1, #0x389
+  32a874:	52800062 	mov	w2, #0x3                   	// #3
+  32a878:	17ffff3c 	b	32a568 <_ZN7HEIFLib3FinEPN10HEIFCommon17AREA_MULTI_LIST_TEbPN3mpr8libcrypt10assetParamE@@Base+0xccc>
+  32a87c:	b9409be0 	ldr	w0, [sp, #152]
+  32a880:	a94153f3 	ldp	x19, x20, [sp, #16]
+  32a884:	a9425bf5 	ldp	x21, x22, [sp, #32]
+  32a888:	a94363f7 	ldp	x23, x24, [sp, #48]
+  32a88c:	a9446bf9 	ldp	x25, x26, [sp, #64]
+  32a890:	a94573fb 	ldp	x27, x28, [sp, #80]
+  32a894:	a8cd7bfd 	ldp	x29, x30, [sp], #208
+  32a898:	d65f03c0 	ret
+  32a89c:	a9b87bfd 	stp	x29, x30, [sp, #-128]!
+  32a8a0:	52800005 	mov	w5, #0x0                   	// #0
+  32a8a4:	52800004 	mov	w4, #0x0                   	// #0
+  32a8a8:	910003fd 	mov	x29, sp
+  32a8ac:	52805e03 	mov	w3, #0x2f0                 	// #752
+  32a8b0:	a90153f3 	stp	x19, x20, [sp, #16]
+  32a8b4:	2a0103f3 	mov	w19, w1
+  32a8b8:	52800001 	mov	w1, #0x0                   	// #0
+  32a8bc:	a9025bf5 	stp	x21, x22, [sp, #32]

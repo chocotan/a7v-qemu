@@ -1,0 +1,3 @@
+[submodule "vendor/fwtool"]
+	path = vendor/fwtool
+	url = https://github.com/DavidBuchanan314/fwtool.py.git

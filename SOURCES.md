@@ -54,7 +54,7 @@ d7d0e519c497acbc2e7e4e5b51777e92e964fd09980274a2bad915b331f40273  nflasha8   28,
 30871c6b9338095cc6cf391e9a545086a36e4155db15ec36fc11396069b5f849  nflasha15 559,457,280 B
 ```
 
-解密实现固定为 DavidBuchanan314/fwtool.py `a7iv` 分支提交 `a2f77d6e471ab084b5c7af85e65a5f1fe64cbfc5`，其中 `sony/{constants,dat,fdat}.py` 原样放在 `vendor/fwtool/`（MIT，摘要见 `vendor/fwtool/README.md`）。该提交的 `encrypt()` 明确不支持，本项目不声称能生成或签名更新包。运行 `prepare` 需要 `pycryptodomex` 或 `pycryptodome`。
+解密实现固定为 DavidBuchanan314/fwtool.py `a7iv` 分支提交 `a2f77d6e471ab084b5c7af85e65a5f1fe64cbfc5`，以 git 子模块放在 `vendor/fwtool/`（<https://github.com/DavidBuchanan314/fwtool.py.git>，MIT；本地无改动，见 `vendor/README.md`）。该提交的 `encrypt()` 明确不支持，本项目不声称能生成或签名更新包。检出需 `git submodule update --init --recursive`；运行 `prepare` 需要 `pycryptodomex` 或 `pycryptodome`。
 
 ## 模拟器与工具链
 

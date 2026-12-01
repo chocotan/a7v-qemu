@@ -62,7 +62,7 @@ python3 scripts/download-sources.py
 ./build-qemu.sh /path/to/qemu-11.1.2.tar.xz
 ```
 
-`prepare` 只读原包：验证 DAT 外层 CRC 与 FDAT 明文头，用 `vendor/fwtool`（固定上游提交）流式解密，只提取 firmware TAR 里的六个分区，再用 `debugfs` 提取 ext2、只读解析 FAT，生成独立 `runtime/prepared/root.cpio`。它不挂载主机设备、不修改原包；成功时删除解出的 firmware TAR，只保留分区与根树，失败时保留 staging 供诊断但同样删除该解密中间件。已准备的镜像不会被重复覆盖，启动前重新校验 boot 资产和 QEMU/DTC 构建摘要。
+`prepare` 只读原包：验证 DAT 外层 CRC 与 FDAT 明文头，用 `vendor/fwtool` 子模块（固定上游提交）流式解密，只提取 firmware TAR 里的六个分区，再用 `debugfs` 提取 ext2、只读解析 FAT，生成独立 `runtime/prepared/root.cpio`。它不挂载主机设备、不修改原包；成功时删除解出的 firmware TAR，只保留分区与根树，失败时保留 staging 供诊断但同样删除该解密中间件。已准备的镜像不会被重复覆盖，启动前重新校验 boot 资产和 QEMU/DTC 构建摘要。
 
 `boot` 启动原内核并进入 root shell，执行指定诊断命令后通过 QMP 正常退出；失败则保留原串口日志、CPU 寄存器和退出记录，并返回非零。可以指定 ASCII shell 命令：
 

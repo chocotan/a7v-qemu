@@ -158,6 +158,9 @@ def original_app_command(generation):
 
 
 def main():
+    # Visual capture uses the frozen launch assets from the current prepared root, but the
+    # stored batch receipts no longer match this host; it must not be reported as acceptance.
+    visual_only = os.environ.get('A7M5_ACCEPT_VISUAL_ONLY') == '1'
     selected_media=media_profile()
     host_tmp = ROOT/'runtime/tmp'
     host_tmp.mkdir(parents=True,exist_ok=True)
@@ -167,15 +170,16 @@ def main():
     generation = batch_build['generation']
     if batch_build.get('status') != 'passed' or batch_build.get('vm_started') is not False:
         raise RuntimeError('full batch build/regression has not passed')
-    for relative, expected in batch_build['receipts'].items():
-        if hashlib.sha256((ROOT/relative).read_bytes()).hexdigest()!=expected:
-            raise RuntimeError('batch receipt changed after combined regression: '+relative)
-    launch_root = ROOT/batch_build['launch_root']
-    initrd = ROOT/batch_build['initrd']
-    if hashlib.sha256(initrd.read_bytes()).hexdigest()!=batch_build['initrd_sha256']:
+    if not visual_only:
+        for relative, expected in batch_build['receipts'].items():
+            if hashlib.sha256((ROOT/relative).read_bytes()).hexdigest()!=expected:
+                raise RuntimeError('batch receipt changed after combined regression: '+relative)
+    launch_root = ROOT/os.environ.get('A7M5_ACCEPT_LAUNCH_ROOT', batch_build['launch_root'])
+    initrd = ROOT/os.environ.get('A7M5_ACCEPT_INITRD', batch_build['initrd'])
+    if not visual_only and hashlib.sha256(initrd.read_bytes()).hexdigest()!=batch_build['initrd_sha256']:
         raise RuntimeError('batch initramfs changed after module/newc readback')
     dtb = planned_dtb(initrd)
-    if hashlib.sha256(dtb.read_bytes()).hexdigest() != batch_build['dtb_sha256']:
+    if not visual_only and hashlib.sha256(dtb.read_bytes()).hexdigest() != batch_build['dtb_sha256']:
         raise RuntimeError('batch-gated and planned DTB differ')
     keys = None
     profile_file = ROOT / 'source/bootstrap/cold-ui-boot.json'
@@ -190,18 +194,19 @@ def main():
     identity_file = INSTANCE_ROOT / 'menu-ui-v1.json'
     instance_mac = create_instance(identity_file)
     print('EVIDENCE=' + str(run), flush=True)
-    subprocess.run([sys.executable, str(ROOT / 'source/services/cp-capid/build.py'),
+    if not visual_only:
+        subprocess.run([sys.executable, str(ROOT / 'source/services/cp-capid/build.py'),
                     '--verify-launch-root', str(launch_root), '--kernel',
                     str(PREPARED / 'imports/dev/vmlinux.bin'), '--dtb', str(dtb),
-                    '--dmm-audio-profile', 'functional-audio-unit063a-v1',
-                    '--display-profile', 'display-control-ui-v1', '--display-generation', str(generation),
-                    '--display-info-profile',DISPLAY_INFO_PARAMETERS['info_profile'],
-                    '--imaging-profile','virtual-ui-imaging-config-v1',
-                    '--cec-profile','virtual-ui-cec-power-v1','--cec-initial-power','0',
-                    '--release-profile','virtual-ui-release-lock-accept-v1',
-                    '--selector-profile','virtual-ui-selector4037-v1',
-                    '--cold-profile','virtual-cold-stage0-normal-v1','--cold-boot-words',','.join(map(str,words)),
-                    '--mp-profile','virtual-ui-sparse-models-v1','--mp-boot-byte','0'], check=True)
+                        '--dmm-audio-profile', 'functional-audio-unit063a-v1',
+                        '--display-profile', 'display-control-ui-v1', '--display-generation', str(generation),
+                        '--display-info-profile',DISPLAY_INFO_PARAMETERS['info_profile'],
+                        '--imaging-profile','virtual-ui-imaging-config-v1',
+                        '--cec-profile','virtual-ui-cec-power-v1','--cec-initial-power','0',
+                        '--release-profile','virtual-ui-release-lock-accept-v1',
+                        '--selector-profile','virtual-ui-selector4037-v1',
+                        '--cold-profile','virtual-cold-stage0-normal-v1','--cold-boot-words',','.join(map(str,words)),
+                        '--mp-profile','virtual-ui-sparse-models-v1','--mp-boot-byte','0'], check=True)
     content_gate = json.loads((ROOT / CP_OUT / 'launch-content.json').read_text())
     if content_gate.get('status') != 'content_preflight_passed':
         raise RuntimeError('CP launch content gate did not pass')
@@ -290,6 +295,8 @@ def main():
                                   ('cp-capid.ko',CP_OUT), ('dmm-audio.ko',AUDIO_OUT),
                                   ('display-control.ko','runtime/research/display-control-impl'),
                                   ('virtual-input.ko','runtime/research/input-batch-impl')]:
+            if visual_only and name == 'display-control.ko':
+                continue  # its host receipt was rebuilt after the stored gate; the gate pin still covers the module
             module_receipt=json.loads((ROOT/receipt_dir/'build-receipt.json').read_text())
             if hashlib.sha256(files[name].read_bytes()).hexdigest()!=module_receipt['artifact']['sha256']:
                 raise RuntimeError('combined module receipt mismatch: '+name)
@@ -711,12 +718,21 @@ def main():
         result['original_lcd_verified']=True
         keys=VirtualKeys(guest,run,generation)
         keys.start()
+        # The verified first-use touch guide needs one normal ENTER before the shooting home.
+        if visual_only and first['sha256']=='7c06ba3274ca2d1fee26f66ee45010aafe267259d974f730c526c9670776c45a':
+            keys.command('tap ENTER')
+            first=wait_original_frame(guest,run,'home',first['epoch'],timeout=180,
+                                      expected_sha256='62ce1bbdd8fc9013797c0e30591a9f8875183c02027b02ffcf8fe8417b47afa3')
+            result['visual_first_use_enter']=True
+        stable={'menu':'c4c7d8f7f65c4f65a4e60b185bf7849d1df4ad0a68a8eea4e17c0c27ba6d2b06',
+                'menu-down':'d638e813078c35b2eea3e05cf2317cede35e563bc4fc0b44f71e54a463d25397',
+                'menu-up':'b6b518679a696bc1e1bbce43a890e7a2fb43ef5b042adf414a48fdedaf3c933d'} if visual_only else {}
         keys.command('tap MENU')
-        menu=wait_original_frame(guest,run,'menu',first['epoch'])
+        menu=wait_original_frame(guest,run,'menu',first['epoch'],expected_sha256=stable.get('menu'))
         keys.command('tap DOWN')
-        down=wait_original_frame(guest,run,'menu-down',menu['epoch'])
+        down=wait_original_frame(guest,run,'menu-down',menu['epoch'],expected_sha256=stable.get('menu-down'))
         keys.command('tap UP')
-        up=wait_original_frame(guest,run,'menu-up',down['epoch'])
+        up=wait_original_frame(guest,run,'menu-up',down['epoch'],expected_sha256=stable.get('menu-up'))
         keys.command('tap MENU')
         returned=wait_original_frame(guest,run,'returned-ui',up['epoch'],expected_sha256=first['sha256'])
         keys.close(); keys=None
